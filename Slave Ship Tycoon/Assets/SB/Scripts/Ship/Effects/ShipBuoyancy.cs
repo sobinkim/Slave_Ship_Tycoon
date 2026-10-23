@@ -9,6 +9,8 @@ namespace SB.Scripts
         [SerializeField] private Ship owner;
         [SerializeField] private Transform motionRoot;
         [SerializeField] private Animator shipAnimator;
+        [SerializeField, Tooltip("항해 전후 이동에 선체와 함께 따라가는 물살·상태 표시 루트입니다. 회전은 적용하지 않습니다.")]
+        private Transform[] sailingTranslationRoots = new Transform[0];
 
         [Header("Water motion")]
         [SerializeField, Range(0f, 8f), Tooltip("살아 있는 함선이 좌우로 기울어지는 최대 각도입니다.")]
@@ -44,6 +46,10 @@ namespace SB.Scripts
         private bool hasSailingSpeedOverride;
         private float sailingSpeedOverride;
         private float cycleSpeedMultiplier = 1f;
+        private float sailingOffsetX;
+        private Vector3[] translationOrigins;
+
+        public void SetSailingOffset(float offsetX) => sailingOffsetX = offsetX;
 
         public void SetSailingSpeedOverride(float speed)
         {
@@ -55,6 +61,7 @@ namespace SB.Scripts
         {
             hasSailingSpeedOverride = false;
             sailingSpeedOverride = 0f;
+            sailingOffsetX = 0f;
         }
 
         private void Awake()
@@ -69,6 +76,10 @@ namespace SB.Scripts
 
             baseLocalPosition = motionRoot.localPosition;
             baseLocalRotation = motionRoot.localRotation;
+            translationOrigins = new Vector3[sailingTranslationRoots.Length];
+            for (int i = 0; i < sailingTranslationRoots.Length; i++)
+                if (sailingTranslationRoots[i] != null)
+                    translationOrigins[i] = sailingTranslationRoots[i].localPosition;
             deadHash = Animator.StringToHash("Dead");
             moveHash = Animator.StringToHash("MOVE");
             foreach (AnimatorControllerParameter parameter in shipAnimator.parameters)
@@ -96,7 +107,7 @@ namespace SB.Scripts
             if (!initialized) return;
             if (owner.IsDead || (hasDeadParameter && shipAnimator.GetBool(deadHash)))
             {
-                ResetMotion();
+                ResetMotion(true);
                 blendElapsed = 0f;
                 return;
             }
@@ -106,7 +117,9 @@ namespace SB.Scripts
             float blend = blendInSeconds > 0f
                 ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(blendElapsed / blendInSeconds)) : 1f;
             float targetMovement = hasMoveParameter && shipAnimator.GetBool(moveHash) ? 1f : 0f;
-            movementBlend = owner.HasSailingPresentationOverride
+            if (hasSailingSpeedOverride)
+                targetMovement = Mathf.Clamp01(sailingSpeedOverride / Mathf.Max(0.01f, referenceSailingSpeed));
+            movementBlend = owner.HasSailingPresentationOverride && !hasSailingSpeedOverride
                 ? owner.SailingPresentationStrength
                 : Mathf.MoveTowards(movementBlend, targetMovement, Time.deltaTime / Mathf.Max(0.01f, movementBlendSeconds));
             float sailingSpeed = hasSailingSpeedOverride ? sailingSpeedOverride : movementBlend * referenceSailingSpeed;
@@ -120,8 +133,9 @@ namespace SB.Scripts
             float movementMultiplier = Mathf.Lerp(1f, movingRollMultiplier, movementBlend);
             float roll = Mathf.Sin(wave) * rollDegrees * movementMultiplier * blend;
             float heave = Mathf.Sin(wave + Mathf.PI * 0.5f) * heaveAmplitude * blend;
-            motionRoot.localPosition = baseLocalPosition + Vector3.up * heave;
+            motionRoot.localPosition = baseLocalPosition + Vector3.right * sailingOffsetX + Vector3.up * heave;
             motionRoot.localRotation = baseLocalRotation * Quaternion.Euler(0f, 0f, roll);
+            ApplyTranslation(sailingOffsetX);
         }
 
         private void OnDisable()
@@ -132,11 +146,20 @@ namespace SB.Scripts
             ClearSailingSpeedOverride();
         }
 
-        private void ResetMotion()
+        private void ResetMotion(bool preserveSailingOffset = false)
         {
             if (!initialized || motionRoot == null) return;
-            motionRoot.localPosition = baseLocalPosition;
+            float offsetX = preserveSailingOffset ? sailingOffsetX : 0f;
+            motionRoot.localPosition = baseLocalPosition + Vector3.right * offsetX;
             motionRoot.localRotation = baseLocalRotation;
+            ApplyTranslation(offsetX);
+        }
+
+        private void ApplyTranslation(float offsetX)
+        {
+            for (int i = 0; i < sailingTranslationRoots.Length; i++)
+                if (sailingTranslationRoots[i] != null)
+                    sailingTranslationRoots[i].localPosition = translationOrigins[i] + Vector3.right * offsetX;
         }
     }
 }

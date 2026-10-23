@@ -12,13 +12,14 @@ namespace SB.Scripts
         private Material[] originalFoamMaterials;
         private Color waterTint = Color.white;
         private float waterMotionMultiplier = 1f;
+        private float waterTrailDistanceMultiplier = 1f;
         private float foamTime;
         private static readonly int wakeRoleId = Shader.PropertyToID("_WakeRole");
         private static readonly int wakeTimeId = Shader.PropertyToID("_WakeTime");
         private static readonly int wakeSeedId = Shader.PropertyToID("_WakeSeed");
         private MaterialPropertyBlock wakeProperties;
 
-        public void SetWaterPresentation(Material material, Color tint, float motionMultiplier)
+        public void SetWaterPresentation(Material material, Color tint, float motionMultiplier, float trailDistanceMultiplier = 1f)
         {
             ResetWaterPresentation();
             originalWakeMaterial = wakeRenderer != null ? wakeRenderer.sharedMaterial : null;
@@ -32,6 +33,7 @@ namespace SB.Scripts
             if (wakeRenderer != null && material != null) wakeRenderer.sharedMaterial = material;
             waterTint = tint;
             waterMotionMultiplier = Mathf.Max(.01f, motionMultiplier);
+            waterTrailDistanceMultiplier = Mathf.Max(1f, trailDistanceMultiplier);
             hasWaterPresentation = true;
         }
 
@@ -43,6 +45,7 @@ namespace SB.Scripts
                 if (trailingFoam[i] != null) trailingFoam[i].sharedMaterial = originalFoamMaterials[i];
             waterTint = Color.white;
             waterMotionMultiplier = 1f;
+            waterTrailDistanceMultiplier = 1f;
             hasWaterPresentation = false;
         }
         [Header("References")]
@@ -149,7 +152,7 @@ namespace SB.Scripts
                 SpriteRenderer foam = trailingFoam[i];
                 if (foam == null) continue;
                 float phase = Mathf.Repeat(foamTime / foamCycleSeconds + (float)i / trailingFoam.Length, 1f);
-                Vector2 localPosition = foamStartLocalPosition + foamTravelLocalOffset * phase;
+                Vector2 localPosition = foamStartLocalPosition + foamTravelLocalOffset * (phase * waterTrailDistanceMultiplier);
                 Vector2 localScale = Vector2.Lerp(foamStartLocalScale, foamEndLocalScale, phase);
                 foam.transform.localPosition = new Vector3(localPosition.x, localPosition.y, 0f);
                 foam.transform.localScale = new Vector3(localScale.x, localScale.y, 1f);

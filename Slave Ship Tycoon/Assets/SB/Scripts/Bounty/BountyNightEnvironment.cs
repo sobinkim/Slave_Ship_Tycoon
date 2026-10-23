@@ -22,19 +22,37 @@ namespace SB.Scripts.Bounty
         [SerializeField, Min(0f), Tooltip("추적 중 해면이 뒤로 흐르는 초당 월드 거리입니다.")]
         private float seaFlowSpeed = 8f;
         [SerializeField, Min(.01f)] private float accelerationSeconds = .45f;
+        [Header("Pursuit formation motion")]
+        [SerializeField, Min(0f), Tooltip("적 후열의 그림을 화면 안으로 당기는 거리입니다. 전투 슬롯은 이동하지 않습니다.")]
+        private float enemyPresentationInset = .35f;
+        [SerializeField, Min(1f), Tooltip("따라붙었다가 벌어지는 연출의 한 주기입니다. 초 단위입니다.")]
+        private float catchupCycleSeconds = 8f;
+        [SerializeField, Min(0f)] private float playerSurgeDistance = .08f;
+        [SerializeField, Min(0f)] private float enemySurgeDistance = .32f;
+        [SerializeField, Min(1f), Tooltip("추적 중 선미 포말이 뒤로 흐르는 거리 배율입니다.")]
+        private float trailingFoamDistanceMultiplier = 1.65f;
         private static readonly int EnvironmentTintId = Shader.PropertyToID("_EnvironmentTint");
         private static readonly int TravelOffsetId = Shader.PropertyToID("_TravelOffset");
         private readonly List<ShipLightingState> shipLighting = new List<ShipLightingState>();
         private readonly List<RendererMaterialState> waterContacts = new List<RendererMaterialState>();
         private readonly List<ShipWakeEffect> waterWakes = new List<ShipWakeEffect>();
-        private readonly List<ShipBuoyancy> sailingBuoyancies = new List<ShipBuoyancy>();
+        private readonly List<SailingShip> sailingBuoyancies = new List<SailingShip>();
+        private readonly List<Projectiles.ShipProjectileAnchorCompo> sailingAnchors = new List<Projectiles.ShipProjectileAnchorCompo>();
         private MaterialPropertyBlock lightingProperties;
         private MaterialPropertyBlock seaProperties;
         private float seaDistance;
         private float currentFlowSpeed;
         private bool isScrolling;
         private bool farmingWasActive;
+        private float sailingMotionTime;
         public bool IsActive { get; private set; }
+
+        private struct SailingShip
+        {
+            public ShipBuoyancy Buoyancy;
+            public bool IsEnemy;
+            public bool IsRearColumn;
+        }
 
         private struct ShipLightingState
         {
@@ -70,13 +88,21 @@ namespace SB.Scripts.Bounty
             }
             foreach (ShipWakeEffect wake in ship.GetComponentsInChildren<ShipWakeEffect>(true))
             {
-                wake.SetWaterPresentation(nightWakeMaterial, wakeTint, wakeMotionMultiplier);
+                wake.SetWaterPresentation(nightWakeMaterial, wakeTint, wakeMotionMultiplier, trailingFoamDistanceMultiplier);
                 waterWakes.Add(wake);
             }
             foreach (ShipBuoyancy buoyancy in ship.GetComponentsInChildren<ShipBuoyancy>(true))
             {
                 buoyancy.SetSailingSpeedOverride(currentFlowSpeed);
-                sailingBuoyancies.Add(buoyancy);
+                sailingBuoyancies.Add(new SailingShip { Buoyancy = buoyancy,
+                    IsEnemy = ship.myShipData.ShipType == ShipType.Enemy,
+                    IsRearColumn = ship.myShipData.SpawnSlot.x == StageEnemyLayout.ColumnCount - 1 });
+            }
+            var anchors = ship.GetCompo<Projectiles.ShipProjectileAnchorCompo>();
+            if (anchors != null)
+            {
+                anchors.SetSailingPresentationTracking(true);
+                sailingAnchors.Add(anchors);
             }
         }
 
@@ -97,9 +123,12 @@ namespace SB.Scripts.Bounty
             foreach (ShipWakeEffect wake in waterWakes)
                 if (wake != null) wake.ResetWaterPresentation();
             waterWakes.Clear();
-            foreach (ShipBuoyancy buoyancy in sailingBuoyancies)
-                if (buoyancy != null) buoyancy.ClearSailingSpeedOverride();
+            foreach (SailingShip entry in sailingBuoyancies)
+                if (entry.Buoyancy != null) entry.Buoyancy.ClearSailingSpeedOverride();
             sailingBuoyancies.Clear();
+            foreach (Projectiles.ShipProjectileAnchorCompo anchors in sailingAnchors)
+                if (anchors != null) anchors.SetSailingPresentationTracking(false);
+            sailingAnchors.Clear();
         }
 
         public void Enter()
@@ -110,6 +139,7 @@ namespace SB.Scripts.Bounty
             pursuitBackground.SetActive(true);
             IsActive = true;
             seaDistance = currentFlowSpeed = 0f;
+            sailingMotionTime = 0f;
             SetScrolling(true);
         }
 
@@ -127,8 +157,17 @@ namespace SB.Scripts.Bounty
                 seaFlowSpeed * Time.deltaTime / Mathf.Max(.01f, accelerationSeconds));
             seaDistance += currentFlowSpeed * Time.deltaTime;
             SetSeaDistance(seaDistance);
-            foreach (ShipBuoyancy buoyancy in sailingBuoyancies)
-                if (buoyancy != null) buoyancy.SetSailingSpeedOverride(currentFlowSpeed);
+            float strength = seaFlowSpeed > 0f ? Mathf.Clamp01(currentFlowSpeed / seaFlowSpeed) : 0f;
+            sailingMotionTime += Time.deltaTime * strength;
+            float surge = (.5f - .5f * Mathf.Cos(sailingMotionTime * Mathf.PI * 2f / Mathf.Max(1f, catchupCycleSeconds))) * strength;
+            foreach (SailingShip entry in sailingBuoyancies)
+            {
+                if (entry.Buoyancy == null) continue;
+                entry.Buoyancy.SetSailingSpeedOverride(currentFlowSpeed);
+                entry.Buoyancy.SetSailingOffset(entry.IsEnemy
+                    ? -(entry.IsRearColumn ? enemyPresentationInset : 0f) * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(sailingMotionTime / Mathf.Max(.01f, accelerationSeconds))) + enemySurgeDistance * surge
+                    : -playerSurgeDistance * surge);
+            }
         }
 
         private void SetSeaDistance(float distance)

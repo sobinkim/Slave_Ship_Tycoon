@@ -46520,14 +46520,19 @@ MonoBehaviour:
   shipNightTint: {r: 0.55, g: 0.67, b: 0.85, a: 1}
   nightWakeMaterial: {fileID: 2100000, guid: aab6d7a92ea832040b80a41beddd1eb1, type: 2}
   nightWaterContactMaterial: {fileID: 2100000, guid: d5dfbb069c70dad42a69f1f5363f5364, type: 2}
-  wakeTint: {r: 0.48, g: 0.6, b: 0.7, a: 0.65}
-  wakeMotionMultiplier: 2.8
+  wakeTint: {r: 0.72, g: 0.84, b: 0.9, a: 0.9}
+  wakeMotionMultiplier: 1.7
   seaRenderers:
   - {fileID: 867555649}
   - {fileID: 1892606655}
   - {fileID: 1689590687}
   seaFlowSpeed: 3.8999999
   accelerationSeconds: 0.45
+  enemyPresentationInset: 0.35
+  catchupCycleSeconds: 8
+  playerSurgeDistance: 0.08
+  enemySurgeDistance: 0.32
+  trailingFoamDistanceMultiplier: 1.65
 --- !u!4 &1332720175
 Transform:
   m_ObjectHideFlags: 0

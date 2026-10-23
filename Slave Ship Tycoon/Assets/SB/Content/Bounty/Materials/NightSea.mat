@@ -33,7 +33,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BandStrength: 0.045
+    - _BandStrength: 0.014
     - _CurrentSpeed: 0.12
     - _DepthHeight: 5.56
     - _FineWaveOpacity: 1
@@ -51,6 +51,7 @@ Material:
     - _SwaySpeed: 0.6
     - _SwellScale: 1.22
     - _SwellStrength: 0.6
+    - _TravelOffset: 0
     - _WaveArtOpacity: 0
     - _WaveBaseBlend: 0.4
     - _WaveHeight: 1.5

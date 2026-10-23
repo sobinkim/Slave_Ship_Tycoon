@@ -2262,8 +2262,16 @@ MonoBehaviour:
   owner: {fileID: 7927930423618820082}
   motionRoot: {fileID: 799888949168823755}
   shipAnimator: {fileID: 8805291551024515112}
+  sailingTranslationRoots:
+  - {fileID: 157067768837791996}
+  - {fileID: 5821724295774500919}
   rollDegrees: 3
+  movingRollMultiplier: 2
+  movementBlendSeconds: 0.4
   cycleSeconds: 3.2
+  movingCycleSpeedMultiplier: 1.2
+  referenceSailingSpeed: 2.6
+  maximumCycleSpeedMultiplier: 1.4
   heaveAmplitude: 0.018
   blendInSeconds: 0.35
 --- !u!1 &7684223592381506047
