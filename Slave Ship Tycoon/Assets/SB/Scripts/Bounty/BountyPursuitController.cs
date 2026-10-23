@@ -173,6 +173,7 @@ namespace SB.Scripts.Bounty
             foreach (Enemy enemy in evt.SpawnData.Enemies) if (enemy == target) containsTarget = true;
             if (!containsTarget) return;
             State = PursuitState.Chasing;
+            environment.BeginChase(target);
             environment.SetScrolling(true);
             Changed?.Invoke();
         }
@@ -214,6 +215,7 @@ namespace SB.Scripts.Bounty
                     if (ship is MainShip && ship.IsDead) Result = PursuitResult.MainShipLost;
             }
             State = PursuitState.Result;
+            environment.StopChase();
             resultSeconds = 0f;
             StopWakes();
             environment.SetScrolling(false);

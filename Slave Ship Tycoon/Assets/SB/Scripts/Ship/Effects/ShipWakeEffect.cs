@@ -13,6 +13,11 @@ namespace SB.Scripts
         private Color waterTint = Color.white;
         private float waterMotionMultiplier = 1f;
         private float waterTrailDistanceMultiplier = 1f;
+        private float sailingBurstStrength;
+        [SerializeField, Min(1f), Tooltip("도주 가속 중 포말 재생 속도 배율입니다.")]
+        private float burstFoamSpeedMultiplier = 1.3f;
+        private static readonly int WakeBurstId = Shader.PropertyToID("_WakeBurst");
+        public void SetSailingBurst(float strength) => sailingBurstStrength = Mathf.Clamp01(strength);
         private float foamTime;
         private static readonly int wakeRoleId = Shader.PropertyToID("_WakeRole");
         private static readonly int wakeTimeId = Shader.PropertyToID("_WakeTime");
@@ -46,6 +51,7 @@ namespace SB.Scripts
             waterTint = Color.white;
             waterMotionMultiplier = 1f;
             waterTrailDistanceMultiplier = 1f;
+            sailingBurstStrength = 0f;
             hasWaterPresentation = false;
         }
         [Header("References")]
@@ -110,6 +116,7 @@ namespace SB.Scripts
             visibility = 0f;
             rippleTime = 0f;
             foamTime = 0f;
+            sailingBurstStrength = 0f;
             if (wakeRenderer != null) wakeRenderer.enabled = false;
             HideTrailingFoam();
         }
@@ -124,7 +131,7 @@ namespace SB.Scripts
                 : Mathf.MoveTowards(visibility, isMoving ? 1f : 0f,
                     Time.deltaTime / Mathf.Max(0.01f, fadeSeconds));
             rippleTime += Time.deltaTime * rippleCyclesPerSecond * Mathf.PI * 2f;
-            foamTime += Time.deltaTime * waterMotionMultiplier;
+            foamTime += Time.deltaTime * waterMotionMultiplier * Mathf.Lerp(1f, burstFoamSpeedMultiplier, sailingBurstStrength);
             float ripple = Mathf.Sin(rippleTime);
             transform.localScale = Vector3.Scale(baseScale,
                 new Vector3(1f + ripple * rippleScaleAmount, 1f - ripple * rippleScaleAmount, 1f));
@@ -142,6 +149,7 @@ namespace SB.Scripts
             wakeProperties.SetFloat(wakeRoleId, role);
             wakeProperties.SetFloat(wakeTimeId, foamTime);
             wakeProperties.SetFloat(wakeSeedId, seed);
+            wakeProperties.SetFloat(WakeBurstId, sailingBurstStrength);
             renderer.SetPropertyBlock(wakeProperties);
         }
 

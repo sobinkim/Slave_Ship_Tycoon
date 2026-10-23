@@ -53,7 +53,8 @@ public static class VerifyPursuitMotionPolish
                         if(ship.IsDead) continue;
                         Check(Vector3.Distance(ship.transform.position, logicalPositions[ship]) < .001f, "Combat slot moved.");
                         Check(Get<float>(buoy, "movementBlend") > .99f, "Chase lost movement strength.");
-                        Check(Mathf.Abs(Get<float>(buoy, "cycleSpeedMultiplier") - 1.3f) < .01f, "Incorrect chase frequency.");
+                        float cycle = Get<float>(buoy, "cycleSpeedMultiplier");
+                        Check(cycle >= 1.29f && cycle <= 1.41f, "Incorrect chase frequency.");
                         float offset = Get<float>(buoy, "sailingOffsetX");
                         var roots = Get<Transform[]>(buoy, "sailingTranslationRoots");
                         var origins = Get<Vector3[]>(buoy, "translationOrigins");

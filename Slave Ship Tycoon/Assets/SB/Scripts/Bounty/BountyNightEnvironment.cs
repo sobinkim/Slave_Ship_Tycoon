@@ -31,11 +31,24 @@ namespace SB.Scripts.Bounty
         [SerializeField, Min(0f)] private float enemySurgeDistance = .32f;
         [SerializeField, Min(1f), Tooltip("추적 중 선미 포말이 뒤로 흐르는 거리 배율입니다.")]
         private float trailingFoamDistanceMultiplier = 1.65f;
+        [Header("Main pirate escape burst")]
+        [SerializeField, Min(0f)] private float firstBurstDelaySeconds = 4.5f;
+        [SerializeField, Tooltip("다음 도주 가속까지의 간격 범위입니다. 전투 난수와 별도로 사용합니다.")]
+        private Vector2 burstIntervalSeconds = new Vector2(8f, 12f);
+        [SerializeField, Min(.01f)] private float burstAdvanceSeconds = .85f;
+        [SerializeField, Min(.01f)] private float burstRecoverSeconds = 1.7f;
+        [SerializeField, Min(0f)] private float responseDelaySeconds = .4f;
+        [SerializeField, Min(0f), Tooltip("메인 해적선의 그림이 순간적으로 앞서 나가는 거리입니다.")]
+        private float burstDistance = .45f;
+        [SerializeField, Min(0f)] private float playerBurstLagDistance = .04f;
+        [SerializeField, Min(1f)] private float mainBurstSpeedMultiplier = 1.45f;
+        [SerializeField, Min(1f)] private float responseSeaSpeedMultiplier = 1.15f;
         private static readonly int EnvironmentTintId = Shader.PropertyToID("_EnvironmentTint");
         private static readonly int TravelOffsetId = Shader.PropertyToID("_TravelOffset");
         private readonly List<ShipLightingState> shipLighting = new List<ShipLightingState>();
         private readonly List<RendererMaterialState> waterContacts = new List<RendererMaterialState>();
         private readonly List<ShipWakeEffect> waterWakes = new List<ShipWakeEffect>();
+        private readonly List<SailingWake> sailingWakeBursts = new List<SailingWake>();
         private readonly List<SailingShip> sailingBuoyancies = new List<SailingShip>();
         private readonly List<Projectiles.ShipProjectileAnchorCompo> sailingAnchors = new List<Projectiles.ShipProjectileAnchorCompo>();
         private MaterialPropertyBlock lightingProperties;
@@ -45,13 +58,43 @@ namespace SB.Scripts.Bounty
         private bool isScrolling;
         private bool farmingWasActive;
         private float sailingMotionTime;
+        private readonly System.Random burstRandom = new System.Random();
+        private Ship mainPirate;
+        private bool isChasing;
+        private bool burstActive;
+        private float burstElapsed;
+        private float burstCooldown;
+        private float escapeBurstStrength;
+        private float responseBurstStrength;
         public bool IsActive { get; private set; }
 
         private struct SailingShip
         {
             public ShipBuoyancy Buoyancy;
+            public Ship Owner;
             public bool IsEnemy;
             public bool IsRearColumn;
+        }
+
+        private struct SailingWake
+        {
+            public ShipWakeEffect Effect;
+            public Ship Owner;
+        }
+
+        public void BeginChase(Ship target)
+        {
+            mainPirate = target;
+            isChasing = target != null;
+            burstActive = false;
+            escapeBurstStrength = responseBurstStrength = burstElapsed = 0f;
+            burstCooldown = Mathf.Max(0f, firstBurstDelaySeconds);
+        }
+
+        public void StopChase()
+        {
+            isChasing = false;
+            burstActive = false;
         }
 
         private struct ShipLightingState
@@ -90,11 +133,12 @@ namespace SB.Scripts.Bounty
             {
                 wake.SetWaterPresentation(nightWakeMaterial, wakeTint, wakeMotionMultiplier, trailingFoamDistanceMultiplier);
                 waterWakes.Add(wake);
+                sailingWakeBursts.Add(new SailingWake { Effect = wake, Owner = ship });
             }
             foreach (ShipBuoyancy buoyancy in ship.GetComponentsInChildren<ShipBuoyancy>(true))
             {
                 buoyancy.SetSailingSpeedOverride(currentFlowSpeed);
-                sailingBuoyancies.Add(new SailingShip { Buoyancy = buoyancy,
+                sailingBuoyancies.Add(new SailingShip { Buoyancy = buoyancy, Owner = ship,
                     IsEnemy = ship.myShipData.ShipType == ShipType.Enemy,
                     IsRearColumn = ship.myShipData.SpawnSlot.x == StageEnemyLayout.ColumnCount - 1 });
             }
@@ -123,12 +167,16 @@ namespace SB.Scripts.Bounty
             foreach (ShipWakeEffect wake in waterWakes)
                 if (wake != null) wake.ResetWaterPresentation();
             waterWakes.Clear();
+            sailingWakeBursts.Clear();
             foreach (SailingShip entry in sailingBuoyancies)
                 if (entry.Buoyancy != null) entry.Buoyancy.ClearSailingSpeedOverride();
             sailingBuoyancies.Clear();
             foreach (Projectiles.ShipProjectileAnchorCompo anchors in sailingAnchors)
                 if (anchors != null) anchors.SetSailingPresentationTracking(false);
             sailingAnchors.Clear();
+            StopChase();
+            mainPirate = null;
+            escapeBurstStrength = responseBurstStrength = burstElapsed = burstCooldown = 0f;
         }
 
         public void Enter()
@@ -153,8 +201,11 @@ namespace SB.Scripts.Bounty
         private void Update()
         {
             if (!IsActive) return;
-            currentFlowSpeed = Mathf.MoveTowards(currentFlowSpeed, isScrolling ? seaFlowSpeed : 0f,
-                seaFlowSpeed * Time.deltaTime / Mathf.Max(.01f, accelerationSeconds));
+            UpdateEscapeBurst(Time.deltaTime);
+            float targetFlowSpeed = isScrolling
+                ? seaFlowSpeed * Mathf.Lerp(1f, responseSeaSpeedMultiplier, responseBurstStrength) : 0f;
+            currentFlowSpeed = Mathf.MoveTowards(currentFlowSpeed, targetFlowSpeed,
+                seaFlowSpeed * Mathf.Max(1f, responseSeaSpeedMultiplier) * Time.deltaTime / Mathf.Max(.01f, accelerationSeconds));
             seaDistance += currentFlowSpeed * Time.deltaTime;
             SetSeaDistance(seaDistance);
             float strength = seaFlowSpeed > 0f ? Mathf.Clamp01(currentFlowSpeed / seaFlowSpeed) : 0f;
@@ -163,11 +214,66 @@ namespace SB.Scripts.Bounty
             foreach (SailingShip entry in sailingBuoyancies)
             {
                 if (entry.Buoyancy == null) continue;
-                entry.Buoyancy.SetSailingSpeedOverride(currentFlowSpeed);
-                entry.Buoyancy.SetSailingOffset(entry.IsEnemy
+                bool usesEscapeBurst = UsesEscapeBurst(entry.Owner);
+                entry.Buoyancy.SetSailingSpeedOverride(currentFlowSpeed *
+                    (usesEscapeBurst ? Mathf.Lerp(1f, mainBurstSpeedMultiplier, escapeBurstStrength) : 1f));
+                float offset = entry.IsEnemy
                     ? -(entry.IsRearColumn ? enemyPresentationInset : 0f) * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(sailingMotionTime / Mathf.Max(.01f, accelerationSeconds))) + enemySurgeDistance * surge
-                    : -playerSurgeDistance * surge);
+                    : -playerSurgeDistance * surge - playerBurstLagDistance * escapeBurstStrength;
+                if (usesEscapeBurst) offset += burstDistance * escapeBurstStrength;
+                entry.Buoyancy.SetSailingOffset(offset);
             }
+            foreach (SailingWake entry in sailingWakeBursts)
+                if (entry.Effect != null)
+                    entry.Effect.SetSailingBurst(UsesEscapeBurst(entry.Owner) ? escapeBurstStrength
+                        : entry.Owner != null && entry.Owner.myShipData.ShipType != ShipType.Enemy ? responseBurstStrength : 0f);
+        }
+
+        private bool UsesEscapeBurst(Ship ship)
+        {
+            if (ship == null || mainPirate == null) return false;
+            if (ship == mainPirate) return true;
+            // The escort ahead in the same lane keeps its gap, so the flagship cannot run into it.
+            return ship.myShipData.ShipType == ShipType.Enemy &&
+                ship.myShipData.SpawnSlot.y == mainPirate.myShipData.SpawnSlot.y &&
+                ship.myShipData.SpawnSlot.x > mainPirate.myShipData.SpawnSlot.x;
+        }
+
+        private void UpdateEscapeBurst(float deltaTime)
+        {
+            if (isChasing && (mainPirate == null || mainPirate.IsDead)) StopChase();
+            if (!isChasing || !isScrolling)
+            {
+                escapeBurstStrength = Mathf.MoveTowards(escapeBurstStrength, 0f, deltaTime / Mathf.Max(.01f, burstRecoverSeconds));
+                responseBurstStrength = Mathf.MoveTowards(responseBurstStrength, 0f, deltaTime / Mathf.Max(.01f, burstRecoverSeconds));
+                return;
+            }
+            if (!burstActive)
+            {
+                burstCooldown -= deltaTime;
+                if (burstCooldown > 0f) return;
+                burstActive = true;
+                burstElapsed = 0f;
+            }
+            burstElapsed += deltaTime;
+            escapeBurstStrength = EvaluateBurst(burstElapsed);
+            responseBurstStrength = EvaluateBurst(burstElapsed - Mathf.Max(0f, responseDelaySeconds));
+            float duration = Mathf.Max(.01f, burstAdvanceSeconds) + Mathf.Max(.01f, burstRecoverSeconds);
+            if (burstElapsed < duration + Mathf.Max(0f, responseDelaySeconds)) return;
+            burstActive = false;
+            escapeBurstStrength = responseBurstStrength = 0f;
+            float minimum = Mathf.Max(.01f, burstIntervalSeconds.x);
+            float maximum = Mathf.Max(minimum, burstIntervalSeconds.y);
+            burstCooldown = Mathf.Lerp(minimum, maximum, (float)burstRandom.NextDouble());
+        }
+
+        private float EvaluateBurst(float elapsed)
+        {
+            if (elapsed <= 0f) return 0f;
+            float advance = Mathf.Max(.01f, burstAdvanceSeconds);
+            return elapsed < advance
+                ? Mathf.SmoothStep(0f, 1f, elapsed / advance)
+                : Mathf.SmoothStep(1f, 0f, Mathf.Clamp01((elapsed - advance) / Mathf.Max(.01f, burstRecoverSeconds)));
         }
 
         private void SetSeaDistance(float distance)
