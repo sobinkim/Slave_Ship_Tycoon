@@ -10,7 +10,6 @@ Shader "Fleet/Pursuit Wake"
         _Thickness ("Crest Thickness", Range(0.005,0.06)) = 0.018
         _Breakup ("Crest Breakup", Range(0,1)) = 0.65
         _BowFoamStrength ("Bow Pressure Foam", Range(0,1)) = 0
-        [PerRendererData] _WakeBurst ("Acceleration Foam", Range(0,1)) = 0
         [PerRendererData] _WakeRole ("Trailing Wave", Float) = 0
         [PerRendererData] _WakeTime ("Movement Time", Float) = 0
         [PerRendererData] _WakeSeed ("Wave Variation", Float) = 0
@@ -35,7 +34,7 @@ Shader "Fleet/Pursuit Wake"
             #pragma multi_compile _ ETC1_EXTERNAL_ALPHA
             #include "UnitySprites.cginc"
             fixed4 _CrestColor, _FoamColor;
-            float _Opacity, _Thickness, _Breakup, _BowFoamStrength, _WakeBurst, _WakeRole, _WakeTime, _WakeSeed;
+            float _Opacity, _Thickness, _Breakup, _BowFoamStrength, _WakeRole, _WakeTime, _WakeSeed;
             float Stroke(float distance, float width, float aa)
             {
                 return 1 - smoothstep(width, width + aa, abs(distance));
@@ -71,7 +70,6 @@ Shader "Fleet/Pursuit Wake"
                     float bowY = distance / .065;
                     bowPressure = exp2(-bowX * bowX - bowY * bowY) * _BowFoamStrength * envelope;
                     bowPressure *= .7 + .3 * sin(t * 8 + p.x * 24 + sign(y) * 2);
-                    bowPressure *= 1 + _WakeBurst;
                 }
                 else
                 {
