@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "checks": [
+    "Entry Timeline, fleet poses and escape clock freeze together.",
+    "Convoy 0 introduction completes once and starts its untouched escape clock.",
+    "Caught-up fleets share cruising speed, preserve formation slots and can engage.",
+    "Paused chase freezes the physical fleets, speed, gap and destination clock.",
+    "A real acceleration burst opens the gap; both fleets lose opposing targets while allied support remains valid.",
+    "Existing upgrade purchases spend 500 gold, raise both levels and affect the already-running pursuit.",
+    "Player acceleration closes the real gap, restores attacks and never overtakes the enemy.",
+    "The real 60-second timeout holds its result pose, brakes the sea and cleans up before farming resumes.",
+    "The five-ship convoy also enters through the Timeline exactly once.",
+    "Actual main-pirate damage produces success, pays once and preserves the result pose and camera.",
+    "Retry remains independent; retreat during the camera move restores roots, camera and all range/presentation state."
+  ],
+  "completedIntroductions": 2,
+  "startedBattles": 2,
+  "minimumGap": 3.6,
+  "maximumGap": 6.25999546,
+  "firstOutSeconds": 6.54645634,
+  "recoveredSeconds": 10.7422295,
+  "maximumPlayerSpeed": 5.05,
+  "observedAcceleration": 2.10000181,
+  "supportSelectorsChecked": 1,
+  "hostileLaunchesObserved": 42,
+  "stableOutOfRangeSamples": 161,
+  "committedFlightAdvances": 32,
+  "alliedHealingLaunchesOutside": 1,
+  "supportCooldownBeforeProbe": 2.6190486,
+  "supportReadinessSamples": 10,
+  "progressSamples": 492,
+  "capturedWideGap": true,
+  "upgradeGoldSpent": 500,
+  "returns": [
+    "Camera, fleet roots, range gates and sailing state restored synchronously before farming resumed.",
+    "Camera, fleet roots, range gates and sailing state restored synchronously before farming resumed."
+  ],
+  "existingErrors": [],
+  "wallSeconds": 26.34329630000866
+}

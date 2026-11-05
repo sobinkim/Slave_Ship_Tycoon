@@ -1,0 +1,40 @@
+{
+  "currency": [
+    {
+      "type": 0,
+      "amount": 1000
+    },
+    {
+      "type": 1,
+      "amount": 100
+    },
+    {
+      "type": 2,
+      "amount": 1000
+    }
+  ],
+  "owned": [
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_A.asset",
+      "count": 7
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_B.asset",
+      "count": 4
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+      "count": 4
+    }
+  ],
+  "formation": [
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_A.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_B.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+    "",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+    "",
+    ""
+  ]
+}

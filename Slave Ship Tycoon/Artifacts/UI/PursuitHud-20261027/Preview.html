@@ -1,0 +1,166 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>추적 HUD 미리보기 · 실제 Game 뷰 캡처 아님</title><style>
+@font-face{font-family:Galmuri;src:url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Galmuri11.ttf")}
+*{box-sizing:border-box;border-width:0;border-style:solid;border-radius:0;min-width:0}
+html,body{margin:0;width:540px;height:400px;overflow:hidden;background:#111e29;font-family:Galmuri,sans-serif}
+div,button{display:flex;flex-direction:column;position:relative;flex-shrink:1}
+button{font:inherit;appearance:none;align-items:stretch}
+.ui-label{flex-direction:row;flex-shrink:0;line-height:1.3;align-items:center;white-space:pre}
+#device{width:1080px;height:800px;transform:scale(.5);transform-origin:top left;background:url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Night-Battle.png") center top/1080px 1920px}
+button>span{position:relative;z-index:1;align-self:center}
+
+.harbor-root {
+    --ui-font-display: 64px;
+    --ui-font-title: 44px;
+    --ui-font-section: 36px;
+    --ui-font-item: 32px;
+    --ui-font-value: 36px;
+    --ui-font-body: 28px;
+    --ui-font-description: 26px;
+    --ui-font-caption: 22px;
+    --ui-font-compact: 20px;
+    --ui-text-primary: #FFFFFF;
+    --ui-text-secondary: #BABABA;
+    --color-grade-common: #A5ADB3;
+    --color-grade-uncommon: #59C989;
+    --color-grade-rare: #5FA8F5;
+    --color-grade-epic: #BE78EA;
+    --color-grade-legendary: #F2BB50;
+    --ui-space-xs: 8px;
+    --ui-space-sm: 16px;
+    --ui-space-md: 24px;
+    --ui-space-lg: 32px;
+    --ui-space-xl: 40px;
+    --hud-lower-panel-top: 51%;
+    --hud-command-height: 148px;
+
+    
+    flex-grow: 1;
+
+    font-size: var(--ui-font-body);
+}
+.screen {
+    flex-grow: 1;
+
+    padding: var(--ui-space-lg);
+}
+.screen-header { flex-direction: row; align-items: center; height: 96px; flex-shrink: 0; margin-bottom: var(--ui-space-sm); }
+.screen-title { flex-grow: 1; font-size: var(--ui-font-title); margin: 0; padding: 0; min-width: 0; }
+.subtitle {  white-space: normal; font-size: var(--ui-font-caption); color: var(--ui-text-secondary); margin: 0 0 24px; padding: 0; }
+.section-title { font-size: var(--ui-font-section);  margin-top: var(--ui-space-md); margin-bottom: var(--ui-space-sm); padding: 0; color: var(--ui-text-primary); }
+.harbor-button {
+
+    margin: 4px;
+    padding: 12px 16px;
+    min-height: 72px;
+    height: 88px;
+    font-size: var(--ui-font-body);
+    white-space: normal;
+    align-items:center;justify-content:center;text-align:center;
+}
+.harbor-button:disabled { opacity: 0.4; }
+.close-button { width: 150px; min-height: 72px; height: 72px; font-size: var(--ui-font-description); }
+.action-row { flex-direction: row; flex-shrink: 0; margin-top: var(--ui-space-sm); }
+.action-row > .harbor-button { flex-grow: 1; flex-basis: 0; }
+.status {  white-space: normal; min-height: 64px; margin-top: var(--ui-space-sm); font-size: var(--ui-font-description); }
+.card-grid { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.ship-card {
+    width: 18.8%;
+    height: 280px;
+    margin: 0.6%;
+    padding: 8px;
+
+    flex-shrink: 0;
+    align-items: stretch;
+    background-color: rgba(80, 80, 80, 0);
+    border-width: 0;
+}
+.ship-card:hover, .ship-card:active, .ship-card:focus { background-color: rgba(80, 80, 80, 0); border-width: 0; }
+.ship-card:disabled { opacity: 0.4; }
+.ship-selected-mark { display: none; position: absolute; top: 0; right: 4px; margin: 0; padding: 0; color: #FFFFFF; font-size: var(--ui-font-caption); }
+.ship-card.is-selected > .ship-selected-mark { display: flex; }
+.ship-icon { flex-grow: 1; min-height: 70px; background-size:contain;background-position:center;background-repeat:no-repeat; }
+.ship-name { white-space: normal; align-items:center;justify-content:center;text-align:center; font-size: var(--ui-font-description); margin: 8px 0 0; padding: 0; }
+.ship-card.grade-common > .ship-name { color: var(--color-grade-common); }
+.ship-card.grade-uncommon > .ship-name { color: var(--color-grade-uncommon); }
+.ship-card.grade-rare > .ship-name { color: var(--color-grade-rare); }
+.ship-card.grade-epic > .ship-name { color: var(--color-grade-epic); }
+.ship-card.grade-legendary > .ship-name { color: var(--color-grade-legendary); }
+.ship-grade { display: none; }
+.ship-count { align-items:center;justify-content:center;text-align:center; font-size: var(--ui-font-body);  margin: 8px 0 0; padding: 0; white-space: normal; }
+.hidden { display: none; }
+.modal {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+
+    padding: 36px;
+    justify-content: center;
+}
+.modal-title { font-size: var(--ui-font-title);  align-items:center;justify-content:center;text-align:center; margin: 0 0 24px; padding: 0; }
+.modal-summary { font-size: var(--ui-font-description); white-space: normal; align-items:center;justify-content:center;text-align:center; margin: 0 0 24px; padding: 0; }
+.harbor-scroll { flex-grow: 1; min-height: 0; }
+.harbor-scroll > .unity-scroll-view__vertical-scroller { width: 20px; }
+
+/* Plain controls only. Screen layout lives in each feature stylesheet. */
+.harbor-root { color: #FFFFFF; }
+.screen, .modal, .recruitment-panel, .upgrade-panel, .commander-settings,
+.currency-bar, .bottom-nav, .settlement-card, .stage-popup, .route-card,
+.transport-goal-card, .command-status, .gain-log { background-color: #303030; }
+Button { background-color: #505050; color: #FFFFFF; border-width: 1px; border-color: #808080; border-radius: 0; }
+Button:hover { background-color: #606060; }
+Button:active { background-color: #404040; }
+Button:disabled { opacity: 0.4; }
+.is-selected, .formation-slot.is-selected { border-width: 2px; border-color: #FFFFFF; }
+.gauge-track, .stage-track, .skill-charge-track { background-color: #404040; }
+.gauge-fill, .stage-fill, .skill-charge-fill { background-color: #B0B0B0; }
+.transport-halo, .transport-ring, .transport-spark, .transport-bonus-twinkle,
+.transport-reward-impact, .recruitment-card-flash, .recruitment-card-ring,
+.recruitment-screen-flash { visibility: hidden; }
+.pursuit-root { position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
+.pursuit-hidden { display: none; }
+.pursuit-hud {
+    --pursuit-text: #E5DDC6;
+    --pursuit-muted: #A6AA9B;
+    --pursuit-gold: #C5AB79;
+    --pursuit-enemy: #D39A83;
+    --pursuit-player: #A9C2B2;
+    position: absolute; top: 84px; left: 16px; right: 16px;
+    padding: 6px 12px;
+    color: var(--pursuit-text);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: #15201D;
+    
+}
+.pursuit-surface {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-color: #242C28;
+    opacity: 0.3;
+}
+.pursuit-main-row { flex-direction: row; align-items: center; height: 68px; flex-shrink: 0; }
+.pursuit-retreat { width: 88px; min-height: 56px; height: 56px; flex-shrink: 0; font-size: var(--ui-font-caption); color: var(--pursuit-text); margin: 0 0 0 16px; padding: 0 8px; border-width: 2px; border-color: rgba(197,171,121,0.5); background-color: rgba(36,44,40,0.3); background-image: none; }
+.pursuit-retreat:hover { background-color: rgba(69,74,59,0.65); }
+.pursuit-retreat:active { background-color: rgba(42,48,41,0.8); }
+.pursuit-progress-row { flex-direction: row; align-items: center; flex-grow: 1; flex-basis: 0; min-width: 0; }
+.pursuit-course { height: 64px; flex-grow: 1; min-width: 0; margin-right: 8px; }
+.pursuit-route { position: absolute; left: 16px; right: 12px; top: 0; bottom: 0; }
+.pursuit-track { position: absolute; left: 0; right: 0; top: 26px; height: 8px; border-width: 1px; border-color: #77745D; background-color: #182323; overflow: hidden; }
+.pursuit-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background-color: #AA9B67; }
+.pursuit-position-line { position: absolute; left: -5px; top: 21px; width: 10px; height: 18px; border-width: 2px; border-color: #1B2423; }
+.pursuit-enemy-marker > .pursuit-position-line { background-color: var(--pursuit-enemy); }
+.pursuit-player-marker > .pursuit-position-line { background-color: var(--pursuit-text); }
+.pursuit-fleet-marker { position: absolute; left: 0; top: 0; width: 0; height: 64px; }
+.pursuit-enemy-marker { top: 0; }
+.pursuit-player-marker { top: 0; }
+.pursuit-marker-name { position: absolute; left: -26px; width: 52px; height: 24px; font-size: var(--ui-font-compact); margin: 0; padding: 0; align-items:center;justify-content:center;text-align:center; white-space: nowrap; }
+.pursuit-enemy-marker > .pursuit-marker-name { top: 0; color: var(--pursuit-enemy); }
+.pursuit-player-marker > .pursuit-marker-name { top: 0; color: var(--pursuit-text); }
+.pursuit-gap-caption { position: absolute; left: 0; top: 40px; width: 0; height: 24px; }
+.pursuit-gap-text { position: absolute; left: -64px; width: 128px; height: 24px; font-size: 18px; color: var(--pursuit-muted); margin: 0; padding: 0; align-items:center;justify-content:center;text-align:center; white-space: nowrap; }
+.pursuit-destination { width: 60px; flex-shrink: 0; align-items: center; }
+.pursuit-destination-name { font-size: var(--ui-font-compact); color: var(--pursuit-muted); margin: 0; padding: 0; }
+.pursuit-hint { font-size: var(--ui-font-compact); color: var(--pursuit-player); white-space: normal; margin: 4px 0 0; padding: 0; }
+.pursuit-hud.is-bursting .pursuit-enemy-marker > .pursuit-marker-name { color: var(--pursuit-gold); }
+.pursuit-hud.is-bursting .pursuit-enemy-marker > .pursuit-position-line { background-color: var(--pursuit-gold); }
+.pursuit-hud.is-success .pursuit-hint { color: var(--pursuit-player); }
+.pursuit-hud.is-failed .pursuit-hint { color: var(--pursuit-enemy); }
+
+.pursuit-retreat{align-items:center;justify-content:center}
+</style></head><body><div id="device"><div id="pursuitRoot" class="harbor-root pursuit-root"><div id="pursuitHud" class="pursuit-hud"><div class="pursuit-surface"></div><div class="pursuit-main-row"><div class="pursuit-progress-row"><div class="pursuit-course"><div id="pursuitRoute" class="pursuit-route"><div class="gauge-track pursuit-track"><div id="escapeFill" class="gauge-fill pursuit-fill" style="width: 33.7337%;"></div></div><div id="enemyFleetMarker" class="pursuit-fleet-marker pursuit-enemy-marker" style="left: 33.7337%;"><div class="pursuit-position-line"></div><div class="pursuit-marker-name ui-label">적</div></div><div id="playerFleetMarker" class="pursuit-fleet-marker pursuit-player-marker" style="left: 24.7471%;"><div class="pursuit-position-line"></div><div class="pursuit-marker-name ui-label">아군</div></div><div id="fleetGapCaption" class="pursuit-gap-caption" style="left: 29.2404%;"><div id="fleetGapText" class="pursuit-gap-text ui-label">거리 3.6</div></div></div></div><div class="pursuit-destination"><div class="pursuit-destination-name ui-label">목적지</div></div></div><button id="pursuitRetreat" class="harbor-button pursuit-retreat"><span>철수</span></button></div><div id="pursuitHint" class="pursuit-hint pursuit-hidden ui-label"></div></div></div></div></body></html>

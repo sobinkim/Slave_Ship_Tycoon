@@ -9,6 +9,7 @@ Shader "Fleet/Pursuit Wake"
         _Opacity ("Wake Opacity", Range(0,1)) = 0.7
         _Thickness ("Crest Thickness", Range(0.005,0.06)) = 0.018
         _Breakup ("Crest Breakup", Range(0,1)) = 0.65
+        _BowFoamStrength ("Bow Pressure Foam", Range(0,1)) = 0
         [PerRendererData] _WakeRole ("Trailing Wave", Float) = 0
         [PerRendererData] _WakeTime ("Movement Time", Float) = 0
         [PerRendererData] _WakeSeed ("Wave Variation", Float) = 0
@@ -33,7 +34,7 @@ Shader "Fleet/Pursuit Wake"
             #pragma multi_compile _ ETC1_EXTERNAL_ALPHA
             #include "UnitySprites.cginc"
             fixed4 _CrestColor, _FoamColor;
-            float _Opacity, _Thickness, _Breakup, _WakeRole, _WakeTime, _WakeSeed;
+            float _Opacity, _Thickness, _Breakup, _BowFoamStrength, _WakeRole, _WakeTime, _WakeSeed;
             float Stroke(float distance, float width, float aa)
             {
                 return 1 - smoothstep(width, width + aa, abs(distance));
@@ -46,6 +47,7 @@ Shader "Fleet/Pursuit Wake"
                 float y = p.y - .5;
                 float aa = max(fwidth(y), .002);
                 float crest, body, foam;
+                float bowPressure = 0;
                 if (_WakeRole < .5)
                 {
                     float behindBow = saturate((.9 - p.x) / .8);
@@ -64,6 +66,10 @@ Shader "Fleet/Pursuit Wake"
                     crest *= envelope;
                     body *= envelope;
                     foam *= envelope;
+                    float bowX = (p.x - .8) / .15;
+                    float bowY = distance / .065;
+                    bowPressure = exp2(-bowX * bowX - bowY * bowY) * _BowFoamStrength * envelope;
+                    bowPressure *= .7 + .3 * sin(t * 8 + p.x * 24 + sign(y) * 2);
                 }
                 else
                 {
@@ -79,8 +85,8 @@ Shader "Fleet/Pursuit Wake"
                     body = Stroke(y - curve + .045, .045 * taper, aa) * envelope * .1;
                     foam = crest * smoothstep(.55, .95, sin(x * 5 + _WakeSeed - t * 3)) * .3;
                 }
-                float strength = saturate(crest + body);
-                fixed4 color = fixed4(lerp(_CrestColor.rgb, _FoamColor.rgb, saturate(foam)),
+                float strength = saturate(crest + body + bowPressure * .7);
+                fixed4 color = fixed4(lerp(_CrestColor.rgb, _FoamColor.rgb, saturate(foam + bowPressure)),
                     strength * _Opacity) * i.color;
                 color.rgb *= color.a;
                 return color;

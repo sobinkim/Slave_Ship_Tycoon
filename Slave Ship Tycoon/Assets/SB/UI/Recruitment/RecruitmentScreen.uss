@@ -1,13 +1,13 @@
 .recruitment-root { flex-grow: 1; }
 .recruitment-panel {
-    position: absolute; left: 0; right: 0; top: 60.6%; bottom: 132px;
+    position: absolute; left: 0; right: 0; top: var(--hud-lower-panel-top); bottom: 132px;
+    margin-top: var(--hud-command-height);
     padding: 24px 24px 8px;
 
     overflow: hidden;
 }
 .recruitment-panel > .screen-header { height: 72px; margin-bottom: var(--ui-space-sm); }
 .recruitment-panel .screen-title { min-width: 0; white-space: normal; font-size: var(--ui-font-title); }
-.recruitment-panel .close-button { flex-shrink: 0; margin: 0 0 0 16px; }
 .recruitment-scroll { flex-basis: 0; }
 .recruitment-scroll > .unity-scroll-view__vertical-scroller { width: 12px; margin-left: 8px; }
 .recruitment-content { flex-direction: column; align-items: center; justify-content: center; min-height: 100%; padding: 8px 0; }
@@ -25,7 +25,7 @@
 .recruitment-cards > .status { width: 100%; min-height: 0; min-width: 0; font-size: var(--ui-font-caption); -unity-text-align: middle-center; margin: 4px 0; padding: 0; white-space: normal; }
 .recruitment-cards > .harbor-button { height: 72px; min-height: 72px; margin: 4px 0 0; padding: 0 8px; font-size: var(--ui-font-body); }
 .recruitment-cards > .formation-button { width: 100%; margin-top: 4px; color: #FFFFFF; }
-.recruitment-result-grid .ship-card { width: 23.8%; height: 280px; }
+.recruitment-result-grid .ship-card { width: 23.8%; height: 228px; }
 .recruitment-reward-card.recruitment-card-muted { opacity: 0.4; }
 .recruitment-card-flash, .recruitment-card-ring { position: absolute; left: 0; right: 0; top: 0; bottom: 0;  opacity: 0; }
 .recruitment-screen-flash { position: absolute; left: 0; right: 0; top: 0; bottom: 0;  opacity: 0; }

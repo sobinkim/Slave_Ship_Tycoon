@@ -1,0 +1,42 @@
+{
+  "errors": [],
+  "previewOnly": true,
+  "player": {
+    "x": 16,
+    "y": 115,
+    "width": 245,
+    "height": 297.015625,
+    "bottom": 412.015625
+  },
+  "enemy": {
+    "x": 279,
+    "y": 115,
+    "width": 245,
+    "height": 297.015625,
+    "bottom": 412.015625
+  },
+  "slotsSquare": true,
+  "enemyMarkers": 12,
+  "inventory": {
+    "x": 16,
+    "y": 566,
+    "width": 508,
+    "height": 238.1015625,
+    "bottom": 804.1015625
+  },
+  "footer": {
+    "x": 16,
+    "y": 810.1015625,
+    "width": 508,
+    "height": 71.8984375,
+    "bottom": 882
+  },
+  "nav": {
+    "x": 0,
+    "y": 894,
+    "width": 540,
+    "height": 66,
+    "bottom": 960
+  },
+  "clippedText": []
+}

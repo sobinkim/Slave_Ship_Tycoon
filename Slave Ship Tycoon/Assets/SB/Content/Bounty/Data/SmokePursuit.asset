@@ -17,3 +17,12 @@ MonoBehaviour:
   mainPirateSlot: 4
   escapeSeconds: 60
   diamondReward: 35
+  cruiseSpeed: 4.1
+  burstSpeed: 6.7
+  burstDuration: 4
+  burstIntervalSeconds: {x: 9, y: 13}
+  firstBurstDelay: 6
+  enemyAcceleration: 8
+  followDistance: 3.6
+  attackDistance: 4.25
+  initialGap: 3.6

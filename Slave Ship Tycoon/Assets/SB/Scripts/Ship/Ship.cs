@@ -63,15 +63,43 @@ namespace SB.Scripts
         public MyShipData myShipData;
         public bool HasSailingPresentationOverride { get; private set; }
         public float SailingPresentationStrength { get; private set; }
+        public bool HasSailingSpeedOverride { get; private set; }
+        public float SailingSpeed { get; private set; }
+        public float SailingReferenceSpeed { get; private set; }
+        public bool CanEngageOpponents { get; private set; } = true;
+
+        public void SetPursuitAttackRange(bool inRange) => CanEngageOpponents = inRange;
 
         public void SetSailingPresentation(float strength)
         {
+            ClearSailingSpeed();
             HasSailingPresentationOverride = true;
             SailingPresentationStrength = Mathf.Clamp01(strength);
         }
 
+        public void SetSailingPresentation(float strength, float speed, float referenceSpeed)
+        {
+            SetSailingPresentation(strength);
+            SetSailingSpeed(speed, referenceSpeed);
+        }
+
+        public void SetSailingSpeed(float speed, float referenceSpeed)
+        {
+            HasSailingSpeedOverride = true;
+            SailingSpeed = Mathf.Max(0f, speed);
+            SailingReferenceSpeed = Mathf.Max(.01f, referenceSpeed);
+        }
+
+        public void ClearSailingSpeed()
+        {
+            HasSailingSpeedOverride = false;
+            SailingSpeed = 0f;
+            SailingReferenceSpeed = 0f;
+        }
+
         public void ClearSailingPresentation()
         {
+            ClearSailingSpeed();
             HasSailingPresentationOverride = false;
             SailingPresentationStrength = 0f;
         }
@@ -88,6 +116,8 @@ namespace SB.Scripts
         
         protected virtual void OnEnable()
         {
+            ClearSailingPresentation();
+            CanEngageOpponents = true;
             myShipData = new MyShipData();
             myShipData.Role = _shipRole;
             myShipData.ShipType = _myShipType;
@@ -179,6 +209,7 @@ namespace SB.Scripts
 
         public virtual void OnSpawnedFromPool()
         {
+            CanEngageOpponents = true;
             ClearSailingPresentation();
             SmokeCloud?.Release();
             unchecked
@@ -219,6 +250,7 @@ namespace SB.Scripts
 
         public virtual void OnDespawnedToPool()
         {
+            CanEngageOpponents = true;
             ClearSailingPresentation();
             SmokeCloud?.Release();
             ClearCommanderTargetCommand();

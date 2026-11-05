@@ -60,7 +60,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6280075083684697390, guid: cf0e45db7a99bb742a6f0b5bbb5a4f01, type: 2}
+  - {fileID: 1192619266066865671, guid: c8cd7e9ea3c733f4b941fe1892b452fc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -104,8 +104,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: MISS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cf0e45db7a99bb742a6f0b5bbb5a4f01, type: 2}
-  m_sharedMaterial: {fileID: -6280075083684697390, guid: cf0e45db7a99bb742a6f0b5bbb5a4f01, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: c8cd7e9ea3c733f4b941fe1892b452fc, type: 2}
+  m_sharedMaterial: {fileID: 1192619266066865671, guid: c8cd7e9ea3c733f4b941fe1892b452fc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -129,8 +129,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1.5
-  m_fontSizeBase: 1.5
+  m_fontSize: 1.39
+  m_fontSizeBase: 1.39
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -139,7 +139,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -735,93 +735,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &4039882496591046855
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1102219295069134224}
-  - component: {fileID: 6331021005288911523}
-  m_Layer: 0
-  m_Name: IconTemplate
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &1102219295069134224
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4039882496591046855}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1754578154210878247}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &6331021005288911523
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4039882496591046855}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: fefba8a615b909f40bae94b2a603c719, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 628891709
-  m_SortingLayer: 2
-  m_SortingOrder: 4002
-  m_Sprite: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!1 &4077594484564584940
 GameObject:
   m_ObjectHideFlags: 0
@@ -962,11 +875,13 @@ MonoBehaviour:
   _shipRole: 8
   canTargetProtectedShips: 0
   kind: 0
+  impactType: 0
   visual: {fileID: 3628633033257697443}
   bodyRenderer: {fileID: 8350979898127610623}
   surfacePresentation: {fileID: 2584245962593790767}
   artFacesRight: 0
   idleDriftAmplitude: 0.025
+  encounterDriftSpeed: 0.35
   maxHealth: 18
   swimSpeed: 0.7
   bodyRadius: 0.28
@@ -988,8 +903,19 @@ MonoBehaviour:
   chargeCooldownSeconds: 4
   chargeRecoverySeconds: 0.65
   shipContactRadius: 0.35
+  runUpDistance: 1.25
+  lanceReach: 0.65
+  chargeDamageMultiplier: 2
+  pufferBurstEffect: {fileID: 0}
+  pufferBlastRadius: 1.15
+  pufferBlastDamage: 16
+  extendedSpinesSprite: {fileID: 0}
   bobAmplitude: 0.035
   deathSeconds: 0.65
+  cannonballPrefab: {fileID: 0}
+  muzzle: {fileID: 0}
+  cannonMuzzleEffect: {fileID: 0}
+  cannonRange: 4.5
 --- !u!114 &6901367671440236009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1025,6 +951,7 @@ MonoBehaviour:
   finPivot: {fileID: 0}
   jawPivot: {fileID: 0}
   bodyParts: []
+  blinkFrames: []
   waterlineRenderer: {fileID: 5249087976588504798}
   contactShadow: {fileID: 9075601369377668079}
   bowFoam: {fileID: 254649170659708707}
@@ -1060,7 +987,7 @@ MonoBehaviour:
   chargeGatherDistance: 0.45
   chargeGatherSpread: 0.22
   chargeGatherOpacity: 0.65
-  waterlineLocalY: -0.135
+  waterlineLocalY: -0.1215
   waterTint: {r: 0.15, g: 0.56, b: 0.6, a: 0.65}
   foamFadeSeconds: 0.12
   wakeCycleSeconds: 0.6
@@ -1171,55 +1098,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3628633033257697443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &4548081226493240034
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1754578154210878247}
-  - component: {fileID: 3713608577689124978}
-  m_Layer: 0
-  m_Name: StatusIcons
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1754578154210878247
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4548081226493240034}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.29, y: -0.1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1102219295069134224}
-  m_Father: {fileID: 2849806257239879375}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3713608577689124978
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4548081226493240034}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1336e5b00e4e1b4faf1034387219cec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  receiver: {fileID: 4681980771042983966}
-  iconTemplate: {fileID: 6331021005288911523}
-  iconSize: 0.18
-  iconSpacing: 0.035
 --- !u!1 &4580904193849820129
 GameObject:
   m_ObjectHideFlags: 0
@@ -1526,6 +1404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rewardType: 0
   dropPosition: {fileID: 8698072693267821712}
+  dropCurrency: 1
 --- !u!1 &4917255021151718473
 GameObject:
   m_ObjectHideFlags: 0
@@ -2025,7 +1904,7 @@ RectTransform:
   m_GameObject: {fileID: 5898388122125407508}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_LocalScale: {x: 0.63, y: 0.63, z: 0.63}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 25660821394292124}
@@ -2364,7 +2243,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 1
+  m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: b3ba3264b29b0b643ad04a7ddc6dd800, type: 2}
   m_Color: {r: 0.65, g: 0.9, b: 0.89, a: 0.58}
   m_FlipX: 0
@@ -2493,7 +2372,6 @@ Transform:
   m_Children:
   - {fileID: 5991438007816831010}
   - {fileID: 3694878935569785311}
-  - {fileID: 1754578154210878247}
   m_Father: {fileID: 2231192607920315531}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6894889944038851183
@@ -12522,6 +12400,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   owner: {fileID: 7220439657996291809}
   contactRenderer: {fileID: 6108947784020290452}
+  hullRenderer: {fileID: 0}
+  surfaceLocalY: -0.45
+  contactTintDepth: 0.055
+  edgeFadeDepth: 0.025
+  surfaceWaveHeight: 0.008
+  waterTint: {r: 0.2, g: 0.52, b: 0.57, a: 0.55}
   fadeOutSeconds: 0.3
 --- !u!1 &8405581160828538206
 GameObject:

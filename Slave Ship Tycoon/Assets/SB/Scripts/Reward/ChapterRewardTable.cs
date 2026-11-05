@@ -23,7 +23,11 @@ namespace SB.Scripts.Reward
     public class EnemyRewardData
     {
         public EnemyRewardType rewardType;
+        [SerializeField, Min(0), Tooltip("이 종류의 적을 처치할 때 확정 지급하는 경험치. 재화 드랍 여부와 무관합니다.")]
+        private int experience = 10;
         public CurrencyRewardRange[] rewards = Array.Empty<CurrencyRewardRange>();
+
+        public int Experience => experience;
     }
 
     [CreateAssetMenu(fileName = "ChapterRewardTable", menuName = "SB/Reward/Chapter Reward Table")]

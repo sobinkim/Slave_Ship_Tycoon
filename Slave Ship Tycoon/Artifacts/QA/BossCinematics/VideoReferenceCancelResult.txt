@@ -1,0 +1,1 @@
+cameraRestored=True;playerRestored=True;enemyRestored=True;backgroundRestored=True;playing=False;crates=0;warningHidden=True;timeScale=1

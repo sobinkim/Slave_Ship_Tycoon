@@ -1,6 +1,7 @@
 using System;
 using SB.Core.EventBus;
 using SB.Scripts.Currency;
+using SB.Scripts.Progression;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -15,7 +16,9 @@ namespace SB.Scripts.Upgrade
         Luck,
         CommanderGaugeMax,
         CommanderGaugeRecoveryPerSecond,
-        HealthRecoveryPerSecond
+        HealthRecoveryPerSecond,
+        PursuitMaxSpeed,
+        PursuitAcceleration
     }
 
     [Serializable]
@@ -29,6 +32,10 @@ namespace SB.Scripts.Upgrade
         public float commanderGaugeMax;
         public float commanderGaugeRecoveryPerSecond;
         public float healthRecoveryPerSecond;
+        [Min(0f), Tooltip("현상금 추적 중 본선의 최고 이동 속도(월드 단위/초)")]
+        public float pursuitMaxSpeed = 4.8f;
+        [Min(0f), Tooltip("현상금 추적 중 본선의 가속도(월드 단위/초²)")]
+        public float pursuitAcceleration = 1.8f;
     }
 
     [Serializable]
@@ -54,12 +61,47 @@ namespace SB.Scripts.Upgrade
         [SerializeField] private UpgradeGrowthData[] upgradeGrowthDatas;
         [SerializeField] private MainShipUpgradeData _mainShipUpgradeData;
         [SerializeField] private CurrencyManager currencyManager;
+        [SerializeField] private PlayerProgressionManager playerProgression;
 
         public MainShipUpgradeData MainShipUpgradeData => _mainShipUpgradeData;
 
         private void Awake()
         {
             Bus<UpgradeEvent>.Raise(new UpgradeEvent(_mainShipUpgradeData));
+        }
+
+        private void Start()
+        {
+            if (playerProgression == null) return;
+            SyncContentUpgrades();
+            Bus<UpgradeEvent>.Raise(new UpgradeEvent(MainShipUpgradeData));
+        }
+
+        public static bool IsContentUpgrade(MainShipUpgradeType type) =>
+            type == MainShipUpgradeType.PursuitMaxSpeed || type == MainShipUpgradeType.PursuitAcceleration;
+
+        private void SyncContentUpgrades()
+        {
+            RestoreContentUpgrade(MainShipUpgradeType.PursuitMaxSpeed);
+            RestoreContentUpgrade(MainShipUpgradeType.PursuitAcceleration);
+        }
+
+        private void RestoreContentUpgrade(MainShipUpgradeType type)
+        {
+            UpgradeGrowthData growth = GetTargetUpdateData(type);
+            if (growth == null) return;
+            int targetLevel = playerProgression.GetAllocatedPoints(type);
+            int difference = targetLevel - growth.level;
+            if (difference == 0) return;
+            double rate = growth.increaseGrowthRate > 0f && !float.IsInfinity(growth.increaseGrowthRate)
+                ? growth.increaseGrowthRate : 1d;
+            double multiplier = Math.Pow(rate, difference);
+            double increase = Math.Abs(rate - 1d) < 0.000001d
+                ? growth.IncreaseValue * (double)difference
+                : growth.IncreaseValue * (multiplier - 1d) / (rate - 1d);
+            AddUpgradeValue(type, (float)increase);
+            growth.IncreaseValue = (float)(growth.IncreaseValue * multiplier);
+            growth.level = targetLevel;
         }
 
         private void OnEnable()
@@ -85,6 +127,14 @@ namespace SB.Scripts.Upgrade
 
             if (currentTargetUpdateData == null)
                 return false;
+
+            if (IsContentUpgrade(upgradeType))
+            {
+                if (playerProgression == null || !playerProgression.TryAllocatePoint(upgradeType)) return false;
+                SyncContentUpgrades();
+                Bus<UpgradeEvent>.Raise(new UpgradeEvent(MainShipUpgradeData));
+                return true;
+            }
 
             if (currencyManager == null)
             {
@@ -184,6 +234,14 @@ namespace SB.Scripts.Upgrade
 
                 case MainShipUpgradeType.HealthRecoveryPerSecond:
                     _mainShipUpgradeData.healthRecoveryPerSecond += value;
+                    break;
+
+                case MainShipUpgradeType.PursuitMaxSpeed:
+                    _mainShipUpgradeData.pursuitMaxSpeed += value;
+                    break;
+
+                case MainShipUpgradeType.PursuitAcceleration:
+                    _mainShipUpgradeData.pursuitAcceleration += value;
                     break;
 
                 default:

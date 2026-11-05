@@ -1,3 +1,4 @@
+using SB.Scripts.AttackCompo;
 using UnityEngine;
 
 namespace SB.Scripts.Projectiles
@@ -19,6 +20,7 @@ namespace SB.Scripts.Projectiles
         public readonly float Damage;
         public readonly ProjectileHitMode HitMode;
         public readonly float HitChanceMultiplier;
+        public readonly AttackImpactType ImpactType;
 
         public ProjectileLaunchData(
             Ship target,
@@ -28,7 +30,8 @@ namespace SB.Scripts.Projectiles
             ProjectileFlightData flightData,
             float damage,
             ProjectileHitMode hitMode = ProjectileHitMode.Normal,
-            float hitChanceMultiplier = 1f)
+            float hitChanceMultiplier = 1f,
+            AttackImpactType impactType = AttackImpactType.None)
         {
             Target = target;
             TargetSpawnGeneration = target != null ? target.SpawnGeneration : 0;
@@ -39,6 +42,7 @@ namespace SB.Scripts.Projectiles
             Damage = damage;
             HitMode = hitMode;
             HitChanceMultiplier = Mathf.Clamp01(hitChanceMultiplier);
+            ImpactType = impactType;
         }
     }
 }

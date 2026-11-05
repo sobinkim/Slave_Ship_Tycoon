@@ -1,0 +1,53 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Shared/Styles/HarborTheme.uss" />
+    <ui:Style src="FleetScreen.uss" />
+    <ui:VisualElement class="harbor-root screen fleet-screen">
+        <ui:VisualElement class="screen-header">
+            <ui:Label text="함대 편성" class="screen-title" />
+            <ui:Button name="closeButton" text="닫기" class="harbor-button close-button" />
+        </ui:VisualElement>
+        <ui:Label text="편성 변경은 다음 전투부터 적용됩니다." class="subtitle" />
+        <ui:VisualElement class="formation-heading">
+            <ui:Label name="playerTitle" text="아군 배치" class="side-title" />
+            <ui:Button name="removeAllButton" text="전체 해제" class="harbor-button formation-clear-button" />
+            <ui:VisualElement class="fleet-divider-cap" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="formationComparison" class="formation-comparison">
+            <ui:VisualElement name="playerSide" class="formation-side">
+                <ui:Label class="formation-side-heading" />
+                <ui:VisualElement name="playerColumns" class="formation-columns" />
+            </ui:VisualElement>
+            <ui:Label text="›" class="comparison-arrow" />
+            <ui:VisualElement name="enemySide" class="formation-side">
+                <ui:Label text="적 위치 기준" class="formation-side-heading" />
+                <ui:VisualElement name="enemyColumns" class="formation-columns" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="attack-details">
+            <ui:VisualElement name="selectedShipFrame" class="selected-ship-frame hidden" picking-mode="Ignore">
+                <ui:VisualElement name="selectedShipIcon" class="selected-ship-icon" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="attack-copy">
+                <ui:Label name="attackRole" class="attack-role" />
+                <ui:Label name="attackName" text="함선을 선택하세요" class="attack-name" />
+                <ui:Label name="attackDescription" class="attack-description" />
+            </ui:VisualElement>
+            <ui:Label name="affectedSummary" class="affected-summary" />
+        </ui:VisualElement>
+        <ui:VisualElement class="inventory-heading">
+            <ui:Label text="미편성 함선" class="side-title" />
+            <ui:Label text="함선 선택 → 배치할 칸 선택" class="inventory-help" />
+            <ui:VisualElement class="fleet-divider-cap" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:ScrollView name="inventoryScroll" class="harbor-scroll" mode="Vertical">
+            <ui:VisualElement name="inventoryGrid" class="card-grid" />
+        </ui:ScrollView>
+        <ui:Label name="statusLabel" class="status" />
+        <ui:Label text="배치된 함선을 두 번 누르면 해제" class="fleet-hint subtitle" />
+        <ui:VisualElement class="action-row">
+            <ui:Button name="mergeButton" text="함선 합성" class="harbor-button fleet-merge-button" />
+            <ui:Button name="recruitButton" text="함선 모집" class="harbor-button primary-button fleet-recruit-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
+

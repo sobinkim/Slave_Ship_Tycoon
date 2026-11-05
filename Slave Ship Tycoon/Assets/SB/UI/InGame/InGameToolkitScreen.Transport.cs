@@ -267,7 +267,7 @@ namespace SB.UI.InGame
             bool expanded = transportRevenueHovered || transportRevenuePinned || transportRevenueAutomatic;
             transportCargoRoot?.EnableInClassList("is-revenue-expanded", expanded);
             if (transportRevenueToggle == null) return;
-            transportRevenueToggle.text = expanded ? "도착 예상 ▴" : "도착 예상 ▾";
+            transportRevenueToggle.text = expanded ? "예상 수익 ▴" : "예상 수익 ▾";
             transportRevenueToggle.EnableInClassList("is-pinned", transportRevenuePinned);
             transportRevenueToggle.tooltip = transportRevenuePinned ? "클릭하면 펼침 고정 해제" : "마우스를 올려 확인 · 클릭하면 펼침 고정";
         }
@@ -330,7 +330,7 @@ namespace SB.UI.InGame
                 cell.Add(value);
                 var meta = TransportElement("transport-item-meta");
                 meta.Add(TransportLabel($"{cargo.Amount:N0}개", "transport-quantity"));
-                cell.Add(meta);
+                value.Add(meta);
                 transportItemsRoot.Add(cell);
                 var itemView = new TransportItemView
                 {

@@ -1,0 +1,1 @@
+prePanMovement=0.1615505;minimumRevealSpeed=1.111712;shots=3;focusHorizontalTravel=0.8227654;focusVerticalTravel=0.6051003;focusSizeTravel=1.427809;starts=1;frames=115;muzzleSeen=True;poseSeen=True;maxIntroProjectiles=0;healthUnchanged=True;minimumCameraSize=4.280301;sizeRestored=True;cameraRestored=True;backgroundRestored=True

@@ -86,7 +86,7 @@ namespace SB.Scripts
         private void OnCargoChanged(TransportCargoChangedEvent evt)
         {
             if (cargoManager != null && evt.CargoManager == cargoManager)
-                RefreshCargo(true);
+                RefreshCargo(false);
         }
 
         private void RefreshCargo(bool shouldAnimate)
@@ -106,7 +106,7 @@ namespace SB.Scripts
             for (int index = cargoCount; index < previousCount; index++)
                 HideCrate(index);
 
-            for (int index = previousCount; index < cargoCount; index++)
+            for (int index = 0; index < cargoCount; index++)
             {
                 SpriteRenderer crate = GetOrCreateCrate(index);
                 crate.transform.localPosition = GetStackLocalPosition(index);
@@ -115,7 +115,7 @@ namespace SB.Scripts
                 crate.enabled = true;
                 crate.gameObject.SetActive(true);
 
-                if (shouldAnimate)
+                if (shouldAnimate && index >= previousCount)
                     loadRoutines[index] = StartCoroutine(LoadCrate(index, (index - previousCount) * loadStaggerSeconds));
             }
 

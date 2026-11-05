@@ -1,5 +1,17 @@
 # 모집 보너스 승급과 결과 연출
 
+## 영상 참고 연출 보완 (2026-10-26, 현행)
+
+- 참고 영상: https://www.youtube.com/shorts/p-kSyplj5Yk . 영상의 빠른 순차 공개·짧은 밝은 섬광·좋은 등급의 잔광을 가져왔습니다. 무기 카드/5열 배치를 복제하지 않고 기존 4열 함선 카드와 항구 UI에 맞췄습니다.
+- 일반 카드 공개는 기존 0.12초/간격 0.025초를 유지하며, 따뜻한 신호 섬광·등급색 프레임·12개의 작은 픽셀 조각·함선 아이콘의 짧은 10px 이동으로 표현합니다. 카드 전체 크기는 바꾸지 않습니다. 영웅 이상은 0.1초 여운을 추가합니다. 등급은 기존 데이터의 Grade를 작은 모서리 표식으로 표시합니다.
+- 승급 대상만 주변 카드를 어둡게 하고 기존 1.2초/1.65초 전조를 재생합니다. 전조가 강해질수록 짧은 신호음 간격이 줄고 빛과 떨림이 강해집니다. 성공 직전 0.065초 멈춘 뒤 실제 승급 함선으로 교체하고 등급색 테두리·픽셀 파편·짧은 합성 신호음을 터뜨립니다. 실패는 기존 60% 지점 정지/빛 소거로 구분합니다. 2차 성공은 더 강하게 표현합니다.
+- 이전 공용 스타일의 recruitment-card-flash/ring/screen-flash `visibility:hidden`을 발견해, RecruitmentPixel.uss의 결과창 범위 안에서만 visible로 덮었습니다. 다른 화면의 기존 효과 설정은 수정하지 않았습니다.
+- 현재 승급 확률·가격·지급은 EscortGachaManager가 담당합니다. 이 작업에서 Manager와 판정/보상 규칙은 수정하지 않았습니다. `Recruit`의 확정 결과를 `PresentResults`로 전달해 표시와 지급 경로를 나눴습니다. 건너뛰기·창 닫기는 코루틴, 픽셀 효과, 효과음을 정리합니다.
+- 신규 효과음은 직접 합성한 Arrival/ChargeTick/Promotion/Fizzle 4개입니다. `RecruitmentScreen`의 전용 2D AudioSource와 Inspector 참조로 연결합니다. 짧은 mono PCM 클립이며 새 패키지나 전역 오디오 설정을 추가하지 않았습니다. 생성 원본은 AgentScripts/generate_recruitment_sfx.py입니다.
+- 조절: RecruitmentToolkitScreen의 Arrival impact(Flash Strength/Slide Pixels/Rare Hold/Impact Pause/Burst Travel)와 Recruitment sound(명시 AudioSource/4개 clip/Volume). 실제 승급 확률 및 기존 시간 필드는 이전처럼 유지합니다.
+- 변경: RecruitmentToolkitScreen.cs, 새 partial RevealEffects.cs, RecruitmentPixel.uss, Recruitment/Audio/, SampleScene의 해당 컴포넌트/AudioSource 연결. 백업: AgentScripts/Backups/RecruitmentFeel-20261026/.
+- 실제 Game 뷰의 결과 전용 미리보기로 15개 공개·1차/2차 성공·실패를 확인했습니다. 이 미리보기는 TrySummon을 호출하지 않습니다. 재컴파일 전에 보유량과 편성을 백업해 복원했으며, 이후 사용자 플레이로 변경된 상태는 덮어쓰지 않습니다. 녹화 Artifacts/UI/RecruitmentFeel/Recruitment-Reveal.gif, 전체 원본 FramesFinal/. 컴파일 실패 및 최종 모집 USS 경고 없음. 기존 MerchantLedger 아이콘 누락은 별개입니다.
+
 2026-10-11 사용자 선택: 연출 중 승급은 실제 획득 보상에도 적용합니다.
 
 ## 보상 판정
@@ -64,3 +76,5 @@
 - 개별 공개 중 승급 연출로 변경하기 전 백업: `AgentScripts/Backups/RecruitmentSequential-20261011/`. 이번 변경은 `RecruitmentToolkitScreen.Reveal`의 실행 순서와 스크롤 위치만 수정하며 Inspector 연결·설정 변경은 없습니다.
 
 씬 설정 저장, 스크립트 컴파일, UXML/USS 임포트 완료를 확인했습니다. 문구 제거 후 컴파일 오류는 없습니다. 실행 중 재컴파일 과정에서 기존 함선 해제 경로의 `Animator is not playing an AnimatorController` 경고가 발생했으며, 이후 Console에는 기존 `MerchantLedger needs an icon.` 오류가 남아 있습니다. 두 로그는 모집 문구 제거 코드와 별개입니다. 실제 모집·재화 차감·지급이나 자동 테스트는 실행하지 않았습니다. 실제 게임에서 1차/2차 효과의 체감 속도와 터치 동작은 별도 확인 항목입니다.
+
+- 결과창 색감 후속 수정: GradeAccent는 저채도 팔레트로 조정하고 프레임 전체의 등급 tint는 제거했습니다. 색상 구분은 작은 등급 표식/섬광/파편에만 적용하며, 카드 이름과 바탕은 최근 공통 UI의 크림·차콜·황동 색을 사용합니다. 공개/승급 타이밍과 지급 판정은 변경하지 않았습니다.

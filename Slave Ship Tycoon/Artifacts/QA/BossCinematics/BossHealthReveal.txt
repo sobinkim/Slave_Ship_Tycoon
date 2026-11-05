@@ -1,0 +1,4 @@
+t=2.00006414065138;display=None;fill=0;realHP=1
+t=4.15162514685653;display=Flex;fill=29.50623;realHP=1
+t=4.40264384704642;display=Flex;fill=79.44076;realHP=1
+t=5.10125074116513;display=Flex;fill=100;realHP=1

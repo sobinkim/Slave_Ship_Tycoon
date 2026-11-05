@@ -1,0 +1,10 @@
+var presentation=UnityEngine.Object.FindFirstObjectByType<SB.Scripts.Visual.BossBattlePresentation>();
+var flow=UnityEngine.Object.FindFirstObjectByType<SB.Scripts.GameFlowManager>();
+UnityEditor.EditorApplication.isPaused=false;
+UnityEngine.Time.timeScale=1;
+var director=presentation.GetComponent<UnityEngine.Playables.PlayableDirector>();
+UnityEditor.EditorApplication.CallbackFunction watch=null;
+watch=()=>{if(!UnityEditor.EditorApplication.isPlaying){UnityEditor.EditorApplication.update-=watch;return;} if(presentation.IsPlaying && director.time>=.8){UnityEditor.EditorApplication.update-=watch;UnityEditor.EditorApplication.isPaused=true;}};
+UnityEditor.EditorApplication.update+=watch;
+flow.StartBossBattle();
+return new {canStart=flow.CanStartBossBattle,configured=presentation.IsConfigured,playing=presentation.IsPlaying};

@@ -7,6 +7,8 @@
 - 새 세션의 게임 플레이 스타일·전투 흐름·배치 규칙·기획 시 주의점을 파악할 때: [Docs/AI/Game_Playstyle.md](Docs/AI/Game_Playstyle.md)
 - UI를 만들거나 수정하거나 기존 화면을 UI Toolkit으로 옮길 때: [Docs/AI/UI_Toolkit.md](Docs/AI/UI_Toolkit.md)
 - 플레이어 호위선을 새로 만들거나 함선 프리팹·데이터·모집 등록을 바꿀 때: [Docs/AI/Ship_Creation.md](Docs/AI/Ship_Creation.md)
+- 해양 크리쳐의 시안·스프라이트·애니메이션·공격 예고를 제작하거나 수정할 때는 [해양 크리쳐 제작 매뉴얼](Docs/AI/Sea_Creature_Creation.md)을 먼저 읽으세요.
+- 함선·해양 크리쳐의 공격, 궤적, 피격, 방어 이펙트를 만들 때는 [공격 이펙트 제작 가이드](Docs/AI/Attack_VFX_Guide.md)에서 대상의 외형과 실제 판정을 먼저 확인하세요.
 - 다른 주제 문서는 요청이 직접 해당할 때에만 엽니다. 예: UI 화면 연결은 `Docs/UserGuide/18_UI화면과_연결방법.md`, 함선 데이터 등록은 `Docs/UserGuide/02_아군함선_양산과_등록.md`.
 
 ## 세션 공통 기획 맥락

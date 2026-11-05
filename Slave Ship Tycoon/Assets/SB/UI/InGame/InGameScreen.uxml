@@ -1,8 +1,33 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="../Shared/Styles/HarborTheme.uss" />
   <ui:Style src="InGameScreen.uss" />
+  <ui:Style src="UpgradePixel.uss" />
   <ui:VisualElement name="hud" class="harbor-root hud" picking-mode="Ignore">
     <ui:VisualElement name="currencyBar" class="currency-bar" />
+    <ui:VisualElement name="playerLevelBar" class="player-level-bar">
+      <ui:VisualElement class="experience-track" picking-mode="Ignore">
+        <ui:VisualElement class="experience-route" picking-mode="Ignore" />
+        <ui:VisualElement name="experienceFill" class="experience-fill" picking-mode="Ignore" />
+        <ui:VisualElement name="experienceCourse" class="experience-course" picking-mode="Ignore">
+          <ui:VisualElement name="experienceShip" class="experience-ship" picking-mode="Ignore">
+            <ui:VisualElement class="experience-ship-wake" picking-mode="Ignore" />
+            <ui:VisualElement class="experience-ship-art" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:Label name="playerLevel" text="Lv. 1" class="player-level" picking-mode="Ignore" />
+      <ui:Label name="playerExperience" text="0 / 100" class="player-experience" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="bossHealthHud" class="boss-health-hud" picking-mode="Ignore">
+      <ui:Label name="bossHealthTitle" text="봉쇄 함대" class="boss-health-title" picking-mode="Ignore" />
+      <ui:VisualElement class="boss-health-track" picking-mode="Ignore">
+        <ui:VisualElement class="boss-health-inner" picking-mode="Ignore">
+          <ui:VisualElement name="bossHealthFill" class="boss-health-fill" picking-mode="Ignore">
+            <ui:VisualElement class="boss-health-shine" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
     <ui:VisualElement name="routeCard" class="route-card">
       <ui:VisualElement class="route-copy">
         <ui:VisualElement class="route-heading">
@@ -10,7 +35,7 @@
           <ui:Label name="routeTitle" text="해적 해역" class="route-title" />
           <ui:VisualElement class="route-heading-spacer" picking-mode="Ignore" />
           <ui:Label name="stageProgress" class="route-progress hidden" />
-          <ui:Button name="transportRevenueToggle" text="도착 예상 ▾" tooltip="마우스를 올려 확인 · 클릭하면 펼침 고정/해제" class="transport-revenue-toggle" />
+          <ui:Button name="transportRevenueToggle" text="예상 수익 ▾" tooltip="마우스를 올려 확인 · 클릭하면 펼침 고정/해제" class="transport-revenue-toggle" />
         </ui:VisualElement>
         <ui:Label name="routeDetail" text="자동 약탈 중 · 화물을 모아 출항을 준비하세요" class="route-detail" />
         <ui:VisualElement name="stageTrack" class="stage-track hidden" picking-mode="Ignore">
@@ -69,37 +94,51 @@
     </ui:VisualElement>
     <ui:VisualElement name="bountyEntry" class="bounty-entry" picking-mode="Ignore">
       <ui:Button name="bountyButton" tooltip="현상수배된 해적선을 목적지 도착 전에 격파하세요" class="bounty-icon-button">
-        <ui:VisualElement name="bountyIcon" class="bounty-icon-image" picking-mode="Ignore" />
+        <ui:VisualElement name="bountyIcon" class="bounty-icon-image" picking-mode="Ignore">
+          <ui:VisualElement name="bountyBlockedOverlay" class="boss-transport-overlay bounty-blocked-overlay" picking-mode="Ignore">
+            <ui:VisualElement name="bountyCloudBack" class="boss-cloud-particle boss-cloud-back" picking-mode="Ignore" />
+            <ui:VisualElement name="bountyCloudFront" class="boss-cloud-particle boss-cloud-front" picking-mode="Ignore" />
+            <ui:VisualElement name="bountyCloudWisp" class="boss-cloud-particle boss-cloud-wisp" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:VisualElement>
         <ui:Label name="bountyButtonLabel" text="현상금 추격" class="bounty-icon-label" picking-mode="Ignore" />
       </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="gainLogs" class="gain-logs" picking-mode="Ignore" />
-    <ui:VisualElement name="lowerPanelBackground" class="lower-panel-background" picking-mode="Ignore">
+    <ui:VisualElement name="lowerPanelBackground" class="lower-panel-background pixel-growth" picking-mode="Ignore">
       <ui:VisualElement class="command-area">
+        <ui:VisualElement class="command-skill-strip">
+          <ui:ScrollView name="skillScroll" class="skill-scroll" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+            <ui:VisualElement name="skillBar" class="skill-bar" />
+          </ui:ScrollView>
+          <ui:Button name="autoButton" text="자동 사용 끔" class="harbor-button auto-button" />
+          <ui:Button name="transportReturn" text="파밍 복귀" tooltip="운송을 정박하고 파밍합니다. 누적 시세와 출항 장비는 유지됩니다." class="harbor-button transport-return hidden" />
+        </ui:VisualElement>
         <ui:VisualElement class="command-toolbar">
           <ui:VisualElement class="command-status">
             <ui:VisualElement class="command-title-row">
               <ui:Label text="지휘력" class="command-title" />
               <ui:Label name="gaugeText" text="전투 대기" class="gauge-value" />
-              <ui:Button name="transportReturn" text="파밍 복귀" tooltip="운송을 정박하고 파밍합니다. 누적 시세와 출항 장비는 유지됩니다." class="harbor-button transport-return hidden" />
-              <ui:Button name="autoButton" text="AUTO OFF" class="harbor-button auto-button" />
             </ui:VisualElement>
             <ui:VisualElement class="gauge-track">
               <ui:VisualElement name="gaugeFill" class="gauge-fill" />
             </ui:VisualElement>
           </ui:VisualElement>
         </ui:VisualElement>
-        <ui:ScrollView name="skillScroll" class="skill-scroll" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-          <ui:VisualElement name="skillBar" class="skill-bar" />
-        </ui:ScrollView>
       </ui:VisualElement>
       <ui:VisualElement name="upgradePanel" class="upgrade-panel">
-        <ui:VisualElement class="panel-heading">
-          <ui:Label text="함대 정비" class="panel-title" />
-          <ui:Label name="upgradeHint" text="강화 버튼 길게 누르기 · 연속 강화" class="upgrade-hint" />
+        <ui:VisualElement class="panel-heading upgrade-tabs">
+          <ui:Button name="commonUpgradeTab" text="공통 강화" class="upgrade-tab is-selected" />
+          <ui:Button name="contentUpgradeTab" text="콘텐츠 강화" class="upgrade-tab" />
+          <ui:Label text="길게 눌러 연속 강화" class="upgrade-heading-hint" />
         </ui:VisualElement>
         <ui:ScrollView name="maintenanceScroll" class="harbor-scroll maintenance-scroll" mode="Vertical">
+          <ui:VisualElement name="contentUpgradeSection" class="upgrade-section hidden">
+            <ui:Label text="현상금 추적" class="content-section-title" />
+            <ui:Label name="contentPoints" text="보유 포인트 0" class="content-points" />
+          </ui:VisualElement>
           <ui:VisualElement name="upgradeRows" />
+          <ui:Label name="upgradeHint" text="레벨업마다 1포인트 · 현상금 추적에 적용됩니다." class="upgrade-hint content-upgrade-hint hidden" />
         </ui:ScrollView>
       </ui:VisualElement>
       <ui:VisualElement name="commanderSettings" class="commander-settings hidden">
@@ -124,12 +163,6 @@
           <ui:VisualElement name="commanderRows" class="skill-library" />
         </ui:ScrollView>
         <ui:Label name="commanderStatus" class="small-text" />
-      </ui:VisualElement>
-      <ui:VisualElement class="bottom-nav">
-        <ui:Button name="upgradeNav" text="강화" class="harbor-button primary-button" />
-        <ui:Button name="skillsNav" text="스킬" class="harbor-button" />
-        <ui:Button name="fleetNav" text="함대" class="harbor-button" />
-        <ui:Button name="recruitNav" text="모집" class="harbor-button" />
       </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>

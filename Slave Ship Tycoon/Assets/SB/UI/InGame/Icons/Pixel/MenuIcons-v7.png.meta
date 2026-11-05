@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: 2f237816460c2744f81cd32badb9b770
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6942788943423691220
+    second: MenuIcons-v7_0
+  - first:
+      213: -2950285733843020392
+    second: MenuIcons-v7_1
+  - first:
+      213: -1515495832626185754
+    second: MenuIcons-v7_2
+  - first:
+      213: -4662811164861779404
+    second: MenuIcons-v7_3
+  - first:
+      213: -2486173057685385061
+    second: MenuIcons-v7_4
+  - first:
+      213: -1253850783023544708
+    second: MenuIcons-v7_5
+  - first:
+      213: 7009004857854156076
+    second: MenuIcons-v7_6
+  - first:
+      213: 4943810755358260057
+    second: MenuIcons-v7_7
+  - first:
+      213: -2534218497922830800
+    second: MenuIcons-v7_8
+  - first:
+      213: 2188760485454089593
+    second: MenuIcons-v7_9
+  - first:
+      213: 937276189879659105
+    second: MenuIcons-v7_10
+  - first:
+      213: 4532633838358250332
+    second: MenuIcons-v7_11
+  - first:
+      213: 8343949245862535595
+    second: MenuIcons-v7_12
+  - first:
+      213: -7023644448886992518
+    second: MenuIcons-v7_13
+  - first:
+      213: 5777525672717599433
+    second: MenuIcons-v7_14
+  - first:
+      213: 831052387642138995
+    second: MenuIcons-v7_15
+  - first:
+      213: 3634746588440200479
+    second: MenuIcons-v7_16
+  - first:
+      213: 5699326990333591129
+    second: MenuIcons-v7_17
+  - first:
+      213: 1106117840213565737
+    second: MenuIcons-v7_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MenuIcons-v7_0
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 693
+        width: 30
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9574372cdb95060800000000000000
+      internalID: 6942788943423691220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_1
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 75
+        width: 661
+        height: 623
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8955260a1ca7e07d0800000000000000
+      internalID: -2950285733843020392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_2
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 79
+        width: 703
+        height: 625
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e93bb5d190e7fae0800000000000000
+      internalID: -1515495832626185754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 641
+        height: 685
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43230bf33fd5a4fb0800000000000000
+      internalID: -4662811164861779404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 627
+        width: 14
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90148eb6c65f7dd0800000000000000
+      internalID: -2486173057685385061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_5
+      rect:
+        serializedVersion: 2
+        x: 2019
+        y: 661
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7649842b5d699ee0800000000000000
+      internalID: -1253850783023544708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_6
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 496
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d526d68ccf44160800000000000000
+      internalID: 7009004857854156076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_7
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 449
+        width: 90
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b72e540b1fb9440800000000000000
+      internalID: 4943810755358260057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_8
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 514
+        width: 40
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ee518f3b5a4dcd0800000000000000
+      internalID: -2534218497922830800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_9
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 463
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d07e1a01a006e10800000000000000
+      internalID: 2188760485454089593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_10
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 449
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a65329abfd10d00800000000000000
+      internalID: 937276189879659105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_11
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 435
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c534248067627ee30800000000000000
+      internalID: 4532633838358250332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_12
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 437
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1668781a9abc370800000000000000
+      internalID: 8343949245862535595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_13
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 315
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71527b2690078e90800000000000000
+      internalID: -7023644448886992518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_14
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 256
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2480b1df4ed2050800000000000000
+      internalID: 5777525672717599433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_15
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 240
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37166235ebd788b00800000000000000
+      internalID: 831052387642138995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_16
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 188
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f158a84b3c6317230800000000000000
+      internalID: 3634746588440200479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_17
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 16
+        width: 43
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e31ad83b3181f40800000000000000
+      internalID: 5699326990333591129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuIcons-v7_18
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921e6a1b058b95f00800000000000000
+      internalID: 1106117840213565737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MenuIcons-v7_0: 6942788943423691220
+      MenuIcons-v7_1: -2950285733843020392
+      MenuIcons-v7_10: 937276189879659105
+      MenuIcons-v7_11: 4532633838358250332
+      MenuIcons-v7_12: 8343949245862535595
+      MenuIcons-v7_13: -7023644448886992518
+      MenuIcons-v7_14: 5777525672717599433
+      MenuIcons-v7_15: 831052387642138995
+      MenuIcons-v7_16: 3634746588440200479
+      MenuIcons-v7_17: 5699326990333591129
+      MenuIcons-v7_18: 1106117840213565737
+      MenuIcons-v7_2: -1515495832626185754
+      MenuIcons-v7_3: -4662811164861779404
+      MenuIcons-v7_4: -2486173057685385061
+      MenuIcons-v7_5: -1253850783023544708
+      MenuIcons-v7_6: 7009004857854156076
+      MenuIcons-v7_7: 4943810755358260057
+      MenuIcons-v7_8: -2534218497922830800
+      MenuIcons-v7_9: 2188760485454089593
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

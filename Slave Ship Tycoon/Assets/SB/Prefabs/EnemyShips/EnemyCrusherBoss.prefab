@@ -17,6 +17,18 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2109916362007687518, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2109916362007687518, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2109916362007687518, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2109916362007687518, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -120,6 +132,10 @@ PrefabInstance:
       propertyPath: statContainer.StatOverrides.Array.data[0].overrideBaseValue
       value: 300
       objectReference: {fileID: 0}
+    - target: {fileID: 5817402113557025696, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5951389842033550168, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -161,6 +177,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 1a4a94fce9418194ca1715a17d4cc07a, type: 2}
     - target: {fileID: 7074835069158360488, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
+      propertyPath: projectilePrefab
+      value: 
+      objectReference: {fileID: 1140000000000000000, guid: 4e8d9cf141e61ef4eb55b92c33b0df69, type: 3}
+    - target: {fileID: 7074835069158360488, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
       propertyPath: muzzleEffectPrefab
       value: 
       objectReference: {fileID: 7335811388565860814, guid: ad9018d13e1309e4f89217da593f724d, type: 3}
@@ -175,6 +195,10 @@ PrefabInstance:
     - target: {fileID: 7375356478701788180, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
       propertyPath: visibleSeconds
       value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7688479252569028358, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
+      propertyPath: showHealthBar
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8267949057516564274, guid: d5c6ecc96329c344eb0d6b078cb1c21b, type: 3}
       propertyPath: hullRenderer

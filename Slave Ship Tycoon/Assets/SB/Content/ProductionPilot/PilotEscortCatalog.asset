@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa672d57784c4ba1b4a986e56fe31fb5, type: 3}
+  m_Name: PilotEscortCatalog
+  m_EditorClassIdentifier: 
+  _ships:
+  - {fileID: 11400000, guid: 62cab869e7a859c699ce16d85499fe25, type: 2}
+  - {fileID: 11400000, guid: 4f81bbab337954b6b677a6255dd2badb, type: 2}
+  - {fileID: 11400000, guid: e74df390526e5af183d56096485a8208, type: 2}
+  - {fileID: 11400000, guid: 799e74118a69505696cde3dad3cb5a3a, type: 2}
+  - {fileID: 11400000, guid: 68694cf576da5f22ab2b008299585bbf, type: 2}
+  - {fileID: 11400000, guid: 4060282941df54358a9ba097387dfdc9, type: 2}

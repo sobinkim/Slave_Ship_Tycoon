@@ -1,0 +1,108 @@
+.recruitment-panel {
+    --recruitment-text: #E5DDC6;
+    --recruitment-muted: #A6AA9B;
+    --recruitment-gold: #C5AB79;
+    padding: 24px 36px 16px;
+    background-color: #30312E;
+    background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Backdrop.png");
+    background-repeat: no-repeat;
+    background-size: 1080px 640px;
+    background-position: center;
+    border-top-width: 2px;
+    border-top-color: #C5AB79;
+    color: var(--recruitment-text);
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+}
+.recruitment-panel > .screen-header { height: 64px; margin-bottom: 16px; padding-bottom: 12px; border-bottom-width: 1px; border-bottom-color: #505044; }
+.recruitment-panel .screen-title { font-size: 40px; color: var(--recruitment-text); }
+.recruitment-panel .close-button { width: 100px; height: 56px; min-height: 56px; margin-left: 16px; padding: 0; font-size: 24px; background-color: #303A31; border-color: #59604F; color: var(--recruitment-text); }
+.recruitment-order-mark { width: 48px; height: 48px; flex-shrink: 0; margin-right: 12px; background-image: url("../InGame/Icons/Pixel/MenuIcons-v7.png"); background-size: 162.9px 54.3px; background-position-x: left -113.4px; background-position-y: top -3px; background-repeat: no-repeat; }
+.recruitment-panel .recruitment-content { min-height: 0; padding: 0; align-items: stretch; justify-content: flex-start; }
+.recruitment-panel .recruitment-cards { width: 100%; }
+.recruitment-panel .recruitment-hero { min-height: 152px; margin-bottom: 20px; padding: 12px 16px; background-color: #292D29; }
+.recruitment-ship-frame { width: 128px; height: 128px; flex-shrink: 0; margin-right: 24px; padding: 16px; background-image: url("../Fleet/Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; }
+.recruitment-panel .recruitment-card-icon { flex-grow: 1; width: auto; height: auto; min-height: 0; margin: 0; }
+.recruitment-panel .recruitment-category { color: var(--recruitment-gold); font-size: 24px; margin-bottom: 8px; }
+.recruitment-panel .recruitment-card-title { font-size: 30px; color: var(--recruitment-text); }
+.recruitment-panel .recruitment-actions { margin: 0; }
+.recruitment-panel .recruitment-actions > .recruitment-button {
+    height: 112px; min-height: 112px; margin: 0; padding: 12px 16px; border-width: 0;
+    background-color: #383C31;
+    background-image: url("../Fleet/Art/Fleet-Frame-idle.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px;
+}
+.recruitment-panel .recruitment-actions > #singleButton { margin-right: 16px; }
+.recruitment-panel .recruitment-actions > .primary-button { background-color: #6D5A3B; background-image: url("../Fleet/Art/Fleet-Frame-selected.png"); }
+.recruitment-panel .recruitment-button > Label { font-size: 26px; color: #D5CAB1; white-space: nowrap; }
+.recruitment-price-row { flex-direction: row; align-items: center; justify-content: center; margin-top: 6px; }
+.recruitment-price-icon { width: 30px; height: 30px; flex-shrink: 0; margin-right: 8px; background-image: url("../InGame/Icons/Pixel/Diamond.png"); -unity-background-scale-mode: scale-to-fit; }
+.recruitment-panel .recruitment-price-row > .recruitment-cost { font-size: 34px; color: var(--recruitment-text); margin: 0; padding: 0; white-space: nowrap; }
+.recruitment-panel .recruitment-button:disabled { opacity: 0.5; }
+.recruitment-panel .recruitment-cards > .status { min-height: 0; margin: 4px 0; color: #D7AD85; font-size: 22px; }
+.recruitment-panel .recruitment-cards > .formation-button { align-self: stretch; flex-grow: 0; min-height: 64px; height: 64px; margin-top: 16px; padding: 8px 16px; font-size: 26px; background-color: #383A32; background-image: url("../Fleet/Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; border-width: 0; color: #E5DDC6; }
+.recruitment-panel .recruitment-scroll .unity-scroller__low-button, .recruitment-panel .recruitment-scroll .unity-scroller__high-button { display: none; }
+.recruitment-panel .recruitment-scroll > .unity-scroll-view__vertical-scroller { width: 8px; margin-left: 8px; }
+.recruitment-panel .recruitment-scroll .unity-base-slider__tracker { background-color: #414638; }
+.recruitment-panel .recruitment-scroll .unity-base-slider__dragger { width: 8px; min-width: 8px; background-color: #8F9277; border-width: 0; border-radius: 0; }
+
+
+
+
+.recruitment-root > #resultPanel {
+    --color-grade-common: #B0B2A0;
+    --color-grade-uncommon: #9EBA94;
+    --color-grade-rare: #8EAEBB;
+    --color-grade-epic: #B29CBE;
+    --color-grade-legendary: #D2B478;
+    background-color: transparent;
+    background-image: none;
+    color: #E5DDC6;
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+}
+.recruitment-result-background {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-color: #30312E;
+    background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Fleet-Backdrop.png");
+    background-repeat: no-repeat; background-size: 100% 100%;
+    opacity: 0.7;
+}
+#resultPanel > .modal-title { color: #E5DDC6; padding-bottom: 20px; border-bottom-width: 2px; border-bottom-color: #777054; }
+#resultPanel > .modal-summary { display: none; }
+#resultPanel .ship-card { height: 228px; padding: 12px; justify-content: flex-start; background-color: #2A2F29; background-image: url("../Fleet/Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; }
+#resultPanel .ship-name { font-size: 22px; color: #E5DDC6; }
+#resultPanel > .action-row > .harbor-button { color: #E5DDC6; background-color: #383A32; background-image: url("../Fleet/Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; border-width: 0; }
+#resultPanel > .action-row > .primary-button { background-color: #6D5A3B; background-image: url("../Fleet/Art/Fleet-Frame-selected.png"); }
+
+#resultPanel .recruitment-reward-card { background-color: #2A2F29; overflow: visible; }
+#resultPanel .recruitment-reward-card .ship-icon { flex-grow: 0; flex-shrink: 0; align-self: center; width: 144px; height: 112px; min-height: 0; margin-top: 20px; }
+#resultPanel .recruitment-reward-card .ship-count { display: none; }
+#resultPanel .recruitment-reward-card .ship-grade { display: flex; position: absolute; top: 10px; right: 10px; padding: 2px 6px; margin: 0; font-size: 18px; background-color: #252B25; }
+#resultPanel .recruitment-reward-card .ship-name { margin-top: 8px; }
+#resultPanel .grade-common .ship-grade { color: var(--color-grade-common); }
+#resultPanel .grade-uncommon .ship-grade { color: var(--color-grade-uncommon); }
+#resultPanel .grade-rare .ship-grade { color: var(--color-grade-rare); }
+#resultPanel .grade-epic .ship-grade { color: var(--color-grade-epic); }
+#resultPanel .grade-legendary .ship-grade { color: var(--color-grade-legendary); }
+#resultPanel .recruitment-card-premium { background-color: #2A2F29; }
+#resultPanel .recruitment-reward-card.recruitment-card-muted { opacity: 0.24; }
+#resultPanel .recruitment-card-flash { left: 10px; top: 10px; right: 10px; bottom: 10px; background-color: #FFF0C4; }
+#resultPanel .recruitment-card-ring { left: 3px; top: 3px; right: 3px; bottom: 3px; border-width: 4px; border-color: #F3D185; }
+#resultPanel .recruitment-pixel-spark { position: absolute; opacity: 0; background-color: #FFF0C4; }
+#resultPanel .recruitment-screen-flash { background-color: #FFF0D2; }
+#resultPanel .recruitment-card-focus { background-color: #38392F; }
+#resultPanel .recruitment-card-flash, #resultPanel .recruitment-card-ring, #resultPanel .recruitment-screen-flash { visibility: visible; }
+
+.recruitment-panel .recruitment-button.is-unaffordable:disabled,
+#resultPanel #repeatButton.is-unaffordable:disabled {
+    opacity: 1;
+    background-color: #743932;
+    background-image: url("../Fleet/Art/Fleet-Frame-selected.png");
+    -unity-background-image-tint-color: #D46E60;
+}
+.recruitment-panel .recruitment-button.is-unaffordable Label,
+#resultPanel #repeatButton.is-unaffordable Label { color: #FFE0D5; }
+.recruitment-panel .recruitment-button.is-unaffordable .recruitment-price-icon { -unity-background-image-tint-color: #F07768; }
+
+
+

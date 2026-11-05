@@ -1,4 +1,5 @@
 using SB.Core.EventBus;
+using SB.Scripts.Visual;
 using UnityEngine;
 
 namespace SB.Scripts.Projectiles
@@ -102,6 +103,16 @@ namespace SB.Scripts.Projectiles
             BaseProjectile intercepted = target;
             intercepted.Resolved -= HandleTargetResolved;
             bool succeeded = intercepted.TryIntercept(this, targetGeneration);
+            if (succeeded)
+            {
+                ShipMissFeedback missFeedback = intercepted.IntendedTarget != null
+                    ? intercepted.IntendedTarget.GetComponent<ShipMissFeedback>()
+                    : null;
+                Bus<FloatingTextRequestedEvent>.Raise(
+                    new FloatingTextRequestedEvent(FloatingTextType.Interception, 0, contact,
+                        missFeedback != null ? missFeedback.Label : null,
+                        missFeedback != null ? missFeedback.GetBaseWorldTextHeight() : Vector3.zero));
+            }
             if (succeeded && impactEffect != null && PoolingManager.Instance != null)
                 PoolingManager.Instance.Get(impactEffect, contact, Quaternion.identity);
             if (succeeded && successShakeDistanceUnits > 0f && successShakeDurationSeconds > 0f)

@@ -10,12 +10,17 @@ namespace SB.UI.Bounty
         [SerializeField] private UIDocument document;
         [SerializeField] private UIDocument entryDocument;
         [SerializeField] private BountyPursuitController pursuit;
+        [Header("Route presentation")]
+        [SerializeField, Range(0f, .2f), Tooltip("두 함대 표식을 구분하기 위해 확보하는 항로 비율입니다.")]
+        private float minimumMarkerSeparation = .08f;
         private VisualElement root;
         private VisualElement mainRoot;
         private VisualElement hud;
         private VisualElement fill;
-        private Label title;
-        private Label time;
+        private VisualElement route;
+        private VisualElement gap;
+        private VisualElement enemyFleetMarker;
+        private VisualElement playerFleetMarker;
         private Label hint;
         private Button entry;
         private Button retreat;
@@ -34,9 +39,15 @@ namespace SB.UI.Bounty
             root.Q("pursuitRoot").parent.pickingMode = PickingMode.Ignore;
             hud = root.Q("pursuitHud");
             fill = root.Q("escapeFill");
-            title = root.Q<Label>("pursuitTitle");
-            time = root.Q<Label>("escapeTime");
+            route = root.Q("pursuitRoute");
+            gap = root.Q("fleetGap");
+            enemyFleetMarker = root.Q("enemyFleetMarker");
+            playerFleetMarker = root.Q("playerFleetMarker");
+            if (fill == null || route == null || gap == null || enemyFleetMarker == null || playerFleetMarker == null)
+            { Debug.LogError("현상금 프로그레스바의 함대 위치 표식을 확인하세요.", this); root = null; return; }
             hint = root.Q<Label>("pursuitHint");
+            if (hint == null)
+            { Debug.LogError("현상금 HUD의 결과 안내 요소를 확인하세요.", this); root = null; return; }
             entry = mainRoot.Q<Button>("bountyButton");
             retreat = root.Q<Button>("pursuitRetreat");
             availableAt = Time.unscaledTime + .35f;
@@ -93,21 +104,56 @@ namespace SB.UI.Bounty
 
         private void RefreshProgress()
         {
-            title.text = "현상금 추적";
-            fill.style.width = Length.Percent(pursuit.Progress * 100);
-            if (pursuit.State == PursuitState.Result)
+            RefreshFleetPositions();
+            bool entering = pursuit.State == PursuitState.Entering;
+            bool result = pursuit.State == PursuitState.Result;
+            bool chasing = pursuit.State == PursuitState.Chasing;
+            hud.EnableInClassList("is-in-range", chasing && pursuit.Motor.IsInAttackRange);
+            hud.EnableInClassList("is-out-of-range", chasing && !pursuit.Motor.IsInAttackRange);
+            hint.EnableInClassList("pursuit-hidden", !result);
+            hud.EnableInClassList("is-bursting", chasing && pursuit.Motor.IsEnemyBursting);
+            hud.EnableInClassList("is-success", result && pursuit.Result == PursuitResult.Success);
+            hud.EnableInClassList("is-failed", result && pursuit.Result != PursuitResult.Success);
+            if (result)
             {
                 bool won = pursuit.Result == PursuitResult.Success;
-                time.text = "해역 복귀 중";
-                hint.text = won ? $"메인 해적선 격침 · 다이아 {pursuit.Definition.DiamondReward:N0} 획득"
-                    : pursuit.Result == PursuitResult.Escaped ? "해적선 도주 · 원래 해역으로 복귀합니다"
-                    : "본함 침몰 · 원래 해역으로 복귀합니다";
+                hint.text = won ? $"추적 성공 · 다이아 {pursuit.Definition.DiamondReward:N0} 획득"
+                    : pursuit.Result == PursuitResult.Escaped ? "추적 실패 · 해적선 도주"
+                    : "추적 실패 · 본함 침몰";
+                hint.tooltip = string.Empty;
+                hud.tooltip = "원래 해역으로 복귀합니다";
                 return;
             }
-            int seconds = Mathf.CeilToInt(pursuit.RemainingSeconds);
-            time.text = pursuit.State == PursuitState.Entering ? "추적 시작" : $"도주까지 {seconds / 60:00}:{seconds % 60:00}";
-            hint.text = pursuit.State == PursuitState.Entering ? "해적 함대에 접근 중"
-                : $"메인 해적선 HP {Mathf.CeilToInt(pursuit.TargetHealthRatio * 100)}% · 목적지 도착 전 격침";
+            if (entering)
+            {
+                hud.tooltip = "목적지 도착 전에 메인 해적선을 격침하세요";
+                return;
+            }
+            var motor = pursuit.Motor;
+            string range = motor.IsInAttackRange ? "교전 중" : "사거리 이탈";
+            string burst = motor.IsEnemyBursting ? "급가속 · " : string.Empty;
+            hud.tooltip = burst + range;
+        }
+
+        private void RefreshFleetPositions()
+        {
+            var definition = pursuit.Definition;
+            var motor = pursuit.Motor;
+            if (definition == null || motor == null) return;
+            // Both traveled distances increase. The remaining route uses the enemy's
+            // maximum speed, so this denominator cannot grow as the deadline approaches.
+            // Both markers therefore move forward, and the enemy reaches 100% at timeout.
+            float enemyDistance = definition.InitialGap + motor.EnemyTravelDistance;
+            float courseDistance = Mathf.Max(.01f, enemyDistance + pursuit.RemainingSeconds * definition.BurstSpeed);
+            float separation = Mathf.Clamp(minimumMarkerSeparation, 0f, .2f);
+            float travelScale = 1f - separation;
+            float enemyProgress = separation + travelScale * Mathf.Clamp01(enemyDistance / courseDistance);
+            float playerProgress = travelScale * Mathf.Clamp01(motor.PlayerTravelDistance / courseDistance);
+            fill.style.width = Length.Percent(enemyProgress * 100f);
+            gap.style.left = Length.Percent(playerProgress * 100f);
+            gap.style.width = Length.Percent(Mathf.Max(0f, enemyProgress - playerProgress) * 100f);
+            enemyFleetMarker.style.left = Length.Percent(enemyProgress * 100f);
+            playerFleetMarker.style.left = Length.Percent(playerProgress * 100f);
         }
     }
 }

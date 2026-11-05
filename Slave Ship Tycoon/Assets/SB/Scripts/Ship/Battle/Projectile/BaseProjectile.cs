@@ -74,6 +74,7 @@ namespace SB.Scripts.Projectiles
 
         public event System.Action<BaseProjectile, ProjectileResolution> Resolved;
         protected virtual bool RegistersIncomingDamage => true;
+        protected AttackImpactType ImpactType => launchData.ImpactType;
 
         public float RemainingFlightSeconds => Mathf.Max(0f, flightDuration - flightElapsed);
         public bool IsLuckMiss => isLuckMiss;

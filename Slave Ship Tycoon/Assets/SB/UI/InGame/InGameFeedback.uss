@@ -24,3 +24,5 @@
 .stage-fade { position: absolute; left: 0; right: 0; top: 0; bottom: 0;  }
 
 .settlement-breakdown-row > .settlement-breakdown-value { font-size: var(--ui-font-item); }
+
+.boss-entry-fade { display: none; position: absolute; top: 0; bottom: 0; left: 0; right: 0; background-color: #080E12; opacity: 0; }

@@ -1,5 +1,6 @@
 using System;
 using SB.Core;
+using SB.Scripts.AttackCompo;
 using UnityEngine;
 
 namespace SB.Scripts.Projectiles
@@ -23,6 +24,7 @@ namespace SB.Scripts.Projectiles
 
         protected override void OnTargetImpact(Ship target, float damage, Vector3 impactPosition)
         {
+            AttackImpactType impactType = ImpactType;
             TargetImpacted?.Invoke();
             EntityHealth health = target.GetCompo<EntityHealth>();
             float previousHealth = health != null ? health.CurrentHealth : 0f;
@@ -30,6 +32,7 @@ namespace SB.Scripts.Projectiles
             if (health != null && health.CurrentHealth < previousHealth)
             {
                 target.GetComponent<ShipWoodImpactFeedback>()?.Play(impactPosition);
+                AttackImpactFeedback.ReportHit(impactType);
             }
             SpawnEffect(hitEffectPrefab, impactPosition);
         }

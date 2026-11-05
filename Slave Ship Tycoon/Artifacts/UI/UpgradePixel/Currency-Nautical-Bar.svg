@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="32" viewBox="0 0 540 32" shape-rendering="crispEdges">
+ <defs><pattern id="grain" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M4 5H10V6H4Z M22 12H26V13H22Z" fill="#3A3C33"/><path d="M17 3H24V4H17Z" fill="#292E29"/></pattern><pattern id="ticks" width="6" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H1V3H0Z" fill="#625F47"/></pattern></defs>
+ <path d="M0 0H540V32H0Z" fill="#30332E"/>
+ <path d="M0 0H540V32H0Z" fill="url(#grain)"/>
+ <path d="M0 0H540V1H0Z" fill="#777054"/>
+ <path d="M0 31H540V32H0Z" fill="#1E2823"/>
+ <path d="M11 23H529V26H11Z" fill="url(#ticks)"/>
+ <path d="M11 26H529V27H11Z" fill="#505044"/>
+</svg>

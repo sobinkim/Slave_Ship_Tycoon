@@ -1,0 +1,70 @@
+using SB.Core.EventBus;
+using SB.Scripts.Currency;
+using SB.Scripts.Progression;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace SB.UI.InGame
+{
+    [DisallowMultipleComponent]
+    public sealed class PlayerProgressionToolkitHud : MonoBehaviour
+    {
+        [SerializeField] private UIDocument document;
+        [SerializeField] private PlayerProgressionManager playerProgression;
+        [SerializeField, Min(0.1f)] private float levelNoticeSeconds = 1.4f;
+
+        private VisualElement bar;
+        private VisualElement fill;
+        private Label levelLabel;
+        private Label experienceLabel;
+        private Label notice;
+        private IVisualElementScheduledItem hideNotice;
+
+        private void OnEnable()
+        {
+            if (document == null || playerProgression == null)
+            {
+                Debug.LogError("PlayerProgressionToolkitHud의 Document와 Player Progression을 연결하세요.", this);
+                return;
+            }
+            VisualElement root = document.rootVisualElement;
+            bar = root.Q("playerLevelBar");
+            fill = root.Q("experienceFill");
+            levelLabel = root.Q<Label>("playerLevel");
+            experienceLabel = root.Q<Label>("playerExperience");
+            notice = root.Q<Label>("levelNotice");
+            Bus<PlayerProgressionChangedEvent>.OnEvent += OnProgressionChanged;
+            Refresh();
+        }
+
+        private void Start() => Refresh();
+
+        private void OnDisable()
+        {
+            Bus<PlayerProgressionChangedEvent>.OnEvent -= OnProgressionChanged;
+            hideNotice?.Pause();
+            hideNotice = null;
+            notice?.AddToClassList("hidden");
+        }
+
+        private void OnProgressionChanged(PlayerProgressionChangedEvent evt)
+        {
+            Refresh();
+            if (evt.LevelsGained <= 0 || notice == null) return;
+            notice.text = $"레벨 업!  +{evt.LevelsGained} 포인트";
+            notice.RemoveFromClassList("hidden");
+            hideNotice?.Pause();
+            hideNotice = notice.schedule.Execute(() => notice.AddToClassList("hidden"))
+                .StartingIn((long)(levelNoticeSeconds * 1000f));
+        }
+
+        private void Refresh()
+        {
+            if (bar == null || fill == null || levelLabel == null || experienceLabel == null || playerProgression == null) return;
+            levelLabel.text = $"Lv. {playerProgression.Level}";
+            experienceLabel.text = $"{CurrencyTextFormatter.Format(playerProgression.Experience)} / {CurrencyTextFormatter.Format(playerProgression.RequiredExperience)}";
+            fill.style.width = Length.Percent((float)((double)playerProgression.Experience / playerProgression.RequiredExperience * 100d));
+            bar.tooltip = $"경험치 {playerProgression.Experience:N0} / {playerProgression.RequiredExperience:N0} · 보유 스탯 포인트 {playerProgression.AvailablePoints:N0}";
+        }
+    }
+}

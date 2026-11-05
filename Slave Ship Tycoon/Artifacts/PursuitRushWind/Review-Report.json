@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-26",
+  "source": "Actual Play Mode: ReviewPursuitRushWind.Run and ReviewResult",
+  "temporaryPlayerMaximumSpeed": 4.8,
+  "temporaryPlayerAcceleration": 1.8,
+  "peakGap": 8.5184145,
+  "peakStrength": 0.391304433,
+  "peakCount": 7,
+  "farStrength": 0.385011166,
+  "nearStrength": 0.0477489047,
+  "leftwardMovementSamples": 405,
+  "introHidden": true,
+  "pauseFrozen": true,
+  "retreatWhilePausedCleared": true,
+  "repeatedEntryClean": true,
+  "cameraPreserved": true,
+  "resultFadeCleared": true,
+  "normalSailingHidden": true,
+  "temporaryValuesRestored": true,
+  "newGameErrors": [],
+  "existingError": "MerchantLedger needs an icon.",
+  "screenshots": ["Far-Gap.png", "Caught-Up.png"]
+}

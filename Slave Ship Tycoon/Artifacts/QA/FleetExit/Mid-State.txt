@@ -1,0 +1,3 @@
+Offset=65.1775
+Closing=True
+TimeScale=0

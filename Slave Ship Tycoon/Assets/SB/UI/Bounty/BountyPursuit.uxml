@@ -3,18 +3,65 @@
   <ui:Style src="BountyPursuit.uss" />
   <ui:VisualElement name="pursuitRoot" class="harbor-root pursuit-root pursuit-hidden" picking-mode="Ignore">
     <ui:VisualElement name="pursuitHud" class="pursuit-hud">
-      <ui:VisualElement class="pursuit-heading">
-        <ui:Label name="pursuitTitle" text="현상금 추적" class="pursuit-title" />
-        <ui:Label name="escapeTime" text="도주까지 01:00" class="pursuit-time" />
-        <ui:Button name="pursuitRetreat" text="철수" class="harbor-button pursuit-retreat" />
-      </ui:VisualElement>
-      <ui:VisualElement class="pursuit-progress-row" picking-mode="Ignore">
-        <ui:VisualElement class="gauge-track pursuit-track">
-          <ui:VisualElement name="escapeFill" class="gauge-fill pursuit-fill" />
+      <ui:VisualElement class="pursuit-surface" picking-mode="Ignore" />
+      <ui:VisualElement class="pursuit-main-row">
+        <ui:VisualElement class="pursuit-progress-row" picking-mode="Ignore">
+        <ui:VisualElement class="pursuit-course" picking-mode="Ignore">
+          <ui:VisualElement name="pursuitRoute" class="pursuit-route" picking-mode="Ignore">
+            <ui:VisualElement class="gauge-track pursuit-track" picking-mode="Ignore">
+              <ui:VisualElement name="escapeFill" class="gauge-fill pursuit-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="fleetGap" class="pursuit-gap" picking-mode="Ignore" />
+            <ui:VisualElement name="enemyFleetMarker" class="pursuit-fleet-marker pursuit-enemy-marker" picking-mode="Ignore">
+              <ui:VisualElement class="pursuit-position-line" picking-mode="Ignore" />
+              <ui:VisualElement class="pursuit-enemy-art" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="playerFleetMarker" class="pursuit-fleet-marker pursuit-player-marker" picking-mode="Ignore">
+              <ui:VisualElement class="pursuit-position-line" picking-mode="Ignore" />
+              <ui:VisualElement class="pursuit-player-art" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="pursuit-goal" tooltip="목적지" picking-mode="Ignore">
+              <ui:VisualElement class="pursuit-goal-skull goal-skull-left" picking-mode="Ignore">
+                <ui:VisualElement class="goal-skull-head" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-cheeks" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-jaw" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-eye goal-skull-eye-left" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-eye goal-skull-eye-right" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-nose" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-tooth" picking-mode="Ignore" />
+              </ui:VisualElement>
+              <ui:VisualElement class="pursuit-goal-skull goal-skull-right" picking-mode="Ignore">
+                <ui:VisualElement class="goal-skull-head" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-cheeks" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-jaw" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-eye goal-skull-eye-left" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-eye goal-skull-eye-right" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-nose" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-tooth" picking-mode="Ignore" />
+              </ui:VisualElement>
+              <ui:VisualElement class="pursuit-goal-skull goal-skull-center" picking-mode="Ignore">
+                <ui:VisualElement class="goal-skull-head" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-cheeks" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-jaw" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-eye goal-skull-eye-left" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-eye goal-skull-eye-right" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-nose" picking-mode="Ignore" />
+                <ui:VisualElement class="goal-skull-tooth" picking-mode="Ignore" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+          </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label text="목적지" class="pursuit-destination" />
+        </ui:VisualElement>
+        <ui:Button name="pursuitRetreat" tooltip="추격에서 철수" class="harbor-button pursuit-retreat">
+          <ui:VisualElement class="pursuit-retreat-art" picking-mode="Ignore">
+            <ui:VisualElement class="pursuit-retreat-ship" picking-mode="Ignore" />
+            <ui:VisualElement class="pursuit-retreat-arrow" picking-mode="Ignore" />
+            <ui:VisualElement class="pursuit-retreat-tip pursuit-retreat-tip-top" picking-mode="Ignore" />
+            <ui:VisualElement class="pursuit-retreat-tip pursuit-retreat-tip-bottom" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:Button>
       </ui:VisualElement>
-      <ui:Label name="pursuitHint" text="목적지 도착 전 메인 해적선 격침" class="pursuit-hint" picking-mode="Ignore" />
+      <ui:Label name="pursuitHint" class="pursuit-hint pursuit-hidden" picking-mode="Ignore" />
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

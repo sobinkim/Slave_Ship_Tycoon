@@ -1,0 +1,19 @@
+{
+  "status": "static checks passed",
+  "created_pilot_files": 34,
+  "external_asset_references_checked": 827,
+  "escort_tiers": 6,
+  "new_enemy_stat_variants": 2,
+  "formations": 9,
+  "scene_change": "one ChapterEnvironmentController, nine explicit renderer references; existing documents unchanged",
+  "source_prefabs_and_material": "checksums unchanged",
+  "editor_playmode": "not run: Unity Licensing Client initialization failed and Editor crashed",
+  "expected_validator_notices": "two Rare prototype ships have no Epic merge target",
+  "csharp_compilation": {
+    "editor_defined_runtime": "passed: 217 source files",
+    "editor_and_test_sources": "passed: 32 source files",
+    "without_unity_editor_define": "passed",
+    "new_compile_errors": 0,
+    "existing_warning": "CS0414: RaidTargetMarker.sortingOrderOffset (unchanged file)"
+  }
+}

@@ -25,7 +25,17 @@ namespace SB.Scripts.Visual
         private PanelType panelBeforeFleet = PanelType.Upgrade;
 
         public event Action<PanelType> PanelChanged;
+        public event Action<bool> FleetClosingToUpgradeChanged;
         public PanelType CurrentPanel => currentPanel;
+        public bool IsFleetClosingToUpgrade { get; private set; }
+        public bool IsFleetOpening { get; private set; }
+
+        public void SetFleetClosingToUpgrade(bool closing)
+        {
+            if (IsFleetClosingToUpgrade == closing) return;
+            IsFleetClosingToUpgrade = closing;
+            FleetClosingToUpgradeChanged?.Invoke(closing);
+        }
 
         public void CloseFleet()
         {
@@ -45,6 +55,8 @@ namespace SB.Scripts.Visual
 
         public void ClickPanelButton(PanelType type)
         {
+            if (type == PanelType.Fleet && currentPanel == PanelType.Fleet) return;
+            IsFleetOpening = type == PanelType.Fleet;
             if (type == PanelType.Fleet && currentPanel != PanelType.Fleet)
                 panelBeforeFleet = currentPanel;
             currentPanel = type;
@@ -54,12 +66,20 @@ namespace SB.Scripts.Visual
                 {
                     panelInfo.panel.PanelActive(true);
                 }
-                else
+                else if (!IsFleetOpening)
                 {
                     panelInfo.panel.PanelActive(false);
                 }
             }
             PanelChanged?.Invoke(type);
+        }
+        public void CompleteFleetEntrance()
+        {
+            if (!IsFleetOpening || currentPanel != PanelType.Fleet) return;
+            IsFleetOpening = false;
+            foreach (PanelInfo info in _panelInfo)
+                if (info.type != PanelType.Fleet) info.panel.PanelActive(false);
+            PanelChanged?.Invoke(currentPanel);
         }
     }
 }

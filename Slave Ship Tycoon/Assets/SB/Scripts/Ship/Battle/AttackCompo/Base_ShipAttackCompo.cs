@@ -9,6 +9,7 @@ namespace SB.Scripts.AttackCompo
     public abstract class Base_ShipAttackCompo : EntityComponent
     {
         [SerializeField, Min(0.01f)] private float attackCooldown = 1f;
+        [SerializeField] private AttackImpactType impactType;
 
         [Header("Muzzle")]
         [SerializeField] private SB.Scripts.Projectiles.ShipMuzzleEffect muzzleEffectPrefab;
@@ -36,6 +37,7 @@ namespace SB.Scripts.AttackCompo
 
         private static readonly int AttackSpeedMultiplierHash = UnityEngine.Animator.StringToHash("AttackSpeedMultiplier");
 
+        protected AttackImpactType ImpactType => impactType;
         protected TargetSelector TargetSelector => targetSelector;
         protected Ship OwnerShip => ownerShip;
         protected ShipCombatStatCompo CombatStatCompo => combatStatCompo;
@@ -250,14 +252,15 @@ namespace SB.Scripts.AttackCompo
 
         protected abstract void Fire();
 
-        protected void PlayMuzzleEffect(Transform firePoint, Vector3 direction)
+        protected SB.Scripts.Projectiles.ShipMuzzleEffect PlayMuzzleEffect(Transform firePoint, Vector3 direction)
         {
             if (muzzleEffectPrefab == null || firePoint == null || PoolingManager.Instance == null)
-                return;
+                return null;
 
             var effect = PoolingManager.Instance.Get(muzzleEffectPrefab, firePoint.position, Quaternion.identity);
             if (effect != null)
                 effect.Play(firePoint, direction, muzzleEffectScale);
+            return effect;
         }
 
         protected virtual void OnAttackExit()

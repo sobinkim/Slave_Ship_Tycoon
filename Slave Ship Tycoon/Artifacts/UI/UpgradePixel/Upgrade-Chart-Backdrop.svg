@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="320" viewBox="0 0 540 320" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="grain" width="32" height="24" patternUnits="userSpaceOnUse">
+      <path d="M3 4H7V5H3Z M21 16H27V17H21Z M12 21H14V22H12Z" fill="#3A3C33"/>
+      <path d="M16 8H23V9H16Z M1 18H4V19H1Z" fill="#292E29"/>
+    </pattern>
+    <pattern id="chart" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M0 0H80V1H0Z M0 0H1V80H0Z" fill="#393D33"/>
+      <path d="M39 37H40V42H39Z M37 39H42V40H37Z" fill="#404336"/>
+    </pattern>
+  </defs>
+  <path d="M0 0H540V320H0Z" fill="#30332E"/>
+  <path d="M0 0H540V320H0Z" fill="url(#grain)"/>
+  <path d="M0 0H540V320H0Z" fill="url(#chart)"/>
+  <g fill="#464939">
+    <path d="M8 16H13V17H8Z M8 48H11V49H8Z M8 80H13V81H8Z M8 112H11V113H8Z M8 144H13V145H8Z M8 176H11V177H8Z M8 208H13V209H8Z M8 240H11V241H8Z M8 272H13V273H8Z M8 304H11V305H8Z"/>
+    <path d="M527 16H532V17H527Z M529 80H532V81H529Z M527 144H532V145H527Z M529 208H532V209H529Z M527 272H532V273H527Z"/>
+  </g>
+  <g fill="none" stroke="#414638" stroke-width="1">
+    <path d="M296 294H315V286H333V278H349V266H365V255H382" stroke-dasharray="3 5"/>
+    <path d="M407 231H417V221H427V216H451V221H461V231H471V255H461V265H451V270H427V265H417V255H407Z"/>
+    <path d="M401 243H477 M439 205V281"/>
+  </g>
+  <path d="M439 214L443 239L468 243L443 247L439 272L435 247L410 243L435 239Z" fill="#454A3A"/>
+  <path d="M439 222V243H419L436 240Z M439 243H459L442 246L439 264Z" fill="#343B30"/>
+  <path d="M437 241H441V245H437Z" fill="#626047"/>
+</svg>

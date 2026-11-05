@@ -58,5 +58,6 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="bossEntryFade" class="boss-entry-fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

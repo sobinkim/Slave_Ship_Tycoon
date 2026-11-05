@@ -1,0 +1,27 @@
+.cargo-screen {
+    --cargo-surface: #30312E;
+    --cargo-row-divider: #505044;
+    --cargo-muted: #A6AA9B;
+    --cargo-capacity: #C5AB79;
+    --cargo-capacity-track: #45483D;
+    color: #E5DDC6;
+    background-image: url("../Fleet/Art/Panel-Paint.png");
+    background-repeat: repeat;
+    background-size: 512px 512px;
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+}
+.cargo-screen .cargo-header { border-bottom-width: 2px; border-bottom-color: #777054; }
+.cargo-screen .load-summary { margin-top: 16px; padding: 20px 16px; background-color: #292D29; }
+.cargo-screen .cargo-section-title, .cargo-screen .reward-title { color: #C5AB79; }
+.cargo-screen .capacity-track { height: 12px; }
+.cargo-screen .cargo-name { color: #E5DDC6; }
+.cargo-screen .cargo-amount { color: #E5DDC6; background-color: #292D29; }
+.cargo-screen .harbor-button { color: #E5DDC6; background-color: #383A32; background-image: url("../Fleet/Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; border-width: 0; }
+.cargo-screen .primary-button { background-color: #6D5A3B; background-image: url("../Fleet/Art/Fleet-Frame-selected.png"); }
+.cargo-screen .harbor-button:disabled { opacity: 0.4; }
+.cargo-screen .cargo-catalog > .unity-scroll-view__vertical-scroller { width: 8px; }
+.cargo-screen .unity-base-slider__tracker { background-color: #414638; }
+.cargo-screen .unity-base-slider__dragger { background-color: #8F9277; border-width: 0; border-radius: 0; }
+
+.cargo-screen .load-summary { background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Backdrop.png"); background-repeat: no-repeat; background-size: 1080px 640px; background-position: center top; }
+

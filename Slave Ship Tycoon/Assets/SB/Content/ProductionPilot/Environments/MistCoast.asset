@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be6e9155c81a522488bc999fbd2303f8, type: 3}
+  m_Name: MistCoast
+  m_EditorClassIdentifier: 
+  skySprite: {fileID: 0}
+  skyTint: {r: 0.52, g: 0.67, b: 0.78, a: 1}
+  distantSprite: {fileID: 21300000, guid: a8ea9394e1aa9ea4fafaa00ff9fff2a0, type: 3}
+  distantTint: {r: 0.72, g: 0.8, b: 0.85, a: 1}
+  swarmerSprite: {fileID: 21300000, guid: a8ef0810a14048242a51b80bb75ab6ef, type: 3}
+  chargerSprite: {fileID: 21300000, guid: a67a9bcd3fc5c5e4cb6aa393e4c0a2f2, type: 3}
+  seaMaterial: {fileID: 2100000, guid: 8b7a9f7b28255b5e8898ae3c32223284, type: 2}

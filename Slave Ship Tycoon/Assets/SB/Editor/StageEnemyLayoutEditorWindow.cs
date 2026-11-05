@@ -122,6 +122,10 @@ namespace SB.Editor
                 database = StageEnemyAssetUtility.FindOrCreateChapterDatabase();
                 LoadStage(false);
             }
+
+            using (new EditorGUI.DisabledScope(loadedLayout == null || isDraftDirty))
+                if (GUILayout.Button("저장된 편성을 양산 Workbench에서 시험"))
+                    ContentProductionWindow.OpenWith(loadedLayout);
         }
 
         private void DrawStatus()

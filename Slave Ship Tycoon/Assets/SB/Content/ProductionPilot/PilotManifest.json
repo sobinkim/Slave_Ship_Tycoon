@@ -1,0 +1,196 @@
+{
+  "status": "prototype; not playtested or approved balance",
+  "escorts": [
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Escorts/Gunship_Common.asset",
+      "multipliers": [
+        1,
+        1,
+        1
+      ],
+      "stats": {
+        "_health_Stat": 100.0,
+        "_attackDamage_Stat": 10.0,
+        "_attackSpeed_Stat": 1.0
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Escorts/Gunship_Uncommon.asset",
+      "multipliers": [
+        1.3,
+        1.25,
+        1.1
+      ],
+      "stats": {
+        "_health_Stat": 130.0,
+        "_attackDamage_Stat": 12.5,
+        "_attackSpeed_Stat": 1.1
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Escorts/Gunship_Rare.asset",
+      "multipliers": [
+        1.7,
+        1.6,
+        1.2
+      ],
+      "stats": {
+        "_health_Stat": 170.0,
+        "_attackDamage_Stat": 16.0,
+        "_attackSpeed_Stat": 1.2
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Escorts/Defender_Common.asset",
+      "multipliers": [
+        1,
+        1,
+        1
+      ],
+      "stats": {
+        "_health_Stat": 180.0,
+        "_attackDamage_Stat": 8.0,
+        "_attackSpeed_Stat": 1.0
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Escorts/Defender_Uncommon.asset",
+      "multipliers": [
+        1.3,
+        1.25,
+        1.1
+      ],
+      "stats": {
+        "_health_Stat": 234.0,
+        "_attackDamage_Stat": 10.0,
+        "_attackSpeed_Stat": 1.1
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Escorts/Defender_Rare.asset",
+      "multipliers": [
+        1.7,
+        1.6,
+        1.2
+      ],
+      "stats": {
+        "_health_Stat": 306.0,
+        "_attackDamage_Stat": 12.8,
+        "_attackSpeed_Stat": 1.2
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "prefab": "Assets/SB/Content/ProductionPilot/Enemies/LightGunship.prefab",
+      "source": "Assets/SB/Prefabs/EnemyShips/EnemyGunship.prefab",
+      "stats": {
+        "_health_Stat": 70.0,
+        "_attackDamage_Stat": 7.5,
+        "_attackSpeed_Stat": 1.5
+      },
+      "art": "shared prototype art"
+    },
+    {
+      "prefab": "Assets/SB/Content/ProductionPilot/Enemies/HeavyGunship.prefab",
+      "source": "Assets/SB/Prefabs/EnemyShips/EnemyGunship.prefab",
+      "stats": {
+        "_health_Stat": 160.0,
+        "_attackDamage_Stat": 18.0,
+        "_attackSpeed_Stat": 0.65
+      },
+      "art": "shared prototype art"
+    }
+  ],
+  "waves": [
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/01_Baseline.asset",
+      "task": "기본 화력 확인",
+      "formation": {
+        "0": "LightGunship",
+        "6": "LightGunship"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/02_HeavyIntroduction.asset",
+      "task": "강한 단발 공격 소개",
+      "formation": {
+        "3": "HeavyGunship"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/03_ProtectionIntroduction.asset",
+      "task": "인접 후열 보호 소개",
+      "formation": {
+        "3": "Defender",
+        "4": "HeavyGunship"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/04_ProtectedFirepower.asset",
+      "task": "두 행의 보호된 포격선",
+      "formation": {
+        "0": "Defender",
+        "1": "HeavyGunship",
+        "6": "Defender",
+        "7": "LightGunship"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/05_RaiderIntroduction.asset",
+      "task": "보호 우회 공격 소개",
+      "formation": {
+        "0": "LightGunship",
+        "8": "Raider"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/06_HealingPriority.asset",
+      "task": "보호받는 회복함 우선순위",
+      "formation": {
+        "0": "LightGunship",
+        "3": "Defender",
+        "4": "Healer",
+        "9": "LightGunship"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/07_SmokePriority.asset",
+      "task": "연막과 포격 조합",
+      "formation": {
+        "0": "LightGunship",
+        "3": "Defender",
+        "4": "Smoke",
+        "7": "HeavyGunship"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/08_Combined.asset",
+      "task": "방어·회복·습격 복합 편성",
+      "formation": {
+        "0": "Defender",
+        "1": "Healer",
+        "3": "HeavyGunship",
+        "8": "Raider",
+        "9": "LightGunship"
+      }
+    },
+    {
+      "asset": "Assets/SB/Content/ProductionPilot/Waves/09_Boss.asset",
+      "task": "지역 전술 종합 (보스)",
+      "formation": {
+        "0": "Defender",
+        "1": "Healer",
+        "3": "Boss",
+        "8": "Smoke",
+        "9": "LightGunship"
+      }
+    }
+  ],
+  "source_sha256": {
+    "Assets/SB/Prefabs/PlayerShips/Test/TestEscort_A.prefab": "9684acbfdd212d78de03b2c455941800934767463f76e02d618e0983933bfe0d",
+    "Assets/SB/Prefabs/PlayerShips/IroncladDefender.prefab": "a77fec5932ef34f732286ce7afe069f9223a8cd52b56ecb8298c66d4d74e8b37",
+    "Assets/SB/Prefabs/EnemyShips/EnemyGunship.prefab": "e5bb9cbb4d58b479eceb8d4689dde29f1ed9395deffe39177fcf1f6d581af131",
+    "Assets/SB/Art/Materials/Sea/CartoonSea_Preview.mat": "4b3ec3313a0b8df8f1663ebdcb99e1b33104de2d093256f8a4feb955401b70bf"
+  }
+}

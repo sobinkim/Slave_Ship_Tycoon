@@ -12,13 +12,14 @@ namespace SB.Scripts
         private Material[] originalFoamMaterials;
         private Color waterTint = Color.white;
         private float waterMotionMultiplier = 1f;
+        private float waterTrailDistanceMultiplier = 1f;
         private float foamTime;
         private static readonly int wakeRoleId = Shader.PropertyToID("_WakeRole");
         private static readonly int wakeTimeId = Shader.PropertyToID("_WakeTime");
         private static readonly int wakeSeedId = Shader.PropertyToID("_WakeSeed");
         private MaterialPropertyBlock wakeProperties;
 
-        public void SetWaterPresentation(Material material, Color tint, float motionMultiplier)
+        public void SetWaterPresentation(Material material, Color tint, float motionMultiplier, float trailDistanceMultiplier = 1f)
         {
             ResetWaterPresentation();
             originalWakeMaterial = wakeRenderer != null ? wakeRenderer.sharedMaterial : null;
@@ -32,6 +33,7 @@ namespace SB.Scripts
             if (wakeRenderer != null && material != null) wakeRenderer.sharedMaterial = material;
             waterTint = tint;
             waterMotionMultiplier = Mathf.Max(.01f, motionMultiplier);
+            waterTrailDistanceMultiplier = Mathf.Max(1f, trailDistanceMultiplier);
             hasWaterPresentation = true;
         }
 
@@ -43,6 +45,7 @@ namespace SB.Scripts
                 if (trailingFoam[i] != null) trailingFoam[i].sharedMaterial = originalFoamMaterials[i];
             waterTint = Color.white;
             waterMotionMultiplier = 1f;
+            waterTrailDistanceMultiplier = 1f;
             hasWaterPresentation = false;
         }
         [Header("References")]
@@ -113,15 +116,23 @@ namespace SB.Scripts
 
         private void LateUpdate()
         {
+            bool hasSailingSpeed = owner.HasSailingSpeedOverride;
+            float speedRatio = hasSailingSpeed
+                ? owner.SailingSpeed / Mathf.Max(.01f, owner.SailingReferenceSpeed) : 1f;
             bool isMoving = !owner.IsDead && shipAnimator.isActiveAndEnabled &&
-                (sailingOverride || shipAnimator.GetBool(moveHash));
+                (hasSailingSpeed ? speedRatio > 0f : sailingOverride || shipAnimator.GetBool(moveHash));
             float fadeSeconds = isMoving ? fadeInSeconds : fadeOutSeconds;
-            visibility = !owner.IsDead && owner.HasSailingPresentationOverride && !sailingOverride
-                ? owner.SailingPresentationStrength
-                : Mathf.MoveTowards(visibility, isMoving ? 1f : 0f,
+            bool usesPresentationStrength = !owner.IsDead && owner.HasSailingPresentationOverride && !sailingOverride;
+            float targetVisibility = usesPresentationStrength ? owner.SailingPresentationStrength : (isMoving ? 1f : 0f);
+            if (hasSailingSpeed) targetVisibility = isMoving
+                ? Mathf.Min(targetVisibility, Mathf.Clamp01(speedRatio)) : 0f;
+            visibility = usesPresentationStrength && !hasSailingSpeed
+                ? targetVisibility
+                : Mathf.MoveTowards(visibility, targetVisibility,
                     Time.deltaTime / Mathf.Max(0.01f, fadeSeconds));
-            rippleTime += Time.deltaTime * rippleCyclesPerSecond * Mathf.PI * 2f;
-            foamTime += Time.deltaTime * waterMotionMultiplier;
+            // Integrate speed so acceleration changes the rate without jumping either phase.
+            rippleTime += Time.deltaTime * speedRatio * rippleCyclesPerSecond * Mathf.PI * 2f;
+            foamTime += Time.deltaTime * speedRatio * waterMotionMultiplier;
             float ripple = Mathf.Sin(rippleTime);
             transform.localScale = Vector3.Scale(baseScale,
                 new Vector3(1f + ripple * rippleScaleAmount, 1f - ripple * rippleScaleAmount, 1f));
@@ -149,7 +160,7 @@ namespace SB.Scripts
                 SpriteRenderer foam = trailingFoam[i];
                 if (foam == null) continue;
                 float phase = Mathf.Repeat(foamTime / foamCycleSeconds + (float)i / trailingFoam.Length, 1f);
-                Vector2 localPosition = foamStartLocalPosition + foamTravelLocalOffset * phase;
+                Vector2 localPosition = foamStartLocalPosition + foamTravelLocalOffset * (phase * waterTrailDistanceMultiplier);
                 Vector2 localScale = Vector2.Lerp(foamStartLocalScale, foamEndLocalScale, phase);
                 foam.transform.localPosition = new Vector3(localPosition.x, localPosition.y, 0f);
                 foam.transform.localScale = new Vector3(localScale.x, localScale.y, 1f);

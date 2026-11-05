@@ -1,0 +1,5 @@
+upgrade at opening: Flex;opening=True
+upgrade after opening: Flex;opening=False
+recruitment at opening: True
+recruitment after opening: False
+interrupted: CommanderSkills;opening=False

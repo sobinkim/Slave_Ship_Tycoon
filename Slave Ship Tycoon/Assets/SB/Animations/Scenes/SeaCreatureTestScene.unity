@@ -2353,6 +2353,7 @@ MonoBehaviour:
   - {fileID: 1438913884}
   - {fileID: 827384771}
   scrollSpeed: 1.25
+  scrollShaderWaves: 0
   idleScrollSpeed: 0
   speedChangeSeconds: 1.2
   spriteWidth: 16.52
@@ -9917,7 +9918,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyFleetRoot: {fileID: 233292875}
   enemyFleetRootDestination: {fileID: 1084722715}
+  parallaxLayers: {fileID: 0}
+  entryPresentation: {fileID: 0}
   moveSpeed: 1.2
+  transportEntrySeconds: 1.1
+  bossEntrySeconds: 1.7
+  accelerationSeconds: 0.2
+  arrivalBlendSeconds: 0.4
+  bossEscortLeadSeconds: 0.25
+  bossEscortEntryOffsetX: 2.6
   scatterOffsetXRange: {x: 0.1, y: 1.05}
   scatterOffsetY: 0.22
   regroupStartDistance: 0.85
@@ -13472,6 +13481,7 @@ MonoBehaviour:
   document: {fileID: 362552026}
   upgradeManager: {fileID: 860954484}
   currencyManager: {fileID: 1472033423}
+  playerProgression: {fileID: 0}
   upgradeRows:
   - upgradeType: 0
     displayName: "\uBCF8\uC120 \uCCB4\uB825"
@@ -13505,7 +13515,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8385fd4aedde15540b650371f817f2da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  bossSwordCycleSeconds: 2.6
+  bossSwordMotionDegrees: 10
+  bossSwordRecoilPixels: 4
+  bossSwordContactHoldSeconds: 0.07
+  bossSwordImpactSeconds: 0.085
+  bossCloudCycleSeconds: 4.8
+  bossCloudDriftPixels: 8
+  bossCloudDensity: 0.7
   document: {fileID: 362552026}
+  navigationDocument: {fileID: 0}
   currencyManager: {fileID: 1472033423}
   cargoManager: {fileID: 569745095}
   gameFlowManager: {fileID: 1126650129}
@@ -13541,6 +13560,13 @@ MonoBehaviour:
   logFadeSeconds: 0.8
   logOverflowFadeSeconds: 0.5
   logSpawnIntervalSeconds: 0.1
+  transportBaseSpinSeconds: 2.6
+  transportReelStaggerSeconds: 0.18
+  transportBonusQuietSeconds: 0.95
+  transportBonusCreepSeconds: 0.55
+  transportReelCountSeconds: 1.1
+  transportReelResultHoldSeconds: 0.65
+  transportDetentTimeScale: 1
   marketPriceManager: {fileID: 1115934603}
   transportEquipmentManager: {fileID: 1467279046}
   transportGoalCurrency: 0
@@ -13550,6 +13576,7 @@ MonoBehaviour:
   transportRevealPauseSeconds: 0.1
   transportSpecialGainBaseMultiple: 30
   transportSpecialResultsPerVoyage: 1
+  transportRevenueHoldSeconds: 1.5
   cargoResolveSeconds: 0.28
   currencyFlightSeconds: 0.24
   transportCountSeconds: 0.36
@@ -19140,6 +19167,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   document: {fileID: 530492584}
   inGameScreen: {fileID: 362552025}
+  entryTransition: {fileID: 0}
+  entryFade: {fileID: 0}
+  bossPresentation: {fileID: 0}
+  bossEntry:
+    warningText: DANGER
+    caption: "\uBCF4\uC2A4 \uB3C4\uC804"
+    bandColor: {r: 0.851, g: 0.106, b: 0.141, a: 1}
+    icon: {fileID: 0}
+    holdSeconds: 2
+  pirateEntry:
+    warningText: WARNING
+    caption: "\uD574\uC801 \uD574\uC5ED \uC9C4\uC785"
+    bandColor: {r: 0.886, g: 0.678, b: 0.086, a: 1}
+    icon: {fileID: 0}
+    holdSeconds: 1.5
+  transportEntry:
+    warningText: DEPARTURE
+    caption: "\uC6B4\uC1A1 \uD56D\uB85C \uC9C4\uC785"
+    bandColor: {r: 0.12, g: 0.49, b: 0.83, a: 1}
+    icon: {fileID: 0}
+    holdSeconds: 1.5
   settlementCurrencies: 000000000100000002000000
   settlementFadeInSeconds: 0.3
   settlementHoldSeconds: 2.5
@@ -30403,7 +30451,10 @@ MonoBehaviour:
     commanderGaugeMax: 100
     commanderGaugeRecoveryPerSecond: 10
     healthRecoveryPerSecond: 0
+    pursuitMaxSpeed: 4.8
+    pursuitAcceleration: 1.8
   currencyManager: {fileID: 1472033423}
+  playerProgression: {fileID: 0}
 --- !u!1 &864457901
 GameObject:
   m_ObjectHideFlags: 0
@@ -37462,6 +37513,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sellFailurePenaltyPercent: 15
+  bonusChanceScale: 0.1
 --- !u!1 &1117000525
 GameObject:
   m_ObjectHideFlags: 0
@@ -37890,6 +37942,8 @@ MonoBehaviour:
   chapterDatabase: {fileID: 11400000, guid: 4590bf71e456a9641810d7c4f13c695c, type: 2}
   cargoManager: {fileID: 569745095}
   transportPresentation: {fileID: 362552025}
+  stageSpawner: {fileID: 0}
+  bossPresentation: {fileID: 0}
 --- !u!4 &1126650130
 Transform:
   m_ObjectHideFlags: 0
@@ -38990,7 +39044,7 @@ MonoBehaviour:
   panelManager: {fileID: 260899614}
   cardTemplate: {fileID: 9197481963319205126, guid: 9b72c8b426b12874a8bf5187151eabff, type: 3}
   recruitmentIcon: {fileID: -1568983260, guid: f8825730f81fc7a4a8349387b8de0517, type: 3}
-  multiCount: 11
+  multiSummonCount: 15
   revealSeconds: 0.12
   cardDelaySeconds: 0.025
   promotionLeadInSeconds: 0.18
@@ -39006,6 +39060,17 @@ MonoBehaviour:
   failedPromotionStopProgress: 0.6
   promotionFailureFadeSeconds: 0.35
   promotionFailureHoldSeconds: 0.25
+  arrivalFlashStrength: 0.82
+  arrivalSlidePixels: 10
+  rareArrivalHoldSeconds: 0.1
+  promotionImpactPauseSeconds: 0.065
+  burstTravelPixels: 88
+  revealAudioSource: {fileID: 0}
+  arrivalSound: {fileID: 0}
+  chargeTickSound: {fileID: 0}
+  promotionSound: {fileID: 0}
+  failureSound: {fileID: 0}
+  revealSoundVolume: 0.45
 --- !u!114 &1164906174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48335,6 +48400,7 @@ MonoBehaviour:
   - {fileID: 1952935628}
   - {fileID: 1074611009}
   stageEncounterDirector: {fileID: 267688056}
+  bossPresentation: {fileID: 0}
   externalEnemySpawning: 1
   pirateSeaCreatureDirector: {fileID: 0}
   chapterDatabase: {fileID: 11400000, guid: 4590bf71e456a9641810d7c4f13c695c, type: 2}
@@ -48563,6 +48629,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d70b5e41ce7429a9069906055453328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  seaTravelLayer: {fileID: 0}
 --- !u!1 &1426046001
 GameObject:
   m_ObjectHideFlags: 0
@@ -49063,6 +49130,8 @@ MonoBehaviour:
   cardTemplate: {fileID: 9197481963319205126, guid: 9b72c8b426b12874a8bf5187151eabff, type: 3}
   mainShipIcon: {fileID: 21300000, guid: 2bc8a843e1b8b0d42ab11a43075eb487, type: 3}
   enemyPreviewRows: 4
+  entranceDurationSeconds: 0.28
+  exitDurationSeconds: 0.32
 --- !u!114 &1435264202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50205,6 +50274,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 571c9e21d2e24f1ab72e9479dbeb9886, type: 2}
   - {fileID: 11400000, guid: 5331c9e63aec48b79cc84dbd9922d9b2, type: 2}
   currencyManager: {fileID: 1472033423}
+  playerProgression: {fileID: 0}
 --- !u!1 &1472390029
 GameObject:
   m_ObjectHideFlags: 0
@@ -50267,7 +50337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_AspectMode: 0
-  m_AspectRatio: 0.5625
+  m_AspectRatio: 0.56415045
 --- !u!1 &1472449693
 GameObject:
   m_ObjectHideFlags: 0
@@ -56686,6 +56756,7 @@ MonoBehaviour:
   - {fileID: 1420256738}
   - {fileID: 1974215886}
   scrollSpeed: 0.35
+  scrollShaderWaves: 0
   idleScrollSpeed: 0.045
   speedChangeSeconds: 1.2
   spriteWidth: 16.52
@@ -60228,7 +60299,9 @@ MonoBehaviour:
   gameFlowManager: {fileID: 1126650129}
   transportEquipmentManager: {fileID: 1467279046}
   cardTemplate: {fileID: 9197481963319205126, guid: 09d33e00de74fd943ae41266171bbf44, type: 3}
-  minimumSelectedSlots: 12
+  goldIcon: {fileID: 0}
+  diamondIcon: {fileID: 0}
+  emeraldIcon: {fileID: 0}
   repeatStartDelaySeconds: 0.25
   repeatIntervalSeconds: 0.06
   dragCancelDistance: 12
@@ -62930,10 +63003,16 @@ MonoBehaviour:
   currencyManager: {fileID: 1472033423}
   swarmerPrefab: {fileID: 7220439657996291809, guid: f1ace7ce19a1f404ba98fda03d0ab583, type: 3}
   chargerPrefab: {fileID: 7646846519640180237, guid: 9b62fe0dd3c47b547aec122962359b54, type: 3}
+  cannonfishPrefab: {fileID: 5696473974858599699, guid: cc3bb7cf97c39a74cbe0b65fcbcde74b, type: 3}
+  urchinPrefab: {fileID: 8630207918489776119, guid: ba0c957b19860fc49a90f0150934a501, type: 3}
+  pufferPrefab: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+  sailfishPrefab: {fileID: 8353223564053885962, guid: bd0d477ee6ec99b4397c36564d7436de, type: 3}
+  marlinPrefab: {fileID: 8353223564053885962, guid: a6bcce14113441d3b351fdb793633db3, type: 3}
+  marlinChance: 0.18
   creatureRoot: {fileID: 1824273400}
   voyageMotor: {fileID: 1810704148}
+  parallaxLayers: {fileID: 0}
   battleCamera: {fileID: 519420031}
-  alliedFireBlockRadius: 0.42
   entryPoints:
   - {fileID: 466706009}
   - {fileID: 2041229205}
@@ -62948,6 +63027,7 @@ MonoBehaviour:
   cruiseSpeed: 1.25
   groupSpacing: 4.8
   encounterStartDistance: 2
+  sailingBlendSeconds: 0.4
   wavesPerEncounter: 3
   groupSize: 2
   nextWaveKillRatio: 0.7
@@ -62956,6 +63036,7 @@ MonoBehaviour:
   reinforcementEntryDepth: 0.8
   reinforcementEntrySpeed: 2.2
   chargerChance: 0.3
+  cannonfishChance: 0.25
   verticalBounds: {x: -0.15, y: 3.1}
   entryJitter: 0.18
   entryDepth: 2.2
@@ -69259,6 +69340,7 @@ MonoBehaviour:
   - {fileID: 301173768}
   - {fileID: 408402805}
   scrollSpeed: 0.05
+  scrollShaderWaves: 0
   idleScrollSpeed: 0.025
   speedChangeSeconds: 1.2
   spriteWidth: 16.52
@@ -70453,6 +70535,7 @@ MonoBehaviour:
     suffix: '!'
     useThousandsSeparator: 1
   damagePositionOffset: {x: 0, y: 18}
+  interceptionTextScaleMultiplier: 1.35
 --- !u!1 &2104720806
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,3 @@
+.pixel-growth .upgrade-panel.backdrop-option-a { background-image: url("Icons/Pixel/Upgrade-Backdrop-Option-A.png"); }
+.pixel-growth .upgrade-panel.backdrop-option-b { background-image: url("Icons/Pixel/Upgrade-Backdrop-Option-B.png"); }
+.pixel-growth .upgrade-panel.backdrop-option-c { background-image: url("Icons/Pixel/Upgrade-Backdrop-Option-C.png"); }

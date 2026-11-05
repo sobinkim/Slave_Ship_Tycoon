@@ -1,0 +1,33 @@
+var p=UnityEngine.Object.FindFirstObjectByType<SB.Scripts.Visual.BossBattlePresentation>();
+var flow=UnityEngine.Object.FindFirstObjectByType<SB.Scripts.GameFlowManager>();
+var d=p.GetComponent<UnityEngine.Playables.PlayableDirector>();var cam=UnityEngine.Camera.main;
+var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+object F(string name)=>p.GetType().GetField(name,flags).GetValue(p);
+string dir="Artifacts/QA/BossCinematics/TripleShotFrames";System.IO.Directory.CreateDirectory(dir);
+var frames=new System.Collections.Generic.List<string>();int count=0,starts=0,maxShots=0,maxProjectiles=0;float next=0,end=0,minSize=cam.orthographicSize,originalSize=cam.orthographicSize;float minFocusX=float.PositiveInfinity,maxFocusX=float.NegativeInfinity,minFocusY=float.PositiveInfinity,maxFocusY=float.NegativeInfinity,minFocusSize=float.PositiveInfinity,maxFocusSize=float.NegativeInfinity;bool completed=false,muzzleSeen=false,poseSeen=false,healthUnchanged=true;
+System.Action<SB.Core.EventBus.BattleStartEvent> started=null;started=evt=>{starts++;SB.Core.EventBus.Bus<SB.Core.EventBus.BattleStartEvent>.OnEvent-=started;};SB.Core.EventBus.Bus<SB.Core.EventBus.BattleStartEvent>.OnEvent+=started;
+UnityEngine.Time.timeScale=1;UnityEditor.EditorApplication.isPaused=false;flow.StartBossBattle();
+var ships=UnityEngine.Object.FindObjectsByType<SB.Scripts.Ship>(UnityEngine.FindObjectsSortMode.None).Where(x=>x.isActiveAndEnabled&&!x.IsDead).ToArray();
+var hp=ships.Select(s=>s.GetCompo<SB.Core.EntityHealth>().CurrentHealth).ToArray();
+UnityEditor.EditorApplication.CallbackFunction watch=null;watch=()=>{
+ if(!UnityEditor.EditorApplication.isPlaying||p==null){UnityEditor.EditorApplication.update-=watch;return;}
+ float time=(float)d.time;
+ if(p.IsPlaying&&!p.IsVictoryPlaying){
+  maxShots=System.Math.Max(maxShots,(int)F("threatShotsFired"));minSize=UnityEngine.Mathf.Min(minSize,cam.orthographicSize); if(time>=1.65f&&time<=3.3f){minFocusX=UnityEngine.Mathf.Min(minFocusX,cam.transform.position.x);maxFocusX=UnityEngine.Mathf.Max(maxFocusX,cam.transform.position.x);minFocusY=UnityEngine.Mathf.Min(minFocusY,cam.transform.position.y);maxFocusY=UnityEngine.Mathf.Max(maxFocusY,cam.transform.position.y);minFocusSize=UnityEngine.Mathf.Min(minFocusSize,cam.orthographicSize);maxFocusSize=UnityEngine.Mathf.Max(maxFocusSize,cam.orthographicSize);}
+  maxProjectiles=System.Math.Max(maxProjectiles,UnityEngine.Object.FindObjectsByType<SB.Scripts.Projectiles.BaseProjectile>(UnityEngine.FindObjectsSortMode.None).Count(x=>x.isActiveAndEnabled));
+  muzzleSeen|=(UnityEngine.Object)F("threatMuzzle")!=null;
+  poseSeen|=(bool)F("threatPoseActive");
+  for(int i=0;i<ships.Length;i++)if(ships[i]!=null)healthUnchanged&=UnityEngine.Mathf.Approximately(ships[i].GetCompo<SB.Core.EntityHealth>().CurrentHealth,hp[i]);
+ }
+ if(!p.IsPlaying&&!completed){completed=true;end=UnityEngine.Time.time;}
+ if(completed)time=6.9f+(UnityEngine.Time.time-end);
+ if(time>=next){string path=dir+"/frame-"+count.ToString("D3")+".png";UnityEngine.ScreenCapture.CaptureScreenshot(path);frames.Add(time.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+","+path);next=time+.06f;count++;}
+ if(completed&&time>=7.25f){
+  UnityEditor.EditorApplication.update-=watch;
+  System.IO.File.WriteAllLines("Artifacts/QA/BossCinematics/BossTripleShotFrames.csv",frames);
+  System.IO.File.WriteAllText("Artifacts/QA/BossCinematics/TripleShotMotionResult.txt","shots="+maxShots+";focusHorizontalTravel="+(maxFocusX-minFocusX)+";focusVerticalTravel="+(maxFocusY-minFocusY)+";focusSizeTravel="+(maxFocusSize-minFocusSize)+";starts="+starts+";frames="+count+";muzzleSeen="+muzzleSeen+";poseSeen="+poseSeen+";maxIntroProjectiles="+maxProjectiles+";healthUnchanged="+healthUnchanged+";minimumCameraSize="+minSize+";sizeRestored="+(cam.orthographicSize==originalSize)+";cameraRestored="+(UnityEngine.Vector3.Distance(cam.transform.position,(UnityEngine.Vector3)F("cameraOrigin"))<.0001f)+";backgroundRestored="+(UnityEngine.Vector3.Distance(((SB.Scripts.ParallaxLayerManager)F("parallaxLayers")).transform.position,(UnityEngine.Vector3)F("backgroundOrigin"))<.0001f));
+ }
+};UnityEditor.EditorApplication.update+=watch;
+return new{p.IsConfigured,p.IsPlaying};
+
+

@@ -23,16 +23,31 @@ namespace SB.Scripts.Projectiles
         [SerializeField, Min(.01f)] private float settleSeconds = .12f;
         [SerializeField, Min(.01f)] private float entryScale = .8f;
         [SerializeField, Min(.01f)] private float peakScale = 1.08f;
+        [SerializeField, Min(.01f), Tooltip("MISS 기준 크기 배율")]
+        private float textScaleMultiplier = 1.35f;
         private Vector3 initialLocalPosition;
         private Vector3 initialLocalScale;
         private float remainingSeconds;
         private float nextAllowedTime;
 
+        public TMP_Text Label => label;
+
+        public Vector3 GetBaseWorldTextHeight()
+        {
+            if (label == null) return Vector3.zero;
+            label.ForceMeshUpdate(true);
+            float localHeight = label.GetRenderedValues(false).y * initialLocalScale.y;
+            Vector3 localUp = label.transform.localRotation * Vector3.up * localHeight;
+            return label.transform.parent != null
+                ? label.transform.parent.TransformVector(localUp)
+                : localUp;
+        }
+
         private void Awake()
         {
             if (label == null) { Debug.LogError("ShipMissFeedback requires a label.", this); enabled = false; return; }
             initialLocalPosition = label.transform.localPosition;
-            initialLocalScale = label.transform.localScale;
+            initialLocalScale = label.transform.localScale * textScaleMultiplier;
             label.text = "MISS";
             Hide();
         }

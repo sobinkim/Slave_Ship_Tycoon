@@ -1,0 +1,6 @@
+resumed=True
+entryPlayed=True
+blendFrames=327
+earlyMovement=0
+departureResets=0
+timeScale=1

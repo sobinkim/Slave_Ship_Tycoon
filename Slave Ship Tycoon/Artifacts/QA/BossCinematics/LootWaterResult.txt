@@ -1,0 +1,3 @@
+crates=7;landingWidth=1.5314;landingDepth=1.003749;flightSecondsMin=0.7627374;flightSecondsMax=0.8928927;lastLanding=1.042243
+victoryCompleted=True;allLanded=True;lootElapsed=1.648177
+starts=1;clears=1;shots=3;openingSpeed=1.799563..1.800591;lateSpeed=0.7996369..0.8003851;lateSea=2.54222..2.54222;cameraRestored=True;sizeRestored=True

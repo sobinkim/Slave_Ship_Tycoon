@@ -1,0 +1,1 @@
+cratesBefore=9;cratesAfter=0;activeLootObjects=0;cameraRestored=True;sizeRestored=True;stopped=True

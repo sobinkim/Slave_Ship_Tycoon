@@ -1,0 +1,9 @@
+SB.Core.EventBus.Bus<SB.Core.EventBus.AffterStageClearEvent>.Raise(new SB.Core.EventBus.AffterStageClearEvent(1,1,SB.Scripts.ChapterRouteType.Obtain));
+var doc=UnityEngine.Object.FindObjectsByType<UnityEngine.UIElements.UIDocument>(UnityEngine.FindObjectsSortMode.None).Single(d=>d.name=="InGameScreen");var ui=doc.GetComponent<SB.UI.InGame.InGameToolkitScreen>();var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;var card=UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.VisualElement>(doc.rootVisualElement,"routeCard");double at=UnityEditor.EditorApplication.timeSinceStartup;int phase=0;
+UnityEditor.EditorApplication.CallbackFunction w=null;w=()=>{
+ if(!UnityEditor.EditorApplication.isPlaying){UnityEditor.EditorApplication.update-=w;return;}
+ var dt=UnityEditor.EditorApplication.timeSinceStartup-at;
+ if(phase==0&&dt>4){if(!(bool)ui.GetType().GetField("transportRevenuePinned",flags).GetValue(ui))ui.GetType().GetMethod("ToggleTransportRevenue",flags).Invoke(ui,null);at=UnityEditor.EditorApplication.timeSinceStartup;phase=1;}
+ else if(phase==1&&dt>.4){UnityEngine.ScreenCapture.CaptureScreenshot("Artifacts/QA/HudRefresh/TransportExpandedFinal.png");var lines=new System.Collections.Generic.List<string>{"card="+card.worldBound};foreach(var l in UnityEngine.UIElements.UQueryExtensions.Query<UnityEngine.UIElements.Label>(card).ToList())if(l.worldBound.width>0&&l.worldBound.height>0){lines.Add(l.text+"="+l.worldBound);}System.IO.File.WriteAllLines("Artifacts/QA/HudRefresh/FinalResult.txt",lines);ui.GetType().GetMethod("ToggleTransportRevenue",flags).Invoke(ui,null);at=UnityEditor.EditorApplication.timeSinceStartup;phase=2;}
+ else if(phase==2&&dt>.5){UnityEngine.ScreenCapture.CaptureScreenshot("Artifacts/QA/HudRefresh/TransportCollapsedFinal.png");UnityEditor.EditorApplication.update-=w;}
+};UnityEditor.EditorApplication.update+=w;return "recording transport layout";

@@ -1,0 +1,3 @@
+crateCount=10; duplicateDeathCount=10; manifestBeforeRecovery=0
+clears=1; recoveryCompleted=True; cameraRestored=True; cameraSize=6.65
+enteredTransport=true; manifestAfterRecovery=29; loadout=29
