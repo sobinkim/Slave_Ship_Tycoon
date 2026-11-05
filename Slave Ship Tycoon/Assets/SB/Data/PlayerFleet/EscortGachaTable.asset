@@ -31,3 +31,7 @@ MonoBehaviour:
     _weight: 25
   - _shipData: {fileID: 11400000, guid: 3343ac9cd038c954a8f0182ee18fbb6e, type: 2}
     _weight: 25
+  - _shipData: {fileID: 11400000, guid: 62cab869e7a859c699ce16d85499fe25, type: 2}
+    _weight: 35
+  - _shipData: {fileID: 11400000, guid: 4f81bbab337954b6b677a6255dd2badb, type: 2}
+    _weight: 35

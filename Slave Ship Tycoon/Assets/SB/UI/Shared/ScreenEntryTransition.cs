@@ -52,6 +52,7 @@ namespace SB.UI.Shared
         private VisualElement overlay, topShutter, bottomShutter, band, entryIcon;
         private Label warningLabel, captionLabel;
         private Coroutine routine;
+        private VisualElement foregroundOverlay;
         public bool IsPlaying { get; private set; }
 
         private readonly struct ElementState
@@ -89,13 +90,14 @@ namespace SB.UI.Shared
 
         private void OnDisable() => Cancel();
 
-        public bool Play(EntryTransitionPreset preset)
+        public bool Play(EntryTransitionPreset preset, VisualElement foregroundOverlay = null)
         {
             if (!isActiveAndEnabled || preset == null || overlay == null || topShutter == null ||
                 bottomShutter == null || band == null || entryIcon == null || warningLabel == null || captionLabel == null)
                 return false;
 
             Cancel();
+            this.foregroundOverlay = foregroundOverlay;
             routine = StartCoroutine(Present(preset));
             return true;
         }
@@ -121,6 +123,7 @@ namespace SB.UI.Shared
                 entryIcon.EnableInClassList("hidden", preset.Icon == null);
                 overlay.RemoveFromClassList("hidden");
                 overlay.BringToFront();
+                foregroundOverlay?.BringToFront();
                 yield return MoveShutters(true, enterSeconds);
                 float elapsed = 0f;
                 while (elapsed < preset.HoldSeconds)
@@ -168,7 +171,7 @@ namespace SB.UI.Shared
                 if (target != null && target != document) Hide(target.rootVisualElement);
             // This document also hosts settlement and stage feedback. Keep only the transition visible.
             foreach (VisualElement sibling in overlay.parent.Children())
-                if (sibling != overlay) Hide(sibling);
+                if (sibling != overlay && sibling != foregroundOverlay) Hide(sibling);
             foreach (Canvas canvas in hiddenCanvases)
             {
                 if (canvas == null) continue;
@@ -213,6 +216,7 @@ namespace SB.UI.Shared
                 if (state.Target != null) state.Target.enabled = state.Enabled;
             hiddenBehaviours.Clear();
             IsPlaying = false;
+            foregroundOverlay = null;
         }
     }
 }

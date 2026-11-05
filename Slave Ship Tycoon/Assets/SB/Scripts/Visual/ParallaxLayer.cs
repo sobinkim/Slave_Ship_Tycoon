@@ -29,10 +29,11 @@ namespace SB.Scripts
         private static readonly int TravelOffsetId = Shader.PropertyToID("_TravelOffset");
         private float currentScrollSpeed;
         private bool _isScrolling;
-        private bool hasTravelStrength;
-        private float travelStrength;
+        private bool hasTravelSpeedMultiplier;
+        private float travelSpeedMultiplier;
 
         public float CurrentScrollSpeed => currentScrollSpeed;
+        public float CruiseScrollSpeed => Mathf.Max(0f, scrollSpeed);
 
         private void Awake()
         {
@@ -53,29 +54,33 @@ namespace SB.Scripts
 
         public void StartScroll()
         {
-            hasTravelStrength = false;
+            hasTravelSpeedMultiplier = false;
             _isScrolling = true;
         }
 
         public void StopScroll()
         {
-            hasTravelStrength = false;
+            hasTravelSpeedMultiplier = false;
             _isScrolling = false;
         }
 
-        public void SetTravelStrength(float strength)
+        public void SetTravelStrength(float strength) => SetTravelSpeedMultiplier(Mathf.Clamp01(strength));
+
+        public void SetTravelSpeedMultiplier(float multiplier)
         {
-            hasTravelStrength = true;
-            travelStrength = Mathf.Clamp01(strength);
-            currentScrollSpeed = Mathf.Lerp(dontCare ? idleScrollSpeed : 0f, scrollSpeed, travelStrength);
+            hasTravelSpeedMultiplier = true;
+            travelSpeedMultiplier = Mathf.Max(0f, multiplier);
+            currentScrollSpeed = Mathf.Max(0f, Mathf.LerpUnclamped(
+                dontCare ? idleScrollSpeed : 0f, scrollSpeed, travelSpeedMultiplier));
         }
 
         private void Update()
         {
             float targetSpeed = _isScrolling ? scrollSpeed : (dontCare ? idleScrollSpeed : 0f);
             float maxScrollSpeed = Mathf.Max(scrollSpeed, idleScrollSpeed);
-            if (hasTravelStrength)
-                currentScrollSpeed = Mathf.Lerp(dontCare ? idleScrollSpeed : 0f, scrollSpeed, travelStrength);
+            if (hasTravelSpeedMultiplier)
+                currentScrollSpeed = Mathf.Max(0f, Mathf.LerpUnclamped(
+                    dontCare ? idleScrollSpeed : 0f, scrollSpeed, travelSpeedMultiplier));
             else if (speedChangeSeconds <= 0f || maxScrollSpeed <= 0f)
                 currentScrollSpeed = targetSpeed;
             else
@@ -92,8 +97,13 @@ namespace SB.Scripts
         private void LateUpdate()
         {
             float referenceX = scrollReference != null ? scrollReference.position.x : 0f;
-            float referenceTravel = Mathf.Max(0f, referenceX - previousReferenceX);
+            float referenceDelta = referenceX - previousReferenceX;
             previousReferenceX = referenceX;
+            // A voyage reset moves the reference backwards. Resync that frame instead of
+            // interpreting the teleport as missing forward sea travel.
+            if (referenceDelta < 0f)
+                return;
+            float referenceTravel = referenceDelta;
             if (!scrollShaderWaves || currentScrollSpeed <= 0f)
                 return;
 

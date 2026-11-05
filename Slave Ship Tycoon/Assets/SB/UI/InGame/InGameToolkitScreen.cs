@@ -27,6 +27,7 @@ namespace SB.UI.InGame
         }
         [Header("References")]
         [SerializeField] private UIDocument document;
+        [SerializeField] private UIDocument navigationDocument;
         [SerializeField] private CurrencyManager currencyManager;
         [SerializeField] private CargoManager cargoManager;
         [SerializeField] private GameFlowManager gameFlowManager;
@@ -55,6 +56,7 @@ namespace SB.UI.InGame
         private readonly Queue<CurrencyAddedEvent> pendingLogs = new Queue<CurrencyAddedEvent>();
         private readonly List<GainLog> logs = new List<GainLog>();
         private VisualElement root;
+        private VisualElement navigationRoot;
         private Coroutine spawnRoutine;
         private float bossButtonInputAvailableAt;
         private StageStartedEvent currentStage;
@@ -68,11 +70,14 @@ namespace SB.UI.InGame
         private void OnEnable()
         {
             bossButtonInputAvailableAt = Time.unscaledTime + BossButtonStartupInputGuardSeconds;
-            if (document == null || currencyManager == null || cargoManager == null || gameFlowManager == null ||
+            if (document == null || navigationDocument == null || currencyManager == null || cargoManager == null || gameFlowManager == null ||
                 chapterDatabase == null || panelManager == null || recruitmentScreen == null || cargoScreen == null || upgradePanel == null ||
                 marketPriceManager == null || transportEquipmentManager == null)
             { Debug.LogError("InGameToolkitScreen의 명시적 참조를 연결하세요.", this); return; }
             root = document.rootVisualElement;
+            navigationRoot = navigationDocument.rootVisualElement;
+            navigationRoot.pickingMode = PickingMode.Ignore;
+            navigationRoot.style.display = recruitmentScreen.IsResultOpen ? DisplayStyle.None : DisplayStyle.Flex;
             root.AddToClassList("harbor-document");
             root.pickingMode = PickingMode.Ignore;
             root.Q("hud").pickingMode = PickingMode.Ignore;
@@ -86,14 +91,17 @@ namespace SB.UI.InGame
             transportReturnButton = root.Q<Button>("transportReturn");
             transportReturnButton.clicked += ReturnToFarming;
             root.Q<Button>("bossButton").clicked += OpenCargo;
-            root.Q<Button>("upgradeNav").clicked += OpenUpgrade;
-            root.Q<Button>("fleetNav").clicked += OpenFleet;
-            root.Q<Button>("skillsNav").clicked += OpenSkills;
-            root.Q<Button>("recruitNav").clicked += OpenRecruitment;
+            navigationRoot.Q<Button>("upgradeNav").clicked += OpenUpgrade;
+            navigationRoot.Q<Button>("fleetNav").clicked += OpenFleet;
+            navigationRoot.Q<Button>("skillsNav").clicked += OpenSkills;
+            navigationRoot.Q<Button>("recruitNav").clicked += OpenRecruitment;
             panelManager.PanelChanged += OnPanelChanged;
+            panelManager.FleetClosingToUpgradeChanged += OnFleetClosingToUpgradeChanged;
             recruitmentScreen.OpenStateChanged += OnRecruitmentChanged;
+            recruitmentScreen.ResultOpenStateChanged += OnRecruitmentResultChanged;
             Bus<CurrencyChangedEvent>.OnEvent += OnCurrencyChanged;
             Bus<CurrencyAddedEvent>.OnEvent += OnCurrencyAdded;
+            Bus<CommanderSkillSettingsRequestedEvent>.OnEvent += OnCommanderSkillSettingsRequested;
             Bus<StageStartedEvent>.OnEvent += OnStageStarted;
             Bus<StageBattleEndedEvent>.OnEvent += OnBossBattleEnded;
             Bus<EvenStageClearedEvent>.OnEvent += OnTransportStageCleared;
@@ -111,6 +119,7 @@ namespace SB.UI.InGame
         {
             Bus<CurrencyChangedEvent>.OnEvent -= OnCurrencyChanged;
             Bus<CurrencyAddedEvent>.OnEvent -= OnCurrencyAdded;
+            Bus<CommanderSkillSettingsRequestedEvent>.OnEvent -= OnCommanderSkillSettingsRequested;
             Bus<StageStartedEvent>.OnEvent -= OnStageStarted;
             Bus<StageBattleEndedEvent>.OnEvent -= OnBossBattleEnded;
             Bus<EvenStageClearedEvent>.OnEvent -= OnTransportStageCleared;
@@ -118,7 +127,9 @@ namespace SB.UI.InGame
             Bus<ObtainChapterStartedEvent>.OnEvent -= OnObtainStarted;
             Bus<GetMarketPriceEvent>.OnEvent -= OnMarketPrice;
             if (panelManager != null) panelManager.PanelChanged -= OnPanelChanged;
+            if (panelManager != null) panelManager.FleetClosingToUpgradeChanged -= OnFleetClosingToUpgradeChanged;
             if (recruitmentScreen != null) recruitmentScreen.OpenStateChanged -= OnRecruitmentChanged;
+            if (recruitmentScreen != null) recruitmentScreen.ResultOpenStateChanged -= OnRecruitmentResultChanged;
             if (spawnRoutine != null) StopCoroutine(spawnRoutine);
             spawnRoutine = null;
             pendingLogs.Clear();
@@ -132,10 +143,10 @@ namespace SB.UI.InGame
             transportReturnButton = null;
             root.Q("gainLogs")?.Clear();
             if (root.Q<Button>("bossButton") is Button bossButtonBinding) bossButtonBinding.clicked -= OpenCargo;
-            if (root.Q<Button>("upgradeNav") is Button upgradeNavBinding) upgradeNavBinding.clicked -= OpenUpgrade;
-            if (root.Q<Button>("fleetNav") is Button fleetNavBinding) fleetNavBinding.clicked -= OpenFleet;
-            if (root.Q<Button>("skillsNav") is Button skillsNavBinding) skillsNavBinding.clicked -= OpenSkills;
-            if (root.Q<Button>("recruitNav") is Button recruitNavBinding) recruitNavBinding.clicked -= OpenRecruitment;
+            if (navigationRoot?.Q<Button>("upgradeNav") is Button upgradeNavBinding) upgradeNavBinding.clicked -= OpenUpgrade;
+            if (navigationRoot?.Q<Button>("fleetNav") is Button fleetNavBinding) fleetNavBinding.clicked -= OpenFleet;
+            if (navigationRoot?.Q<Button>("skillsNav") is Button skillsNavBinding) skillsNavBinding.clicked -= OpenSkills;
+            if (navigationRoot?.Q<Button>("recruitNav") is Button recruitNavBinding) recruitNavBinding.clicked -= OpenRecruitment;
         }
 
         private void Update()
@@ -318,22 +329,30 @@ namespace SB.UI.InGame
         private void ReturnToFarming() => gameFlowManager.ReturnToFarming();
         private void OpenUpgrade() { recruitmentScreen.Close(); panelManager.ClickPanelButton(PanelType.Upgrade); }
         private void OpenSkills() { recruitmentScreen.Close(); panelManager.ClickPanelButton(PanelType.CommanderSkills); }
+        private void OnCommanderSkillSettingsRequested(CommanderSkillSettingsRequestedEvent evt) => OpenSkills();
         private void OpenFleet() => panelManager.ClickPanelButton(PanelType.Fleet);
         private void OpenRecruitment() => recruitmentScreen.Open();
         private void OnPanelChanged(PanelType type)
         {
-            upgradePanel.SetVisible(type == PanelType.Upgrade);
+            if (type == PanelType.Fleet && panelManager.IsFleetOpening) return;
+            upgradePanel.SetVisible(type == PanelType.Upgrade || (type == PanelType.Fleet && panelManager.IsFleetClosingToUpgrade));
             root.Q("commanderSettings").EnableInClassList("hidden", type != PanelType.CommanderSkills);
             RefreshNavigation();
         }
+        private void OnFleetClosingToUpgradeChanged(bool closing) => OnPanelChanged(panelManager.CurrentPanel);
         private void OnRecruitmentChanged(bool isOpen) => RefreshNavigation();
+        private void OnRecruitmentResultChanged(bool isOpen)
+        {
+            if (navigationRoot != null) navigationRoot.style.display = isOpen ? DisplayStyle.None : DisplayStyle.Flex;
+        }
         private void RefreshNavigation()
         {
             bool isRecruitOpen = recruitmentScreen.gameObject.activeInHierarchy;
-            root.Q<Button>("upgradeNav").EnableInClassList("primary-button", panelManager.CurrentPanel == PanelType.Upgrade && !isRecruitOpen);
-            root.Q<Button>("skillsNav").EnableInClassList("primary-button", panelManager.CurrentPanel == PanelType.CommanderSkills && !isRecruitOpen);
-            root.Q<Button>("fleetNav").EnableInClassList("primary-button", panelManager.CurrentPanel == PanelType.Fleet && !isRecruitOpen);
-            root.Q<Button>("recruitNav").EnableInClassList("primary-button", isRecruitOpen);
+            bool showUpgrade = panelManager.CurrentPanel == PanelType.Upgrade || panelManager.IsFleetClosingToUpgrade;
+            navigationRoot.Q<Button>("upgradeNav").EnableInClassList("primary-button", showUpgrade && !isRecruitOpen);
+            navigationRoot.Q<Button>("skillsNav").EnableInClassList("primary-button", panelManager.CurrentPanel == PanelType.CommanderSkills && !isRecruitOpen);
+            navigationRoot.Q<Button>("fleetNav").EnableInClassList("primary-button", panelManager.CurrentPanel == PanelType.Fleet && !panelManager.IsFleetClosingToUpgrade && !isRecruitOpen);
+            navigationRoot.Q<Button>("recruitNav").EnableInClassList("primary-button", isRecruitOpen);
         }
     }
 }

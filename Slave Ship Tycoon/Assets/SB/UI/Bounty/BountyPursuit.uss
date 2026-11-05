@@ -1,12 +1,67 @@
 .pursuit-root { position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
 .pursuit-hidden { display: none; }
-.pursuit-hud { position: absolute; top: 72px; left: 24px; right: 24px; padding: 8px 16px; background-color: #303030; }
-.pursuit-heading { flex-direction: row; align-items: center; }
-.pursuit-title { flex-grow: 1; font-size: var(--ui-font-body); margin: 0; padding: 0; }
-.pursuit-time { font-size: var(--ui-font-description); margin: 0 16px 0 8px; padding: 0; }
-.pursuit-retreat { min-height: 56px; height: 56px; min-width: 88px; font-size: var(--ui-font-description); margin: 0; padding: 8px 16px; }
-.pursuit-progress-row { flex-direction: row; align-items: center; margin-top: 8px; margin-bottom: 8px; }
-.pursuit-track { height: 10px; flex-grow: 1; margin-right: 16px; }
-.pursuit-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; }
-.pursuit-destination { font-size: var(--ui-font-compact); color: var(--ui-text-secondary); margin: 0; padding: 0; }
-.pursuit-hint { font-size: var(--ui-font-caption); color: var(--ui-text-secondary); white-space: normal; margin: 0; padding: 0; }
+.pursuit-hud {
+    --pursuit-text: #E5DDC6;
+    --pursuit-muted: #A6AA9B;
+    --pursuit-gold: #C5AB79;
+    --pursuit-enemy: #D39A83;
+    --pursuit-player: #A9C2B2;
+    --pursuit-range-safe: #91C3AE;
+    --pursuit-range-far: #D88D7C;
+    --pursuit-route-filled: #397F99;
+    --pursuit-route-empty: #1D3C48;
+    position: absolute; top: 84px; left: 16px; right: 16px;
+    padding: 6px 12px;
+    color: var(--pursuit-text);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: #15201D;
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+}
+.pursuit-surface {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-color: #242C28;
+    opacity: 0.3;
+}
+.pursuit-main-row { flex-direction: row; align-items: center; height: 60px; flex-shrink: 0; }
+.pursuit-retreat { display: none; width: 64px; min-height: 56px; height: 56px; flex-shrink: 0; color: var(--pursuit-text); margin: 0 0 0 24px; padding: 0; align-items: center; justify-content: center; border-width: 2px; border-color: rgba(197,171,121,0.5); background-color: rgba(36,44,40,0.3); background-image: none; }
+.pursuit-retreat:hover { background-color: rgba(69,74,59,0.65); }
+.pursuit-retreat:active { background-color: rgba(42,48,41,0.8); }
+.pursuit-progress-row { flex-direction: row; align-items: center; flex-grow: 1; flex-basis: 0; min-width: 0; }
+.pursuit-course { height: 60px; flex-grow: 1; min-width: 0; margin-right: 8px; }
+.pursuit-route { position: absolute; left: 24px; right: 18px; top: 0; bottom: 0; }
+.pursuit-track { position: absolute; left: 0; right: 0; top: 36px; height: 16px; border-width: 1px; border-color: #77745D; background-color: var(--pursuit-route-empty); overflow: hidden; }
+.pursuit-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background-color: var(--pursuit-route-filled); }
+.pursuit-position-line { position: absolute; left: -4px; top: 32px; width: 8px; height: 24px; border-width: 1px; border-color: #1B2423; }
+.pursuit-enemy-marker > .pursuit-position-line { background-color: var(--pursuit-enemy); }
+.pursuit-player-marker > .pursuit-position-line { background-color: var(--pursuit-text); }
+.pursuit-fleet-marker { position: absolute; left: 0; top: 0; width: 0; height: 64px; }
+.pursuit-enemy-marker { top: 0; }
+.pursuit-player-marker { top: 0; }
+.pursuit-player-art { position: absolute; left: -22px; top: 7px; width: 44px; height: 28px; background-image: url("../InGame/Icons/Pixel/Experience-Ship.png"); -unity-background-scale-mode: scale-to-fit; }
+.pursuit-enemy-art { position: absolute; left: -19px; top: 7px; width: 38px; height: 28px; background-image: url("../InGame/Icons/Pixel/UiTotalOffensive.png"); background-size: 38px 38px; background-position-x: center; background-position-y: top; background-repeat: no-repeat; }
+.pursuit-gap { position: absolute; left: 0; top: 34px; height: 20px; width: 0; background-color: var(--pursuit-route-filled); }
+.pursuit-hud.is-in-range .pursuit-gap { background-color: var(--pursuit-range-safe); }
+.pursuit-hud.is-out-of-range .pursuit-gap { background-color: var(--pursuit-range-far); }
+.pursuit-goal { position: absolute; right: -22px; top: 17px; width: 44px; height: 36px; }
+.pursuit-goal-skull { position: absolute; width: 22px; height: 24px; }
+.goal-skull-left { left: 0; top: 9px; }
+.goal-skull-right { left: 22px; top: 9px; }
+.goal-skull-center { left: 11px; top: 1px; }
+.goal-skull-head { position: absolute; left: 2px; top: 0; width: 18px; height: 18px; background-color: var(--pursuit-text); border-width: 2px; border-color: #15201D; }
+.goal-skull-cheeks { position: absolute; left: 0; top: 4px; width: 22px; height: 12px; background-color: var(--pursuit-text); border-left-width: 2px; border-right-width: 2px; border-color: #15201D; }
+.goal-skull-jaw { position: absolute; left: 5px; top: 14px; width: 12px; height: 10px; background-color: var(--pursuit-text); border-width: 2px; border-color: #15201D; }
+.goal-skull-eye { position: absolute; top: 6px; width: 4px; height: 5px; background-color: #15201D; }
+.goal-skull-eye-left { left: 5px; }
+.goal-skull-eye-right { left: 13px; }
+.goal-skull-nose { position: absolute; left: 10px; top: 11px; width: 2px; height: 3px; background-color: #15201D; }
+.goal-skull-tooth { position: absolute; left: 10px; top: 19px; width: 2px; height: 3px; background-color: #15201D; }
+.pursuit-retreat-art { position: relative; width: 48px; height: 46px; }
+.pursuit-retreat-ship { position: absolute; left: 10px; bottom: 2px; width: 38px; height: 24px; background-image: url("../InGame/Icons/Pixel/Experience-Ship.png"); -unity-background-scale-mode: scale-to-fit; scale: -1 1; }
+.pursuit-retreat-arrow { position: absolute; left: 3px; top: 8px; width: 24px; height: 4px; background-color: var(--pursuit-text); }
+.pursuit-retreat-tip { position: absolute; left: 1px; width: 12px; height: 4px; background-color: var(--pursuit-text); }
+.pursuit-retreat-tip-top { top: 5px; rotate: -45deg; }
+.pursuit-retreat-tip-bottom { top: 12px; rotate: 45deg; }
+.pursuit-hint { font-size: var(--ui-font-compact); color: var(--pursuit-player); white-space: normal; margin: 4px 0 0; padding: 0; }
+.pursuit-hud.is-bursting .pursuit-enemy-marker > .pursuit-position-line { background-color: var(--pursuit-gold); }
+.pursuit-hud.is-success .pursuit-hint { color: var(--pursuit-player); }
+.pursuit-hud.is-failed .pursuit-hint { color: var(--pursuit-enemy); }

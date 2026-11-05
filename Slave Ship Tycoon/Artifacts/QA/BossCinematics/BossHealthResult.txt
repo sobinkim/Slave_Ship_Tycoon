@@ -1,0 +1,3 @@
+scale=(2.00, 2.00, 2.00);slot=(1, 1);hud=Flex;healthRatio=0.75;fillPercent=75;localBarHidden=True;hudBounds=(x:120.00, y:96.00, width:770.00, height:44.00);fillContained=True
+hudHiddenOnDeath=True
+hudHiddenOnCancel=True

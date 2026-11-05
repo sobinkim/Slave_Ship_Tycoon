@@ -6,7 +6,12 @@ namespace SB.Scripts
 {
     public class ParallaxLayerManager : MonoBehaviour
     {
+        [SerializeField, Tooltip("현재 항해 속도와 기준 속도를 제공하는 주간 바다 레이어입니다.")]
+        private ParallaxLayer seaTravelLayer;
         private ParallaxLayer[] childRarallaxLayers;
+
+        public float SeaTravelSpeed => seaTravelLayer != null ? seaTravelLayer.CurrentScrollSpeed : 0f;
+        public float SeaCruiseSpeed => seaTravelLayer != null ? seaTravelLayer.CruiseScrollSpeed : 0f;
 
         private void Awake()
         {
@@ -29,6 +34,12 @@ namespace SB.Scripts
         {
             foreach (ParallaxLayer layer in childRarallaxLayers)
                 if (layer != null) layer.SetTravelStrength(strength);
+        }
+
+        public void SetTravelSpeedMultiplier(float multiplier)
+        {
+            foreach (ParallaxLayer layer in childRarallaxLayers)
+                if (layer != null) layer.SetTravelSpeedMultiplier(multiplier);
         }
 
         private void PlayEncounterSequence(StartEncounterSequence evt)

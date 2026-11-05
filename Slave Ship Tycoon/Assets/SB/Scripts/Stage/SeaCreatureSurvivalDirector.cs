@@ -18,6 +18,14 @@ namespace SB.Scripts
         [SerializeField] private CurrencyManager currencyManager;
         [SerializeField] private SeaCreatureEnemy swarmerPrefab;
         [SerializeField] private SeaCreatureEnemy chargerPrefab;
+        [SerializeField] private SeaCreatureEnemy cannonfishPrefab;
+        [SerializeField] private SeaCreatureEnemy urchinPrefab;
+        [SerializeField] private SeaCreatureEnemy pufferPrefab;
+        [SerializeField] private SeaCreatureEnemy sailfishPrefab;
+        [SerializeField, Tooltip("잠시 비활성화할 수 있는 돛 크리쳐 스폰 여부입니다.")]
+        private bool spawnSailfish;
+        [SerializeField] private SeaCreatureEnemy marlinPrefab;
+        [SerializeField, Range(0f, 1f)] private float marlinChance = 0.18f;
         [SerializeField] private Transform creatureRoot;
         [SerializeField] private SeaVoyageMotor voyageMotor;
         [SerializeField] private ParallaxLayerManager parallaxLayers;
@@ -59,11 +67,13 @@ namespace SB.Scripts
         [SerializeField, Min(0.1f), Tooltip("������ ȭ�� ������ ����� ������ �ӵ��Դϴ�. ���� �Ŀ��� �� ũ������ ���� �ӵ��� ����մϴ�.")]
         private float reinforcementEntrySpeed = 2.2f;
         [SerializeField, Range(0f, 1f)] private float chargerChance = 0.2f;
+        [SerializeField, Range(0f, 1f)] private float cannonfishChance = 0.25f;
         [SerializeField] private Vector2 verticalBounds = new Vector2(-0.15f, 3.1f);
         [SerializeField, Min(0f)] private float entryJitter = 0.18f;
         [SerializeField, Min(0f)] private float entryDepth = 0.65f;
 
         private readonly List<SeaCreatureEnemy> reservedCreatures = new List<SeaCreatureEnemy>();
+        private readonly HashSet<SeaCreatureEnemy> reservedPrefabs = new HashSet<SeaCreatureEnemy>();
         private readonly HashSet<SeaCreatureEnemy> reservedSet = new HashSet<SeaCreatureEnemy>();
         private readonly HashSet<SeaCreatureEnemy> activeCreatures = new HashSet<SeaCreatureEnemy>();
         private readonly List<DyingCreature> dyingCreatures = new List<DyingCreature>();
@@ -73,6 +83,7 @@ namespace SB.Scripts
         private readonly List<FleetCombatSettings> fleetCombatSettings = new List<FleetCombatSettings>();
         private int currentWavePlanned;
         private int currentWaveSpawned;
+        private ChapterEnvironmentProfile environmentProfile;
         private int currentWaveDefeated;
         private int pendingWaveSpawns;
         private float spawnRemaining;
@@ -240,6 +251,7 @@ namespace SB.Scripts
             spawnRemaining = groupSpacing;
             SetFleetMovement(true);
             Bus<StartEncounterSequence>.Raise(new StartEncounterSequence());
+            ApplySailingPresentation(0f);
         }
 
         private bool PrepareFleetForNextEncounter()
@@ -312,9 +324,10 @@ namespace SB.Scripts
 
         // Production uses the StageStartedEvent already raised by GameFlowManager.
         // The spawner supplies the fleet so no stage event or fleet preparation is repeated.
-        public void StartPreparedEncounter(MainShip mainShip, List<Ship> escorts)
+        public void StartPreparedEncounter(MainShip mainShip, List<Ship> escorts, ChapterEnvironmentProfile profile = null)
         {
             if (IsRunning || !ValidateReferences()) return;
+            environmentProfile = profile;
             EnsureCreatureReserve();
             Wave = 0;
             EncounterCount = 0;
@@ -342,6 +355,7 @@ namespace SB.Scripts
             // both routes use the prefab's animation and ShipWakeEffect.
             SetFleetMovement(true);
             Bus<StartEncounterSequence>.Raise(new StartEncounterSequence());
+            ApplySailingPresentation(0f);
         }
 
         private void ConfigureFleet(MainShip mainShip, List<Ship> escorts)
@@ -371,9 +385,11 @@ namespace SB.Scripts
 
         private void ApplySailingPresentation(float strength)
         {
-            parallaxLayers?.SetTravelStrength(strength);
+            float referenceSeaSpeed = parallaxLayers != null ? parallaxLayers.SeaCruiseSpeed : 0f;
+            if (referenceSeaSpeed > 0f) parallaxLayers.SetTravelSpeedMultiplier(sailingSpeed / referenceSeaSpeed);
+            else parallaxLayers?.SetTravelStrength(strength);
             foreach (SeaCreatureTarget member in fleetTargets)
-                if (member.IsAlive) member.Ship.SetSailingPresentation(strength);
+                if (member.IsAlive) member.Ship.SetSailingPresentation(strength, sailingSpeed, cruiseSpeed);
         }
 
         private void PublishBattle(MainShip mainShip, List<Ship> escorts)
@@ -385,39 +401,84 @@ namespace SB.Scripts
 
         private void EnsureCreatureReserve()
         {
-            if (reservedCreatures.Count > 0) return;
             // Every wave can overlap with earlier sinking bodies. Reserve the entire
-            // encounter per kind so even an all-charger encounter needs no new roster entries.
+            // encounter per kind so every spawn is already in the battle roster.
             int reservePerKind = 0;
             for (int wave = 0; wave < wavesPerEncounter; wave++)
                 reservePerKind += Mathf.Min(maximumAlive, initialCreatures + wave * groupSize);
-            for (int i = 0; i < reservePerKind; i++)
+            if (UsesPirateCreatures)
             {
-                Reserve(swarmerPrefab);
-                Reserve(chargerPrefab);
+                ReservePrefab(cannonfishPrefab, reservePerKind);
+                ReservePrefab(urchinPrefab, reservePerKind);
+                if (pufferPrefab != null) ReservePrefab(pufferPrefab, reservePerKind);
+                if (spawnSailfish) ReservePrefab(sailfishPrefab, reservePerKind);
+                if (marlinPrefab != null) ReservePrefab(marlinPrefab, reservePerKind);
             }
-            // Keep every instance in the battle roster. Inactive/dead instances are already
-            // filtered by TargetSelector; pool reuse preserves references across continuous spawns.
-            foreach (SeaCreatureEnemy creature in reservedCreatures) poolingManager.Release(creature);
+            else
+            {
+                ReservePrefab(swarmerPrefab, reservePerKind);
+                ReservePrefab(chargerPrefab, reservePerKind);
+            }
         }
 
-        private void Reserve(SeaCreatureEnemy prefab)
+        private void ReservePrefab(SeaCreatureEnemy prefab, int count)
         {
-            SeaCreatureEnemy creature = poolingManager.Get(prefab, creatureRoot.position, Quaternion.identity, creatureRoot);
-            reservedCreatures.Add(creature);
-            reservedSet.Add(creature);
-            enemyRoster.Add(creature);
+            if (!reservedPrefabs.Add(prefab)) return;
+            int first = reservedCreatures.Count;
+            for (int i = 0; i < count; i++)
+            {
+                SeaCreatureEnemy creature = poolingManager.Get(prefab, creatureRoot.position, Quaternion.identity, creatureRoot);
+                reservedCreatures.Add(creature);
+                reservedSet.Add(creature);
+                enemyRoster.Add(creature);
+            }
+            for (int i = first; i < reservedCreatures.Count; i++)
+                poolingManager.Release(reservedCreatures[i]);
         }
+
+        private bool UsesPirateCreatures =>
+            cannonfishPrefab != null && urchinPrefab != null && sailfishPrefab != null &&
+            environmentProfile?.SwarmerSprite == null && environmentProfile?.ChargerSprite == null;
+
+        private SeaCreatureEnemy SelectCreaturePrefab(int index, bool isReinforcement)
+        {
+            float roll = UnityEngine.Random.value;
+            if (!UsesPirateCreatures)
+                return roll < chargerChance ? chargerPrefab : swarmerPrefab;
+
+            if (!isReinforcement && initialCreatures >= 3)
+            {
+                if (index == 0) return cannonfishPrefab;
+                if (index == 1) return urchinPrefab;
+                if (index == 2 && pufferPrefab != null) return pufferPrefab;
+                if (index == 2 && spawnSailfish) return sailfishPrefab;
+                if ((index == 2 || index == 3) && marlinPrefab != null) return marlinPrefab;
+            }
+            if (marlinPrefab != null && marlinChance > 0f)
+            {
+                if (roll < marlinChance) return marlinPrefab;
+                roll = (roll - marlinChance) / (1f - marlinChance);
+            }
+            if (roll < cannonfishChance) return cannonfishPrefab;
+            if (spawnSailfish && roll < cannonfishChance + chargerChance) return sailfishPrefab;
+            if (pufferPrefab != null && UnityEngine.Random.value < 0.30f) return pufferPrefab;
+            return urchinPrefab;
+        }
+
+        private static readonly int SeaNearColorId = Shader.PropertyToID("_NearColor");
 
         private int SpawnGroup(int count, bool isReinforcement)
         {
+            Material seaMaterial = environmentProfile?.SeaMaterial;
+            Color? seaColor = seaMaterial != null && seaMaterial.HasProperty(SeaNearColorId)
+                ? seaMaterial.GetColor(SeaNearColorId) : null;
             int spawned = 0;
             for (int i = 0; i < count && activeCreatures.Count < maximumAlive; i++)
             {
                 int entryIndex = isReinforcement ? currentWaveSpawned : i;
                 Transform entry = entryPoints[entryIndex % entryPoints.Length];
                 Vector3 position = entry.position;
-                SeaCreatureEnemy prefab = UnityEngine.Random.value < chargerChance ? chargerPrefab : swarmerPrefab;
+                SeaCreatureEnemy prefab = SelectCreaturePrefab(i, isReinforcement);
                 float cameraDepth = Vector3.Dot(position - battleCamera.transform.position, battleCamera.transform.forward);
                 float rightEdge = battleCamera.ViewportToWorldPoint(new Vector3(1f, 0.5f, cameraDepth)).x;
                 if (isReinforcement)
@@ -431,8 +492,10 @@ namespace SB.Scripts
                     poolingManager.Release(creature);
                     return spawned;
                 }
+                if (!UsesPirateCreatures)
+                    creature.SetBodySprite(prefab == chargerPrefab ? environmentProfile?.ChargerSprite : environmentProfile?.SwarmerSprite);
                 creature.SetSpawnSlot(new Vector2Int(0, 0));
-                creature.BeginEncounter(fleetTargets, reservedCreatures, verticalBounds);
+                creature.BeginEncounter(fleetTargets, reservedCreatures, verticalBounds, seaColor: seaColor);
                 if (isReinforcement) creature.BeginReinforcementEntry(rightEdge, reinforcementEntrySpeed);
                 activeCreatures.Add(creature);
                 if (isReinforcement)
@@ -471,6 +534,8 @@ namespace SB.Scripts
         {
             bool wasRunning = IsRunning;
             IsRunning = false;
+            sailingSpeed = 0f;
+            brakingForEncounter = false;
             Phase = SeaVoyagePhase.Finished;
             RestoreTimeScale();
             if (poolingManager != null)

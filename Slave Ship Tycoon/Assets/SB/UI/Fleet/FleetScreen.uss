@@ -1,83 +1,99 @@
+.fleet-viewport {
+    position: absolute; top: 76px; bottom: 132px; left: 0; right: 0;
+    overflow: hidden;
+}
 .fleet-screen {
-    --fleet-selection-surface: #656565;
-    --fleet-details-surface: #383838;
-    --fleet-details-border: #585858;
-    --fleet-target-surface: #4E4E4E;
-    --fleet-target-border: #B8B8B8;
-    padding: 40px;
+    --fleet-surface: #30312E;
+    --fleet-text: #E5DDC6;
+    --fleet-muted: #A6A591;
+    --fleet-gold: #C5AB79;
+    --fleet-support: #9CBDA6;
+    --fleet-line: #505044;
+    --fleet-info-surface: #292D29;
+    --fleet-info-text: #A4B8B9;
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+    padding: 24px 32px 24px;
+    border-top-width: 2px;
+    border-top-color: #C5AB79;
+    background-color: var(--fleet-surface);
+    background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Fleet-Backdrop.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    color: var(--fleet-text);
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
 }
-.fleet-screen > .screen-header { height: 80px; margin-bottom: 16px; }
-.fleet-screen .close-button { margin: 0; }
-.fleet-screen > .action-row { margin-top: 24px; }
-.fleet-screen > .action-row > .harbor-button { margin: 0; }
-.fleet-screen > .action-row > .fleet-merge-button { margin-right: 16px; }
-.formation-heading { flex-direction: row; align-items: center; height: 64px; flex-shrink: 0; margin-bottom: 16px; }
-.formation-heading > .side-title { flex-grow: 1; min-width: 0; margin: 0; -unity-text-align: middle-left; }
-.formation-side > .side-title { height: 64px; flex-shrink: 0; margin: 0 0 16px; -unity-text-align: middle-center; }
-.formation-clear-button { width: 216px; height: 56px; min-height: 56px; padding: 8px; margin: 0; font-size: var(--ui-font-caption); }
-.fleet-hint { margin: 24px 0 16px; font-size: var(--ui-font-caption); }
-.formation-comparison { flex-direction: row; height: 650px; flex-shrink: 0; }
+.fleet-screen > .screen-header { height: 104px; margin-bottom: 24px; align-items: flex-start; }
+.fleet-header-copy { flex-grow: 1; min-width: 0; }
+.fleet-close-button { width: 112px; height: 64px; min-height: 64px; flex-shrink: 0; margin: 4px 0 0 16px; padding: 0 8px; font-size: var(--ui-font-caption); background-color: #303A31; border-width: 2px; border-color: #59604F; color: var(--fleet-text); }
+.fleet-screen .screen-title { flex-grow: 0; font-size: var(--ui-font-title); color: var(--fleet-text); }
+.fleet-header-copy > .subtitle { color: var(--fleet-info-text); font-size: var(--ui-font-caption); margin: 8px 0 0; }
+.side-title { flex-shrink: 0; font-size: var(--ui-font-item); color: var(--fleet-text); margin: 0; padding: 0; }
+.formation-side-header { flex-direction: row; align-items: center; height: 52px; flex-shrink: 0; margin-bottom: 12px; border-bottom-width: 1px; border-bottom-color: var(--fleet-line); }
+.formation-side-title { position: absolute; left: 0; right: 0; top: 0; bottom: 0; -unity-text-align: middle-center; }
+.formation-side-header > .formation-clear-button { margin-left: auto; }
+.formation-clear-button { width: 132px; height: 44px; min-height: 44px; flex-shrink: 0; padding: 0 8px; margin: 0; border-width: 2px; border-color: #74765C; background-color: #383C31; color: #E5DDC6; font-size: var(--ui-font-caption); }
+.formation-clear-button:hover { background-color: #454A3B; }
+.formation-clear-button:active { background-color: #2A3029; }
+.formation-comparison { flex-direction: row; flex-shrink: 0; margin-bottom: 16px; }
 .formation-side { flex-grow: 1; flex-basis: 0; min-width: 0; }
-.side-title { font-size: var(--ui-font-item); margin-bottom: var(--ui-space-sm); -unity-text-align: middle-center; }
+.enemy-side-title { flex-grow: 1; font-size: var(--ui-font-body); color: var(--fleet-info-text); }
 .formation-columns { flex-direction: row; flex-grow: 1; min-height: 0; }
-.formation-column { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 3px; }
-.column-title { -unity-text-align: middle-center; font-size: var(--ui-font-description); height: 40px; flex-shrink: 0; margin: 0; padding: 0; }
-.formation-cells { flex-grow: 1; }
+.formation-column { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 2px; margin-right: 2px; }
+.column-title { height: 40px; flex-shrink: 0; font-size: 24px; color: #D4D4CA; margin: 0; padding: 0; -unity-text-align: middle-center; }
+.formation-cells { flex-grow: 1; min-height: 0; }
 .formation-slot {
-    flex-grow: 1; flex-basis: 0; min-height: 0; margin: 4px 0;
-    padding: 6px;
-
+    flex-grow: 0; flex-shrink: 0; min-height: 0; margin: 2px 0; padding: 16px;
+    border-width: 0; background-color: rgba(0,0,0,0);
+    background-image: url("Art/Fleet-Frame-idle.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px;
 }
-.formation-slot.grade-common { border-color: var(--color-grade-common); }
-.formation-slot.grade-uncommon { border-color: var(--color-grade-uncommon); }
-.formation-slot.grade-rare { border-color: var(--color-grade-rare); }
-.formation-slot.grade-epic { border-color: var(--color-grade-epic); }
-.formation-slot.grade-legendary { border-color: var(--color-grade-legendary); }
-.formation-slot.is-selected.grade-common { border-color: var(--color-grade-common); }
-.formation-slot.is-selected.grade-uncommon { border-color: var(--color-grade-uncommon); }
-.formation-slot.is-selected.grade-rare { border-color: var(--color-grade-rare); }
-.formation-slot.is-selected.grade-epic { border-color: var(--color-grade-epic); }
-.formation-slot.is-selected.grade-legendary { border-color: var(--color-grade-legendary); }
-.formation-slot .ship-icon { min-height: 20px; }
-.formation-slot .ship-name { font-size: 24px; }
-.formation-slot .ship-count { font-size: var(--ui-font-description); }
-.fleet-inventory-card > .ship-icon {
-    width: 160px; height: 160px; min-height: 160px; flex-grow: 0; flex-shrink: 0;
-    align-self: center; background-color: #3D3D3D; border-width: 2px;
-}
-.fleet-inventory-card.grade-common > .ship-icon { border-color: var(--color-grade-common); }
-.fleet-inventory-card.grade-uncommon > .ship-icon { border-color: var(--color-grade-uncommon); }
-.fleet-inventory-card.grade-rare > .ship-icon { border-color: var(--color-grade-rare); }
-.fleet-inventory-card.grade-epic > .ship-icon { border-color: var(--color-grade-epic); }
-.fleet-inventory-card.grade-legendary > .ship-icon { border-color: var(--color-grade-legendary); }
-.comparison-arrow { width: 38px; flex-shrink: 0; -unity-text-align: middle-center;  font-size: 38px; }
-.enemy-column {    padding: 8px; }
-.enemy-marker { flex-grow: 1; flex-basis: 0; -unity-text-align: middle-center; font-size: 32px; color: var(--ui-text-secondary); }
-.attack-details {
-    padding: var(--ui-space-md); margin-top: var(--ui-space-md); min-height: 160px; flex-shrink: 0;
-    background-color: var(--fleet-details-surface);
-    border-width: 1px; border-color: var(--fleet-details-border);
-}
-.attack-name { font-size: var(--ui-font-item); margin: 0; padding: 0; }
-.attack-description { font-size: var(--ui-font-description); white-space: normal; margin: 8px 0 0; padding: 0; }
-
-
-.fleet-inventory-card {
-    width: 19.2%; height: 224px; margin: 0.4%; padding: 0;
-    --fleet-count-surface: rgba(48, 48, 48, 0.85);
-}
+.formation-slot:hover { background-color: rgba(197,171,121,0.08); }
+.formation-slot .ship-icon { flex-grow: 1; min-height: 0; }
+.formation-slot .ship-name { font-size: 18px; color: var(--fleet-muted); -unity-text-align: middle-center; }
+.formation-slot .ship-name.hidden { display: none; }
+.formation-slot .ship-count { position: absolute; left: 18px; bottom: 14px; font-size: 16px; margin: 0; padding: 0; color: var(--fleet-gold); }
+.formation-slot.is-affected { background-image: url("Art/Fleet-Frame-protected.png"); }
+.formation-slot.is-selected { border-width: 0; background-color: rgba(0,0,0,0); background-image: url("Art/Fleet-Frame-selected.png"); }
+.affected-badge { display: none; position: absolute; right: 18px; bottom: 14px; font-size: 16px; margin: 0; padding: 0; color: var(--fleet-support); }
+.formation-slot.is-affected > .affected-badge { display: flex; }
+.comparison-arrow { width: 36px; flex-shrink: 0; margin: 0; padding: 0; -unity-text-align: middle-center; font-size: 38px; color: #799694; }
+.enemy-column { padding: 2px 0; }
+.enemy-marker-cell { flex-grow: 1; flex-basis: 0; min-height: 0; align-items: center; justify-content: center; }
+.enemy-marker { width: 28px; height: 28px; background-image: url("Art/Enemy-Position-Pixel.png"); -unity-background-scale-mode: stretch-to-fill; }
+.enemy-column.is-target > .enemy-marker-cell > .enemy-marker { -unity-background-image-tint-color: #F3D18B; }
+.attack-details { flex-direction: row; align-items: center; min-height: 128px; flex-shrink: 0; margin-bottom: 24px; padding: 16px 20px; background-color: var(--fleet-info-surface); background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Backdrop.png"); background-repeat: no-repeat; background-size: 1080px 640px; background-position: center top; border-top-width: 1px; border-bottom-width: 1px; border-top-color: var(--fleet-line); border-bottom-color: var(--fleet-line); }
+.selected-ship-frame { width: 88px; height: 88px; flex-shrink: 0; margin-right: 16px; padding: 12px; background-image: url("Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; }
+.selected-ship-icon { flex-grow: 1; -unity-background-scale-mode: scale-to-fit; }
+.attack-copy { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.attack-heading { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.attack-role { flex-shrink: 0; font-size: var(--ui-font-caption); color: var(--fleet-support); margin: 0 0 0 16px; padding: 0; }
+.attack-name { flex-shrink: 0; font-size: var(--ui-font-item); color: var(--fleet-text); margin: 0; padding: 0; }
+.attack-description { font-size: var(--ui-font-description); color: var(--fleet-info-text); white-space: normal; margin: 8px 0 0; padding: 0; }
+.affected-summary { flex-grow: 1; flex-shrink: 0; margin: 0 0 0 16px; padding: 0; -unity-text-align: middle-right; font-size: var(--ui-font-caption); color: var(--fleet-support); white-space: normal; }
+.inventory-heading { flex-direction: row; align-items: center; min-height: 56px; flex-shrink: 0; margin-bottom: 16px; border-bottom-width: 1px; border-bottom-color: var(--fleet-line); }
+.fleet-screen .harbor-scroll { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.fleet-inventory-card { width: 16%; height: 224px; margin: 0 0.33% 12px; padding: 0; border-width: 0; background-color: rgba(0,0,0,0); }
 .fleet-inventory-card.is-selected { border-width: 0; }
-.fleet-inventory-card.is-selected > .ship-icon { background-color: var(--fleet-selection-surface); }
-.fleet-inventory-card.is-selected > .ship-selected-mark { display: none; }
-.formation-slot.is-selected { background-color: var(--fleet-selection-surface); }
-.enemy-column.is-target {
-    background-color: var(--fleet-target-surface);
-    border-width: 2px; border-color: var(--fleet-target-border);
+.fleet-card-frame { height: 160px; flex-shrink: 0; padding: 16px; background-image: url("Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; }
+.fleet-inventory-card.is-selected > .fleet-card-frame { background-image: url("Art/Fleet-Frame-selected.png"); }
+.fleet-card-frame > .ship-icon { flex-grow: 1; min-height: 0; }
+.fleet-inventory-card .ship-count { position: absolute; right: 14px; bottom: 14px; font-size: var(--ui-font-caption); margin: 0; padding: 0 4px; color: var(--fleet-text); background-color: rgba(37,45,39,0.9); }
+.fleet-screen .fleet-inventory-card > .ship-name { height: 44px; flex-shrink: 0; font-size: var(--ui-font-caption); color: var(--fleet-text); margin: 8px 2px 0; white-space: normal; -unity-text-align: upper-center; }
+.fleet-screen .fleet-inventory-card > .ship-grade, .fleet-screen .fleet-inventory-card > .ship-selected-mark { display: none; }
+.fleet-screen .status { min-height: 0; flex-shrink: 0; margin: 8px 0 0; padding: 0; font-size: var(--ui-font-caption); color: var(--fleet-gold); }
+.fleet-footer { flex-shrink: 0; padding-top: 12px; margin-top: 12px; border-top-width: 1px; border-top-color: var(--fleet-line); }
+.fleet-hint { flex-shrink: 0; margin: 0 0 12px; padding: 0; font-size: var(--ui-font-caption); color: var(--fleet-muted); -unity-text-align: middle-center; }
+.fleet-footer > .action-row { margin-top: 0; }
+.fleet-footer > .action-row > .harbor-button { margin: 0; height: 88px; min-height: 88px; border-width: 0; color: var(--fleet-text); font-size: var(--ui-font-item); background-color: #383C31; background-image: url("Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; }
+.fleet-screen #mergeButton,
+.fleet-screen #recruitButton {
+    border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px;
+    border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent;
 }
-.enemy-column.is-target > .enemy-marker { color: var(--ui-text-primary); }
-.fleet-inventory-card .ship-count {
-    position: absolute; right: 4px; bottom: 4px;
-    margin: 0; padding: 0 4px;
-    font-size: var(--ui-font-caption); color: var(--ui-text-primary);
-    background-color: var(--fleet-count-surface);
-}
+.fleet-footer > .action-row > .fleet-merge-button { margin-right: 16px; }
+.fleet-footer > .action-row > .fleet-recruit-button { background-color: #6D5A3B; background-image: url("Art/Fleet-Frame-selected.png"); }
+
+
+

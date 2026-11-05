@@ -1,0 +1,12 @@
+fadeStart=0.005054474
+fadeEnd=1.204052
+entryStart=1.204052
+entryEnd=3.265247
+arrivalStart=3.268639
+transportStarted=True
+fadeEntryOverlapFrames=0
+earlyArrivalFrames=0
+transportBattleStarts=1
+sequenceOrdered=True
+fadeHidden=True
+timeScale=1

@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-24",
+  "editor": "Unity 6000.0.59f2",
+  "script": "AgentScripts/VerifyDistancePursuit.cs",
+  "passed": true,
+  "completedIntroductions": 2,
+  "startedBattles": 2,
+  "minimumGap": 3.6,
+  "maximumGap": 5.16510153,
+  "firstOutSeconds": 6.549153,
+  "recoveredSeconds": 8.844211,
+  "maximumPlayerSpeed": 5.05,
+  "observedAcceleration": 2.09994984,
+  "hostileLaunchesObserved": 41,
+  "stableOutOfRangeSamples": 73,
+  "committedFlightAdvances": 28,
+  "alliedHealingLaunchesOutside": 1,
+  "supportReadinessSamples": 10,
+  "upgradeGoldSpent": 500,
+  "newRuntimeErrors": 0,
+  "notes": [
+    "Runtime-only fixture uses baseline max speed4.8 and acceleration1.8, then buys one of each upgrade.",
+    "A damaged ally and ready healer cooldown make actual allied support observable during the short out-of-range window.",
+    "Success uses real damage; timeout moves the live clock near60 seconds. This does not validate long-term natural combat balance.",
+    "Fixture restores live upgrades, currencies and loadout in finally. No prefab or balance asset writes.",
+    "Pause, actual gap and firing, support, live upgrades, success reward, timeout return, retry and entry retreat passed."
+  ]
+}

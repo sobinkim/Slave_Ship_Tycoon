@@ -1,0 +1,4 @@
+phase=0;time=0.607303949538618;camera=(1.57, -0.65, -10.00);boss=(1.57, 1.35, 0.00);player=(-7.00, -2.57, 0.00);ui=BottomNavigationScreen:Flex,InGameScreen:Flex,BountyScreen:Flex,InGameFeedback:Flex
+phase=1;time=2.70777364700916;camera=(1.25, -0.65, -10.00);boss=(1.57, 1.35, 0.00);player=(-1.30, -2.57, 0.00);ui=BottomNavigationScreen:Flex,InGameScreen:Flex,BountyScreen:Flex,InGameFeedback:Flex
+crates=8;particles=0;ui=BottomNavigationScreen:Flex,InGameScreen:Flex,BountyScreen:Flex,InGameFeedback:Flex
+complete=True;starts=1;clears=1;deathSeconds=1.799144;cameraRestored=True;sameSize=True

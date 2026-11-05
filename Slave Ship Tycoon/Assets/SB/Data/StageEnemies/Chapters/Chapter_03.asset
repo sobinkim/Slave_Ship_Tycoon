@@ -15,9 +15,18 @@ MonoBehaviour:
   chapter: 3
   routeType: 0
   enemyFaction: 0
+  environmentProfile: {fileID: 11400000, guid: 9bda950dbf005285ab7f0ae36fbc1f4a, type: 2}
   bossLayout: {fileID: 11400000, guid: 47ce678678f641ebb61ad5c83e518d67, type: 2}
   stages:
   - {fileID: 11400000, guid: f8304183f4004d28b88b57b2ab8bb913, type: 2}
   - {fileID: 11400000, guid: 3a772dcd5b2e45cd90bad3ce2e67433e, type: 2}
   - {fileID: 11400000, guid: 298b36fdc0804f5d97f2f46f3ffcda8c, type: 2}
   - {fileID: 11400000, guid: 9625ab9107cc460797cfd7b6b2747603, type: 2}
+  - {fileID: 11400000, guid: 7463e6028f456344d9d898aa41b0980d, type: 2}
+  - {fileID: 11400000, guid: b6b0dc5a88b3b934cb97f29aa301a5c4, type: 2}
+  - {fileID: 11400000, guid: bab97fce394882645bdccf6df6bbb9bb, type: 2}
+  - {fileID: 11400000, guid: fcef54b647d3bfa4b97ace19a1fd0f2a, type: 2}
+  - {fileID: 11400000, guid: 2bd07956f4803a84ab74b9b75a41b969, type: 2}
+  - {fileID: 11400000, guid: 5cb7cc3695cca084b846fee2e33ad061, type: 2}
+  - {fileID: 11400000, guid: edf10993f5bb8024dbc90336c4336bcf, type: 2}
+  - {fileID: 11400000, guid: 6e3dea5e370fb8f48a9ab5b47a8597df, type: 2}

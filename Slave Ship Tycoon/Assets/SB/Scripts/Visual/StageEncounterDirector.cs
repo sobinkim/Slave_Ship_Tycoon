@@ -6,11 +6,14 @@ namespace SB.Scripts
 {
     public enum EncounterPresentation { Standard, Transport, Boss, Pursuit }
 
+    [DefaultExecutionOrder(-70)]
     public class StageEncounterDirector : MonoBehaviour
     {
         [SerializeField] private Transform enemyFleetRoot;
         [SerializeField] private Transform enemyFleetRootDestination;
         [SerializeField] private ParallaxLayerManager parallaxLayers;
+        [SerializeField, Tooltip("운송 해역의 암전과 진입 UI가 끝난 뒤 적 함대 진입을 시작합니다.")]
+        private SB.UI.InGame.InGameFeedbackToolkit entryPresentation;
         [SerializeField, Min(0.01f)] private float moveSpeed = 2f;
 
         [Header("Arrival timing")]
@@ -52,6 +55,7 @@ namespace SB.Scripts
         private float entrySeconds;
         private bool departurePreview;
         private bool continuedSailing;
+        private bool waitingForEntryPresentation;
         private bool _isPlaying;
         public bool IsPlaying => _isPlaying;
         public bool IsDeparturePreviewPlaying => departurePreview;
@@ -94,6 +98,11 @@ namespace SB.Scripts
         private void Update()
         {
             if (!_isPlaying && !departurePreview) return;
+            if (waitingForEntryPresentation)
+            {
+                if (entryPresentation != null && entryPresentation.IsEntryPresentationPlaying) return;
+                waitingForEntryPresentation = false;
+            }
             elapsed += Time.deltaTime;
             if (departurePreview)
             {
@@ -105,18 +114,11 @@ namespace SB.Scripts
                 CancelEncounterSequence();
                 return;
             }
-            float progress = Mathf.Clamp01(elapsed / entrySeconds);
-            float brakeFraction = Mathf.Min(1f, arrivalBlendSeconds / entrySeconds);
-            float cruiseFraction = 1f - brakeFraction;
-            float brakeProgress = Mathf.Clamp01((progress - cruiseFraction) / Mathf.Max(0.0001f, brakeFraction));
-            float travelled = progress <= cruiseFraction ? progress
-                : cruiseFraction + brakeFraction * (brakeProgress - brakeProgress * brakeProgress * 0.5f);
-            travelled /= 1f - brakeFraction * 0.5f;
+            EvaluateArrival(elapsed, out float travelled, out float strength);
             Vector3 position = enemyFleetRootStartPosition;
             position.x = Mathf.Lerp(enemyFleetRootStartPosition.x, enemyFleetRootDestination.position.x, travelled);
             enemyFleetRoot.position = position;
-            float launch = continuedSailing ? 1f : Mathf.Clamp01(elapsed / Mathf.Max(0.01f, accelerationSeconds));
-            ApplyTravelStrength(launch * (1f - brakeProgress));
+            ApplyTravelStrength(strength);
             foreach (RegroupingEnemy entry in regroupingEnemies)
             {
                 if (!IsCurrentEnemy(entry)) continue;
@@ -124,13 +126,52 @@ namespace SB.Scripts
                 entry.Owner.transform.localPosition = Vector3.Lerp(entry.ScatteredLocalPosition,
                     entry.OriginalLocalPosition, Mathf.SmoothStep(0f, 1f, blend));
             }
-            if (progress >= 1f) CompleteEncounterSequence();
+            if (elapsed >= entrySeconds) CompleteEncounterSequence();
+        }
+
+        private void EvaluateArrival(float seconds, out float travelled, out float strength)
+        {
+            float duration = Mathf.Max(.1f, entrySeconds);
+            float launchSeconds = continuedSailing ? 0f : Mathf.Max(0f, accelerationSeconds);
+            float brakeSeconds = Mathf.Max(0f, arrivalBlendSeconds);
+            float blendSeconds = launchSeconds + brakeSeconds;
+            if (blendSeconds > duration)
+            {
+                float scale = duration / blendSeconds;
+                launchSeconds *= scale;
+                brakeSeconds *= scale;
+            }
+
+            float time = Mathf.Clamp(seconds, 0f, duration);
+            float brakeStart = duration - brakeSeconds;
+            float area;
+            if (launchSeconds > 0f && time < launchSeconds)
+            {
+                strength = time / launchSeconds;
+                area = time * strength * .5f;
+            }
+            else if (brakeSeconds > 0f && time > brakeStart)
+            {
+                float brakingTime = time - brakeStart;
+                strength = Mathf.Clamp01(1f - brakingTime / brakeSeconds);
+                area = brakeStart - launchSeconds * .5f + brakingTime
+                    - brakingTime * brakingTime / (2f * brakeSeconds);
+            }
+            else
+            {
+                strength = 1f;
+                area = time - launchSeconds * .5f;
+            }
+
+            float totalArea = duration - (launchSeconds + brakeSeconds) * .5f;
+            travelled = Mathf.Clamp01(area / Mathf.Max(.0001f, totalArea));
         }
 
         public void PlayEncounterSequence(BattleSpawnData battleSpawnData,
-            EncounterPresentation presentation = EncounterPresentation.Standard, Enemy focus = null)
+            EncounterPresentation presentation = EncounterPresentation.Standard, Enemy focus = null,
+            bool continueSailing = false, bool waitForEntryPresentation = false)
         {
-            bool wasSailing = departurePreview;
+            bool wasSailing = departurePreview || continueSailing;
             CancelEncounterSequence();
             if (enemyFleetRoot == null || enemyFleetRootDestination == null)
             {
@@ -140,6 +181,7 @@ namespace SB.Scripts
             enemyFleetRoot.position = enemyFleetRootStartPosition;
             currentBattleSpawnData = battleSpawnData;
             continuedSailing = wasSailing;
+            waitingForEntryPresentation = waitForEntryPresentation && entryPresentation != null;
             if (battleSpawnData.MainShip != null) playerShips.Add(battleSpawnData.MainShip);
             foreach (Ship ship in battleSpawnData.EscortShips)
                 if (ship != null) playerShips.Add(ship);
@@ -183,10 +225,18 @@ namespace SB.Scripts
         private void ApplyTravelStrength(float strength)
         {
             parallaxLayers?.SetTravelStrength(strength);
+            float referenceSpeed = parallaxLayers != null ? parallaxLayers.SeaCruiseSpeed : 0f;
+            float actualSpeed = parallaxLayers != null ? parallaxLayers.SeaTravelSpeed : 0f;
             foreach (Ship ship in playerShips)
-                if (ship != null && !ship.IsDead) ship.SetSailingPresentation(strength);
+                if (ship != null && !ship.IsDead) ApplyShipSailing(ship, strength, actualSpeed, referenceSpeed);
             foreach (RegroupingEnemy entry in regroupingEnemies)
-                if (IsCurrentEnemy(entry)) entry.Owner.SetSailingPresentation(strength);
+                if (IsCurrentEnemy(entry)) ApplyShipSailing(entry.Owner, strength, actualSpeed, referenceSpeed);
+        }
+
+        private static void ApplyShipSailing(Ship ship, float strength, float actualSpeed, float referenceSpeed)
+        {
+            if (referenceSpeed > 0f) ship.SetSailingPresentation(strength, actualSpeed, referenceSpeed);
+            else ship.SetSailingPresentation(strength);
         }
 
         private bool IsCurrentEnemy(RegroupingEnemy entry) => entry.Owner != null && entry.Owner.isActiveAndEnabled &&
@@ -234,6 +284,7 @@ namespace SB.Scripts
             _isPlaying = false;
             departurePreview = false;
             elapsed = 0f;
+            waitingForEntryPresentation = false;
             currentBattleSpawnData = default;
             regroupingEnemies.Clear();
             playerShips.Clear();

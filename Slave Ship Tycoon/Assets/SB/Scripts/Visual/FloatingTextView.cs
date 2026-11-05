@@ -25,6 +25,16 @@ namespace SB.Scripts.Visual
         private bool spawnedFromPool;
         private Vector3 initialScale;
         private float currentAlpha = 1f;
+        private float playScaleMultiplier = 1f;
+        private TMP_FontAsset originalFont;
+        private Material originalFontMaterial;
+        private float originalFontSize;
+        private Color originalFontColor;
+        private FontWeight originalFontWeight;
+        private FontStyles originalFontStyle;
+        private float originalCharacterSpacing;
+        private bool originalVertexGradient;
+        private VertexGradient originalFontColorGradient;
 
         public bool IsPlaying => playCoroutine != null && gameObject.activeInHierarchy;
 
@@ -33,11 +43,26 @@ namespace SB.Scripts.Visual
             rectTransform = transform as RectTransform;
             initialScale = transform.localScale;
 
+            if (text != null)
+            {
+                originalFont = text.font;
+                originalFontMaterial = text.fontSharedMaterial;
+                originalFontSize = text.fontSize;
+                originalFontColor = text.color;
+                originalFontWeight = text.fontWeight;
+                originalFontStyle = text.fontStyle;
+                originalCharacterSpacing = text.characterSpacing;
+                originalVertexGradient = text.enableVertexGradient;
+                originalFontColorGradient = text.colorGradient;
+            }
+
             if (canvasGroup == null)
                 canvasGroup = GetComponent<CanvasGroup>();
         }
 
-        public void Play(string message, Vector2 anchoredPosition)
+        public void Play(string message, Vector2 anchoredPosition, float scaleMultiplier = 1f,
+            TMP_Text matchStyleSource = null, Vector3 styleWorldHeight = default,
+            Camera worldCamera = null, float canvasScaleFactor = 1f, Color? colorOverride = null)
         {
             if (text == null)
             {
@@ -50,13 +75,69 @@ namespace SB.Scripts.Visual
 
             rectTransform.anchoredPosition = anchoredPosition;
             text.text = message;
+            ApplyTextStyle(matchStyleSource);
+            if (colorOverride.HasValue)
+            {
+                text.enableVertexGradient = false;
+                text.color = colorOverride.Value;
+            }
+            if (matchStyleSource != null && worldCamera != null && styleWorldHeight.sqrMagnitude > 0f)
+                scaleMultiplier = CalculateMatchingScale(matchStyleSource, styleWorldHeight, worldCamera, canvasScaleFactor);
+            playScaleMultiplier = Mathf.Max(0.01f, scaleMultiplier);
             currentAlpha = 1f;
-            transform.localScale = initialScale * (useImpactAnimation ? entryScale : 1f);
+            transform.localScale = initialScale * playScaleMultiplier * (useImpactAnimation ? entryScale : 1f);
 
             if (canvasGroup != null)
                 canvasGroup.alpha = 1f;
 
             playCoroutine = StartCoroutine(PlayRoutine(anchoredPosition));
+        }
+
+
+        private void ApplyTextStyle(TMP_Text matchStyleSource)
+        {
+            if (matchStyleSource != null)
+            {
+                text.font = matchStyleSource.font;
+                text.fontSharedMaterial = matchStyleSource.fontSharedMaterial;
+                // Keep the canvas size; the world label's visible height is matched below.
+                text.fontSize = originalFontSize;
+                text.fontWeight = matchStyleSource.fontWeight;
+                text.fontStyle = matchStyleSource.fontStyle;
+                Color sourceColor = matchStyleSource.color;
+                sourceColor.a = 1f;
+                text.color = sourceColor;
+                text.enableVertexGradient = matchStyleSource.enableVertexGradient;
+                text.colorGradient = matchStyleSource.colorGradient;
+                text.characterSpacing = matchStyleSource.characterSpacing;
+                return;
+            }
+
+            text.font = originalFont;
+            text.fontSharedMaterial = originalFontMaterial;
+            text.fontSize = originalFontSize;
+            text.fontWeight = originalFontWeight;
+            text.fontStyle = originalFontStyle;
+            text.color = originalFontColor;
+            text.enableVertexGradient = originalVertexGradient;
+            text.colorGradient = originalFontColorGradient;
+            text.characterSpacing = originalCharacterSpacing;
+        }
+
+        private float CalculateMatchingScale(TMP_Text matchStyleSource, Vector3 styleWorldHeight,
+            Camera worldCamera, float canvasScaleFactor)
+        {
+            text.ForceMeshUpdate();
+            float popupLocalHeight = text.GetRenderedValues(false).y;
+            if (popupLocalHeight <= 0.0001f) return 1f;
+
+            Vector3 sourceBottom = matchStyleSource.transform.position;
+            Vector3 sourceTop = sourceBottom + styleWorldHeight;
+            Vector2 bottomScreen = RectTransformUtility.WorldToScreenPoint(worldCamera, sourceBottom);
+            Vector2 topScreen = RectTransformUtility.WorldToScreenPoint(worldCamera, sourceTop);
+            float sourcePixelHeight = Vector2.Distance(bottomScreen, topScreen);
+            float popupPixelHeight = popupLocalHeight * Mathf.Max(0.01f, canvasScaleFactor);
+            return sourcePixelHeight / popupPixelHeight;
         }
 
         public void Release()
@@ -90,6 +171,7 @@ namespace SB.Scripts.Visual
             }
 
             spawnedFromPool = false;
+            playScaleMultiplier = 1f;
             transform.localScale = initialScale;
         }
 
@@ -109,7 +191,7 @@ namespace SB.Scripts.Visual
                     float scale = time < popSeconds
                         ? Mathf.Lerp(entryScale, peakScale, 1f - Mathf.Pow(1f - pop, 3f))
                         : Mathf.Lerp(peakScale, 1f, Mathf.SmoothStep(0f, 1f, settle));
-                    transform.localScale = initialScale * scale;
+                    transform.localScale = initialScale * playScaleMultiplier * scale;
                     rectTransform.anchoredPosition = startPosition + moveOffset * progress +
                         Vector2.up * (entryRisePixels * (1f - Mathf.Pow(1f - pop, 3f)));
                     currentAlpha = 1f - Mathf.SmoothStep(0f, 1f,

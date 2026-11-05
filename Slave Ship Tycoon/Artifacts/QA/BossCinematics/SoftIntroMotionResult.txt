@@ -1,0 +1,1 @@
+starts=1;warningAbsent=True;frames=71;cameraRestored=True;backgroundRestored=True

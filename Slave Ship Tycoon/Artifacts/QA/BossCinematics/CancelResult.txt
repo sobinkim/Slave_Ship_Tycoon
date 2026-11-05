@@ -1,0 +1,1 @@
+playing=False; crates=0; cameraRestored=True; playerRestored=True; enemyRestored=True; navigationDisplay=Flex; timeScale=1

@@ -1,6 +1,7 @@
 using System;
 using SB.Core.EventBus;
 using SB.Scripts.Currency;
+using SB.Scripts.Progression;
 using SB.Scripts.Visual;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ namespace SB.Scripts.Reward
     {
         [SerializeField] private ChapterRewardTable[] rewardTables = Array.Empty<ChapterRewardTable>();
         [SerializeField] private CurrencyManager currencyManager;
+        [SerializeField] private PlayerProgressionManager playerProgression;
 
         private int currentChapter;
         private int currentStage;
@@ -45,12 +47,6 @@ namespace SB.Scripts.Reward
         {
             ResolveReferences();
 
-            if (currencyManager == null)
-            {
-                Debug.LogError($"{nameof(RewardManager)} needs a {nameof(CurrencyManager)}.", this);
-                return;
-            }
-
             if (!TryGetRewardTable(currentChapter, currentRouteType, out ChapterRewardTable rewardTable))
             {
                 Debug.LogWarning($"Reward table not found. Chapter: {currentChapter}, Route: {currentRouteType}", this);
@@ -64,7 +60,14 @@ namespace SB.Scripts.Reward
             }
 
             CurrencyRewardRange[] rewards = rewardData.rewards;
-            for (int i = 0; i < rewards.Length; i++)
+            if (playerProgression != null) playerProgression.AddExperience(rewardData.Experience);
+            if (!evt.DropCurrency) return;
+            if (currencyManager == null)
+            {
+                Debug.LogError($"{nameof(RewardManager)} needs a {nameof(CurrencyManager)}.", this);
+                return;
+            }
+            for (int i = 0; rewards != null && i < rewards.Length; i++)
             {
                 int amount = rewards[i].Roll();
                 if (amount > 0)

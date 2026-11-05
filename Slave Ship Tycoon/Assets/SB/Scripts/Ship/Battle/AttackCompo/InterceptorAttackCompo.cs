@@ -28,6 +28,8 @@ namespace SB.Scripts.AttackCompo
         public override bool TicksCooldownWithoutTarget => true;
         public override bool FinishesAnimationWithoutTarget => true;
         public int ShotsFired { get; private set; }
+        public bool CoversFormationSlot(Vector2Int sourceSlot, Vector2Int targetSlot, bool isMainShip) =>
+            isMainShip ? protectsMainShip : !protectsSameRowOnly || sourceSlot.y == targetSlot.y;
 
         public override bool TryAcquireTarget() => EnsureTarget();
 
@@ -107,8 +109,8 @@ namespace SB.Scripts.AttackCompo
             bool ownerEnemy = OwnerShip.myShipData.ShipType == ShipType.Enemy;
             bool targetEnemy = ally.myShipData.ShipType == ShipType.Enemy;
             if (ownerEnemy != targetEnemy) return false;
-            if (ally.myShipData.ShipType == ShipType.MainShip) return protectsMainShip;
-            return !protectsSameRowOnly || ally.myShipData.SpawnSlot.y == OwnerShip.myShipData.SpawnSlot.y;
+            return CoversFormationSlot(OwnerShip.myShipData.SpawnSlot, ally.myShipData.SpawnSlot,
+                ally.myShipData.ShipType == ShipType.MainShip);
         }
 
         // Fire on attack entry: a windup long enough for artillery would miss fast incoming shells.

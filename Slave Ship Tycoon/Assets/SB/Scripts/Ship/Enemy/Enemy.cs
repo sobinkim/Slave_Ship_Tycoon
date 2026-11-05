@@ -31,6 +31,8 @@ namespace SB.Scripts
             EnemyRewardDropCompo rewardDropCompo = GetCompo<EnemyRewardDropCompo>();
             rewardDropCompo?.DropReward();
 
+            Bus<EnemyWillDespawnEvent>.Raise(new EnemyWillDespawnEvent(this));
+
             Bus<EnemyEvents.EnemyDead>.Raise(new EnemyEvents.EnemyDead(this));
         }
 

@@ -16,6 +16,7 @@ MonoBehaviour:
   routeType: 0
   enemyRewards:
   - rewardType: 0
+    experience: 10
     rewards:
     - currencyType: 0
       minAmount: 2000
@@ -27,6 +28,7 @@ MonoBehaviour:
       minAmount: 0
       maxAmount: 350
   - rewardType: 1
+    experience: 25
     rewards:
     - currencyType: 0
       minAmount: 3000
@@ -38,6 +40,7 @@ MonoBehaviour:
       minAmount: 100
       maxAmount: 800
   - rewardType: 2
+    experience: 100
     rewards:
     - currencyType: 0
       minAmount: 2500000

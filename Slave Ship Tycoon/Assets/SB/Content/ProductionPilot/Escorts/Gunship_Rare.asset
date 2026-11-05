@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 688406d05a0d46f0b2f00223e1705989, type: 3}
+  m_Name: Gunship_Rare
+  m_EditorClassIdentifier: 
+  _stableId: pilot_gunship_rare
+  _displayName: "\ud3ec\uaca9\uc120 Rare"
+  _icon: {fileID: -1568983260, guid: f8825730f81fc7a4a8349387b8de0517, type: 3}
+  _grade: 2
+  _shipPrefab: {fileID: 1689721241314480839, guid: 362733db297f5ed1809ca6e8f842c363, type: 3}
+  mergeResult: {fileID: 0}

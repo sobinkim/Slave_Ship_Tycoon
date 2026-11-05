@@ -1,10 +1,87 @@
 # 인게임·적재 UI Toolkit
 
+## 재화·화물 아이콘 교체 (2026-10-29)
+
+- 최종 화물 정정: 적용용 시트를 다시 생성하면서 승인 시안과 형태가 달라졌던 문제를 수정했습니다. 사용자가 다시 첨부한 `22b03110` 시안에서 화물 5종을 직접 분리해 기존 아틀라스 rect에 넣었으며, 추가 재생성·40px 재축소는 하지 않습니다. 원본·투명 슬라이스·적용 화면은 `Artifacts/UI/CargoIcons-20261029/ReferenceMatch/`, 재현 스크립트는 `slice_reference_cargo.py --apply`입니다. `CargoScreen.uss`의 아이콘 영역은 144×120, 이름과 간격은 8 UI px이며, 수량 0인 화물 아이콘도 본래 색으로 표시합니다. 재화는 앞서 승인된 3종을 계속 사용합니다. 실제 Game 뷰 적재 화면에서 형태·크기·잘림을 확인했습니다.
+
+- 승인: 골드는 사각 구멍이 있는 동전, 다이아는 넓은 컷 보석, 에메랄드는 모서리를 자른 세로 보석. 화물은 내용물이 드러난 목재 상자 3종, 묶인 선박 자재, 서류 태그가 있는 닫힌 상자이며 최종 시안의 낮춘 픽셀 밀도를 적용합니다.
+- `Art/Sprites/UI/{Gold,Diamond,Emerald}.png`와 `UI/InGame/Icons/Pixel/{Gold,Diamond,Emerald}.png`를 함께 교체해 기존 Sprite 연결과 USS 경로를 유지했습니다. 기존 화물 Sprite 5개가 참조하는 `Art/Sprites/Cargo/CargoInventoryAtlas.png`도 같은 rect 안에서 교체했습니다. 데이터·보상·적재 동작은 기존 연결을 사용합니다.
+- 제작 원본·개별 슬라이스·교체 전 백업·교체 목록: `Artifacts/UI/CargoIcons-20261029/Applied/`. 원본 생성은 image_gen, 시트 분리 및 정수 픽셀 확대 준비는 `prepare_approved_sprites.py`입니다. 새 Inspector 연결은 없습니다. Game 뷰 적재 화면의 5종과 재화 3종을 확인했고 `Cargo-Applied.png`에 기록했습니다.
+
+## 보스 토벌 후 운송 진입 순서 (2026-10-28)
+
+- 2026-10-29 운송 진입 경로 통일: 운송 페이드 시작의 책임을 BossHealthToolkit에서 InGameFeedbackToolkit으로 옮겼습니다. 새 운송 출발은 SellChapterStartedEvent에서 페이드를 준비하고, 운송 PlayEntry는 직접 진입·운송 재개에서도 동일한 페이드/DEPARTURE 겹침을 보장합니다. 다른 해역에서 기존 운송으로 돌아오면 진입 연출을 다시 재생하며, 같은 운송의 다음 전투·재시도는 반복 재생하지 않습니다. 재개 시 SellChapterStartedEvent를 새로 발생시키지 않아 기존 화물·시세·출발 장비 스냅샷을 유지합니다. Inspector 추가 연결은 없습니다.
+
+- 2026-10-29 최신: 페이드인이 완전히 끝난 뒤 DEPARTURE가 다시 닫히는 끊김을 줄이기 위해, 운송 진입 UI를 검은 화면 아래에서 미리 시작합니다. EntryFade의 CanBlendEntry(밝아지는 구간)에만 운송 UI 대기를 해제하고, ScreenEntryTransition.Play에 전경 페이드를 전달해 UI 숨김/복원 대상에서 제외하며 맨 위에 유지합니다. 이로써 같은 화면을 두 번 가렸다 여는 대신 페이드가 진입 UI를 드러냅니다. 적 함대 이동은 두 효과가 모두 끝난 뒤 시작합니다. 보스/추적의 기존 진입은 유지합니다.
+- 검증: Artifacts/QA/TransportEntryBlend/Result.txt. 챕터 교체 알파1, 운송 진입 시작0.071초/페이드 종료1.197초로 자연스럽게 겹침, 진입 종료2.067초/함대 이동2.071초. 겹침 중 페이드 강제 숨김0회, 선행 함대 이동0회, 전투 시작1회, 종료 시 페이드 숨김/timeScale1. 새 컴파일/게임 오류 없음(기존 MerchantLedger 별도). 변경: EntryFadeToolkit.cs / InGameFeedbackToolkit.cs / ScreenEntryTransition.cs. 새 Inspector 연결 없음.
+
+- 최신 후속은 즉시 암전이 아니라 0.45초 페이드아웃 → 가려진 상태에서 운송 해역 전환 → 기존 0.2초 유지/1초 페이드인 → DEPARTURE → 적 함대 진입입니다. EntryFadeToolkit의 Cover Seconds로 어두워지는 시간을 조절합니다. 기존 화면과 운송 화면의 중간 알파 및 완전 차폐 상태에서 챕터 교체를 실제 확인했습니다. 검증: Artifacts/QA/TransportFadeSequence/Result.txt. 앞서 만든 대기 연결과 나머지 진입 흐름은 유지합니다.
+
+- 전체 화면 EntryFade가 끝난 뒤 기존 운송 DEPARTURE를 재생합니다. InGameFeedbackToolkit의 Entry Fade 참조로 대기하고 IsEntryPresentationPlaying에 대기 중/재생 중 상태를 함께 포함합니다. StageEncounterDirector는 운송 스폰 시 해당 상태가 끝나야 적 이동과 도착 시간을 진행합니다. ScreenEntryTransition이 암전을 먼저 숨기거나, 적 이동이 진입 UI 뒤에서 끝나는 문제를 제거했습니다.
+- EntryFadeToolkit은 IsPlaying 읽기 상태만 추가했으며 기존 unscaled 암전 유지 0.2초/복귀 1초 및 취소 수명 관리를 유지합니다. 새 Inspector 참조 2개는 SampleScene에 연결 완료했습니다. 실제 순서·암전 해제·전투 시작 1회 검증은 Boss_Loot_Transport.md 및 Artifacts/QA/TransportEntrySequence/Result.txt 참고.
+
+## 추적 HUD 표식 및 사거리 색상 확정 (2026-10-28)
+
+- 후속 요청으로 HUD 철수 버튼을 display:none으로 숨겼습니다. `MainPirate.prefab`의 `MainPirateLabel`도 Editor 경로로 비활성화했습니다. 목적지는 사용자 지정대로 작은 픽셀 해골 3개가 겹친 형태로 교체했습니다. 진행바 끝에 44×36 UI px 영역을 사용하며 중앙 해골이 양쪽 해골 앞에 표시됩니다. UXML/USS 도형으로 구성하며 새 Inspector 연결은 없습니다.
+
+- 가독성 후속: 기본 진행바 높이 8→16, 사거리 구간 12→20, 위치 눈금 6×16→8×24 UI px로 확대했습니다. 중심 높이를 유지하고 목적지 깃대를 바 아랫면에 맞췄습니다. HUD 패널 높이와 아이콘 크기는 유지합니다. 도입의 중립 구간도 노랑 대신 기존 파란 채움색을 사용합니다.
+
+- 진행바 항로 색상 후속: 사용자 제공 경험치 바와 동일하게 채움 #397F99 / 빈 부분 #1D3C48로 변경했습니다. `BountyPursuit.uss`의 `--pursuit-route-filled` / `--pursuit-route-empty`에서 조절하며 두 함대 사이의 사거리 상태 색은 유지합니다.
+
+- 승인 시안 적용: 아군은 작은 돛단배, 적은 기존 총공세 아이콘의 해적기 부분으로 표시합니다. 두 아이콘의 높이는 28 UI px입니다. 목적지는 진행바 오른쪽 끝의 깃발이며 철수는 왼쪽을 향한 돛단배와 화살표 버튼입니다. 아군/적/목적지 문구 및 거리 문구·숫자는 제거했습니다.
+- `BountyPursuitToolkitScreen`은 기존 항로 위치 계산으로 두 표식 사이 구간을 채웁니다. Chasing 상태의 실제 `Motor.IsInAttackRange` 판정으로 공격 가능 시 청록색 #91C3AE, 불가 시 적색 #D88D7C을 표시합니다. 도입·결과에서는 중립색입니다. 공격 사거리·이동·급가속·시간 제한 값은 변경하지 않았습니다.
+- 변경: `BountyPursuit.uxml`, `BountyPursuit.uss`, `BountyPursuitToolkitScreen.cs`. 기존 Inspector의 Minimum Marker Separation과 씬 참조를 유지하며 새 수동 연결은 없습니다.
+- Unity 컴파일 및 USS 경고 없음. 실제 540×960 추적 화면에서 사거리 밖 붉은 구간과 표식 위치 갱신, 거리/이름 문구 제거, 목적지·철수 아이콘을 확인했습니다. 청록색 상태는 정의·연결을 확인했으며 이번 실행에서 사거리 안 상태의 캡처는 확보하지 않았습니다. 검증 후 기존 Retreat 경로로 복귀했습니다. 기존 MerchantLedger 아이콘 오류는 별개입니다. 캡처: `Assets/Artifacts/QA/PursuitIconHud/Applied.png`.
+
 인게임 HUD, 강화, 지휘, 보스 진입용 적재, 정산, 스테이지 팝업/페이드를 작업할 때만 읽습니다. 2026-10-10 `SampleScene`의 활성 화면을 Toolkit으로 전환했습니다.
+
+## 승인된 강화 픽셀 시안 적용 (2026-10-26)
+
+- 2026-10-27 공용 하단 메뉴 표시 순서: 하단 메뉴는 `InGameScreen.uxml`에서 분리한 `InGameNavigation.uxml/.uss`와 `BottomNavigationScreen` UIDocument에 있습니다. `InGameToolkitScreen.Navigation Document`를 통해 버튼을 연결/해제합니다. HarborPanelSettings/sortingOrder15로 함대·모집 패널 위에 떠 있는 아이콘 끝까지 표시하고, 기존 높이/스타일/동작은 재사용합니다. 조우 연출의 Hidden Documents와 모집 결과 숨김/복원을 함께 연결했습니다. 실제 MCP 캡처/확인은 `UI_Fleet_Recruitment.md` 후속 항목을 참고합니다.
+
+- 후속 아이콘 교체: 하단 스킬 메뉴는 사용자가 보낸 둥근 송이형 열매·양쪽으로 말린 줄기 형태를 보라색 픽셀 그림으로 반영하고 강화 아이콘에 맞춘 두꺼운 검은 외곽선을 추가한 `Icons/Pixel/UiSkillFruit-v9.png`를 사용합니다. 함대는 배치 칸 위 함선 3척, 모집은 함선 도면·밀랍 인장·연필이 담긴 발주 의뢰서입니다. 두 그림은 `Icons/Pixel/MenuIcons-v7.png`(2172×724)에서 각각 640×640 영역을 배경 위치로 표시합니다. `UpgradePixel.uss`의 기본 아이콘 영역 96 UI px에 스킬 1.15배, 함대·모집 1.2배 시각 배율과 -6px 세로 이동을 주어 강화 아이콘과 보이는 크기를 맞췄습니다. Point·무압축·밉맵 없음으로 임포트하며 실제 메뉴 캡처는 `Artifacts/UI/UpgradePixel/Nav-Icons-v9-Bar.png`입니다. 스킬 사용 버튼의 총공세/일제 사격 아이콘과 행동 연결은 바꾸지 않았습니다. 새 Inspector 연결은 없습니다.
+
+- `InGameScreen.uxml`에 `UpgradePixel.uss`를 추가하고 하단 `pixel-growth` 영역에만 스타일을 적용했습니다. 짙은 질감 배경, Galmuri11 픽셀 폰트, 강화 항목 아이콘 프레임, 현재/다음 수치 색 구분, 재화 아이콘과 황동 강화 버튼을 사용합니다. 수치 미리보기에는 검은 배경을 넣지 않습니다. 공용 테마·전투 카메라·월드 이미지는 변경하지 않았습니다.
+- 지휘 영역은 왼쪽 스킬/오른쪽 게이지로 정리하고 스킬 이름과 자동 사용 켬/끔을 표시합니다. 하단 메뉴는 프레임 없는 픽셀 아이콘이 위로 살짝 올라오는 모양입니다. 비어 있던 `TotalOffensive.asset`과 `FocusFire.asset`의 기존 Icon 참조에 승인된 총공세/일제 사격 이미지를 연결했으며 스킬 비용·효과·쿨타임은 수정하지 않았습니다.
+- `UpgradeToolkitPanel`은 기존 강화 정의별 스타일 클래스를 붙여 아이콘을 표시하고, 현재/다음 값을 개별 Label로 출력합니다. 비용의 숫자와 재화 이미지는 실제 `UpgradeGrowthData.currencyType`을 사용합니다. 기존 공통 8개·콘텐츠 2개 분류, 최고 속도 도달 시간 계산, 구매·반복 입력·탭 전환 시 입력 취소는 유지합니다. 신규 Inspector 연결은 없습니다. 비용/성장량/반복 시간은 기존 매니저와 컴포넌트에서 조절합니다.
+- 변경 파일: `InGameScreen.uxml`, `UpgradePixel.uss`, `UpgradeToolkitPanel.cs`, `CommanderToolkitController.cs`, `Icons/Pixel/`, 위 두 지휘 스킬 데이터의 Icon 필드. 함대 화면에서 이미 사용한 프레임/질감 이미지를 참조하며 새 아이콘은 Point·무압축·밉맵 없음으로 임포트했습니다. 내보내기 원본은 `AgentScripts/export_upgrade_ui_assets.py`입니다.
+- Unity 컴파일 성공, 최종 USS 경고 없음. 실제 1080×1920 Game 뷰에서 첫 세 공통 강화가 목록 안에 온전히 보이는 168 UI px 행 높이, 콘텐츠 두 항목과 가속 도달 시간, 탭 변경 후 스크롤 0, 함대 메뉴 진입→강화 복귀와 메뉴 선택 표시를 확인했습니다. 재화 부족 상태에서 골드 강화 8개 버튼이 비활성화되는지 재화를 차감하지 않는 임시 표시 확인 후 복원했습니다. 긴 가격 `999.99T`의 글자 폭은 139 UI px로 232 UI px 버튼에 들어갑니다. 실제 구매나 유료 연속 강화는 실행하지 않았습니다.
+- 기존 검증 도구 `VerifyPursuitUpgradeUi.cs`는 분리된 수치 Label과 아이콘 가격 표시를 읽도록 갱신했으며 이번에 해당 구매 검증 전체를 실행하지 않았습니다. 기존 `MerchantLedger needs an icon.` 오류는 별개로 남아 있습니다. 실기기 입력·다른 종횡비는 별도 확인 대상입니다. 실제 화면은 `Artifacts/UI/UpgradePixel/Common.png`, `Content.png`이고 수정 전 파일·재화/보유량/편성 기록은 `AgentScripts/Backups/UpgradePixel-20261026/`에 있습니다.
+
+## 강화 분류 탭과 추격 성장 (2026-10-24)
+
+사용자가 승인한 시안에 따라 기존 강화 제목 영역에 `공통 강화 / 콘텐츠 강화` 텍스트 버튼을 배치했습니다. 위치를 설명하던 빨간 사각형은 디자인에 사용하지 않습니다. 회색 공용 스타일과 선택 탭의 밝은 글씨·밑줄을 사용하며, 기존 강화 목록 영역만 전환합니다.
+
+- `UpgradeToolkitPanel`은 기존 8개 강화를 공통 탭에, `PursuitMaxSpeed`와 `PursuitAcceleration`을 콘텐츠 탭의 `현상금 추적` 아래에 표시합니다. 하단 메뉴의 강화 진입 경로는 유지합니다.
+- 추격 강화의 비용·현재/다음 값은 기존 `ShipUpgradeManager` 데이터를 사용합니다. 가속력 아래에는 정지 상태부터 최고 속도까지의 계산 시간(최고 속도 / 가속력)을 표시합니다. 새 수치를 UI 코드에서 결정하지 않습니다.
+- 두 탭 전환 시 스크롤을 처음으로 되돌리고, 탭/하단 화면 변경 시 길게 누르기 입력을 취소합니다. 기존 비용 차감·연속 강화·재화 부족 피드백·unscaled 입력을 유지합니다.
+- 실제 UI 입력 검증은 `AgentScripts/VerifyPursuitUpgradeUi.cs`에서 수행합니다. 승인 시안은 `QA/PursuitUpgrades/upgrade-tabs-wireframe.png`, 실행 캡처는 `Temp/PursuitDistanceQA/upgrade-content.png`입니다.
 
 ## 현행 화면과 책임
 
+### 현상금 추적 함대 위치 표시 (2026-10-24)
+
+- 승인 시안에 따라 `UI/Bounty/BountyPursuit.uxml/.uss`의 기존 바 위/아래에 적/아군 표식을 배치했습니다. 철수 버튼 하나를 유지하며 새 조작 화면은 추가하지 않았습니다. 이후 사용자 요청으로 아래 픽셀 디자인을 적용했습니다.
+- `BountyPursuitToolkitScreen`은 60초 도주 진행과 실제 추격 간격을 같은 항로 척도로 환산해 표식과 바를 갱신합니다. 급가속 중에는 기존 상태 안내에 `급가속`을 표시합니다. 가까워져도 두 표식이 겹치지 않도록 위·아래 행을 구분하고, 양 끝의 이름과 화살표가 HUD 안에 들어오게 여백을 둡니다.
+- 실제 전투의 간격 확대/회복, 일시정지, 목적지 100%, 양 끝 가독성, 철수/자동 복귀를 확인했습니다. 연결과 수식은 [현상금 추적](Bounty_Pursuit.md)의 현재 구현 항목을 참고합니다.
+
+### 현상금 추적 HUD 픽셀 디자인 (2026-10-27)
+
+- 사용자 후속 결정: 인게임 상단 정보는 꼭 필요한 기능만 남기고 배경 가림을 줄입니다. 낮은 배경 알파와 얇은 높이를 우선하며, 큰 제목·장식·중복 수치는 덜어냅니다.
+- 추적 HUD는 남은 시간, 적/아군 항로 위치, 목적지, 철수 버튼을 한 줄에 배치합니다. 포스터/제목/깃발/상시 교전·간격·목표 체력 행은 제거했습니다. 기존 월드 체력바와 중복되는 수치를 별도로 표시하지 않습니다.
+- Galmuri11/차콜·황동 팔레트는 유지하되 장식 프레임/패턴을 없앴습니다. 배경 전용 요소 opacity는0.3이며 글자·표식·버튼의 부모 알파를 낮추지 않습니다. 상단84px/좌우16px, 세로 여백6px와 본문56px로 기본 높이는68 UI px입니다. 새 Inspector 연결은 없습니다.
+- 적/아군 표식은 바 위·아래에 작은 이름과3단 픽셀 삼각형으로 표시합니다. 남은10초에는 시간 색, 적 급가속 중에는 적 표식 색으로만 상태를 강조합니다. 교전/사거리 이탈은 마우스를 올렸을 때 툴팁에서 확인합니다. 기존 시간 진행/실제 간격 환산과 표식 위치 수식은 그대로입니다.
+- 도입은 시간 위치에 `추적 시작`을 표시합니다. 성공/실패 시에는 결과 안내 줄을 잠깐 표시하고 기존1.8초 자동 복귀 흐름을 따릅니다. 편성/전투/보상/철수 로직은 수정하지 않았습니다.
+- 변경: `BountyPursuit.uxml`, `BountyPursuit.uss`, `BountyPursuitToolkitScreen.cs`. 확인: UXML 구조/요소 참조와 별도 브라우저 미리보기의 도입·교전·급가속·성공·목적지 도착 상태에서 글자 잘림/표식 영역 이탈을 확인했습니다. 미리보기는 `Artifacts/UI/PursuitHud-20261027/`이며 실제 Unity Game 뷰 캡처가 아닙니다. Unity Editor 연결이 없어 실제 재임포트·폰트·클릭 동작은 남아 있습니다.
+
+- 후속 조정: 진행 바가 제한 시간을 대신하도록 HUD의 남은 시간/도입 시간 문구를 제거했습니다. 시간 제한과 바의 시간 진행 계산은 유지하고, 결과 성공·실패는 결과 안내 줄에 표시합니다. 시계 영역을 없애 바 가로 폭을 늘렸고, 트랙 높이를6px에서12px로 키워 테두리·채움 대비를 높였습니다. 본문은68px, 항로 영역은64px입니다.
+- 격차 가독성 후속: 항로 왼쪽 여백을56px에서16px로 줄이고 이름을 표식 중심에 정렬했습니다. `BountyPursuitToolkitScreen.Route Gap Scale`(기본8)은 UI에서만 상대 간격을 확대하며, 적 표식은 도주 제한 시간 끝에 목적지100%에 도달합니다. 아군~적 사이 구간은 연한 청록, 지나온 구간은 황동색으로 구분하고 각 표식 위치에 세로선을 표시합니다. 실제 함대 간격/속도/사거리/도주 시간은 바꾸지 않습니다. 별도 미리보기에서 도입·교전·급가속·결과·목적지의 표식/글자 경계를 확인했습니다. Unity Game 뷰 확인은 미수행입니다.
+- 최종 승인 B안: 청록 구간과 위/아래 삼각형을 제거했습니다. 아군(크림)/적(살구) 사각 표식을 항로 위에 같은 높이로 놓고 이름도 위쪽 한 줄에 표시합니다. 바는8px 두께의 저채도 황동색이며, 표식 사이 아래에는 `거리 0.0`으로 실제 `Motor.Gap`을 표시합니다. 거리 글자는 항로 끝에서 잘리지 않도록 위치를 제한합니다. 새 Inspector 참조 연결은 없습니다.
+- 표식 역주행 수정: 시간 진행에서 실시간 간격을 빼던 이전 표시식을 제거했습니다. `BountyPursuitMotor`는 적의 누적 전진 거리와 실제 간격으로 아군 누적 전진 거리를 제공합니다. HUD는 누적 거리와 남은 시간×적 최고 속도로 항로를 환산해 두 표식이 앞으로만 움직이면서 적이 제한 시간 끝에100%에 도달하도록 합니다. 적 가속은 적의 전진량 증가로 나타납니다. UI의 `Minimum Marker Separation`(기본0.08)은 두 표식의 식별 여백이며 실제 거리/게임 판정과 별개입니다. 이전 `Route Gap Scale`은 제거했습니다. 실제 거리 숫자는 그대로 유지합니다.
+
 ### 해역·보스 진입 경고 연출 (2026-10-22)
+
+2026-10-27 변경: Obtain 보스 도전은 `BossBattlePresentation`의 Timeline 함대 진입·격침/상자 분산 연출으로 연결했습니다. 해당 참조가 정상 연결된 경우 아래의 기존 DANGER 화면을 중복 재생하지 않습니다. 일반 해적 WARNING과 최초 운송 DEPARTURE는 유지합니다. 사용자 정정으로 보스 연출은 기존 전투 화면 안에서만 진행합니다. UI 숨김·가림막·별도 회수는 제거했으며 상자 착수 후 0.6초 뒤 기존 운송 루프의 적재로 이어집니다. 2026-10-28 최신 입장은 6.9초입니다. 보스 옆을 계속 좌우/상하로 훑고 확대와 이동을 겹치며 0.14초 관성을 적용해 정지 구도를 없앴습니다. 기존 공격 외형·포구 섬광·짧은 카메라 반동으로 0.32초 간격의 위협 포격 3연발을 보여준 뒤 최신 적용은 첫 화면부터 빠르게 달리는 아군을 3초 보여준 뒤 3~4.3초에 보스로 카메라가 넘어갑니다. 아군 속도·바람·바다 흐름은 전환 중에도 4.6초까지 감속 없이 유지합니다. 재등장 구간은 속도 0.8로 일정하게 전진하며 바람 농도와 바다 속도를 분리해 재가속 느낌을 없앴습니다. 기존 질주 바람을 연결했고 바람·바다 속도는 최대 2.2배입니다. 전체 9.75초 입장이 실제 Scene/Timeline에 적용됐으며 Game 화면 검증도 완료했습니다. 입장 위협 동작은 실제 탄·피해가 없으며 UI 표시는 유지합니다. 보스 클로즈업 중에만 카메라 위치·배율이 변하고, 아군 전환과 함께 원래 시야로 돌아오며 종료/취소 때 배율·위치·관성 속도도 복원합니다. 제거한 WARNING은 다시 넣지 않습니다. 상세 내용은 [보스 전리품과 운송](Boss_Loot_Transport.md)을 확인합니다.
 
 - 경고 띠 유지 시간을 보스 2초, 해적 1.5초로 늘렸습니다. 입장/퇴장 각 0.28초를 포함한 전체 길이는 약 2.6초/2.1초이며, 이동 속도와 브리딩 주기는 유지합니다. 프리셋 기본값과 SampleScene Inspector 값을 함께 반영했습니다.
 - 운송 항로의 최초 `StageStartedEvent`에도 파란 띠의 `DEPARTURE / 운송 항로 진입` 공용 연출을 추가했습니다. `Transport Entry` 프리셋은 유지 1.5초(전체 약 2.1초)이며 색·문구·아이콘을 Inspector에서 조절합니다. 해적/운송 진입 이력을 별도로 기록해 항로 내부 구간 진행·동일 항로 복귀 시 반복하지 않습니다. 기존 운송 진입 팝업은 중복 표시하지 않습니다. 기존 시세 연출 후 전투를 시작하는 GameFlow 순서는 유지합니다. 런타임 핸들러에서 최초 재생/다음 구간 재생 억제와 timeScale=1을 확인했으며 별도 씬 참조 연결은 필요 없습니다.
@@ -262,3 +339,91 @@ PanelSettings는 공용 TextCore 폰트/테마와 1080×1920 너비 기준 스�
 - Inspector: 기존 Repeat Start Delay 0.25초, Repeat Interval 0.06초, Drag Cancel Distance 12, 수익 Count 0.5초/Delta 0.85초/Rise 10 값을 유지했습니다. Minimum Selected Slots는 새 목록에서 사용하지 않아 제거했습니다.
 - 검증: 컴파일 성공, UXML/USS 경고 없음. 실제 540×960 화면과 360×640 캡처에서 겹침/잘림 없이 5종 목록·고정 하단 버튼을 확인했습니다. 저장하지 않는 SessionOnly 런타임 복사 데이터로 버튼 1회 입력, 40t 한도, 0개 하역 방지, 길게 누르기, 재열기 후 중복 입력 방지, 닫기 후 timeScale 1 복원을 확인했습니다. 금괴 8개의 예상 수익 163,841,600/8,960/720과 UI 목표값이 일치했습니다. 기기 터치와 전체 보스 전투는 이번 확인에 포함하지 않았습니다.
 - 캡처: Assets/QA/CargoRedesign/Final.png(실제 저장된 적재 상태), Capacity-full-360.png(임시 QA, 카운트 연출 도중). 기존 MerchantLedger needs an icon. 오류는 남아 있으며 이번 Cargo UI의 새 런타임 오류는 관측하지 않았습니다.
+
+## 화물 적재 픽셀 스타일 (2026-10-26)
+- CargoScreen.uxml에 CargoPixel.uss를 연결했습니다. 픽셀 폰트·질감 배경·중량/예상 수익 요약 배경·수량 및 도전 버튼 프레임을 적용했습니다. 버튼은 모집과 같은 12px slice / 2px 배율입니다. 기존 수량·수익·중량·길게 누르기·도전 로직 및 Inspector 연결은 그대로입니다.
+- 실제 1080×1920에서 화물 5행과 하단 버튼이 겹치지 않음을 확인했습니다. 적재 수량 변경·보스 시작은 실행하지 않았습니다. 새 USS 경고 없음, 기존 MerchantLedger 아이콘 오류는 별개입니다. 캡처 Assets/Artifacts/UI/CargoPixel/Applied-v2.png.
+
+- 지휘 스킬 HUD의 이름/쿨타임 숫자를 숨기고, 아이콘 안쪽의 상단 고정 어두운 마스크 높이를 남은 쿨타임 비율로 갱신합니다. 마스크가 위로 줄어들어 아래부터 아이콘이 드러납니다. 지휘력 보유량·사용 중 지속시간은 이 쿨 표시 비율에 섞지 않습니다. 게이지 소모 수치는 유지합니다. CommanderToolkitController.cs / UpgradePixel.uss 변경, 컴파일 성공 및 이름 숨김/2개 마스크 연결 확인.
+
+- 쿨타임 표현 보완: 위쪽 암막이 줄어드는 방식은 폐기하고, 하단 고정 금색 면이 완료 비율에 따라 위로 커지게 변경했습니다. 충전 경계는 밝은 금색 3px 선이며 재사용 대기 중에만 보입니다. 완료 시 금색 충전 면을 숨기고 기존 사용 가능 프레임을 표시합니다. 두 스킬 셀 사이 여백 16→32 UI px, 스크롤 영역 320→360 UI px. 실제 Game 뷰에 25%/75% 표시만 임시 주입해 시각 확인 후 컨트롤러 복원. 스킬 사용·게이지·재사용 수치는 변경하지 않았습니다. 캡처 Artifacts/UI/UpgradePixel/Skill-Fill-Preview-Bar.png.
+
+- 강화 행은 개별 픽셀 패널(Upgrade-Row-Panel.png)을 사용합니다. 얇은 계단형 외곽선·황동 모서리·질감을 적용하고 9-slice(좌우16/상하10, 배율2px)로 늘립니다. 성공/실패는 이미지 틴트로 유지합니다. Point/무압축/밉맵 없음. 공통·콘텐츠 모두 같은 행 클래스를 사용하며 가격/강화 로직 변경 없음. 실제 콘텐츠 화면 캡처 Artifacts/UI/UpgradePixel/Row-Panels-Decorated-Crop.png.
+
+- 강화 패널 뒤 바탕은 Upgrade-Chart-Backdrop.png로 교체했습니다. 픽셀 질감·해도 격자·가장자리 눈금·우하단의 희미한 나침반/점선 항로를 포함하며 기존 개별 카드 디자인은 유지합니다. 강화 영역에만 적용하고 Point/무압축/밉맵 없음으로 임포트했습니다. 원본 Artifacts/UI/UpgradePixel/Upgrade-Chart-Backdrop.svg, 실제 화면 Chart-Backdrop-Crop.png. 기능/Inspector 변경 없음.
+
+- 공통으로 사용하는 강화 해도 패턴 Upgrade-Chart-Backdrop.png를 화물 적재 중량/예상 수익 요약 패널에도 적용했습니다. USS 파싱 오류와 컴파일 실패 없음.
+
+- 재화 부족 상태에서 강화 버튼 전체를 붉은색으로 강조하고 가격/아이콘/상태 글자를 밝은 붉은색으로 표시합니다. 현재 선택된 강화 탭의 항목 중 보유량이 다음 비용보다 낮은 재화는 상단 재화바 아이콘과 수치에도 is-insufficient 경고색을 적용합니다. 화폐 차감·가격 계산은 변경하지 않았습니다.
+
+- 재화바 최종 수정: 전용 Currency-Counter-Plate.png를 사용한 높이48 UI px의 얇은 카운터 3개로 구성합니다. 테두리는 1소스픽셀, 작은 모서리 장식, 아이콘36/수치30 UI px. 기존 큰 프레임을 축소하지 않고 재화바 크기에 맞는 소스를 제작했습니다. UpgradePixel.uss에서 연결하며 원본 SVG는 Artifacts/UI/UpgradePixel/Currency-Counter-Plate.svg. 실제 화면 Currency-Bar-Slim-Crop.png 확인.
+
+- 재화바 B 시안 확정: 52×52 UI px의 아이콘 배지(내부 아이콘38)와 높이38의 숫자 티켓을 조합합니다. 숫자28px, 배지 테두리2px. 기존 동적 재화 요소를 그대로 USS로 스타일링해 보유량 갱신·아이콘 참조 로직은 변경하지 않았습니다. 티켓은 Currency-Badge-Ticket.png, 실제 Game 뷰 결과는 Artifacts/UI/UpgradePixel/Currency-Bar-B-Applied-Crop.png입니다.
+
+- 재화바 후속 확정: 배경형 추가 시안 3번(항해 눈금판)을 적용했습니다. B안 배지/티켓 대신 높이64 UI px의 일체형 배경, 아이콘36/수치30, 하단 고정 눈금과 가는 재화 구분선을 사용합니다. Currency-Nautical-Bar.png(Point/무압축/밉맵 없음)를 UpgradePixel.uss에서 연결합니다. 실제 Game 뷰 캡처 Artifacts/UI/UpgradePixel/Currency-Bar-3-Applied-Crop.png 확인 후 Editor를 작업 전 정지 상태로 돌렸습니다. 재화 표시/소비 로직 및 Inspector 연결 변경 없음.
+
+- 재화바 팔레트는 강화 패널 바탕과 같은 #30332E 및 크림 글자 #E5DDC6로 통일했습니다. 눈금·가장자리·구분선도 기존 황동/차콜 색을 사용하고 모양·아이콘 위치는 유지합니다. 원본 Currency-Nautical-Bar.svg / Currency-Slot-Separator.svg 및 PNG 재출력.
+
+- 재화바 후속 높이는 48 UI px입니다. 아래 48~88 UI px에 플레이어 레벨·경험치 바를 추가했습니다. 새 PlayerProgressionToolkitHud는 같은 UIDocument와 PlayerProgressionManager를 명시적으로 참조합니다. 콘텐츠 강화는 1포인트 비용/보유 포인트를 표시하고 공통 강화는 기존 재화를 사용합니다. 보스/추적 HUD top=104, 함대 편성 viewport top=96으로 겹침을 피했습니다. 자세한 조절은 Player_Progression.md 참고.
+
+- 경험치 HUD 후속 디자인: 일반 채움 막대를 가는 픽셀 항로와 새 전용 돛단배 아이콘으로 교체했습니다. Experience-Ship.png(32×20) / Experience-Route.png를 Point로 표시하며 기존 40 UI px 높이를 유지합니다. PlayerProgressionToolkitHud의 Sailing Seconds(0.4)와 Arrival Hold Seconds(0.08)로 이동/레벨 도착 시간을 조절합니다. 기존 전투 함선 스프라이트를 재사용하지 않으며 보상·레벨·포인트 계산은 변경하지 않았습니다.
+
+- 지휘 스킬 HUD 후속 배치(2026-10-26): 사용자 참고 이미지처럼 상단 가로 슬롯 바와 우측 자동 사용 버튼, 하단의 얇은 지휘력 표시로 변경했습니다. command-area 높이164 UI px, 슬롯104×104/간격12, 지휘력 게이지6px입니다. 기존 프레임·질감·황동 색을 사용하고 쿨타임의 하단 충전 및 아이콘 안 남은 시간 표시를 연결했습니다. 현재 실제 장착2칸을 그대로 표시하고 슬롯 수는 CommanderSkillManager의 실제 Loadout을 따릅니다. InGameScreen.uxml / UpgradePixel.uss만 수정했으며 새 Inspector 연결은 없습니다. 실제 화면 Assets/Artifacts/UI/SkillStrip/Applied.png에서 슬롯 잘림·게이지 배치와 자동 사용 버튼 토글/복원을 확인했습니다. 백업 Artifacts/UI/SkillStrip/Before/.
+
+- 최신 요청으로 실제 스킬 장착 슬롯을 6칸으로 확장했습니다. Assets/SB/Data/Commander/CommanderSkillLoadout.asset의 기존 두 스킬을 유지하고 추가 네 칸을 null로 저장했습니다. 현재 런타임 배열도 여섯 칸으로 확장하되 쿨타임/활성 상태는 보존했습니다. 빈 칸은 기존 + 표시, 스킬 탭에서 실제 장착할 수 있는 슬롯입니다. command-area196 UI px, 슬롯136×136/간격12로 여섯 칸을 한 화면에 배치하며 지휘력 프로그레스바는 display:none으로 숨깁니다. 지휘력 수치와 자동 사용 버튼은 표시합니다. 실제 Game 뷰에서 슬롯6개와 마지막 칸이 화면 안에 들어오는지, 게이지 숨김을 확인했습니다. Assets/Artifacts/UI/SkillStrip/Six-Slots.png. 새 Inspector 참조는 없습니다.
+
+- 현행 최종 요청: 실제 장착 슬롯7칸(기존 스킬2+빈칸5)으로 확장하고 지휘력 텍스트/수치/자동 사용 버튼을 숨겼습니다. 아이콘136px를 유지하면서 command-area196→140 UI px, 세로 여백2px로 압축했습니다. 배경색 알파0.35/질감 tint 알파0.12로 바다를 비치며 자식 아이콘의 전체 opacity는 낮추지 않습니다. 운송의 파밍 복귀 버튼은 아이콘 줄 위쪽 우측에 겹쳐 배치해 별도 세로 공간을 차지하지 않습니다. UpgradePixel.uss, InGameScreen.uxml 및 CommanderSkillLoadout.asset 변경. 실제 Game 뷰에서 슬롯7개가 한 줄 안에 들어오고 지휘/자동 표시가 숨겨진 것을 확인했습니다. Assets/Artifacts/UI/SkillStrip/Seven-Compact.png. 새 Inspector 연결은 없습니다.
+
+- 아이콘 간격 후속: 1080 UI px 기준 양 끝 여백과 아이콘 사이 간격을 모두16px로 맞췄습니다. command-area 가로 padding8px와 skill-cell 좌우 margin8px 조합이며, 아이콘136px/7칸/패널높이140px는 유지합니다. 실제 런타임의 좌측·중간6개·우측 총8개 간격을16px로 확인했습니다.
+
+- 투명도 후속: 스킬 슬롯 배경은 불투명 #2A2F29, 프레임 tint와 아이콘 opacity는1입니다. 기존 공용 command-skill:disabled의 opacity0.65를 현재 픽셀 스킬 바에서만1로 덮어 빈 칸/사용 불가 슬롯도 흐려지지 않게 했습니다. 뒤쪽 command-area의 배경 알파0.35/질감 알파0.12는 유지합니다. UpgradePixel.uss 변경, 실제7개 슬롯의 불투명 상태와 패널 알파를 확인했습니다.
+
+- 강화 목록 첫 화면은 공통 강화3개만 온전히 보이게 변경했습니다. UpgradePixel.uss의 행 높이176px/행 간격12px, maintenance-scroll max-height552px(176×3+12×2)입니다. 현재1080×1920 Game 뷰에서 실제 viewport552px, 완전히 보이는 행3개, 네 번째 시작점이 viewport 아래인 것을 확인했습니다. 캡처 Assets/Artifacts/UI/SkillStrip/Three-Upgrades-Visible.png. 기존 ScrollView와 구매 연결은 유지하며 새 Inspector 항목은 없습니다.
+
+- 스킬 슬롯 표시 수 후속: 한 화면에6칸이 보이도록 아이콘을138×138px로 조정하고 cell 좌우 margin18px, 패널 가로 padding18px를 적용했습니다. 1080 UI px 기준 6×138+7×36=1080이므로 양끝과 슬롯 간격이 모두36px입니다. 실제 장착 슬롯7칸이면 마지막 칸은 기존 가로 ScrollView로 접근합니다. 슬롯에 맞춰 패널은148px, 배경 알파0.8/불투명 슬롯은 유지합니다.
+- 스킬 패널 배경 알파 후속: command-area 배경색 알파는0.8입니다. 슬롯 자체의 불투명도와 질감 설정은 유지합니다.
+- 스킬 슬롯 프레임 단순화: HUD 스킬 슬롯에서 Fleet-Frame 장식 이미지를 제거하고, 3px 단색 회색녹색 사각 테두리만 남겼습니다. 하단 구분선/쿨다운 경계선 두께에 맞추며 준비 완료 상태도 같은 프레임을 사용합니다. 아이콘 불투명도/크기, 쿨다운 표시, 슬롯 간격은 유지합니다.
+- 빈 스킬 슬롯 상호작용: HUD의 빈 슬롯은 비활성화하지 않고 선택 가능하게 둡니다. 누르면 `CommanderSkillSettingsRequestedEvent`를 보내고 `InGameToolkitScreen`이 기존 스킬 탭 열기 동작을 호출해 함대 스킬 설정 패널을 엽니다. 장착된 스킬은 기존처럼 사용 버튼으로 동작하며, 사용 가능한 기술이 없는 비어있지 않은 오류 슬롯은 비활성 상태로 둡니다.
+- 빈 슬롯 클릭 피드백: 설정 화면의 슬롯 선택 연동은 하지 않습니다. HUD의 빈 칸을 누르면 해당 버튼의 배경색만 잠시 밝게 표시한 뒤 기존 스킬 설정 UI를 엽니다. 장착 대상은 설정 화면에서 사용자가 직접 고릅니다.
+- 기본 스킬 장착 상태: `CommanderSkillLoadout.asset`의 기존 장착 2개를 비우고 7개 슬롯을 모두 빈 상태로 설정했습니다. 다음 Play 시작 시 CommanderSkillManager가 이 기본 장착 데이터를 읽습니다.
+- 콘텐츠 패널 상단 구분선: 전체 HUD 부모가 아니라 강화 패널과 스킬 설정 패널의 위쪽에 2px 황동색 선을 넣어 각 패널의 시작 경계를 표시합니다. 모집 패널도 같은 색/두께를 사용합니다.
+
+
+
+
+
+
+
+
+
+
+
+## 보스 상단 체력바 (2026-10-28)
+- 보스 프리팹 실제 크기 2배/중열 중앙. 기존 보스 아래 체력바를 숨기고 InGameScreen의 bossHealthHud를 사용합니다.
+- BossHealthToolkit은 명시적 BossBattlePresentation 참조의 BossChanged와 실제 EntityHealth.OnHealthChanged로 갱신합니다. 사망/취소/비활성화 때 숨기고 구독을 해제합니다. 재도전 시 100%로 연결됩니다.
+- 상단 위치 top96/left120/right190/height44, 빨간 트랙 높이36. 재화·경험치·우측 보스 버튼과 겹치지 않습니다. BossHealthQA 결과와 조절 항목은 Boss_Loot_Transport.md 참고.
+
+
+- 보스 HP 외형: InGameScreen.uss의 boss-health-track은 Fleet-Frame-idle 픽셀 프레임 9-slice, 높이40/내부24. 아이콘 없음. 빨강 B94E43/밝은면 D18164/그림자71362F. 기존 체력 데이터 연결·차오름 시간 유지.
+
+## 보스 체력바 위치와 운송 HUD 재정리 (2026-10-28)
+
+- 보스 체력바는 화면 좌우 동일한 여백176으로 중앙 정렬(728 UI px 폭), 경험치바와 간격을 둔 top150에 놓습니다. 높이40, 기존 픽셀 9-slice와 붉은 팔레트 유지, 함선 아이콘 없음. 우측 조우 버튼과 겹치지 않습니다.
+- 운송 routeCard는 top108/좌24/우184, 차콜 바탕(알파0.88), Panel-Paint 질감, 황동 상단선·진행 바를 사용합니다. 기존 Galmuri11 UI 폰트로 맞췄습니다.
+- 헤더는 항로·해역, 진행도, 예상 수익 토글. 각 화물은 아이콘 옆에 큰 누적 배율/작은 수량을 세로로 묶고, 펼친 예상 수익은 별도의 어두운 하단 줄에 표시합니다. 보상 계산·실제 화물·시세 공개·마우스 올리기/클릭 고정 동작은 유지합니다.
+- 변경 파일: InGameScreen.uss, InGameScreen.uxml, InGameToolkitScreen.Transport.cs(수량 요소를 배율 아래로 이동, 토글 문구). 새 Inspector 연결 없음.
+- 실제 QA: Artifacts/QA/HudRefresh/BossBattle.png(중앙 x540), TransportFinalCrop.png(3종 화물, 배율과 수량, 수익 펼침), FinalResult.txt(실제 영역). 새 컴파일/USS 오류 없음. 기존 MerchantLedger 아이콘 오류 별도.
+
+## 현상금 진입 불가 먹구름 (2026-10-28)
+
+- 현상금 추격 버튼의 비활성 opacity를 0.45에서 1로 바꾸고, 사용 불가 상태에는 보스 도전의 `BossTransportCloud.png`와 기존 3입자 크기·움직임을 그대로 재사용합니다. 기존 버튼의 disabled 상태를 따라 표시하므로 입장 조건이나 클릭 차단 규칙을 별도로 복제하지 않습니다.
+- `InGameToolkitScreen.BossTransport.cs`에서 두 버튼의 구름을 함께 갱신합니다. 숨겨진 화면과 일시정지 중에는 움직이지 않으며 참조는 연결 시 캐시하고 해제 시 초기화합니다. 기존 Inspector의 Boss Cloud Cycle Seconds / Drift Pixels / Density 값을 공용으로 사용하고 새 수동 연결은 없습니다.
+- 변경 파일: `InGameScreen.uxml`, `InGameScreen.uss`, `InGameToolkitScreen.BossTransport.cs`. 보스 체력바 위치 시안은 아직 적용하지 않았습니다.
+- Unity 컴파일 성공. 실제 운송 전투에서 현상금 버튼 opacity 1, 구름 표시와 입자 위치·알파 변화, 기존 보스 구름 동시 표시를 확인했습니다. 파밍 복귀 후 버튼 활성화와 두 구름 숨김, timeScale 1을 확인했습니다. 새 게임/USS 오류 없음. 기존 MerchantLedger 아이콘 오류 및 검증 도구의 Play 진입 직후 응답 시간 초과는 별개입니다. 캡처: `Assets/Artifacts/QA/BountyEntryCloud/Blocked.png`, `Available.png`.
+
+## 보스 체력바 상단 밀착 확정 (2026-10-28)
+
+- 사용자가 승인한 상단 밀착 시안으로 적용했습니다. 위의 중앙 정렬 위치를 대체하며, 퍼센트와 함선 아이콘은 표시하지 않습니다. `봉쇄 함대` 이름과 체력바만 표시합니다.
+- `InGameScreen.uss`: HUD top96 / left36 / right180 / 높이72. 이름 높이32·아래 여백8, 게이지 높이32입니다. 경험치바와 20 UI px, 우측 보스 버튼과 24 UI px 간격이 있습니다. 카드용 프레임 이미지를 제거하고 차콜 바탕·양 끝 황동 선·기존 적갈색 채움으로 정리했습니다.
+- 변경 파일은 `InGameScreen.uxml` / `InGameScreen.uss`입니다. 새 Inspector 연결은 없습니다. `BossHealthToolkit`의 실제 체력 연결, 입장 시 차오름, 사망 시 숨김 코드는 그대로 사용합니다.
+- 실제 540×960 Game 뷰에서 이름·게이지 위치, 우측 버튼과 비겹침, 입장 시 빈 게이지와 보스 포커싱 후 채워진 게이지를 확인했습니다. HUD 라벨은 이름 1개이며 퍼센트 요소는 없습니다. 새 USS 파싱/게임 오류 없음. 기존 MerchantLedger 아이콘 오류는 별개입니다. 캡처: `Assets/Artifacts/QA/BossHudAttached/Applied.png`(입장), `Final.png`(체력 차오름 후). 검증 후 Play Mode를 종료하고 Editor 일시정지를 해제했습니다.

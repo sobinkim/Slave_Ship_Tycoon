@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e28ee99f8194e5581a724b88b72cda2, type: 3}
+  m_Name: PilotChapter
+  m_EditorClassIdentifier: 
+  chapter: 1
+  routeType: 0
+  enemyFaction: 1
+  environmentProfile: {fileID: 11400000, guid: 1451307caeeb5b4fabefe074f9fb403b, type: 2}
+  bossLayout: {fileID: 11400000, guid: 9e352fae859e5bad87832d1ffe002e97, type: 2}
+  stages:
+  - {fileID: 11400000, guid: 6a91d3bb2c7a511e8b58ed82e23b36b5, type: 2}
+  - {fileID: 11400000, guid: b981cc20fcd95ee1a6424387ac8836d9, type: 2}
+  - {fileID: 11400000, guid: e90bf44d6f865cc39e38c1c22c9c420e, type: 2}
+  - {fileID: 11400000, guid: d0ab2157632c5c31bb7398042e7758f9, type: 2}
+  - {fileID: 11400000, guid: 461424cb5d7f5a03a192288863d17769, type: 2}
+  - {fileID: 11400000, guid: 26a2c2859ce453659a5b5926264411c5, type: 2}
+  - {fileID: 11400000, guid: de1bcb85fe6b5595a9de5df56cfe1929, type: 2}
+  - {fileID: 11400000, guid: 24ae009d7b2a5b358b9b066348bfcf8d, type: 2}

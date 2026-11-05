@@ -1,0 +1,6 @@
+t=0.176008895039558;health=Flex;fade=Flex;alpha=0.9999499;bounds=(x:0.00, y:76.00, width:1080.00, height:903.00)
+t=0.199642093852162;health=Flex;fade=Flex;alpha=1;bounds=(x:0.00, y:76.00, width:1080.00, height:903.00)
+t=0.402395495213568;health=Flex;fade=Flex;alpha=0.4896753;bounds=(x:0.00, y:76.00, width:1080.00, height:903.00)
+t=0.700872995657846;health=Flex;fade=None;alpha=0;bounds=(x:0.00, y:76.00, width:0.00, height:0.00)
+t=2.00095468852669;health=Flex;fade=None;alpha=0;bounds=(x:0.00, y:76.00, width:0.00, height:0.00)
+cancelFade=None

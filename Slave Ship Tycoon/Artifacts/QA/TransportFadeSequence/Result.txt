@@ -1,0 +1,16 @@
+fadeStart=0.004745483
+fadeEnd=1.20977
+entryStart=1.20977
+entryEnd=3.252632
+arrivalStart=3.256096
+minCoverAlpha=0
+alphaAtChapterSwitch=1
+partialFadeOutObserved=True
+partialFadeInObserved=True
+transportStarted=True
+fadeEntryOverlapFrames=0
+earlyArrivalFrames=0
+transportBattleStarts=1
+sequenceOrdered=True
+fadeHidden=True
+timeScale=1

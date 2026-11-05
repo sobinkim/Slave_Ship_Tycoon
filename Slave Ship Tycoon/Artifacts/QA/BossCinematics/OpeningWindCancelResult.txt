@@ -1,0 +1,1 @@
+windWasVisible=True;windCleared=True;cameraRestored=True;sizeRestored=True;introStopped=True

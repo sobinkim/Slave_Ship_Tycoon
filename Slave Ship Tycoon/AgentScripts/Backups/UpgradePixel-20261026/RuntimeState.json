@@ -1,0 +1,66 @@
+{
+  "currency": [
+    {
+      "type": 0,
+      "amount": 169776
+    },
+    {
+      "type": 1,
+      "amount": 178
+    },
+    {
+      "type": 2,
+      "amount": 12302
+    }
+  ],
+  "owned": [
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_A.asset",
+      "count": 9
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_B.asset",
+      "count": 4
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+      "count": 6
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_IroncladDefender.asset",
+      "count": 2
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/HarpoonRaider.asset",
+      "count": 5
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_HealingSupportShip.asset",
+      "count": 1
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_SmokeSupportShip.asset",
+      "count": 2
+    },
+    {
+      "asset": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_InterceptorShip.asset",
+      "count": 1
+    }
+  ],
+  "formation": [
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_A.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_IroncladDefender.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+    "Assets/SB/Data/PlayerFleet/EscortShips/Escort_IroncladDefender.asset",
+    "",
+    ""
+  ],
+  "upgrades": {
+    "upgradeGrowthDatas": null,
+    "_mainShipUpgradeData": null
+  },
+  "commanderGauge": 100.0,
+  "auto": false
+}

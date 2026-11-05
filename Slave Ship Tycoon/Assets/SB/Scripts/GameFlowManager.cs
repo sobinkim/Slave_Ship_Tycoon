@@ -20,6 +20,8 @@ namespace SB.Scripts
         private SB.UI.InGame.InGameToolkitScreen transportPresentation;
         [SerializeField, Tooltip("시세 연출 중 다음 항로의 출항 연출을 진행할 함대 스포너입니다.")]
         private StageSpawnManager stageSpawner;
+        [SerializeField] private SB.Scripts.Visual.BossBattlePresentation bossPresentation;
+        private Coroutine bossVictoryRoutine;
         private int currentChapter = 1;
         private int currentStage = 1;
         private StageRoomType currentStageType;
@@ -31,7 +33,8 @@ namespace SB.Scripts
         private int suspendedTransportStage;
         private bool isChapterTransitionPending;
         public bool IsPursuitActive { get; private set; }
-        public bool CanStartPursuit => !IsPursuitActive && !currentBattleIsBoss &&
+        public bool IsContentTestActive { get; private set; }
+        public bool CanStartPursuit => !IsPursuitActive && !IsContentTestActive && !currentBattleIsBoss &&
             !isChapterTransitionPending && currentRouteType == ChapterRouteType.Obtain;
 
         public bool TryEnterPursuit()
@@ -48,23 +51,41 @@ namespace SB.Scripts
             if (resumeFarming) QueueStartStage();
         }
 
+#if UNITY_EDITOR
+        public bool TryBeginContentTest()
+        {
+            if (!CanStartPursuit || (transportPresentation != null && transportPresentation.IsTransportBonusPlaying))
+                return false;
+            CancelQueuedStageRestart();
+            IsContentTestActive = true;
+            return true;
+        }
+
+        public void EndContentTest()
+        {
+            if (!IsContentTestActive) return;
+            IsContentTestActive = false;
+            if (isActiveAndEnabled) QueueStartStage();
+        }
+#endif
+
         public bool HasSuspendedTransport => hasSuspendedTransport;
         public int SuspendedTransportChapter => suspendedTransportChapter;
         public int SuspendedTransportStage => suspendedTransportStage;
 
-        public bool CanReturnToFarming => currentRouteType == ChapterRouteType.Sell &&
+        public bool CanReturnToFarming => !IsContentTestActive && currentRouteType == ChapterRouteType.Sell &&
             !hasSuspendedTransport && !isChapterTransitionPending &&
             (transportPresentation == null || !transportPresentation.IsTransportBonusPlaying) &&
             HasFarmingChapter(currentChapter - 1);
 
-        public bool CanResumeTransport => hasSuspendedTransport && !isChapterTransitionPending &&
+        public bool CanResumeTransport => !IsContentTestActive && hasSuspendedTransport && !isChapterTransitionPending &&
             currentRouteType == ChapterRouteType.Obtain && currentChapter == suspendedTransportChapter - 1 &&
             chapterDatabase != null &&
             chapterDatabase.TryGetChapter(suspendedTransportChapter, out ChapterContainer chapter) &&
             chapter.RouteType == ChapterRouteType.Sell &&
             chapterDatabase.TryGetStage(suspendedTransportChapter, suspendedTransportStage, out StageEnemyLayout _);
 
-        public bool CanStartBossBattle => !IsPursuitActive && !hasSuspendedTransport && !isChapterTransitionPending &&
+        public bool CanStartBossBattle => !IsPursuitActive && !IsContentTestActive && !hasSuspendedTransport && !isChapterTransitionPending &&
             !currentBattleIsBoss && chapterDatabase != null &&
             chapterDatabase.TryGetChapter(currentChapter, out ChapterContainer chapter) &&
             chapter.RouteType == ChapterRouteType.Obtain &&
@@ -88,6 +109,7 @@ namespace SB.Scripts
             Bus<AffterStageClearEvent>.OnEvent -= HandleAfterStageClear;
 
             CancelQueuedStageRestart();
+            CancelBossVictory();
         }
         private void Update()
         {
@@ -98,7 +120,8 @@ namespace SB.Scripts
 
         public void StartStage()
         {
-            if (IsPursuitActive) return;
+            if (IsPursuitActive || IsContentTestActive) return;
+            CancelBossVictory();
             if (chapterDatabase == null ||
                 chapterDatabase.TryGetChapter(currentChapter, out ChapterContainer chapter) == false)
             {
@@ -139,7 +162,7 @@ namespace SB.Scripts
 
         public void StartBossBattle()
         {
-            if (IsPursuitActive) return;
+            if (IsPursuitActive || IsContentTestActive) return;
             if (currentBattleIsBoss || hasSuspendedTransport || isChapterTransitionPending)
                 return;
 
@@ -283,7 +306,15 @@ namespace SB.Scripts
 
         private void UpdateCurrentChapterData(StageBattleEndedEvent evt)
         {
-            if (IsPursuitActive) return;
+            if (IsPursuitActive || IsContentTestActive) return;
+            if (bossVictoryRoutine != null) return;
+            if (evt.IsClear && currentBattleIsBoss && currentRouteType == ChapterRouteType.Obtain &&
+                bossPresentation != null && bossPresentation.TryPlayVictory())
+            {
+                isChapterTransitionPending = true;
+                bossVictoryRoutine = StartCoroutine(FinishBossVictory());
+                return;
+            }
             if (evt.IsClear)
             {
                 StageClear();
@@ -312,10 +343,32 @@ namespace SB.Scripts
 
             QueueStartStage();
         }
+
+        private IEnumerator FinishBossVictory()
+        {
+            while (bossPresentation != null && bossPresentation.IsVictoryPlaying) yield return null;
+            bossVictoryRoutine = null;
+            if (bossPresentation == null || !bossPresentation.VictoryCompleted)
+            {
+                isChapterTransitionPending = false;
+                yield break;
+            }
+            StageClear();
+            LoopClear();
+        }
+
+        private void CancelBossVictory()
+        {
+            if (bossVictoryRoutine == null) return;
+            StopCoroutine(bossVictoryRoutine);
+            bossVictoryRoutine = null;
+            bossPresentation?.Cancel();
+            isChapterTransitionPending = false;
+        }
         
         private void HandleAfterStageClear(AffterStageClearEvent evt)
         {
-            if (IsPursuitActive) return;
+            if (IsPursuitActive || IsContentTestActive) return;
             isChapterTransitionPending = false;
             if (evt.ClearChapterType == ChapterRouteType.Sell)
             {

@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "pauseChecked": true,
+  "earlyRetreatAndRepeatedCancel": true,
+  "reports": [
+    {
+      "convoy": 0,
+      "ships": 4,
+      "launches": [
+        {
+          "ship": "PursuitDefender(Clone)",
+          "time": 3.4798435433767736,
+          "isMain": false
+        },
+        {
+          "ship": "PursuitRaider(Clone)",
+          "time": 3.9079480422660708,
+          "isMain": false
+        },
+        {
+          "ship": "PursuitInterceptor(Clone)",
+          "time": 4.0963337384164333,
+          "isMain": false
+        },
+        {
+          "ship": "MainPirate(Clone)",
+          "time": 4.1834467425942421,
+          "isMain": true
+        }
+      ],
+      "durations": [
+        0.475952148,
+        0.488067627,
+        0.483032227
+      ],
+      "maximumVisible": 3,
+      "cameraFramingUnchanged": true
+    },
+    {
+      "convoy": 1,
+      "ships": 5,
+      "launches": [
+        {
+          "ship": "PursuitDefender(Clone)",
+          "time": 3.4771443973295391,
+          "isMain": false
+        },
+        {
+          "ship": "PursuitSmoke(Clone)",
+          "time": 3.6866119997575879,
+          "isMain": false
+        },
+        {
+          "ship": "PursuitRaider(Clone)",
+          "time": 3.9146260018460453,
+          "isMain": false
+        },
+        {
+          "ship": "PursuitInterceptor(Clone)",
+          "time": 3.9878015974536538,
+          "isMain": false
+        },
+        {
+          "ship": "MainPirate(Clone)",
+          "time": 4.08410439779982,
+          "isMain": true
+        }
+      ],
+      "durations": [
+        0.48236084,
+        0.472076416,
+        0.486358643,
+        0.487548828,
+        0.482177734
+      ],
+      "maximumVisible": 4,
+      "cameraFramingUnchanged": true
+    }
+  ],
+  "errors": []
+}

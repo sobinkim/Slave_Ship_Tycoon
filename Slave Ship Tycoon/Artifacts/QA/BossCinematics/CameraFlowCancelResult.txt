@@ -1,0 +1,1 @@
+pauseStable=True;finiteVelocity=True;velocityCleared=True;muzzleWasActive=True;muzzleStopped=True;attackCleared=True;attackSpeedRestored=True;sizeRestored=True;cameraRestored=True;playerRestored=True;enemyRestored=True;backgroundRestored=True;playing=False;timeScale=1

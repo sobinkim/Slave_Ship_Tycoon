@@ -18,6 +18,8 @@ namespace SB.Scripts.Bounty
         [SerializeField] private BattleManager battleManager;
         [SerializeField] private BountyNightEnvironment environment;
         [SerializeField] private CurrencyManager currencyManager;
+        [SerializeField] private BountyPursuitMotor pursuitMotor;
+        [SerializeField] private BountyPursuitIntro introduction;
         [SerializeField] private BountyPursuitDefinition[] pursuits = Array.Empty<BountyPursuitDefinition>();
         [SerializeField] private int defaultPursuit;
         [SerializeField, Min(1f)] private float encounterTimeoutSeconds = 15f;
@@ -34,10 +36,13 @@ namespace SB.Scripts.Bounty
         private Enemy target;
         private int selectedPursuit;
         private bool restoringHealth;
+        private BattleSpawnData currentBattle;
         public PursuitState State { get; private set; }
         public PursuitResult Result { get; private set; }
         public bool IsActive => State != PursuitState.Inactive;
-        public bool CanEnter => !IsActive && gameFlow != null && gameFlow.CanStartPursuit && Time.timeScale > 0f;
+        public bool CanEnter => !IsActive && gameFlow != null && pursuitMotor != null && introduction != null &&
+            gameFlow.CanStartPursuit && Time.timeScale > 0f;
+        public BountyPursuitMotor Motor => pursuitMotor;
         public BountyPursuitDefinition Definition { get; private set; }
         public float ElapsedSeconds { get; private set; }
         public float RemainingSeconds => Definition == null ? 0 : Mathf.Max(0, Definition.EscapeSeconds - ElapsedSeconds);
@@ -51,6 +56,7 @@ namespace SB.Scripts.Bounty
             Bus<BattleStartEvent>.OnEvent += HandleBattleStarted;
             Bus<StageBattleEndedEvent>.OnEvent += HandleBattleEnded;
             Bus<StageBattleInitializedEvent>.OnEvent += RestoreFarmingHealth;
+            if (introduction != null) introduction.Completed += HandleIntroductionCompleted;
         }
 
         private void OnDisable()
@@ -58,6 +64,12 @@ namespace SB.Scripts.Bounty
             Bus<BattleStartEvent>.OnEvent -= HandleBattleStarted;
             Bus<StageBattleEndedEvent>.OnEvent -= HandleBattleEnded;
             Bus<StageBattleInitializedEvent>.OnEvent -= RestoreFarmingHealth;
+            if (introduction != null)
+            {
+                introduction.Completed -= HandleIntroductionCompleted;
+                introduction.Cancel();
+            }
+            if (pursuitMotor != null) pursuitMotor.Restore();
             if (!IsActive) return;
             StopWakes();
             if (battleManager != null) battleManager.SetPursuitTarget(null);
@@ -95,9 +107,11 @@ namespace SB.Scripts.Bounty
             Result = PursuitResult.Retreated;
             targetHealth = null;
             battleManager.SetPursuitTarget(null);
+            introduction.Cancel();
+            pursuitMotor.Restore();
             environment.RestoreShipLighting();
             if (!spawner.SpawnPursuitBattle(Definition.EnemyLayout, Definition.MainPirateSlot,
-                out target, out BattleSpawnData battle))
+                out target, out BattleSpawnData battle, false))
             {
                 Debug.LogError("현상금 추적의 함대·메인 해적선·슬롯 연결을 확인하세요.", this);
                 ReturnToFarming();
@@ -112,6 +126,19 @@ namespace SB.Scripts.Bounty
             foreach (Ship ship in battle.EscortShips) AddWakes(ship);
             foreach (Enemy enemy in battle.EnemySpawnData.Enemies) AddWakes(enemy);
             battleManager.SetPursuitTarget(target);
+            currentBattle = battle;
+            if (!pursuitMotor.Prepare(Definition, battle))
+            {
+                ReturnToFarming();
+                return false;
+            }
+            Vector3 initialEnemyPosition = pursuitMotor.EnemyCombatPosition +
+                Vector3.right * (pursuitMotor.Gap - pursuitMotor.FollowDistance);
+            if (!introduction.Play(battle, pursuitMotor.PlayerOrigin, initialEnemyPosition, target))
+            {
+                ReturnToFarming();
+                return false;
+            }
             Changed?.Invoke();
             return true;
         }
@@ -135,6 +162,8 @@ namespace SB.Scripts.Bounty
         {
             if (!IsActive && !gameFlow.IsPursuitActive) return;
             if (State == PursuitState.Chasing) battleManager.EndPursuit(false);
+            introduction.Cancel();
+            pursuitMotor.Restore();
             battleManager.SetPursuitTarget(null);
             StopWakes();
             environment.RestoreShipLighting();
@@ -143,6 +172,7 @@ namespace SB.Scripts.Bounty
             environment.Leave();
             target = null;
             targetHealth = null;
+            currentBattle = default;
             restoringHealth = true;
             State = PursuitState.Inactive;
             gameFlow.LeavePursuit(true);
@@ -177,6 +207,18 @@ namespace SB.Scripts.Bounty
             Changed?.Invoke();
         }
 
+        private void HandleIntroductionCompleted()
+        {
+            if (State != PursuitState.Entering) return;
+            if (target == null || target.IsDead)
+            {
+                ReturnToFarming();
+                return;
+            }
+            pursuitMotor.Begin();
+            Bus<BattleStartEvent>.Raise(new BattleStartEvent(currentBattle));
+        }
+
         private void LateUpdate()
         {
             if (State == PursuitState.Result)
@@ -192,12 +234,18 @@ namespace SB.Scripts.Bounty
                 return;
             }
             if (State != PursuitState.Chasing) return;
-            if (target != null && target.IsDead) { battleManager.EndPursuit(true); return; }
+            if (target != null && target.IsDead)
+            {
+                battleManager.EndPursuit(true);
+                pursuitMotor.Stop();
+                return;
+            }
             ElapsedSeconds = Mathf.Min(Definition.EscapeSeconds, ElapsedSeconds + Time.deltaTime);
             if (ElapsedSeconds >= Definition.EscapeSeconds)
             {
                 Result = PursuitResult.Escaped;
                 battleManager.EndPursuit(false);
+                pursuitMotor.Stop();
             }
         }
 
@@ -214,6 +262,7 @@ namespace SB.Scripts.Bounty
                     if (ship is MainShip && ship.IsDead) Result = PursuitResult.MainShipLost;
             }
             State = PursuitState.Result;
+            pursuitMotor.Stop();
             resultSeconds = 0f;
             StopWakes();
             environment.SetScrolling(false);

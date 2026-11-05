@@ -1,0 +1,392 @@
+{
+  "settings": [
+    "highSpeedLagDistance",
+    "accelerationLagDistance",
+    "maximumLagDistance",
+    "lagResponseSeconds",
+    "fullSpeedProgress",
+    "pulseDistance",
+    "pulseSeconds",
+    "pulseFrequency"
+  ],
+  "profiles": [
+    {
+      "name": "Final",
+      "settings": [
+        0.7,
+        0.7,
+        0.95,
+        0.08,
+        0.5,
+        0.075,
+        0.35,
+        5.0
+      ],
+      "peakLag": 0.6151393,
+      "peakPulse": 0.02700668,
+      "frames": [
+        {
+          "file": "00.png",
+          "time": 5.6515646,
+          "speed": 3.9,
+          "gap": 3.6,
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "playerViewportX": 0.125730991
+        },
+        {
+          "file": "01.png",
+          "time": 5.74283075,
+          "speed": 3.9,
+          "gap": 3.6,
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "playerViewportX": 0.125730991
+        },
+        {
+          "file": "02.png",
+          "time": 5.819818,
+          "speed": 3.9,
+          "gap": 3.6,
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "playerViewportX": 0.125730991
+        },
+        {
+          "file": "03.png",
+          "time": 5.89681053,
+          "speed": 3.9,
+          "gap": 3.6,
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "playerViewportX": 0.125730991
+        },
+        {
+          "file": "04.png",
+          "time": 5.9757185,
+          "speed": 3.9,
+          "gap": 3.6,
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "playerViewportX": 0.125730991
+        },
+        {
+          "file": "05.png",
+          "time": 6.05613375,
+          "speed": 4.04580355,
+          "gap": 3.63004136,
+          "cameraX": -0.00497393124,
+          "cameraY": 0.0128051937,
+          "playerViewportX": 0.126395822
+        },
+        {
+          "file": "06.png",
+          "time": 6.13450241,
+          "speed": 4.186401,
+          "gap": 3.69718766,
+          "cameraX": -0.0279572,
+          "cameraY": -0.01100649,
+          "playerViewportX": 0.129467934
+        },
+        {
+          "file": "07.png",
+          "time": 6.221761,
+          "speed": 4.343172,
+          "gap": 3.81600761,
+          "cameraX": -0.07959597,
+          "cameraY": 0.00336805778,
+          "playerViewportX": 0.138229966
+        },
+        {
+          "file": "08.png",
+          "time": 6.2976265,
+          "speed": 4.48001862,
+          "gap": 3.949242,
+          "cameraX": -0.155311972,
+          "cameraY": -0.000156114984,
+          "playerViewportX": 0.146980315
+        },
+        {
+          "file": "09.png",
+          "time": 6.37638235,
+          "speed": 4.62200546,
+          "gap": 4.076645,
+          "cameraX": -0.26269865,
+          "cameraY": 0.0,
+          "playerViewportX": 0.16084525
+        },
+        {
+          "file": "10.png",
+          "time": 6.455673,
+          "speed": 4.76372433,
+          "gap": 4.19238,
+          "cameraX": -0.3962847,
+          "cameraY": 0.0,
+          "playerViewportX": 0.178701341
+        },
+        {
+          "file": "11.png",
+          "time": 6.534731,
+          "speed": 4.8,
+          "gap": 4.304651,
+          "cameraX": -0.483664662,
+          "cameraY": 0.0,
+          "playerViewportX": 0.190381229
+        },
+        {
+          "file": "12.png",
+          "time": 6.611258,
+          "speed": 4.8,
+          "gap": 4.411924,
+          "cameraX": -0.521177232,
+          "cameraY": 0.0,
+          "playerViewportX": 0.19539544
+        },
+        {
+          "file": "13.png",
+          "time": 6.69365358,
+          "speed": 4.8,
+          "gap": 4.52584267,
+          "cameraX": -0.5337806,
+          "cameraY": 0.0,
+          "playerViewportX": 0.197080076
+        },
+        {
+          "file": "14.png",
+          "time": 6.77168941,
+          "speed": 4.8,
+          "gap": 4.636519,
+          "cameraX": -0.5341517,
+          "cameraY": 0.0,
+          "playerViewportX": 0.1971297
+        },
+        {
+          "file": "15.png",
+          "time": 6.850235,
+          "speed": 4.8,
+          "gap": 4.74498224,
+          "cameraX": -0.5317271,
+          "cameraY": 0.0,
+          "playerViewportX": 0.1968056
+        },
+        {
+          "file": "16.png",
+          "time": 6.93050861,
+          "speed": 4.8,
+          "gap": 4.858073,
+          "cameraX": -0.5489811,
+          "cameraY": 0.0,
+          "playerViewportX": 0.199111909
+        },
+        {
+          "file": "17.png",
+          "time": 7.020337,
+          "speed": 4.8,
+          "gap": 4.98296642,
+          "cameraX": -0.5819194,
+          "cameraY": 0.0,
+          "playerViewportX": 0.2035147
+        },
+        {
+          "file": "18.png",
+          "time": 7.096713,
+          "speed": 4.8,
+          "gap": 5.090864,
+          "cameraX": -0.603574634,
+          "cameraY": 0.0,
+          "playerViewportX": 0.206409276
+        },
+        {
+          "file": "19.png",
+          "time": 7.178618,
+          "speed": 4.8,
+          "gap": 5.204645,
+          "cameraX": -0.612549663,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207608938
+        },
+        {
+          "file": "20.png",
+          "time": 7.25508547,
+          "speed": 4.8,
+          "gap": 5.311974,
+          "cameraX": -0.614595234,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207882375
+        },
+        {
+          "file": "21.png",
+          "time": 7.34020472,
+          "speed": 4.8,
+          "gap": 5.43045568,
+          "cameraX": -0.6150526,
+          "cameraY": 0.0,
+          "playerViewportX": 0.2079435
+        },
+        {
+          "file": "22.png",
+          "time": 7.416294,
+          "speed": 4.8,
+          "gap": 5.53790855,
+          "cameraX": -0.6151237,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207952857
+        },
+        {
+          "file": "23.png",
+          "time": 7.49192238,
+          "speed": 4.8,
+          "gap": 5.642602,
+          "cameraX": -0.6151365,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "24.png",
+          "time": 7.58069,
+          "speed": 4.8,
+          "gap": 5.768056,
+          "cameraX": -0.615138948,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "25.png",
+          "time": 7.657401,
+          "speed": 4.8,
+          "gap": 5.875704,
+          "cameraX": -0.6151392,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "26.png",
+          "time": 7.7371316,
+          "speed": 4.8,
+          "gap": 5.987672,
+          "cameraX": -0.615139246,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "27.png",
+          "time": 7.81544542,
+          "speed": 4.8,
+          "gap": 6.096036,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "28.png",
+          "time": 7.90092373,
+          "speed": 4.8,
+          "gap": 6.21648073,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "29.png",
+          "time": 7.977639,
+          "speed": 4.8,
+          "gap": 6.32274151,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "30.png",
+          "time": 8.057367,
+          "speed": 4.8,
+          "gap": 6.434961,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "31.png",
+          "time": 8.134602,
+          "speed": 4.8,
+          "gap": 6.54335165,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "32.png",
+          "time": 8.21550751,
+          "speed": 4.8,
+          "gap": 6.658372,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "33.png",
+          "time": 8.29637,
+          "speed": 4.8,
+          "gap": 6.770312,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "34.png",
+          "time": 8.379924,
+          "speed": 4.8,
+          "gap": 6.88832855,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "35.png",
+          "time": 8.455621,
+          "speed": 4.8,
+          "gap": 6.99357557,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "36.png",
+          "time": 8.53515148,
+          "speed": 4.8,
+          "gap": 7.10487938,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "37.png",
+          "time": 8.615619,
+          "speed": 4.8,
+          "gap": 7.216402,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "38.png",
+          "time": 8.691914,
+          "speed": 4.8,
+          "gap": 7.322923,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        },
+        {
+          "file": "39.png",
+          "time": 8.770135,
+          "speed": 4.8,
+          "gap": 7.43228674,
+          "cameraX": -0.6151393,
+          "cameraY": 0.0,
+          "playerViewportX": 0.207954466
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -37,7 +37,7 @@ Material:
     - _CurrentSpeed: 0.12
     - _DepthHeight: 5.56
     - _FineWaveOpacity: 1
-    - _FoamOpacity: 0.32
+    - _FoamOpacity: 0.26
     - _GlintOpacity: 0.38
     - _GlintSpeed: 1.8
     - _HorizonY: 3.16
@@ -60,9 +60,9 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _FarColor: {r: 0.1, g: 0.23, b: 0.31, a: 1}
-    - _FoamColor: {r: 0.55, g: 0.74, b: 0.78, a: 1}
+    - _FoamColor: {r: 0.48, g: 0.64, b: 0.68, a: 1}
     - _NearColor: {r: 0.025, g: 0.1, b: 0.17, a: 1}
-    - _RippleColor: {r: 0.33, g: 0.56, b: 0.64, a: 1}
+    - _RippleColor: {r: 0.28, g: 0.46, b: 0.54, a: 1}
     - _WaveArtTint: {r: 0.9, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,0 +1,24 @@
+Status: icon design proposal only. Board layout is not an implementation layout. No runtime sprite references or files replaced.
+Tool: built-in image_gen, screenshot edit with style references.
+Output: Cargo-Icons-Mockup-v2.png
+
+Make ONE revised art-direction mockup board for this existing Korean pirate game's cargo-loading UI, a single cohesive presentation image. First image is the existing actual cargo UI layout; preserve all its Korean text, numbers, controls, font, charcoal/olive/brass background and spacing. Images 2,3,4 are exact STYLE REFERENCE ONLY: the game's hammer/wrench upgrade icon, parchment recruitment icon and small brass UI frame. Match the stepped silhouettes, chunky dark outline, clean grouped shading, and pixel size of these references. NOT shiny generic AI game icons.
+
+Layout of the presentation board: left two-thirds show the full portrait cargo screen with ONLY its cargo and currency icons redesigned, no other UI changes. Right third is a plain charcoal area with three generous magnified pixel previews of the NEW currencies vertically, labels '골드', '다이아', '에메랄드'. This right area is an art comparison legend, not part of the actual screen. Use crisp nearest-neighbor-looking enlargement, the same simple low-resolution art as used in the screen, NOT more detailed enlarged versions. Dark charcoal board background, restrained ivory labels. No title needed.
+
+The previous rejected design was excessively ornate isometric miniature crates filled with jewels, noisy highlights, too many tiny nails, pseudo-pixel painterly wood textures. Completely redraw all eight icons. Reject that construction. Instead make intentional, compact, clean game sprites from large recognizable pixel color clusters. Target ~32x32 logical pixels for cargo; ~16x16 logical pixels for currencies. Hard un-antialiased edges. Each material has one flat base + one shadow + one short highlight. Consistent thick near-black outline, about 2 logical pixels. Slight dimensional volume, NOT flat monochrome symbols, NOT 8x8 primitives. No noise, no dithering, no microdetail, no particle/sparkles, no glow, no glossy gradients, no high-resolution pixelation filter. Wood is 3 broad flat plank shapes with at most 1 short grain mark; iron/brass is 2-3 flat shades. No complex 3D perspective: compact readable front face and small top plane like inventory sprites.
+
+Five cargo rows:
+1 Gold cargo: CLOSED squat wood shipping crate, muted dark brown body, aged brass two broad corner straps, a single large gold-ingot emblem on its front. NOT gold-colored entire chest. No protruding treasure.
+2 Diamond cargo: same clean crate family and same visual weight, dark iron broad bands, single icy-blue diamond emblem on front. No gems spilling out.
+3 Emerald cargo: same crate family, large subdued jade emerald emblem on front. No crystals protruding out.
+4 Ship materials: compact three brown planks and one simple grey metal bracket tied by rope; clean bold silhouette, not a tiny pile of lumber.
+5 Other cargo: CLOSED low wood box with two grey metal straps and one small ivory inventory-paper symbol, no written illegible marks.
+Do not put UI frames behind cargo icons.
+
+ALL THREE CURRENCIES MUST BE VISIBLY DIFFERENT FROM ORIGINAL AND THE EARLIER MOCKUP. Redraw every occurrence of gold, diamond, emerald in the screen, in both summary and the reward rows, consistently:
+GOLD: worn pirate doubloon, round coin with a crisp small square punched hole in center, warm muted brass (base #C6A25B, shadow #8F693A, small pale highlight #E5CF8E). No ornate engraved spiral, no dollar sign, no glowing yellow.
+DIAMOND: wide squat cut rhombus gemstone, 5 large clean planar pixel facets, slate turquoise blue (shadow #416776, base #6EA5B5, highlight #B3CED0). NO electric cyan, no white sparkle, no glossy tiny facets. Clear broad geometric silhouette.
+EMERALD: vertical clipped-corner rectangular cut green gemstone, broad central face, darker side strip and short light top facet, jade-green (shadow #355E4D, base #739B72, highlight #B0C394). NOT the old pointy lime-green crystal. No gleam.
+
+The colors should sit beside the parchment text and dull brass frame naturally while retaining enough light/dark contrast for small-size recognition. It must look authored for this specific game UI, matching images 2-4, NOT like a stock icon pack or generative illustration. Keep original displayed icon sizes inside the screenshot. No unrelated changes. Output the one finished presentation board.

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace SB.Scripts.Bounty
 {
-    [DisallowMultipleComponent]
+    [DisallowMultipleComponent, DefaultExecutionOrder(-60)]
     public sealed class BountyNightEnvironment : MonoBehaviour
     {
         [SerializeField] private GameObject farmingBackground;
@@ -19,7 +19,7 @@ namespace SB.Scripts.Bounty
         [SerializeField] private Color wakeTint = new Color(.48f, .60f, .70f, .65f);
         [SerializeField, Min(.01f)] private float wakeMotionMultiplier = 2.8f;
         [SerializeField] private SpriteRenderer[] seaRenderers = Array.Empty<SpriteRenderer>();
-        [SerializeField, Min(0f), Tooltip("추적 중 해면이 뒤로 흐르는 초당 월드 거리입니다.")]
+        [SerializeField, Min(0f), Tooltip("직접 속도가 없을 때의 해면 속도입니다. 실제 추격 속도를 받을 때에는 배경·물살 배율의 기준 속도로 사용합니다.")]
         private float seaFlowSpeed = 8f;
         [SerializeField, Min(.01f)] private float accelerationSeconds = .45f;
         [Header("Pursuit formation motion")]
@@ -42,6 +42,10 @@ namespace SB.Scripts.Bounty
         private MaterialPropertyBlock seaProperties;
         private float seaDistance;
         private float currentFlowSpeed;
+        private float currentEnemyFlowSpeed;
+        private float playerTravelSpeed;
+        private float enemyTravelSpeed;
+        private bool hasTravelSpeeds;
         private bool isScrolling;
         private bool farmingWasActive;
         private float sailingMotionTime;
@@ -49,6 +53,8 @@ namespace SB.Scripts.Bounty
 
         private struct SailingShip
         {
+            public Ship Owner;
+            public int SpawnGeneration;
             public ShipBuoyancy Buoyancy;
             public bool IsEnemy;
             public bool IsRearColumn;
@@ -93,9 +99,11 @@ namespace SB.Scripts.Bounty
             }
             foreach (ShipBuoyancy buoyancy in ship.GetComponentsInChildren<ShipBuoyancy>(true))
             {
-                buoyancy.SetSailingSpeedOverride(currentFlowSpeed);
-                sailingBuoyancies.Add(new SailingShip { Buoyancy = buoyancy,
-                    IsEnemy = ship.myShipData.ShipType == ShipType.Enemy,
+                bool isEnemy = ship.myShipData.ShipType == ShipType.Enemy;
+                buoyancy.SetSailingSpeedOverride(isEnemy ? currentEnemyFlowSpeed : currentFlowSpeed);
+                ship.SetSailingSpeed(isEnemy ? currentEnemyFlowSpeed : currentFlowSpeed, seaFlowSpeed);
+                sailingBuoyancies.Add(new SailingShip { Owner = ship, SpawnGeneration = ship.SpawnGeneration, Buoyancy = buoyancy,
+                    IsEnemy = isEnemy,
                     IsRearColumn = ship.myShipData.SpawnSlot.x == StageEnemyLayout.ColumnCount - 1 });
             }
             var anchors = ship.GetCompo<Projectiles.ShipProjectileAnchorCompo>();
@@ -108,6 +116,7 @@ namespace SB.Scripts.Bounty
 
         public void RestoreShipLighting()
         {
+            ClearTravelSpeeds();
             foreach (ShipLightingState state in shipLighting)
             {
                 if (state.Renderer == null) continue;
@@ -124,7 +133,11 @@ namespace SB.Scripts.Bounty
                 if (wake != null) wake.ResetWaterPresentation();
             waterWakes.Clear();
             foreach (SailingShip entry in sailingBuoyancies)
-                if (entry.Buoyancy != null) entry.Buoyancy.ClearSailingSpeedOverride();
+                if (entry.Owner != null && entry.Owner.SpawnGeneration == entry.SpawnGeneration)
+                {
+                    entry.Owner.ClearSailingSpeed();
+                    if (entry.Buoyancy != null) entry.Buoyancy.ClearSailingSpeedOverride();
+                }
             sailingBuoyancies.Clear();
             foreach (Projectiles.ShipProjectileAnchorCompo anchors in sailingAnchors)
                 if (anchors != null) anchors.SetSailingPresentationTracking(false);
@@ -139,6 +152,7 @@ namespace SB.Scripts.Bounty
             pursuitBackground.SetActive(true);
             IsActive = true;
             seaDistance = currentFlowSpeed = 0f;
+            currentEnemyFlowSpeed = 0f;
             sailingMotionTime = 0f;
             SetScrolling(true);
         }
@@ -150,20 +164,51 @@ namespace SB.Scripts.Bounty
                 if (layer != null) { if (scrolling) layer.StartScroll(); else layer.StopScroll(); }
         }
 
+        public void SetTravelSpeeds(float playerSpeed, float enemySpeed)
+        {
+            hasTravelSpeeds = true;
+            playerTravelSpeed = Mathf.Max(0f, playerSpeed);
+            enemyTravelSpeed = Mathf.Max(0f, enemySpeed);
+        }
+
+        public void ClearTravelSpeeds()
+        {
+            hasTravelSpeeds = false;
+            playerTravelSpeed = enemyTravelSpeed = 0f;
+        }
+
         private void Update()
         {
             if (!IsActive) return;
-            currentFlowSpeed = Mathf.MoveTowards(currentFlowSpeed, isScrolling ? seaFlowSpeed : 0f,
-                seaFlowSpeed * Time.deltaTime / Mathf.Max(.01f, accelerationSeconds));
+            if (hasTravelSpeeds)
+            {
+                // Integrate the actual following fleet speed; a burst only moves the enemy relative to it.
+                currentFlowSpeed = isScrolling ? playerTravelSpeed : Mathf.MoveTowards(currentFlowSpeed, 0f,
+                    Mathf.Max(.01f, playerTravelSpeed) * Time.deltaTime / Mathf.Max(.01f, accelerationSeconds));
+                currentEnemyFlowSpeed = isScrolling ? enemyTravelSpeed : Mathf.MoveTowards(currentEnemyFlowSpeed, 0f,
+                    Mathf.Max(.01f, enemyTravelSpeed) * Time.deltaTime / Mathf.Max(.01f, accelerationSeconds));
+            }
+            else
+            {
+                currentFlowSpeed = Mathf.MoveTowards(currentFlowSpeed, isScrolling ? seaFlowSpeed : 0f,
+                    seaFlowSpeed * Time.deltaTime / Mathf.Max(.01f, accelerationSeconds));
+                currentEnemyFlowSpeed = currentFlowSpeed;
+            }
             seaDistance += currentFlowSpeed * Time.deltaTime;
             SetSeaDistance(seaDistance);
+            float travelMultiplier = currentFlowSpeed / Mathf.Max(.01f, seaFlowSpeed);
+            foreach (ParallaxLayer layer in pursuitLayers)
+                if (layer != null) layer.SetTravelSpeedMultiplier(travelMultiplier);
             float strength = seaFlowSpeed > 0f ? Mathf.Clamp01(currentFlowSpeed / seaFlowSpeed) : 0f;
             sailingMotionTime += Time.deltaTime * strength;
-            float surge = (.5f - .5f * Mathf.Cos(sailingMotionTime * Mathf.PI * 2f / Mathf.Max(1f, catchupCycleSeconds))) * strength;
+            float surge = hasTravelSpeeds ? 0f
+                : (.5f - .5f * Mathf.Cos(sailingMotionTime * Mathf.PI * 2f / Mathf.Max(1f, catchupCycleSeconds))) * strength;
             foreach (SailingShip entry in sailingBuoyancies)
             {
-                if (entry.Buoyancy == null) continue;
-                entry.Buoyancy.SetSailingSpeedOverride(currentFlowSpeed);
+                if (entry.Owner == null || entry.Owner.SpawnGeneration != entry.SpawnGeneration || entry.Buoyancy == null) continue;
+                float speed = entry.IsEnemy ? currentEnemyFlowSpeed : currentFlowSpeed;
+                entry.Owner.SetSailingSpeed(speed, seaFlowSpeed);
+                entry.Buoyancy.SetSailingSpeedOverride(speed);
                 entry.Buoyancy.SetSailingOffset(entry.IsEnemy
                     ? -(entry.IsRearColumn ? enemyPresentationInset : 0f) * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(sailingMotionTime / Mathf.Max(.01f, accelerationSeconds))) + enemySurgeDistance * surge
                     : -playerSurgeDistance * surge);

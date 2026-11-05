@@ -15,6 +15,8 @@ namespace SB.Scripts.Fleet.Effects
         public Color StatusIconColor => statusIconColor;
         public virtual bool BlocksDirectTargeting => false;
         public virtual float IncomingDamageMultiplier => 1f;
+        public virtual string FormationDescription => string.Empty;
+        public virtual bool AffectsFormationSlot(Vector2Int sourceSlot, Vector2Int targetSlot, bool sourceIsEnemy) => false;
         public abstract void CollectTargets(Ship source, IReadOnlyList<Ship> allies, List<Ship> targets);
         public virtual void OnApplied(FleetEffectReceiver receiver, FleetEffectProvider source) { }
         public virtual void OnRemoved(FleetEffectReceiver receiver, FleetEffectProvider source) { }

@@ -47,6 +47,11 @@ namespace SB.Scripts.Projectiles
             isPlaying = true;
         }
 
+        public void StopAt(Transform source)
+        {
+            if (isPlaying && muzzle == source) Release();
+        }
+
         private void LateUpdate()
         {
             if (!isPlaying) return;

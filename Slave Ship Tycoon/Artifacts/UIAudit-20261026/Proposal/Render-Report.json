@@ -1,0 +1,64 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "key": "pursuit",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "key": "skills",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "key": "fleet",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "fleetInventoryClear": true,
+      "enemyFormationSlots": 12,
+      "formationPanelsWidthDifference": 0,
+      "formationGridHeightDifference": 0.015625,
+      "formationGridTopDifference": 0,
+      "inventoryIconSquare": true
+    },
+    {
+      "key": "cargo",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "key": "recruitment",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "key": "merge",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "key": "settlement",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "key": "transport",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "key": "results",
+      "missingImages": [],
+      "overflow": []
+    },
+    {
+      "beforeToggle": true
+    },
+    {
+      "quantityMockup": true
+    }
+  ]
+}

@@ -27,6 +27,8 @@ namespace SB.Scripts.Fleet.Effects
         private readonly List<Ship> targets = new List<Ship>();
         private bool isBound;
         public Ship Owner => owner;
+        public IReadOnlyList<FleetEffectDefinition> Effects => effects;
+        public FleetEffectTargetingMode TargetingMode => targetingMode;
         public bool IsSupplying => isBound && isActiveAndEnabled && owner != null && !owner.IsDead;
         private void OnEnable()
         {

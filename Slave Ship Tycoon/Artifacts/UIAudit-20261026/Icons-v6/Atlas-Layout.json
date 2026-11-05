@@ -1,0 +1,158 @@
+[
+  {
+    "name": "UiUpgrade",
+    "sourceBounds": [
+      30,
+      62,
+      347,
+      388
+    ],
+    "size": [
+      317,
+      326
+    ]
+  },
+  {
+    "name": "UiSkill",
+    "sourceBounds": [
+      380,
+      65,
+      708,
+      396
+    ],
+    "size": [
+      328,
+      331
+    ]
+  },
+  {
+    "name": "UiFleet",
+    "sourceBounds": [
+      720,
+      67,
+      1105,
+      409
+    ],
+    "size": [
+      385,
+      342
+    ]
+  },
+  {
+    "name": "UiRecruit",
+    "sourceBounds": [
+      1130,
+      47,
+      1420,
+      400
+    ],
+    "size": [
+      290,
+      353
+    ]
+  },
+  {
+    "name": "UiHullHealth",
+    "sourceBounds": [
+      28,
+      413,
+      336,
+      730
+    ],
+    "size": [
+      308,
+      317
+    ]
+  },
+  {
+    "name": "UiAttack",
+    "sourceBounds": [
+      374,
+      457,
+      730,
+      716
+    ],
+    "size": [
+      356,
+      259
+    ]
+  },
+  {
+    "name": "UiFireRate",
+    "sourceBounds": [
+      736,
+      451,
+      1061,
+      740
+    ],
+    "size": [
+      325,
+      289
+    ]
+  },
+  {
+    "name": "UiChaseSpeed",
+    "sourceBounds": [
+      1086,
+      398,
+      1426,
+      771
+    ],
+    "size": [
+      340,
+      373
+    ]
+  },
+  {
+    "name": "UiAcceleration",
+    "sourceBounds": [
+      18,
+      737,
+      387,
+      1058
+    ],
+    "size": [
+      369,
+      321
+    ]
+  },
+  {
+    "name": "UiTotalOffensive",
+    "sourceBounds": [
+      393,
+      727,
+      719,
+      1058
+    ],
+    "size": [
+      326,
+      331
+    ]
+  },
+  {
+    "name": "UiFocusFire",
+    "sourceBounds": [
+      739,
+      758,
+      1073,
+      1041
+    ],
+    "size": [
+      334,
+      283
+    ]
+  },
+  {
+    "name": "UiCargo",
+    "sourceBounds": [
+      1103,
+      779,
+      1430,
+      1053
+    ],
+    "size": [
+      327,
+      274
+    ]
+  }
+]

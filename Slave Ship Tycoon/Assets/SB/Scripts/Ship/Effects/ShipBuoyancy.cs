@@ -116,13 +116,16 @@ namespace SB.Scripts
             blendElapsed += Time.deltaTime;
             float blend = blendInSeconds > 0f
                 ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(blendElapsed / blendInSeconds)) : 1f;
+            bool hasExplicitSpeed = hasSailingSpeedOverride || owner.HasSailingSpeedOverride;
+            float sailingSpeed = hasSailingSpeedOverride ? sailingSpeedOverride
+                : owner.HasSailingSpeedOverride ? owner.SailingSpeed : 0f;
             float targetMovement = hasMoveParameter && shipAnimator.GetBool(moveHash) ? 1f : 0f;
-            if (hasSailingSpeedOverride)
-                targetMovement = Mathf.Clamp01(sailingSpeedOverride / Mathf.Max(0.01f, referenceSailingSpeed));
-            movementBlend = owner.HasSailingPresentationOverride && !hasSailingSpeedOverride
+            if (hasExplicitSpeed)
+                targetMovement = Mathf.Clamp01(sailingSpeed / Mathf.Max(0.01f, referenceSailingSpeed));
+            movementBlend = owner.HasSailingPresentationOverride && !hasExplicitSpeed
                 ? owner.SailingPresentationStrength
                 : Mathf.MoveTowards(movementBlend, targetMovement, Time.deltaTime / Mathf.Max(0.01f, movementBlendSeconds));
-            float sailingSpeed = hasSailingSpeedOverride ? sailingSpeedOverride : movementBlend * referenceSailingSpeed;
+            if (!hasExplicitSpeed) sailingSpeed = movementBlend * referenceSailingSpeed;
             float targetCycleSpeed = Mathf.Min(maximumCycleSpeedMultiplier,
                 1f + (movingCycleSpeedMultiplier - 1f) * sailingSpeed / Mathf.Max(0.01f, referenceSailingSpeed));
             cycleSpeedMultiplier = Mathf.MoveTowards(cycleSpeedMultiplier, targetCycleSpeed,

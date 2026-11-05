@@ -56,10 +56,19 @@ namespace SB.Scripts.Fleet
         {
             result = null;
 
-            if (source == null || source.Grade == EscortShipGrade.Legendary || _ships == null)
+            if (source == null || source.Grade == EscortShipGrade.Legendary || !Contains(source))
                 return false;
 
             EscortShipGrade nextGrade = (EscortShipGrade)((int)source.Grade + 1);
+
+            if (source.MergeResult != null)
+            {
+                EscortShipData configuredResult = source.MergeResult;
+                if (!Contains(configuredResult) || !configuredResult.IsConfigured || configuredResult.Grade != nextGrade)
+                    return false;
+                result = configuredResult;
+                return true;
+            }
 
             // Merge results are deterministic: the first next-grade entry in catalog order wins.
             for (int i = 0; i < _ships.Length; i++)
@@ -105,6 +114,15 @@ namespace SB.Scripts.Fleet
                 if (stableIds.Add(shipData.StableId) == false)
                 {
                     error = $"Stable id '{shipData.StableId}' is duplicated in the catalog.";
+                    return false;
+                }
+
+                if (shipData.MergeResult != null &&
+                    (shipData.Grade == EscortShipGrade.Legendary ||
+                     shipData.MergeResult.Grade != (EscortShipGrade)((int)shipData.Grade + 1) ||
+                     !Contains(shipData.MergeResult) || !shipData.MergeResult.IsConfigured))
+                {
+                    error = $"{shipData.name} has an invalid explicit merge result. Register a configured ship of the immediately next grade.";
                     return false;
                 }
             }

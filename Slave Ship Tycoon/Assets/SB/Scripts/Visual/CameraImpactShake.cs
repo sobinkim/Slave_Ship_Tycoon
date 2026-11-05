@@ -12,10 +12,21 @@ namespace SB.Scripts.Visual
         private float cooldownSeconds = 0.12f;
 
         private Vector3 lastLocalOffset;
+        private Vector3 pursuitOffset;
         private float remainingSeconds;
         private float durationSeconds;
         private float distanceUnits;
         private float nextAllowedShakeTime;
+
+        public Vector2 PursuitOffset => pursuitOffset;
+
+        public void SetPursuitOffset(Vector2 offset)
+        {
+            Vector3 next = isActiveAndEnabled ? (Vector3)offset : Vector3.zero;
+            if (pursuitOffset == next) return;
+            transform.localPosition += next - pursuitOffset;
+            pursuitOffset = next;
+        }
 
         private void OnEnable()
         {
@@ -25,15 +36,17 @@ namespace SB.Scripts.Visual
         private void OnDisable()
         {
             Bus<CameraShakeRequestedEvent>.OnEvent -= HandleShakeRequested;
-            transform.localPosition -= lastLocalOffset;
+            transform.localPosition -= lastLocalOffset + pursuitOffset;
             lastLocalOffset = Vector3.zero;
+            pursuitOffset = Vector3.zero;
             remainingSeconds = 0f;
             nextAllowedShakeTime = 0f;
         }
 
         private void LateUpdate()
         {
-            Vector3 baseLocalPosition = transform.localPosition - lastLocalOffset;
+            if (Time.deltaTime <= 0f) return;
+            Vector3 baseLocalPosition = transform.localPosition - lastLocalOffset - pursuitOffset;
             lastLocalOffset = Vector3.zero;
 
             if (remainingSeconds > 0f)
@@ -44,7 +57,7 @@ namespace SB.Scripts.Visual
                 lastLocalOffset = new Vector3(offset.x, offset.y, 0f);
             }
 
-            transform.localPosition = baseLocalPosition + lastLocalOffset;
+            transform.localPosition = baseLocalPosition + lastLocalOffset + pursuitOffset;
         }
 
         private void HandleShakeRequested(CameraShakeRequestedEvent evt)

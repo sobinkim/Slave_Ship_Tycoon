@@ -11,13 +11,16 @@ using UnityEngine.UIElements;
 namespace SB.UI.Recruitment
 {
     [DisallowMultipleComponent, RequireComponent(typeof(UIDocument))]
-    public sealed class RecruitmentToolkitScreen : MonoBehaviour
+    public sealed partial class RecruitmentToolkitScreen : MonoBehaviour
     {
         private sealed class RewardCard
         {
             public Button Root;
             public VisualElement Flash;
             public VisualElement Ring;
+            public VisualElement Icon;
+            public VisualElement[] Sparks;
+            public Color Accent;
             public bool RevealFirstAttempt;
             public bool RevealSecondAttempt;
         }
@@ -67,6 +70,14 @@ namespace SB.UI.Recruitment
         private int lastSummonCount;
 
         public event Action<bool> OpenStateChanged;
+        public event Action<bool> ResultOpenStateChanged;
+        public bool IsResultOpen { get; private set; }
+
+        private void SetResultOpen(bool open)
+        {
+            IsResultOpen = open;
+            ResultOpenStateChanged?.Invoke(open);
+        }
 
         private void OnEnable()
         {
@@ -85,7 +96,7 @@ namespace SB.UI.Recruitment
             statusLabel = root.Q<Label>("statusLabel");
             ResetRevealEffects();
             resultPanel.AddToClassList("hidden");
-            root.Q<Button>("closeButton").clicked += Close;
+            SetResultOpen(false);
             root.Q<Button>("singleButton").clicked += SummonSingle;
             root.Q<Button>("multiButton").clicked += SummonMulti;
             root.Q<Button>("skipButton").clicked += SkipReveal;
@@ -107,11 +118,12 @@ namespace SB.UI.Recruitment
             if (panelManager != null) panelManager.PanelChanged -= OnPanelChanged;
             if (revealRoutine != null) StopCoroutine(revealRoutine);
             revealRoutine = null;
+            StopRevealSound();
             ResetRevealEffects();
             isBusy = false;
+            SetResultOpen(false);
             OpenStateChanged?.Invoke(false);
             if (root == null) return;
-            if (root.Q<Button>("closeButton") is Button closeButtonBinding) closeButtonBinding.clicked -= Close;
             if (root.Q<Button>("singleButton") is Button singleButtonBinding) singleButtonBinding.clicked -= SummonSingle;
             if (root.Q<Button>("multiButton") is Button multiButtonBinding) multiButtonBinding.clicked -= SummonMulti;
             if (root.Q<Button>("skipButton") is Button skipButtonBinding) skipButtonBinding.clicked -= SkipReveal;
@@ -130,10 +142,13 @@ namespace SB.UI.Recruitment
         public void Close() => gameObject.SetActive(false);
         private void OpenFormation()
         {
-            Close();
             panelManager.ClickPanelButton(PanelType.Fleet);
         }
-        private void OnPanelChanged(PanelType type) => Close();
+        private void OnPanelChanged(PanelType type)
+        {
+            if (type == PanelType.Fleet && panelManager.IsFleetOpening) return;
+            Close();
+        }
         private void OnCurrencyChanged(CurrencyChangedEvent evt)
         {
             if (evt.CurrencyType == gachaManager.CurrencyType) Refresh();
@@ -149,13 +164,19 @@ namespace SB.UI.Recruitment
             root.Q<Label>("multiTitle").text = $"{multiSummonCount}회 모집";
             root.Q<Label>("multiCost").text = $"{multiCost:N0} {unit}";
             bool canSummon = gachaManager.CanSummon(out EscortGachaFailureReason failure);
-            root.Q<Button>("singleButton").SetEnabled(!isBusy && canSummon);
-            root.Q<Button>("multiButton").SetEnabled(!isBusy && canSummon && balance >= multiCost);
+            Button singleButton = root.Q<Button>("singleButton");
+            Button multiButton = root.Q<Button>("multiButton");
+            singleButton.SetEnabled(!isBusy && canSummon);
+            singleButton.EnableInClassList("is-unaffordable", balance < gachaManager.SummonCost);
+            multiButton.SetEnabled(!isBusy && canSummon && balance >= multiCost);
+            multiButton.EnableInClassList("is-unaffordable", balance < multiCost);
             int repeatCount = Mathf.Max(1, lastSummonCount);
             long repeatCost = (long)gachaManager.SummonCost * repeatCount;
             root.Q<Label>("repeatTitle").text = $"{repeatCount}회 다시 모집";
             root.Q<Label>("repeatCost").text = $"{repeatCost:N0} {unit}";
-            root.Q<Button>("repeatButton").SetEnabled(!isBusy && canSummon && balance >= repeatCost);
+            Button repeatButton = root.Q<Button>("repeatButton");
+            repeatButton.SetEnabled(!isBusy && canSummon && balance >= repeatCost);
+            repeatButton.EnableInClassList("is-unaffordable", balance < repeatCost);
             if (!canSummon && !isBusy)
                 statusLabel.text = failure == EscortGachaFailureReason.InsufficientCurrency
                     ? "모집 재화가 부족해요. 운송 정산으로 모아보세요." : "모집 설정을 확인해주세요.";
@@ -185,6 +206,13 @@ namespace SB.UI.Recruitment
                 recruitedRewards.Add(result);
             }
             if (recruitedRewards.Count == 0) { isBusy = false; Refresh(); return; }
+            PresentResults(recruitedRewards);
+        }
+
+        private void PresentResults(List<EscortGachaResult> recruitedRewards)
+        {
+            isBusy = true;
+            lastSummonCount = recruitedRewards.Count;
             rewards.Clear();
             rewards.AddRange(recruitedRewards);
             rewardCards.Clear();
@@ -200,24 +228,11 @@ namespace SB.UI.Recruitment
                 card.pickingMode = PickingMode.Ignore;
                 card.focusable = false;
                 card.style.opacity = 0f;
-                var flash = new VisualElement { pickingMode = PickingMode.Ignore };
-                flash.AddToClassList("recruitment-card-flash");
-                card.Add(flash);
-                var ring = new VisualElement { pickingMode = PickingMode.Ignore };
-                ring.AddToClassList("recruitment-card-ring");
-                card.Add(ring);
-                rewardCards.Add(new RewardCard
-                {
-                    Root = card,
-                    Flash = flash,
-                    Ring = ring,
-                    RevealFirstAttempt = reward.PromotionCount > 0 ||
-                        (reward.PromotionAttemptCount > 0 && revealRandom.NextDouble() < firstFailureRevealChance),
-                    RevealSecondAttempt = reward.PromotionCount == 2 ||
-                        (reward.PromotionCount == 1 && reward.PromotionAttemptCount > 1 && revealRandom.NextDouble() < secondFailureRevealChance)
-                });
+                rewardCards.Add(CreateRevealCard(card, reward));
             }
             resultPanel.RemoveFromClassList("hidden");
+            SetResultOpen(true);
+            resultPanel.AddToClassList("is-revealing");
             SetResultActions(false);
             Refresh();
             revealRoutine = StartCoroutine(Reveal());
@@ -226,25 +241,36 @@ namespace SB.UI.Recruitment
         private IEnumerator Reveal()
         {
             resultScroll.scrollOffset = Vector2.zero;
+            yield return null; // Resolve the grid before positioning the pixel burst.
             for (int i = 0; i < rewards.Count; i++)
             {
                 EscortGachaResult reward = rewards[i];
                 RewardCard card = rewardCards[i];
                 resultScroll.ScrollTo(card.Root);
+                PlayArrivalSound(i);
                 float elapsed = 0f;
                 while (elapsed < revealSeconds)
                 {
                     elapsed += Time.unscaledDeltaTime;
                     float progress = Mathf.Clamp01(elapsed / revealSeconds);
                     float eased = 1f - Mathf.Pow(1f - progress, 3f);
-                    card.Root.style.opacity = eased;
+                    card.Root.style.opacity = Mathf.Clamp01(progress * 4f);
+                    card.Icon.style.opacity = Mathf.Clamp01((progress - 0.12f) / 0.5f);
+                    card.Icon.style.translate = new Translate(0, PixelStep((1f - eased) * arrivalSlidePixels), 0);
+                    card.Flash.style.opacity = arrivalFlashStrength * (1f - progress) * (1f - progress);
+                    card.Ring.style.opacity = (1f - progress) * 0.65f;
+                    ApplyPixelBurst(card, progress, 0.45f);
                     yield return null;
                 }
                 card.Root.style.opacity = StyleKeyword.Null;
+                ResetCardEffects(card);
+                if (reward.InitialReward.Grade >= EscortShipGrade.Epic && rareArrivalHoldSeconds > 0)
+                    yield return new WaitForSecondsRealtime(rareArrivalHoldSeconds);
                 if (card.RevealFirstAttempt)
                 {
                     foreach (RewardCard other in rewardCards)
                         other.Root.EnableInClassList("recruitment-card-muted", other != card);
+                    card.Root.AddToClassList("recruitment-card-focus");
                     if (promotionLeadInSeconds > 0f)
                         yield return new WaitForSecondsRealtime(promotionLeadInSeconds);
                     yield return RevealPromotion(card, reward.FirstPromotionReward, false);
@@ -256,6 +282,7 @@ namespace SB.UI.Recruitment
                     }
                     foreach (RewardCard other in rewardCards)
                         other.Root.RemoveFromClassList("recruitment-card-muted");
+                    card.Root.RemoveFromClassList("recruitment-card-focus");
                 }
                 if (cardDelaySeconds > 0f) yield return new WaitForSecondsRealtime(cardDelaySeconds);
             }
@@ -268,15 +295,23 @@ namespace SB.UI.Recruitment
             card.Root.AddToClassList("recruitment-card-charging");
             float duration = second ? secondAnticipationSeconds : firstAnticipationSeconds;
             bool succeeded = promoted != null;
+            SetRingColor(card, second ? new Color(0.88f, 0.65f, 1f) : new Color(1f, 0.82f, 0.43f));
             float chargeSeconds = succeeded ? duration : duration * failedPromotionStopProgress;
             float elapsed = 0f;
+            float nextTick = 0f;
             while (elapsed < chargeSeconds)
             {
                 elapsed += Time.unscaledDeltaTime;
                 float progress = Mathf.Clamp01(elapsed / duration);
                 ApplyPromotionShake(card, elapsed, Mathf.Lerp(0.3f, 1f, progress), second);
-                card.Flash.style.opacity = 0.06f + 0.3f * progress + Mathf.Sin(elapsed * Mathf.PI * 3f) * 0.025f;
+                card.Flash.style.opacity = 0.03f + 0.1f * progress + Mathf.Sin(elapsed * Mathf.PI * 6f) * 0.02f;
                 card.Ring.style.opacity = 0.12f + progress * 0.65f;
+                ApplyPixelBurst(card, 1f - Mathf.Repeat(elapsed * 1.8f, 1f), progress * 0.45f);
+                if (elapsed >= nextTick)
+                {
+                    PlayChargeTick(progress, second);
+                    nextTick = elapsed + Mathf.Lerp(0.2f, 0.075f, progress);
+                }
                 yield return null;
             }
 
@@ -286,7 +321,15 @@ namespace SB.UI.Recruitment
                 yield return RevealPromotionFailure(card);
                 yield break;
             }
+            card.Root.style.translate = StyleKeyword.Null;
+            card.Flash.style.opacity = 0.8f;
+            card.Icon.style.opacity = 0f;
+            if (promotionImpactPauseSeconds > 0)
+                yield return new WaitForSecondsRealtime(promotionImpactPauseSeconds);
             ShipCardPresentation.Bind(card.Root, promoted, string.Empty);
+            ApplyCardGrade(card, promoted);
+            card.Icon.style.opacity = 1f;
+            PlayPromotionSound(second);
             elapsed = 0f;
             while (elapsed < promotionBurstSeconds)
             {
@@ -295,6 +338,7 @@ namespace SB.UI.Recruitment
                 ApplyPromotionShake(card, duration + elapsed, (1f - progress) * 1.6f, second);
                 card.Flash.style.opacity = (1f - progress) * (second ? 0.85f : 0.65f);
                 card.Ring.style.opacity = 1f - progress;
+                ApplyPixelBurst(card, progress, second ? 1.25f : 1f);
                 resultFlash.style.opacity = (1f - progress) * (second ? 0.16f : 0.08f);
                 yield return null;
             }
@@ -315,6 +359,7 @@ namespace SB.UI.Recruitment
         {
             card.Root.style.translate = StyleKeyword.Null;
             card.Root.AddToClassList("recruitment-card-failed");
+            PlayFailureSound();
             float flashOpacity = card.Flash.style.opacity.value;
             float ringOpacity = card.Ring.style.opacity.value;
             float elapsed = 0f;
@@ -337,6 +382,7 @@ namespace SB.UI.Recruitment
         {
             if (revealRoutine != null) StopCoroutine(revealRoutine);
             revealRoutine = null;
+            StopRevealSound();
             FinishReveal();
         }
 
@@ -346,8 +392,10 @@ namespace SB.UI.Recruitment
             {
                 EscortGachaResult reward = rewards[i];
                 ShipCardPresentation.Bind(rewardCards[i].Root, reward.Reward, string.Empty);
+                ApplyCardGrade(rewardCards[i], reward.Reward);
             }
             ResetRevealEffects();
+            resultPanel.RemoveFromClassList("is-revealing");
             isBusy = false;
             SetResultActions(true);
             Refresh();
@@ -368,9 +416,13 @@ namespace SB.UI.Recruitment
         {
             card.Root.RemoveFromClassList("recruitment-card-charging");
             card.Root.RemoveFromClassList("recruitment-card-failed");
+            card.Root.RemoveFromClassList("recruitment-card-focus");
             card.Root.style.translate = StyleKeyword.Null;
+            card.Icon.style.translate = StyleKeyword.Null;
+            card.Icon.style.opacity = StyleKeyword.Null;
             card.Flash.style.opacity = 0f;
             card.Ring.style.opacity = 0f;
+            foreach (VisualElement spark in card.Sparks) spark.style.opacity = 0f;
             if (resultFlash != null) resultFlash.style.opacity = 0f;
         }
 
@@ -386,6 +438,7 @@ namespace SB.UI.Recruitment
         {
             SkipReveal();
             resultPanel.AddToClassList("hidden");
+            SetResultOpen(false);
             statusLabel.text = "입항 완료 · 함대에 배치해 전투에 합류시키세요.";
             Refresh();
         }

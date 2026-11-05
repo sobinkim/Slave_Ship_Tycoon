@@ -1,0 +1,1465 @@
+{
+  "samples": [
+    {
+      "phase": "normal",
+      "frame": 0,
+      "realtime": 0.0087890625,
+      "directorTime": 0.0,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -12.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -10.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -10.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 1,
+      "realtime": 0.255004883,
+      "directorTime": 0.42188430018723011,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -10.2748671,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -8.774867,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -8.774867,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 2,
+      "realtime": 0.5028076,
+      "directorTime": 0.67120819655247033,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -9.258873,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -7.758873,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -7.758873,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 3,
+      "realtime": 0.7631836,
+      "directorTime": 0.93149609421379864,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -8.200111,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -6.70011139,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -6.70011139,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 4,
+      "realtime": 1.02148438,
+      "directorTime": 1.167268896009773,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -7.24213457,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -5.74213457,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -5.74213457,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 5,
+      "realtime": 1.25085449,
+      "directorTime": 1.4203646960668266,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -6.214238,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -4.714238,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -4.714238,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 6,
+      "realtime": 1.50720215,
+      "directorTime": 1.6757601979188621,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -5.176805,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -3.676805,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -3.676805,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 7,
+      "realtime": 1.76989746,
+      "directorTime": 1.9345649941824377,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -4.124596,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -2.624596,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -2.624596,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 8,
+      "realtime": 2.00952148,
+      "directorTime": 2.1739832004532218,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -8.43362,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -3.14973354,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -7.983277,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -8.43362,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -1.64973366,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": -7.12327671,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -8.43362,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -1.64973354,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": -7.12327671,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 9,
+      "realtime": 2.25378418,
+      "directorTime": 2.4200519979931414,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -7.847444,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -2.14568424,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -9.998011,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -7.84744358,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -0.645684242,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": -9.138011,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -7.847444,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": -0.645684242,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": -9.138011,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 10,
+      "realtime": 2.50268555,
+      "directorTime": 2.6684044995345175,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -6.824372,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -1.12951279,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -8.877247,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -6.824372,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 0.3704872,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": -8.017247,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -6.824372,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 0.3704872,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": -8.017247,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 11,
+      "realtime": 2.76708984,
+      "directorTime": 2.9333269961643964,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -5.36614466,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -0.284457624,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -7.023098,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -5.36614466,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.21554232,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": -6.163098,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -5.36614466,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.21554232,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": -6.163098,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 12,
+      "realtime": 3.01660156,
+      "directorTime": 3.1841755958739668,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -3.851807,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": -0.001001656,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -4.98811674,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -3.851807,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.4989984,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": -4.12811661,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -3.851807,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.4989984,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": -4.12811661,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 13,
+      "realtime": 3.26818848,
+      "directorTime": 3.4359645007643849,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -2.412888,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -3.0135355,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -2.412888,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": -2.15353537,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -2.412888,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": -2.15353537,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 14,
+      "realtime": 3.506958,
+      "directorTime": 3.6718086975160986,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -1.32392311,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -1.52418232,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -1.32392311,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": -0.6641823,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -1.32392311,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": -0.6641823,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 15,
+      "realtime": 3.75134277,
+      "directorTime": 3.9140661049168557,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -0.650308132,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -0.6540718,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -0.650308132,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.2059282,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -0.650308132,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.2059282,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 16,
+      "realtime": 4.010498,
+      "directorTime": 4.1748961030971259,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": -0.0770697,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": -0.07706964,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": -0.0770697,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.7829304,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": -0.0770697,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.7829304,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 17,
+      "realtime": 4.25097656,
+      "directorTime": 4.41662800591439,
+      "duration": 4.6,
+      "state": "Entering",
+      "introPlaying": true,
+      "timer": 0.0,
+      "motorRunning": false,
+      "playerProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "battle-start-event",
+      "realtime": 4.425415,
+      "playing": false,
+      "directorTime": 0.0,
+      "timer": 0.0
+    },
+    {
+      "phase": "completed-event",
+      "realtime": 4.42614746,
+      "restoredCamera": true,
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "state": "Chasing",
+      "timer": 0.0,
+      "playing": false
+    },
+    {
+      "phase": "normal",
+      "frame": 18,
+      "realtime": 4.51257324,
+      "directorTime": 0.0,
+      "duration": 4.6,
+      "state": "Chasing",
+      "introPlaying": false,
+      "timer": 0.0758169,
+      "motorRunning": true,
+      "playerProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 19,
+      "realtime": 4.75598145,
+      "directorTime": 0.0,
+      "duration": 4.6,
+      "state": "Chasing",
+      "introPlaying": false,
+      "timer": 0.3210678,
+      "motorRunning": true,
+      "playerProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "normal",
+      "frame": 20,
+      "realtime": 5.00756836,
+      "directorTime": 0.0,
+      "duration": 4.6,
+      "state": "Chasing",
+      "introPlaying": false,
+      "timer": 0.5638614,
+      "motorRunning": true,
+      "playerProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "enemyProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cameraProxy": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "playerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "expectedIntroPlayerRoot": {
+        "x": 0.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "expectedIntroEnemyRoot": {
+        "x": 1.5,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "expectedIntroCamera": {
+        "x": 0.86,
+        "y": -0.65,
+        "z": -10.0
+      }
+    },
+    {
+      "phase": "paused",
+      "directorTime": 0.58116959175094962,
+      "timer": 0.0,
+      "playerRoot": {
+        "x": -9.0,
+        "y": -2.57,
+        "z": 0.0
+      },
+      "enemyRoot": {
+        "x": -8.125538,
+        "y": 0.9100001,
+        "z": 0.0
+      },
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      }
+    },
+    {
+      "phase": "cancelled-immediate",
+      "camera": {
+        "position": {
+          "x": 0.86,
+          "y": -0.65,
+          "z": -10.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "size": 6.65
+      },
+      "state": "Inactive",
+      "timer": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "normalEntry": true,
+      "battleEvents": 1,
+      "completedEvents": 1,
+      "noEarlyTimerOrDamage": true,
+      "cameraRestoredOnCompletion": true,
+      "revealedOverlappingMotion": true
+    },
+    {
+      "pause": true,
+      "resume": true,
+      "cancel": true,
+      "idempotentCancel": true,
+      "pausedDirectorTime": 0.58116959175094962,
+      "cameraRestoredBeforeFarming": true
+    }
+  ],
+  "errors": []
+}

@@ -116,15 +116,23 @@ namespace SB.Scripts
 
         private void LateUpdate()
         {
+            bool hasSailingSpeed = owner.HasSailingSpeedOverride;
+            float speedRatio = hasSailingSpeed
+                ? owner.SailingSpeed / Mathf.Max(.01f, owner.SailingReferenceSpeed) : 1f;
             bool isMoving = !owner.IsDead && shipAnimator.isActiveAndEnabled &&
-                (sailingOverride || shipAnimator.GetBool(moveHash));
+                (hasSailingSpeed ? speedRatio > 0f : sailingOverride || shipAnimator.GetBool(moveHash));
             float fadeSeconds = isMoving ? fadeInSeconds : fadeOutSeconds;
-            visibility = !owner.IsDead && owner.HasSailingPresentationOverride && !sailingOverride
-                ? owner.SailingPresentationStrength
-                : Mathf.MoveTowards(visibility, isMoving ? 1f : 0f,
+            bool usesPresentationStrength = !owner.IsDead && owner.HasSailingPresentationOverride && !sailingOverride;
+            float targetVisibility = usesPresentationStrength ? owner.SailingPresentationStrength : (isMoving ? 1f : 0f);
+            if (hasSailingSpeed) targetVisibility = isMoving
+                ? Mathf.Min(targetVisibility, Mathf.Clamp01(speedRatio)) : 0f;
+            visibility = usesPresentationStrength && !hasSailingSpeed
+                ? targetVisibility
+                : Mathf.MoveTowards(visibility, targetVisibility,
                     Time.deltaTime / Mathf.Max(0.01f, fadeSeconds));
-            rippleTime += Time.deltaTime * rippleCyclesPerSecond * Mathf.PI * 2f;
-            foamTime += Time.deltaTime * waterMotionMultiplier;
+            // Integrate speed so acceleration changes the rate without jumping either phase.
+            rippleTime += Time.deltaTime * speedRatio * rippleCyclesPerSecond * Mathf.PI * 2f;
+            foamTime += Time.deltaTime * speedRatio * waterMotionMultiplier;
             float ripple = Mathf.Sin(rippleTime);
             transform.localScale = Vector3.Scale(baseScale,
                 new Vector3(1f + ripple * rippleScaleAmount, 1f - ripple * rippleScaleAmount, 1f));

@@ -1,0 +1,177 @@
+.pixel-growth {
+    padding-bottom: 132px;
+    --growth-text: #E5DDC6;
+    --growth-muted: #A6AA9B;
+    --growth-gold: #C5AB79;
+    --growth-next: #B6CCA8;
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+    background-color: transparent;
+    background-image: none;
+    background-repeat: repeat;
+    background-size: 512px 512px;
+    color: var(--growth-text);
+}
+.pixel-growth .command-area {
+    flex-direction: row-reverse; align-items: flex-end; height: 184px; padding: 0 36px;
+    background-color: transparent; border-bottom-width: 0;
+}
+.pixel-growth .command-toolbar { flex-grow: 1; flex-basis: 0; min-width: 0; height: 128px; }
+.pixel-growth .command-status { padding: 0 0 0 20px; margin: 0; background-color: rgba(0,0,0,0); }
+.pixel-growth .command-title-row { height: 48px; }
+.pixel-growth .command-title { color: #D5CAB1; font-size: 26px; }
+.pixel-growth .gauge-value { font-size: 36px; color: var(--growth-text); margin: 0; }
+.pixel-growth .gauge-track { height: 12px; margin-top: 12px; background-color: #424837; }
+.pixel-growth .gauge-fill { background-color: #B4A975; }
+.pixel-growth .command-title-row > .transport-return { margin-right: 12px; background-color: #3B4234; border-color: #6F7059; color: var(--growth-text); }
+.pixel-growth .auto-button { align-self: flex-end; width: 240px; min-height: 44px; height: 44px; padding: 0; margin: 12px 0 0; border-width: 0; background-color: rgba(0,0,0,0); color: var(--growth-muted); font-size: 22px; -unity-text-align: middle-right; }
+.pixel-growth .auto-button.primary-button { color: var(--growth-gold); }
+.pixel-growth .skill-scroll { width: 360px; flex-shrink: 0; height: 144px; }
+.pixel-growth .skill-cell { width: 140px; margin-right: 32px; align-items: center; }
+.pixel-growth .command-skill {
+    width: 112px; height: 112px; min-height: 112px; padding: 14px; border-width: 0;
+    background-color: rgba(0,0,0,0); background-image: url("../Fleet/Art/Fleet-Frame-idle.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.pixel-growth .command-skill.is-ready { background-image: url("../Fleet/Art/Fleet-Frame-selected.png"); }
+.pixel-growth .skill-caption { font-size: 22px; color: #D5CAB1; margin: 6px 0 0; padding: 0; -unity-text-align: middle-center; white-space: nowrap; }
+.pixel-growth .skill-cooldown { left: auto; bottom: auto; top: 10px; right: 10px; font-size: 28px; color: var(--growth-text); padding: 0 2px; background-color: rgba(37,45,39,0.9); }
+.pixel-growth .skill-cost { right: 12px; bottom: 10px; font-size: 24px; color: var(--growth-text); padding: 0 3px; background-color: rgba(37,45,39,0.9); }
+.pixel-growth .skill-charge-track { display: none; }
+.pixel-growth .upgrade-panel { padding: 24px 36px 8px; background-color: #30332E; background-image: url("Icons/Pixel/Upgrade-Chart-Backdrop.png"); background-repeat: no-repeat; background-size: 1080px 640px; background-position: right bottom; }
+.pixel-growth .upgrade-tabs { height: 80px; padding: 0; margin-bottom: 4px; justify-content: flex-start; border-bottom-width: 1px; border-bottom-color: #555648; }
+.pixel-growth .upgrade-tab { height: 80px; flex-shrink: 0; margin-right: 36px; padding: 0 0 10px; font-size: 36px; color: var(--growth-muted); border-bottom-width: 5px; border-bottom-color: rgba(0,0,0,0); }
+.pixel-growth .upgrade-tab.is-selected { color: #E5CF9C; border-bottom-color: var(--growth-gold); }
+.pixel-growth .upgrade-heading-hint { flex-grow: 1; min-width: 0; font-size: 22px; color: #92998C; margin: 0; padding: 0; -unity-text-align: middle-right; }
+.pixel-growth .upgrade-section { flex-direction: row; align-items: center; justify-content: space-between; margin: 12px 0 12px; padding: 0; }
+.pixel-growth .content-section-title { margin: 0; padding: 0; font-size: 24px; color: var(--growth-gold); }
+.pixel-growth .content-points { margin: 0; padding: 0; font-size: 24px; color: var(--growth-next); }
+.pixel-growth .content-upgrade-hint { margin: 16px 0 0; font-size: 22px; color: var(--growth-muted); }
+.pixel-growth .maintenance-scroll > .unity-scroll-view__vertical-scroller { width: 8px; margin-left: 8px; }
+.pixel-growth .maintenance-scroll .unity-base-slider__tracker { background-color: #414638; }
+.pixel-growth .maintenance-scroll .unity-base-slider__dragger { width: 8px; min-width: 8px; background-color: #8F9277; border-width: 0; border-radius: 0; }
+.pixel-growth .upgrade-row { height: 156px; margin: 0 0 12px; padding: 10px 16px; background-color: transparent; background-image: url("Icons/Pixel/Upgrade-Row-Panel.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 10; -unity-slice-bottom: 10; -unity-slice-left: 16; -unity-slice-right: 16; -unity-slice-scale: 2px; border-bottom-width: 0; }
+.pixel-growth .upgrade-icon-frame { width: 96px; height: 96px; flex-shrink: 0; margin-right: 20px; padding: 12px; background-image: url("../Fleet/Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; }
+.pixel-growth .upgrade-stat-icon { flex-grow: 1; -unity-background-scale-mode: scale-to-fit; }
+.upgrade-health .upgrade-stat-icon, .upgrade-healthrecoverypersecond .upgrade-stat-icon { background-image: url("Icons/Pixel/UiHullHealth.png"); }
+.upgrade-attackpowerpercent .upgrade-stat-icon { background-image: url("Icons/Pixel/UiAttack.png"); }
+.upgrade-attackspeedpercent .upgrade-stat-icon { background-image: url("Icons/Pixel/UiFireRate.png"); }
+.upgrade-cargocapacity .upgrade-stat-icon { background-image: url("Icons/Pixel/UiCargo.png"); }
+.upgrade-luck .upgrade-stat-icon { background-image: url("Icons/Pixel/Emerald.png"); }
+.upgrade-commandergaugemax .upgrade-stat-icon, .upgrade-commandergaugerecoverypersecond .upgrade-stat-icon { background-image: url("Icons/Pixel/UiSkill.png"); }
+.upgrade-pursuitmaxspeed .upgrade-stat-icon { background-image: url("Icons/Pixel/UiChaseSpeed.png"); }
+.upgrade-pursuitacceleration .upgrade-stat-icon { background-image: url("Icons/Pixel/UiAcceleration.png"); }
+.pixel-growth .upgrade-copy { margin-right: 24px; }
+.pixel-growth .upgrade-heading { margin-bottom: 10px; align-items: center; }
+.pixel-growth .upgrade-name { font-size: 32px; color: var(--growth-text); white-space: nowrap; }
+.pixel-growth .upgrade-level { font-size: 22px; margin-left: 20px; color: #9B9F8F; white-space: nowrap; }
+.pixel-growth .upgrade-effect { flex-direction: row; align-items: center; background-color: rgba(0,0,0,0); }
+.pixel-growth .upgrade-current, .pixel-growth .upgrade-arrow, .pixel-growth .upgrade-next { font-size: 28px; margin: 0; padding: 0; white-space: nowrap; }
+.pixel-growth .upgrade-current { color: #A4B1A7; }
+.pixel-growth .upgrade-arrow { color: #7E9587; margin-left: 14px; margin-right: 14px; }
+.pixel-growth .upgrade-next { color: var(--growth-next); }
+.pixel-growth .upgrade-detail { font-size: 20px; color: #9EA998; margin-top: 8px; }
+.pixel-growth .upgrade-action { width: 232px; height: 104px; min-height: 104px; padding: 8px; border-width: 2px; border-color: #18211E; background-color: #6D5A3B; background-image: url("../Fleet/Art/Fleet-Frame-selected.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; }
+.pixel-growth .upgrade-action:disabled { opacity: 0.55; }
+.pixel-growth .upgrade-cost-row { flex-direction: row; align-items: center; justify-content: center; }
+.pixel-growth .upgrade-currency-icon { width: 28px; height: 28px; flex-shrink: 0; margin-right: 8px; -unity-background-scale-mode: scale-to-fit; }
+.cost-gold { background-image: url("Icons/Pixel/Gold.png"); }
+.cost-diamond { background-image: url("Icons/Pixel/Diamond.png"); }
+.cost-emerald { background-image: url("Icons/Pixel/Emerald.png"); }
+.pixel-growth .upgrade-cost { font-size: 32px; color: #F2DFB2; min-width: 0; white-space: nowrap; }
+.pixel-growth .upgrade-action-label { font-size: 22px; margin-top: 4px; color: #D1BD91; }
+.pixel-growth .upgrade-row.is-success { background-color: #3A4234; }
+.pixel-growth .upgrade-row.is-failure { background-color: #473B33; }
+.pixel-growth .bottom-nav { position: absolute; left: 0; right: 0; bottom: 0; height: 132px; padding: 0; overflow: visible; background-color: #242C28; background-image: url("../Fleet/Art/Panel-Paint.png"); background-repeat: repeat; background-size: 512px 512px; border-top-width: 3px; border-top-color: #1A211E; }
+.pixel-growth .bottom-nav > .harbor-button { flex-direction: column; align-items: center; justify-content: center; height: 129px; min-height: 129px; margin: 0; padding: 0 0 8px; border-width: 0; border-top-width: 3px; border-top-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); color: #9EAEA3; overflow: visible; }
+.pixel-growth .bottom-nav > .harbor-button.primary-button { border-top-color: var(--growth-gold); background-color: #383C30; color: #E2C88A; }
+.pixel-growth .growth-nav-icon { width: 96px; height: 96px; flex-shrink: 0; margin-top: -24px; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.pixel-growth .growth-nav-label { font-size: 32px; color: #A4B5A8; margin: -4px 0 0; padding: 0; }
+.pixel-growth .primary-button > .growth-nav-label { color: #E2C88A; }
+.nav-upgrade { background-image: url("Icons/Pixel/UiUpgrade.png"); }
+/* 2172x724 atlas; fleet and commission use 640px regions at (764,44) and (1512,40). */
+.pixel-growth .nav-skills { background-image: url("Icons/Pixel/UiSkillFruit-v9.png"); background-size: contain; background-position: center; scale: 1.15 1.15; translate: 0 -6px; }
+.pixel-growth .nav-fleet, .pixel-growth .nav-recruit { background-image: url("Icons/Pixel/MenuIcons-v7.png"); background-size: 325.8px 108.6px; scale: 1.2 1.2; translate: 0 -6px; }
+.pixel-growth .nav-fleet { background-position-x: left -114.6px; background-position-y: top -6.6px; }
+.pixel-growth .nav-recruit { background-position-x: left -226.8px; background-position-y: top -6px; }
+
+
+
+
+.pixel-growth .skill-caption, .pixel-growth .skill-cooldown { display: none; }
+.pixel-growth .skill-scroll { height: 112px; margin-bottom: 6px; }
+.pixel-growth .skill-charge-track { display: none; position: absolute; left: 14px; right: 14px; top: 14px; bottom: 14px; height: auto; overflow: hidden; background-color: rgba(8, 12, 14, 0.42); }
+.pixel-growth .skill-charge-fill { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; background-color: rgba(224, 180, 76, 0.58); border-top-width: 3px; border-top-color: #FFE29A; }
+
+.pixel-growth .command-skill.is-cooling { opacity: 1; }
+.pixel-growth .command-skill.is-cooling .skill-charge-track { display: flex; }
+
+
+
+
+
+.pixel-growth .upgrade-row.is-success { -unity-background-image-tint-color: #C3D4AC; }
+.pixel-growth .upgrade-row.is-failure { -unity-background-image-tint-color: #D8BBA2; }
+
+
+
+.pixel-growth .upgrade-action.is-unaffordable:disabled { opacity: 0.82; }
+.pixel-growth .upgrade-action.is-unaffordable .upgrade-cost { color: #F07C70; }
+.pixel-growth .upgrade-action.is-unaffordable .upgrade-currency-icon { -unity-background-image-tint-color: #E46B61; }
+
+
+.pixel-growth .upgrade-action.is-unaffordable:disabled { opacity: 1; background-color: #743932; background-image: url("../Fleet/Art/Fleet-Frame-selected.png"); -unity-background-image-tint-color: #D46E60; }
+.pixel-growth .upgrade-action.is-unaffordable .upgrade-cost, .pixel-growth .upgrade-action.is-unaffordable .upgrade-action-label { color: #FFE0D5; }
+.pixel-growth .upgrade-action.is-unaffordable .upgrade-currency-icon { -unity-background-image-tint-color: #F07768; }
+
+
+
+
+
+.hud .currency-bar {
+    height: 48px;
+    padding: 0 8px 4px;
+    background-color: #30332E;
+    background-image: url("Icons/Pixel/Currency-Nautical-Bar.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+}
+.hud .currency-slot {
+    height: 40px;
+    margin: 0;
+    padding: 0 4px;
+    justify-content: flex-start;
+    background-color: rgba(0,0,0,0);
+    background-image: none;
+    overflow: visible;
+}
+.hud .currency-gold, .hud .currency-diamond { border-right-width: 0; }
+.hud .currency-diamond, .hud .currency-emerald { background-image: url("Icons/Pixel/Currency-Slot-Separator.png"); background-size: 2px 22px; background-position: left center; background-repeat: no-repeat; }
+.hud .currency-slot > .currency-icon { width: 36px; height: 36px; margin-right: 0; background-color: rgba(0,0,0,0); border-width: 0; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.hud .currency-diamond > .currency-icon, .hud .currency-emerald > .currency-icon { margin-left: 12px; }
+.hud .currency-copy { flex-grow: 0; flex-shrink: 1; flex-basis: auto; height: 36px; margin-top: 0; margin-left: 16px; padding: 0; background-image: none; }
+.hud .currency-amount { font-size: 30px; color: #E5DDC6; }
+
+.hud .player-level-bar {
+    --level-surface: #30332E;
+    --level-text: #E5DDC6;
+    position: absolute; top: 48px; left: 0; right: 0; height: 28px;
+    flex-direction: row; align-items: center; padding: 0 12px;
+    background-color: var(--level-surface);
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+}
+.hud .player-level { position: absolute; left: 12px; top: 0; bottom: 0; min-width: 88px; font-size: 24px; color: var(--level-text); margin: 0; padding: 0; -unity-text-align: middle-left; -unity-text-outline-width: 1px; -unity-text-outline-color: #162C36; }
+.hud .experience-track { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; }
+.hud .experience-course { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.hud .experience-route { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: #1D3C48; border-top-width: 2px; border-top-color: #365B68; }
+.hud .experience-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background-color: #397F99; border-top-width: 2px; border-top-color: #79B9CA; border-bottom-width: 2px; border-bottom-color: #2B5E73; }
+.hud .experience-ship { position: absolute; left: 0; top: 0; width: 48px; height: 28px; margin-left: -24px; }
+.hud .experience-ship-art { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("Icons/Pixel/Experience-Ship.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+.hud .experience-ship-wake { position: absolute; left: -8px; bottom: 4px; width: 20px; height: 2px; background-color: #B2D8DA; opacity: 0; }
+.hud .experience-ship.is-sailing .experience-ship-wake { opacity: 1; }
+.hud .player-experience { position: absolute; right: 12px; top: 0; bottom: 0; min-width: 136px; font-size: 20px; color: #E0E7DB; margin: 0; padding: 0; -unity-text-align: middle-right; -unity-text-outline-width: 1px; -unity-text-outline-color: #162C36; }
+
+

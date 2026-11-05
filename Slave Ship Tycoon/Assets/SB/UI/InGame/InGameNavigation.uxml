@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Shared/Styles/HarborTheme.uss" />
+  <ui:Style src="InGameScreen.uss" />
+  <ui:Style src="UpgradePixel.uss" />
+  <ui:Style src="InGameNavigation.uss" />
+  <ui:VisualElement name="navigationRoot" class="harbor-root hud navigation-root" picking-mode="Ignore">
+    <ui:VisualElement class="pixel-growth navigation-layer" picking-mode="Ignore">
+      <ui:VisualElement class="bottom-nav">
+        <ui:Button name="upgradeNav" class="harbor-button primary-button">
+          <ui:VisualElement class="growth-nav-icon nav-upgrade" picking-mode="Ignore" />
+          <ui:Label text="강화" class="growth-nav-label" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="skillsNav" class="harbor-button">
+          <ui:VisualElement class="growth-nav-icon nav-skills" picking-mode="Ignore" />
+          <ui:Label text="스킬" class="growth-nav-label" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="fleetNav" class="harbor-button">
+          <ui:VisualElement class="growth-nav-icon nav-fleet" picking-mode="Ignore" />
+          <ui:Label text="함대" class="growth-nav-label" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="recruitNav" class="harbor-button">
+          <ui:VisualElement class="growth-nav-icon nav-recruit" picking-mode="Ignore" />
+          <ui:Label text="모집" class="growth-nav-label" picking-mode="Ignore" />
+        </ui:Button>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

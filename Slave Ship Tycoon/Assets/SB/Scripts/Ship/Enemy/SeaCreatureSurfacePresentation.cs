@@ -13,8 +13,23 @@ namespace SB.Scripts
         private Transform tailPivot;
         [SerializeField] private Transform finPivot;
         [SerializeField] private Transform jawPivot;
+        [SerializeField, Tooltip("Folded puffer pose, on the same canvas as the inflated body.")]
+        private Sprite pufferFoldedSprite;
         [SerializeField, Tooltip("Optional additional body renderers to fade and submerge with the body.")]
         private SpriteRenderer[] bodyParts = new SpriteRenderer[0];
+        [System.Serializable]
+        private struct BlinkFrames
+        {
+            public Sprite open;
+            public Sprite halfClosed;
+            public Sprite closed;
+        }
+
+        [SerializeField] private BlinkFrames[] blinkFrames = new BlinkFrames[0];
+        private Sprite bodySprite;
+        private BlinkFrames activeBlinkFrames;
+        private BlinkFrames foldedBlinkFrames;
+        private Sprite foldedEyeSprite;
 
         [Header("Explicit water references")]
         [SerializeField, Tooltip("Keep surface renderers beside Visual, so the surface does not bob with the body.")]
@@ -78,10 +93,17 @@ namespace SB.Scripts
         private static readonly int SinkProgressId = Shader.PropertyToID("_SinkProgress");
         private static readonly int SinkDistanceId = Shader.PropertyToID("_SinkDistance");
         private static readonly int WaterlineId = Shader.PropertyToID("_Waterline");
+        private Color? seaColor;
+
+        public void SetSeaColor(Color? color) => seaColor = color;
+
         private static readonly int WaterTintId = Shader.PropertyToID("_WaterTint");
         private static readonly int ChargeEmissionColorId = Shader.PropertyToID("_ChargeEmissionColor");
         private static readonly int ChargeEmissionIntensityId = Shader.PropertyToID("_ChargeEmissionIntensity");
         private static readonly int ChargeEmissionFlashId = Shader.PropertyToID("_ChargeEmissionFlash");
+        private static readonly int PufferFoldedTexId = Shader.PropertyToID("_PufferFoldedTex");
+        private static readonly int PufferHasFoldedId = Shader.PropertyToID("_PufferHasFolded");
+        private static readonly int PufferWarningId = Shader.PropertyToID("_PufferWarning");
 
         private PoseCache visualPose;
         private PoseCache tailPose;
@@ -103,6 +125,18 @@ namespace SB.Scripts
         private float headingVelocity;
         private float foamVisibility;
         private float hitStrength;
+        private float cannonRecoil;
+        private const float CannonRecoilSeconds = 0.28f;
+        private const float CannonSettleSeconds = 0.78f;
+        private float cannonShotAge = CannonRecoilSeconds + CannonSettleSeconds;
+        private static readonly int FinMotionId = Shader.PropertyToID("_FinMotion");
+        private float eyeReaction;
+
+        public void PlayCannonRecoil()
+        {
+            cannonRecoil = 1f;
+            cannonShotAge = 0f;
+        }
         private float rippleAge;
         private bool initialized;
 
@@ -135,12 +169,25 @@ namespace SB.Scripts
             public readonly SpriteRenderer Renderer;
             public readonly PoseCache Pose;
             public readonly Color Tint;
+            public readonly int SortingOrder;
 
             public SurfaceCache(SpriteRenderer renderer)
             {
                 Renderer = renderer;
                 Pose = new PoseCache(renderer != null ? renderer.transform : null);
                 Tint = renderer != null ? renderer.color : Color.white;
+                SortingOrder = renderer != null ? renderer.sortingOrder : 0;
+            }
+
+            public void SetHeightOffset(float offset)
+            {
+                if (Renderer != null)
+                    Pose.Transform.localPosition = Pose.Position + Vector3.up * offset;
+            }
+
+            public void SetSortingOffset(int offset)
+            {
+                if (Renderer != null) Renderer.sortingOrder = SortingOrder + offset;
             }
 
             public void Restore(bool visible)
@@ -165,6 +212,7 @@ namespace SB.Scripts
         {
             public readonly SpriteRenderer Renderer;
             public readonly Color Tint;
+            public readonly int SortingOrder;
             public readonly bool HasSwim;
             public readonly bool HasSink;
             public readonly bool HasWaterTint;
@@ -174,6 +222,7 @@ namespace SB.Scripts
             {
                 Renderer = renderer;
                 Tint = renderer != null ? renderer.color : Color.white;
+                SortingOrder = renderer != null ? renderer.sortingOrder : 0;
                 Material material = renderer != null ? renderer.sharedMaterial : null;
                 HasSwim = material != null && material.HasProperty(SwimPhaseId) && material.HasProperty(SwimStrengthId);
                 HasSink = material != null && material.HasProperty(SinkProgressId) && material.HasProperty(SinkDistanceId)
@@ -182,10 +231,30 @@ namespace SB.Scripts
                 HasChargeEmission = material != null && material.HasProperty(ChargeEmissionColorId)
                     && material.HasProperty(ChargeEmissionIntensityId) && material.HasProperty(ChargeEmissionFlashId);
             }
+
+            public void SetSortingOffset(int offset)
+            {
+                if (Renderer != null) Renderer.sortingOrder = SortingOrder + offset;
+            }
         }
 
         private void Awake() => CacheReferences();
         private void OnEnable() => ResetPresentation(Vector2.left);
+
+        public void SetSortingOffset(int offset)
+        {
+            if (!CacheReferences()) return;
+            body.SetSortingOffset(offset);
+            foreach (BodyCache part in parts) part.SetSortingOffset(offset);
+            waterline.SetSortingOffset(offset);
+            shadow.SetSortingOffset(offset);
+            bow.SetSortingOffset(offset);
+            ripple.SetSortingOffset(offset);
+            foreach (SurfaceCache fleck in foam) fleck.SetSortingOffset(offset);
+        }
+
+        private float SurfaceHeightOffset => waterline.Renderer != null
+            ? waterlineLocalY - waterline.Pose.Position.y : 0f;
 
         private bool CacheReferences()
         {
@@ -206,13 +275,33 @@ namespace SB.Scripts
             for (int i = 0; i < foam.Length; i++) foam[i] = new SurfaceCache(trailingFoam[i]);
             properties = new MaterialPropertyBlock();
             initialized = true;
+            SetBodySprite(bodyRenderer.sprite);
             return true;
+        }
+
+        public void SetBodySprite(Sprite sprite)
+        {
+            if (!CacheReferences() || bodySprite == sprite) return;
+            bodySprite = sprite;
+            bodyRenderer.sprite = sprite;
+            activeBlinkFrames = default;
+            foldedBlinkFrames = default;
+            foreach (BlinkFrames frames in blinkFrames)
+            {
+                if (frames.open == sprite) activeBlinkFrames = frames;
+                if (frames.open == pufferFoldedSprite) foldedBlinkFrames = frames;
+            }
         }
 
         /// <summary>Call from the owner's pool spawn. Facing is explicit; the initial pose never defaults to the right.</summary>
         public void ResetPresentation(Vector2 facingDirection)
         {
+            cannonRecoil = 0f;
+            cannonShotAge = CannonRecoilSeconds + CannonSettleSeconds;
+            eyeReaction = 0f;
             if (!CacheReferences()) return;
+            bodyRenderer.sprite = bodySprite;
+            foldedEyeSprite = pufferFoldedSprite;
             RestoreTransforms();
             facing = facingDirection.sqrMagnitude > 0.001f ? facingDirection.normalized : Vector2.left;
             heading = FacingSign(facing);
@@ -223,7 +312,9 @@ namespace SB.Scripts
             hitStrength = 0f;
             rippleAge = rippleSeconds;
             previousState = SeaCreatureState.Cruising;
-            ApplyBodyMaterial(body, 0f, idleBendStrength, 0f, true);
+            Vector4 initialFinMotion = pufferFoldedSprite != null
+                ? new Vector4((float)SeaCreatureKind.Puffer, 0f, 0f, 0f) : default;
+            ApplyBodyMaterial(body, 0f, idleBendStrength, 0f, true, finMotion: initialFinMotion);
             foreach (BodyCache part in parts) ApplyBodyMaterial(part, 0f, idleBendStrength, 0f, true);
             visualRoot.localScale = Vector3.Scale(visualPose.Scale, new Vector3(heading, 1f, 1f));
             waterline.Restore(true);
@@ -231,6 +322,9 @@ namespace SB.Scripts
             bow.Restore(false);
             ripple.Restore(false);
             foreach (SurfaceCache fleck in foam) fleck.Restore(false);
+            waterline.SetHeightOffset(SurfaceHeightOffset);
+            shadow.SetHeightOffset(SurfaceHeightOffset);
+            ripple.SetHeightOffset(SurfaceHeightOffset);
         }
 
         /// <summary>
@@ -238,7 +332,9 @@ namespace SB.Scripts
         /// phaseRadians is a per-creature phase offset, and hitPulse is 1 only on a new hit.
         /// </summary>
         public void TickPresentation(SeaCreatureState state, float deltaTime, float phaseRadians,
-            Vector2 waterVelocity, Vector2 facingDirection, float stateProgress, float hitPulse = 0f)
+            Vector2 waterVelocity, Vector2 facingDirection, float stateProgress, float hitPulse = 0f,
+            SeaCreatureKind kind = SeaCreatureKind.Swarmer, float attackHitProgress = 0.55f,
+            float pufferInflation = 0f, float pufferWarningProgress = 0f)
         {
             if (!CacheReferences()) return;
             float delta = Mathf.Max(0f, deltaTime);
@@ -247,9 +343,17 @@ namespace SB.Scripts
             if (facingDirection.sqrMagnitude > 0.001f) facing = facingDirection.normalized;
             bool dying = state == SeaCreatureState.Dying;
             bool charging = state == SeaCreatureState.Charging;
+            bool marlinCharge = charging && kind == SeaCreatureKind.Marlin;
+            float launchKick = marlinCharge ? Mathf.Sin(progress * Mathf.PI) : 0f;
+            bool cannonfish = kind == SeaCreatureKind.Cannonfish;
             bool windingUp = state == SeaCreatureState.WindingUp;
             float anticipation = windingUp ? Mathf.SmoothStep(0f, 1f, progress) : 0f;
+            float marlinCoil = kind == SeaCreatureKind.Marlin
+                ? (marlinCharge ? 1f - Mathf.SmoothStep(0f, 1f, progress / 0.5f) : anticipation) : 0f;
             float stillness = 1f - anticipation * 0.9f;
+            float pufferBrace = kind == SeaCreatureKind.Puffer
+                ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(SeaCreatureEnemy.PufferThirdBeat, 0.9f, pufferWarningProgress)) : 0f;
+            stillness *= 1f - pufferBrace;
             float speed = Mathf.Clamp01(waterVelocity.magnitude / fullStrokeSpeed);
             float activity = charging ? 1f : speed;
             float sink = dying ? Mathf.SmoothStep(0f, 1f, progress) : 0f;
@@ -257,6 +361,9 @@ namespace SB.Scripts
             float frequency = Mathf.Lerp(idleCyclesPerSecond, swimCyclesPerSecond, activity);
             frequency *= Mathf.Lerp(1f, 0.35f, anticipation);
             if (charging) frequency *= 1.65f;
+            float pufferTension = kind == SeaCreatureKind.Puffer && !dying
+                ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, pufferInflation)) : 0f;
+            frequency *= 1f + pufferTension * 1.2f;
             strokePhase += delta * frequency * Mathf.PI * 2f;
             float phase = strokePhase + phaseRadians;
             hitStrength = Mathf.Max(hitStrength, Mathf.Clamp01(hitPulse));
@@ -279,7 +386,30 @@ namespace SB.Scripts
             Vector2 scale = new Vector2(1f + breath * breathingScale * stillness, 1f - breath * breathingScale * 0.6f * stillness);
             float pitch = facing.y * Mathf.Sign(facing.x) * bodyPitchDegrees;
             pitch += stroke * bodyPitchDegrees * 0.35f * (1f - sink) * stillness;
+            if (kind == SeaCreatureKind.Marlin || kind == SeaCreatureKind.Cannonfish || kind == SeaCreatureKind.Sailfish)
+            {
+                float glide = Mathf.Sin(phase * 0.5f - 0.8f) * (1f - sink) * stillness;
+                offset.y += glide * Mathf.Lerp(0.016f, 0.032f, activity);
+                pitch += glide * Mathf.Sign(facing.x) * Mathf.Lerp(1.4f, 2.8f, activity);
+            }
+            if (kind == SeaCreatureKind.Urchin)
+            {
+                pitch += Mathf.Sin(phase * 0.65f) * 6f * (1f - sink);
+                scale += new Vector2(0.035f, -0.045f) * breath * (1f - sink);
+            }
             float jaw = 0f;
+            float recoil = cannonRecoil * cannonRecoil;
+            cannonRecoil = Mathf.MoveTowards(cannonRecoil, 0f, delta / CannonRecoilSeconds);
+            float cannonLoad = 0f;
+            if (cannonfish && !dying)
+            {
+                // Belly and gill motion fill the gap between shots without moving the combat root.
+                float pump = (1f + Mathf.Sin(animationTime * 5.1f + phaseRadians)) * 0.5f;
+                float idlePump = pump * (1f - recoil);
+                offset.y += idlePump * 0.028f;
+                scale += new Vector2(-0.026f, 0.065f) * idlePump;
+                pitch += Mathf.Sign(facing.x) * 2.8f * idlePump;
+            }
 
             if (windingUp)
             {
@@ -289,6 +419,16 @@ namespace SB.Scripts
                 pitch -= Mathf.Sign(facing.x) * windupNoseDipDegrees * anticipation;
                 jaw = anticipation * 0.2f;
             }
+            else if (state == SeaCreatureState.Biting && cannonfish)
+            {
+                float load = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, attackHitProgress * 0.76f, progress));
+                float release = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(attackHitProgress, attackHitProgress + 0.12f, progress));
+                cannonLoad = load * (1f - release);
+                offset -= (Vector3)localFacing * (0.17f * cannonLoad);
+                offset.y -= 0.038f * cannonLoad;
+                scale += new Vector2(-0.095f, 0.10f) * cannonLoad;
+                pitch += Mathf.Sign(facing.x) * 8f * cannonLoad;
+            }
             else if (state == SeaCreatureState.Biting)
             {
                 float lunge = Mathf.Sin(Mathf.Clamp01((progress - 0.12f) / 0.88f) * Mathf.PI);
@@ -296,12 +436,27 @@ namespace SB.Scripts
                 offset += (Vector3)localFacing * (lunge * biteLungeDistance - biteAnticipation * windupPullbackDistance * 0.4f);
                 scale += new Vector2(lunge * 0.07f, -lunge * 0.06f);
                 jaw = Mathf.Sin(Mathf.Clamp01(progress / 0.7f) * Mathf.PI);
+                if (kind == SeaCreatureKind.Urchin)
+                {
+                    float launch = Mathf.Sin(Mathf.PI * Mathf.InverseLerp(0.45f, 0.75f, progress));
+                    scale += Vector2.one * (0.09f * launch - 0.05f * biteAnticipation);
+                }
             }
             else if (charging)
             {
                 scale += new Vector2(0.08f, -0.08f);
                 offset += (Vector3)localFacing * (biteLungeDistance * 0.25f);
                 jaw = 0.25f;
+                if (marlinCharge)
+                {
+                    pitch = Mathf.Atan2(facing.y, Mathf.Abs(facing.x)) * Mathf.Rad2Deg * Mathf.Sign(facing.x);
+                    pitch -= Mathf.Sign(facing.x) * windupNoseDipDegrees * marlinCoil;
+                    offset = -(Vector3)localFacing * (windupPullbackDistance * marlinCoil + 0.105f * launchKick);
+                    offset.y -= windupSinkDepth * marlinCoil;
+                    scale = Vector2.one + new Vector2(-windupCompression.x, windupCompression.y) * marlinCoil
+                        + new Vector2(0.11f, -0.085f) * launchKick;
+                    mirror = FacingSign(facing);
+                }
             }
             else if (state == SeaCreatureState.Recovering)
             {
@@ -316,7 +471,40 @@ namespace SB.Scripts
                 pitch -= sink * 8f;
                 scale *= 1f - sink * 0.04f;
             }
+            float settleKick = 0f;
+            if (cannonfish && !dying && cannonShotAge < CannonRecoilSeconds + CannonSettleSeconds)
+            {
+                float previousAge = cannonShotAge;
+                cannonShotAge += delta;
+                float settle = Mathf.InverseLerp(CannonRecoilSeconds, CannonRecoilSeconds + CannonSettleSeconds, cannonShotAge);
+                float dip = Mathf.Sin(Mathf.PI * Mathf.InverseLerp(0f, 0.64f, settle));
+                settleKick = Mathf.Sin(Mathf.PI * Mathf.InverseLerp(0.33f, 1f, settle));
+                offset.y += -0.068f * dip + 0.038f * settleKick;
+                offset += (Vector3)localFacing * (0.065f * settleKick);
+                pitch += Mathf.Sign(facing.x) * (-5f * dip + 3f * settleKick);
+                const float waterContactTime = CannonRecoilSeconds + 0.22f;
+                if (previousAge < waterContactTime && cannonShotAge >= waterContactTime) rippleAge = 0f;
+            }
+            float pufferPulse = 0f;
+            if (kind == SeaCreatureKind.Puffer && !dying)
+            {
+                float beat = 0.5f + 0.5f * Mathf.Sin(phase * 0.5f);
+                float warningSwell = 1f - Mathf.Clamp01(Mathf.Abs(pufferWarningProgress - 0.53f) / 0.08f);
+                pufferPulse = (beat * beat * beat * pufferTension + warningSwell * 2f) * (1f - pufferBrace);
+                float tremor = Mathf.Sin(animationTime * 34f + phaseRadians) * pufferTension * pufferTension
+                    * Mathf.Lerp(0.25f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.86f, 1f, pufferInflation)))
+                    * (1f - pufferBrace);
+                scale += new Vector2(0.035f, -0.035f) * pufferBrace;
+                offset.y -= breath * bobAmplitude * stillness * 0.75f;
+                offset.y -= pufferInflation * 0.024f;
+                pitch += (stroke * 0.9f + tremor * 2.5f) * Mathf.Sign(facing.x);
+                offset += (Vector3)localFacing * (tremor * 0.017f);
+            }
+            offset.y += marlinCoil * 0.02f;
             offset -= (Vector3)localFacing * (hitRecoilDistance * hit);
+            offset -= (Vector3)localFacing * (0.19f * recoil);
+            scale += new Vector2(-0.12f, 0.13f) * recoil;
+            pitch -= Mathf.Sign(facing.x) * 6f * recoil;
             pitch += Mathf.Sin(hit * Mathf.PI) * bodyPitchDegrees * 1.5f;
             visualRoot.localPosition = visualPose.Position + offset;
             visualRoot.localRotation = visualPose.Rotation * Quaternion.Euler(0f, 0f, pitch);
@@ -327,11 +515,53 @@ namespace SB.Scripts
 
             float bend = charging ? chargeBendStrength : Mathf.Lerp(idleBendStrength, swimBendStrength, activity);
             bend *= Mathf.Lerp(1f, 0.25f, anticipation);
+            bool pirateFish = kind == SeaCreatureKind.Cannonfish || kind == SeaCreatureKind.Sailfish ||
+                kind == SeaCreatureKind.Marlin || kind == SeaCreatureKind.Puffer;
+            float finStrength = pirateFish ? Mathf.Lerp(0.58f, 1f, activity) * stillness * (1f - sink) : 0f;
+            finStrength += settleKick * 0.32f;
+            if (marlinCharge) finStrength *= 0.65f;
+            Vector4 finMotion = new Vector4((float)kind, finStrength, cannonfish ? cannonLoad : charging ? 1f : 0f,
+                kind == SeaCreatureKind.Marlin ? (marlinCharge ? progress : -marlinCoil) : recoil);
+            if (kind == SeaCreatureKind.Puffer)
+            {
+                finMotion.z = pufferPulse;
+                finMotion.w = pufferInflation;
+            }
+            if (pirateFish) bend = Mathf.Max(bend, Mathf.Lerp(0.013f, 0.037f, activity));
+            bend *= 1f - pufferBrace;
+            if (kind == SeaCreatureKind.Urchin) bend = 0f;
             float chargePulse = windingUp ? Mathf.Sin(Mathf.InverseLerp(chargeFlashStartProgress, 1f, progress) * Mathf.PI) : 0f;
             chargePulse *= chargePulse;
-            ApplyBodyMaterial(body, phase, bend * (1f - sink), sink, false, chargePulse);
+            float focus = charging ? 0.32f : anticipation * 0.38f;
+            if (state == SeaCreatureState.Biting)
+                focus = Mathf.Sin(progress * Mathf.PI) * 0.4f;
+            UpdateEyeFrame(delta, phaseRadians, Mathf.Max(focus, Mathf.Max(hit * 0.52f, recoil * 0.6f)), dying);
+            float beatStart = pufferWarningProgress >= SeaCreatureEnemy.PufferThirdBeat ? SeaCreatureEnemy.PufferThirdBeat
+                : pufferWarningProgress >= SeaCreatureEnemy.PufferSecondBeat ? SeaCreatureEnemy.PufferSecondBeat : 0f;
+            float pufferWarning = Mathf.Sin(Mathf.InverseLerp(beatStart, beatStart + 0.15f, pufferWarningProgress) * Mathf.PI);
+            float warningStrength = beatStart >= SeaCreatureEnemy.PufferThirdBeat ? 1f : 0.75f;
+            ApplyBodyMaterial(body, phase, bend * (1f - sink), sink, false, chargePulse, finMotion,
+                pufferWarning * pufferWarning * warningStrength);
             foreach (BodyCache part in parts) ApplyBodyMaterial(part, phase, bend * (1f - sink), sink, false, chargePulse);
             UpdateSurface(state, delta, phase, speed, localFacing, sink, hit, progress);
+        }
+
+        private void UpdateEyeFrame(float delta, float phaseRadians, float reactionTarget, bool dying)
+        {
+            if (activeBlinkFrames.open == null && foldedBlinkFrames.open == null) return;
+            const float blinkInterval = 4f;
+            float seed = Mathf.Repeat(phaseRadians / (2f * Mathf.PI), 1f);
+            float speed = Mathf.Lerp(0.9f, 1.1f, seed);
+            float offset = Mathf.Repeat(seed * 1.618f, 1f) * blinkInterval;
+            float blinkTime = Mathf.Repeat(animationTime * speed + offset, blinkInterval);
+            eyeReaction = Mathf.Lerp(eyeReaction, reactionTarget, 1f - Mathf.Exp(-delta / 0.065f));
+
+            bool closed = dying || (blinkTime >= 0.075f && blinkTime < 0.135f);
+            bool halfClosed = blinkTime < 0.235f || eyeReaction > 0.24f;
+            Sprite frame = (closed ? activeBlinkFrames.closed : halfClosed ? activeBlinkFrames.halfClosed : null) ?? bodySprite;
+            foldedEyeSprite = (closed ? foldedBlinkFrames.closed : halfClosed ? foldedBlinkFrames.halfClosed : null)
+                ?? pufferFoldedSprite;
+            if (bodyRenderer.sprite != frame) bodyRenderer.sprite = frame;
         }
 
         private float FacingSign(Vector2 direction) => artFacesRight == (direction.x >= 0f) ? 1f : -1f;
@@ -341,7 +571,8 @@ namespace SB.Scripts
             if (pose.Transform != null) pose.Transform.localRotation = pose.Rotation * Quaternion.Euler(0f, 0f, degrees);
         }
 
-        private void ApplyBodyMaterial(BodyCache cached, float phase, float bend, float sink, bool reset, float chargePulse = 0f)
+        private void ApplyBodyMaterial(BodyCache cached, float phase, float bend, float sink, bool reset,
+            float chargePulse = 0f, Vector4 finMotion = default, float pufferWarning = 0f)
         {
             SpriteRenderer renderer = cached.Renderer;
             if (renderer == null) return;
@@ -359,15 +590,31 @@ namespace SB.Scripts
             {
                 properties.SetFloat(SwimPhaseId, phase);
                 properties.SetFloat(SwimStrengthId, bend);
+                properties.SetVector(FinMotionId, finMotion);
+                if (renderer == bodyRenderer && (pufferFoldedSprite != null || finMotion.x == (float)SeaCreatureKind.Puffer))
+                {
+                    if (reset && pufferFoldedSprite != null)
+                    {
+                        properties.SetFloat(PufferHasFoldedId, 1f);
+                    }
+                    if (pufferFoldedSprite != null)
+                        properties.SetTexture(PufferFoldedTexId, (foldedEyeSprite ?? pufferFoldedSprite).texture);
+                    properties.SetFloat(PufferWarningId, pufferWarning);
+                }
             }
             if (cached.HasSink)
             {
                 Vector3 surface = transform.TransformPoint(new Vector3(0f, waterlineLocalY, 0f));
-                properties.SetFloat(WaterlineId, renderer.transform.InverseTransformPoint(surface).y);
+                properties.SetFloat(WaterlineId, surface.y);
                 properties.SetFloat(SinkProgressId, sink);
                 properties.SetFloat(SinkDistanceId, sinkDistance);
             }
-            if (cached.HasWaterTint) properties.SetColor(WaterTintId, waterTint);
+            if (cached.HasWaterTint)
+            {
+                Color tint = seaColor ?? waterTint;
+                tint.a = waterTint.a;
+                properties.SetColor(WaterTintId, tint);
+            }
             if (cached.HasChargeEmission)
             {
                 properties.SetColor(ChargeEmissionColorId, chargeEmissionColor);
@@ -402,6 +649,7 @@ namespace SB.Scripts
             if (bow.Renderer != null)
             {
                 Vector3 position = bow.Pose.Position;
+                position.y += SurfaceHeightOffset;
                 position.x *= FacingSign(direction);
                 bow.Pose.Transform.localPosition = position;
                 bow.Pose.Transform.localRotation = bow.Pose.Rotation;
@@ -433,6 +681,7 @@ namespace SB.Scripts
                 float age = Mathf.Repeat(animationTime / wakeCycleSeconds + (float)i / foam.Length, 1f);
                 Vector2 spread = new Vector2(-direction.y, direction.x) * ((i % 2 == 0 ? -1f : 1f) * wakeSpread * age);
                 Vector3 origin = fleck.Pose.Position;
+                origin.y += SurfaceHeightOffset;
                 origin.x *= FacingSign(direction);
                 fleck.Pose.Transform.localPosition = origin - (Vector3)direction * (wakeTravelDistance * age) + (Vector3)spread;
                 float scale = Mathf.Lerp(0.7f, 1.2f, age);

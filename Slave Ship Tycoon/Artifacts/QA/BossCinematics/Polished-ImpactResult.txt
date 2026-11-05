@@ -1,0 +1,3 @@
+lootUI=BottomNavigationScreen:Flex,BountyScreen:Flex,InGameFeedback:Flex,InGameScreen:Flex;crates=8
+completed=True;clearCount=1;deathPresentationSeconds=1.83631;cameraMaxDelta=0;cameraSizeUnchanged=True
+visibleCratesAtEnd=8

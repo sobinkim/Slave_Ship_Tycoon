@@ -37,4 +37,8 @@ namespace SB.Core.EventBus
     public readonly struct CommanderSkillLoadoutChangedEvent : IEvent
     {
     }
+
+    public readonly struct CommanderSkillSettingsRequestedEvent : IEvent
+    {
+    }
 }

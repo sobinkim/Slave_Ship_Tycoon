@@ -1,0 +1,27 @@
+PASS 100 / 120 experience thresholds
+PASS No level or point before threshold
+PASS Exact threshold grants one point
+PASS Content upgrade succeeds with one point
+PASS Point consumed, speed increased, gold untouched
+PASS No-point purchase cannot alter stats
+PASS Common upgrade still spends its gold cost
+PASS One reward supports multiple levels and carries remaining experience
+PASS Points cannot purchase common stats
+PASS Second content stat consumes one point
+PASS Level, experience, unspent and allocated points reload together
+PASS Allocated stats restore once without double application
+PASS Enemy pays XP once and XP-only drop does not add currency
+PASS Pooled enemy can pay XP after respawn
+PASS Special and boss rewards use their configured XP
+PASS Chapter01_Obtain_RewardTable / Normal has XP
+PASS Chapter01_Obtain_RewardTable / Special has XP
+PASS Chapter01_Obtain_RewardTable / Boss has XP
+PASS Chapter02_Sell_RewardTable / Normal has XP
+PASS Chapter02_Sell_RewardTable / Special has XP
+PASS Chapter02_Sell_RewardTable / Boss has XP
+PASS Chapter03_Obtain_RewardTable / Normal has XP
+PASS Chapter03_Obtain_RewardTable / Special has XP
+PASS Chapter03_Obtain_RewardTable / Boss has XP
+PASS Chapter04_Sell_RewardTable / Normal has XP
+PASS Chapter04_Sell_RewardTable / Special has XP
+PASS Chapter04_Sell_RewardTable / Boss has XP

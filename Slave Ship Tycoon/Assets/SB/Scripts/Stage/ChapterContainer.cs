@@ -22,12 +22,15 @@ namespace SB.Scripts
         [SerializeField, Min(1)] private int chapter = 1;
         [SerializeField] private ChapterRouteType routeType;
         [SerializeField] private ChapterEnemyFaction enemyFaction;
+        [SerializeField, Tooltip("챕터의 하늘·원경·바다 외형입니다. 비우면 씬의 기본 배경을 사용합니다.")]
+        private ChapterEnvironmentProfile environmentProfile;
         [SerializeField] private StageEnemyLayout bossLayout;
         [SerializeField] private StageEnemyLayout[] stages = Array.Empty<StageEnemyLayout>();
 
         public int Chapter => chapter;
         public ChapterRouteType RouteType => routeType;
         public ChapterEnemyFaction EnemyFaction => enemyFaction;
+        public ChapterEnvironmentProfile EnvironmentProfile => environmentProfile;
         public StageEnemyLayout BossLayout => bossLayout;
         public int MaxStage => stages?.Length ?? 0;
         public IReadOnlyList<StageEnemyLayout> Stages => stages ?? Array.Empty<StageEnemyLayout>();

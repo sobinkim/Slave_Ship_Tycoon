@@ -1,0 +1,46 @@
+{
+  "previewOnly": true,
+  "errors": [],
+  "reports": [
+    {
+      "name": "Chasing",
+      "width": 524,
+      "height": 40,
+      "clipped": [],
+      "markerInside": true,
+      "textInside": true
+    },
+    {
+      "name": "Burst",
+      "width": 524,
+      "height": 40,
+      "clipped": [],
+      "markerInside": true,
+      "textInside": true
+    },
+    {
+      "name": "Entering",
+      "width": 524,
+      "height": 40,
+      "clipped": [],
+      "markerInside": true,
+      "textInside": true
+    },
+    {
+      "name": "Success",
+      "width": 524,
+      "height": 55,
+      "clipped": [],
+      "markerInside": true,
+      "textInside": true
+    },
+    {
+      "name": "Destination",
+      "width": 524,
+      "height": 55,
+      "clipped": [],
+      "markerInside": true,
+      "textInside": true
+    }
+  ]
+}

@@ -4,6 +4,7 @@ namespace SB.Scripts.Visual
     {
         Damage,
         Critical,
-        Gold
+        Gold,
+        Interception
     }
 }

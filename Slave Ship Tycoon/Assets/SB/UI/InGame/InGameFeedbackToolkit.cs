@@ -15,6 +15,8 @@ namespace SB.UI.InGame
         [SerializeField] private UIDocument document;
         [SerializeField] private InGameToolkitScreen inGameScreen;
         [SerializeField] private SB.UI.Shared.ScreenEntryTransition entryTransition;
+        [SerializeField] private EntryFadeToolkit entryFade;
+        [SerializeField] private SB.Scripts.Visual.BossBattlePresentation bossPresentation;
         [Header("Entry transition presets")]
         [SerializeField] private SB.UI.Shared.EntryTransitionPreset bossEntry = new SB.UI.Shared.EntryTransitionPreset(
             "DANGER", "보스 도전", new Color(0.851f, 0.106f, 0.141f), 2f);
@@ -64,6 +66,9 @@ namespace SB.UI.InGame
         private StageStartedEvent? pendingEntryStage;
         private readonly HashSet<int> enteredPirateChapters = new HashSet<int>();
         private readonly HashSet<int> enteredTransportChapters = new HashSet<int>();
+        public bool IsEntryPresentationPlaying => isActiveAndEnabled &&
+            ((entryFade != null && entryFade.IsPlaying) || pendingEntryStage.HasValue ||
+             (entryTransition != null && entryTransition.IsPlaying));
 
         private void OnEnable()
         {
@@ -89,6 +94,7 @@ namespace SB.UI.InGame
             Bus<AffterStageClearEvent>.OnEvent += OnChapterEnter;
             Bus<PlayStageClearEffectEvent>.OnEvent += OnStageTransition;
             Bus<StageStartedEvent>.OnEvent += OnStageStarted;
+            Bus<SellChapterStartedEvent>.OnEvent += OnTransportStarted;
         }
         private void OnDisable()
         {
@@ -97,6 +103,7 @@ namespace SB.UI.InGame
             Bus<AffterStageClearEvent>.OnEvent -= OnChapterEnter;
             Bus<PlayStageClearEffectEvent>.OnEvent -= OnStageTransition;
             Bus<StageStartedEvent>.OnEvent -= OnStageStarted;
+            Bus<SellChapterStartedEvent>.OnEvent -= OnTransportStarted;
             StopAllCoroutines(); settlementRoutine = null; popupRoutine = null; stageFadeRoutine = null;
             entryWaitRoutine = null;
             pendingEntryStage = null;
@@ -237,14 +244,23 @@ namespace SB.UI.InGame
                 if (reward.CurrencyType == currency) return reward.Amount;
             return 0;
         }
+        private void OnTransportStarted(SellChapterStartedEvent evt) => entryFade?.Play();
+
         private void OnStageStarted(StageStartedEvent evt)
         {
+            bool returningToTransport = currentRouteType != ChapterRouteType.Sell && evt.RouteType == ChapterRouteType.Sell;
             currentRouteType = evt.RouteType;
+            if (evt.IsBossBattle && bossPresentation != null && bossPresentation.IsConfigured)
+            {
+                CancelPendingEntry();
+                entryTransition?.Cancel();
+                return;
+            }
             if (entryTransition == null || !entryTransition.isActiveAndEnabled) return;
             bool firstPirateEntry = !evt.IsBossBattle && evt.RouteType == ChapterRouteType.Obtain &&
                 !enteredPirateChapters.Contains(evt.Chapter);
             bool firstTransportEntry = !evt.IsBossBattle && evt.RouteType == ChapterRouteType.Sell &&
-                !enteredTransportChapters.Contains(evt.Chapter);
+                (returningToTransport || !enteredTransportChapters.Contains(evt.Chapter));
             if (!evt.IsBossBattle && !firstPirateEntry && !firstTransportEntry)
             {
                 CancelPendingEntry();
@@ -261,6 +277,8 @@ namespace SB.UI.InGame
         }
         private bool IsEntryBlocked() => settlementRoutine != null ||
             (settlementPanel != null && !settlementPanel.ClassListContains("hidden")) ||
+            (entryFade != null && entryFade.IsPlaying &&
+             !(currentRouteType == ChapterRouteType.Sell && entryFade.CanBlendEntry)) ||
             stageFadeRoutine != null || Time.timeScale <= 0f || entryTransition.IsPlaying;
 
         private IEnumerator WaitForEntry()
@@ -282,7 +300,13 @@ namespace SB.UI.InGame
         {
             SB.UI.Shared.EntryTransitionPreset preset = evt.IsBossBattle ? bossEntry :
                 evt.RouteType == ChapterRouteType.Sell ? transportEntry : pirateEntry;
-            if (entryTransition.Play(preset))
+            // Direct entry and resumed voyages use the same blend as a new departure.
+            // Do not raise SellChapterStartedEvent here: it resets the existing cargo snapshot.
+            if (evt.RouteType == ChapterRouteType.Sell && entryFade != null && !entryFade.CanBlendEntry)
+                entryFade.Play();
+            VisualElement foregroundFade = evt.RouteType == ChapterRouteType.Sell && entryFade != null && entryFade.CanBlendEntry
+                ? entryFade.Overlay : null;
+            if (entryTransition.Play(preset, foregroundFade))
             {
                 if (!evt.IsBossBattle)
                 {
@@ -324,6 +348,15 @@ namespace SB.UI.InGame
         }
         private IEnumerator StageTransition(PlayStageClearEffectEvent evt)
         {
+            if (evt.ClearChapterType == ChapterRouteType.Obtain && entryFade != null && entryFade.FadeOut())
+            {
+                while (entryFade.IsPlaying && !entryFade.IsCovered) yield return null;
+                stageFadeRoutine = null;
+                if (!entryFade.IsCovered) yield break;
+                Bus<AffterStageClearEvent>.Raise(new AffterStageClearEvent(evt.Chapter, evt.Stage, evt.ClearChapterType));
+                if (entryFade.IsCovered) entryFade.Play();
+                yield break;
+            }
             if (evt.ClearChapterType == ChapterRouteType.Sell)
                 while (inGameScreen != null && inGameScreen.isActiveAndEnabled && inGameScreen.IsTransportBonusPlaying)
                     yield return null;

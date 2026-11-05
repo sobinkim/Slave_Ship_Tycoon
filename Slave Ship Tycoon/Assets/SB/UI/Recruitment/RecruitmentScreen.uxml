@@ -1,31 +1,40 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="../Shared/Styles/HarborTheme.uss" />
     <ui:Style src="RecruitmentScreen.uss" />
+    <ui:Style src="RecruitmentPixel.uss" />
     <ui:VisualElement class="harbor-root recruitment-root" picking-mode="Ignore">
         <ui:VisualElement name="shopPanel" class="recruitment-panel">
             <ui:VisualElement class="screen-header">
+                <ui:VisualElement class="recruitment-order-mark" picking-mode="Ignore" />
                 <ui:Label text="선착장 · 함선 모집" class="screen-title" />
-                <ui:Button name="closeButton" text="닫기" class="harbor-button close-button" />
             </ui:VisualElement>
             <ui:ScrollView class="harbor-scroll recruitment-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
                 <ui:VisualElement class="recruitment-content">
                     <ui:VisualElement class="recruitment-cards">
                         <ui:VisualElement class="recruitment-card">
                             <ui:VisualElement class="recruitment-hero">
-                                <ui:VisualElement name="recruitmentIcon" class="recruitment-card-icon" />
+                                <ui:VisualElement class="recruitment-ship-frame" picking-mode="Ignore">
+                                    <ui:VisualElement name="recruitmentIcon" class="recruitment-card-icon" picking-mode="Ignore" />
+                                </ui:VisualElement>
                                 <ui:VisualElement class="recruitment-copy">
-                                    <ui:Label text="호위선 모집" class="recruitment-category" />
+                                    <ui:Label text="호위선 발주" class="recruitment-category" />
                                     <ui:Label text="새 호위선을 모집해 함대를 꾸리세요." class="recruitment-card-title" />
                                 </ui:VisualElement>
                             </ui:VisualElement>
                             <ui:VisualElement class="action-row recruitment-actions">
                                 <ui:Button name="singleButton" class="harbor-button recruitment-button">
                                     <ui:Label text="1회 모집" picking-mode="Ignore" />
-                                    <ui:Label name="singleCost" class="recruitment-cost" picking-mode="Ignore" />
+                                    <ui:VisualElement class="recruitment-price-row" picking-mode="Ignore">
+                                        <ui:VisualElement class="recruitment-price-icon" picking-mode="Ignore" />
+                                        <ui:Label name="singleCost" class="recruitment-cost" picking-mode="Ignore" />
+                                    </ui:VisualElement>
                                 </ui:Button>
                                 <ui:Button name="multiButton" class="harbor-button primary-button recruitment-button">
                                     <ui:Label name="multiTitle" text="15회 모집" picking-mode="Ignore" />
-                                    <ui:Label name="multiCost" class="recruitment-cost" picking-mode="Ignore" />
+                                    <ui:VisualElement class="recruitment-price-row" picking-mode="Ignore">
+                                        <ui:VisualElement class="recruitment-price-icon" picking-mode="Ignore" />
+                                        <ui:Label name="multiCost" class="recruitment-cost" picking-mode="Ignore" />
+                                    </ui:VisualElement>
                                 </ui:Button>
                             </ui:VisualElement>
                         </ui:VisualElement>
@@ -36,6 +45,7 @@
             </ui:ScrollView>
         </ui:VisualElement>
         <ui:VisualElement name="resultPanel" class="modal hidden">
+            <ui:VisualElement class="recruitment-result-background" picking-mode="Ignore" />
             <ui:Label text="새 호위선 입항" class="modal-title" />
             <ui:Label name="resultSummary" class="modal-summary" />
             <ui:ScrollView name="resultScroll" class="harbor-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">

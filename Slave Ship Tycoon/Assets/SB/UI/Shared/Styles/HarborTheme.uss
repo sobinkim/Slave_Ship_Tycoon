@@ -21,6 +21,8 @@
     --ui-space-md: 24px;
     --ui-space-lg: 32px;
     --ui-space-xl: 40px;
+    --hud-lower-panel-top: 51%;
+    --hud-command-height: 148px;
 
     -unity-font-definition: url("project://database/Assets/SB/UI/Shared/Settings/HarborKorean.asset");
     flex-grow: 1;

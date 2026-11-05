@@ -1,0 +1,1 @@
+shots=3;focusHorizontalTravel=0.8106483;focusVerticalTravel=0.596646;focusSizeTravel=1.391721;starts=1;frames=109;muzzleSeen=True;poseSeen=True;maxIntroProjectiles=0;healthUnchanged=True;minimumCameraSize=4.280233;sizeRestored=True;cameraRestored=True;backgroundRestored=True

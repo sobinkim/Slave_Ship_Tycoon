@@ -1,0 +1,237 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>함대 편성 배치 미리보기 · 실제 게임 캡처 아님</title><style>
+@font-face{font-family:Galmuri;src:url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Galmuri11.ttf")}
+*{box-sizing:border-box;min-width:0;border-style:solid;border-width:0;border-radius:0}
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#141b18}
+body{font-family:Galmuri,sans-serif;color:#e5ddc6;-webkit-font-smoothing:none}
+div,button{display:flex;flex-direction:column;position:relative;flex-shrink:1}
+button{font:inherit;appearance:none;cursor:pointer;align-items:stretch}
+.ui-label{white-space:pre;flex-direction:row;flex-shrink:0;line-height:1.4;align-items:center;margin:0;padding:0}
+#device{width:1080px;height:1920px;transform:scale(.5);transform-origin:top left;position:relative;background:#30312e}
+.unity-scroll-view__content-viewport{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#6e705b transparent}
+.unity-scroll-view__content-container{flex-shrink:0}
+.fleet-frame{position:relative;background-image:none!important}
+.fleet-frame::before{content:"";position:absolute;inset:0;border:24px solid transparent;border-image:var(--preview-frame) 12 fill stretch;pointer-events:none}
+.fleet-frame>*{z-index:1}
+.preview-button-text{position:relative;z-index:1;align-self:center}
+.money{position:absolute;inset:0 0 auto;height:48px;flex-direction:row;background:#30332e url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/Currency-Nautical-Bar.png") center/100% 100%;align-items:center;font-size:32px}
+.money>div{width:33.333%;flex-direction:row;align-items:center;padding:0 12px}
+.money img{width:32px;height:32px;margin-right:8px;image-rendering:pixelated}
+.xp{position:absolute;top:48px;left:0;right:0;height:28px;background:#263937;flex-direction:row;align-items:center;font-size:22px}
+.xp::before{content:"";position:absolute;inset:0 auto 0 0;width:49%;background:#3c8293}
+.xp>span{z-index:1}.xp>span:first-child{margin-left:12px}.xp>span:last-child{margin-left:auto;margin-right:12px}
+.xp img{position:absolute;width:44px;height:28px;left:47%;object-fit:contain;image-rendering:pixelated}
+.preview-nav{position:absolute;left:0;right:0;bottom:0;height:132px;flex-direction:row;background:#242c28;border-top:3px solid #1a211e}
+.preview-nav>div{width:25%;align-items:center;justify-content:center;padding-bottom:8px;border-top:3px solid transparent;font-size:32px;color:#a4b5a8}
+.preview-nav>div.active{background:#383c30;border-top-color:#c5ab79;color:#e2c88a}
+.preview-nav i{display:block;width:96px;height:96px;margin-top:-24px;background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated}
+.preview-nav i.fruit{transform:translateY(-6px) scale(1.15)}
+.preview-nav i.atlas{background-image:url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/MenuIcons-v7.png");background-size:325.8px 108.6px;transform:translateY(-6px) scale(1.2)}
+.preview-nav i.fleet{background-position:-114.6px -6.6px}.preview-nav i.recruit{background-position:-226.8px -6px}
+.preview-nav span{margin-top:-4px}
+
+.harbor-root {
+    --ui-font-display: 64px;
+    --ui-font-title: 44px;
+    --ui-font-section: 36px;
+    --ui-font-item: 32px;
+    --ui-font-value: 36px;
+    --ui-font-body: 28px;
+    --ui-font-description: 26px;
+    --ui-font-caption: 22px;
+    --ui-font-compact: 20px;
+    --ui-text-primary: #FFFFFF;
+    --ui-text-secondary: #BABABA;
+    --color-grade-common: #A5ADB3;
+    --color-grade-uncommon: #59C989;
+    --color-grade-rare: #5FA8F5;
+    --color-grade-epic: #BE78EA;
+    --color-grade-legendary: #F2BB50;
+    --ui-space-xs: 8px;
+    --ui-space-sm: 16px;
+    --ui-space-md: 24px;
+    --ui-space-lg: 32px;
+    --ui-space-xl: 40px;
+    --hud-lower-panel-top: 51%;
+    --hud-command-height: 148px;
+
+    
+    flex-grow: 1;
+
+    font-size: var(--ui-font-body);
+}
+.screen {
+    flex-grow: 1;
+
+    padding: var(--ui-space-lg);
+}
+.screen-header { flex-direction: row; align-items: center; height: 96px; flex-shrink: 0; margin-bottom: var(--ui-space-sm); }
+.screen-title { flex-grow: 1; font-size: var(--ui-font-title); margin: 0; padding: 0; min-width: 0; }
+.subtitle {  white-space: normal; font-size: var(--ui-font-caption); color: var(--ui-text-secondary); margin: 0 0 24px; padding: 0; }
+.section-title { font-size: var(--ui-font-section);  margin-top: var(--ui-space-md); margin-bottom: var(--ui-space-sm); padding: 0; color: var(--ui-text-primary); }
+.harbor-button {
+
+    margin: 4px;
+    padding: 12px 16px;
+    min-height: 72px;
+    height: 88px;
+    font-size: var(--ui-font-body);
+    white-space: normal;
+    align-items: center; justify-content: center; text-align: center;
+}
+.harbor-button:disabled { opacity: 0.4; }
+.close-button { width: 150px; min-height: 72px; height: 72px; font-size: var(--ui-font-description); }
+.action-row { flex-direction: row; flex-shrink: 0; margin-top: var(--ui-space-sm); }
+.action-row > .harbor-button { flex-grow: 1; flex-basis: 0; }
+.status {  white-space: normal; min-height: 64px; margin-top: var(--ui-space-sm); font-size: var(--ui-font-description); }
+.card-grid { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.ship-card {
+    width: 18.8%;
+    height: 280px;
+    margin: 0.6%;
+    padding: 8px;
+
+    flex-shrink: 0;
+    align-items: stretch;
+    background-color: rgba(80, 80, 80, 0);
+    border-width: 0;
+}
+.ship-card:hover, .ship-card:active, .ship-card:focus { background-color: rgba(80, 80, 80, 0); border-width: 0; }
+.ship-card:disabled { opacity: 0.4; }
+.ship-selected-mark { display: none; position: absolute; top: 0; right: 4px; margin: 0; padding: 0; color: #FFFFFF; font-size: var(--ui-font-caption); }
+.ship-card.is-selected > .ship-selected-mark { display: flex; }
+.ship-icon { flex-grow: 1; min-height: 70px; background-size: contain; background-repeat: no-repeat; background-position: center; }
+.ship-name { white-space: normal; align-items: center; justify-content: center; text-align: center; font-size: var(--ui-font-description); margin: 8px 0 0; padding: 0; }
+.ship-card.grade-common > .ship-name { color: var(--color-grade-common); }
+.ship-card.grade-uncommon > .ship-name { color: var(--color-grade-uncommon); }
+.ship-card.grade-rare > .ship-name { color: var(--color-grade-rare); }
+.ship-card.grade-epic > .ship-name { color: var(--color-grade-epic); }
+.ship-card.grade-legendary > .ship-name { color: var(--color-grade-legendary); }
+.ship-grade { display: none; }
+.ship-count { align-items: center; justify-content: center; text-align: center; font-size: var(--ui-font-body);  margin: 8px 0 0; padding: 0; white-space: normal; }
+.hidden { display: none; }
+.modal {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+
+    padding: 36px;
+    justify-content: center;
+}
+.modal-title { font-size: var(--ui-font-title);  align-items: center; justify-content: center; text-align: center; margin: 0 0 24px; padding: 0; }
+.modal-summary { font-size: var(--ui-font-description); white-space: normal; align-items: center; justify-content: center; text-align: center; margin: 0 0 24px; padding: 0; }
+.harbor-scroll { flex-grow: 1; min-height: 0; }
+.harbor-scroll > .unity-scroll-view__vertical-scroller { width: 20px; }
+
+/* Plain controls only. Screen layout lives in each feature stylesheet. */
+.harbor-root { color: #FFFFFF; }
+.screen, .modal, .recruitment-panel, .upgrade-panel, .commander-settings,
+.currency-bar, .bottom-nav, .settlement-card, .stage-popup, .route-card,
+.transport-goal-card, .command-status, .gain-log { background-color: #303030; }
+Button { background-color: #505050; color: #FFFFFF; border-width: 1px; border-color: #808080; border-radius: 0; }
+Button:hover { background-color: #606060; }
+Button:active { background-color: #404040; }
+Button:disabled { opacity: 0.4; }
+.is-selected, .formation-slot.is-selected { border-width: 2px; border-color: #FFFFFF; }
+.gauge-track, .stage-track, .skill-charge-track { background-color: #404040; }
+.gauge-fill, .stage-fill, .skill-charge-fill { background-color: #B0B0B0; }
+.transport-halo, .transport-ring, .transport-spark, .transport-bonus-twinkle,
+.transport-reward-impact, .recruitment-card-flash, .recruitment-card-ring,
+.recruitment-screen-flash { visibility: hidden; }
+.fleet-viewport {
+    position: absolute; top: 76px; bottom: 132px; left: 0; right: 0;
+    overflow: hidden;
+}
+.fleet-screen {
+    --fleet-surface: #30312E;
+    --fleet-text: #E5DDC6;
+    --fleet-muted: #A6A591;
+    --fleet-gold: #C5AB79;
+    --fleet-support: #9CBDA6;
+    --fleet-line: #505044;
+    --fleet-info-surface: #292D29;
+    --fleet-info-text: #A4B8B9;
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+    padding: 24px 32px 24px;
+    border-top-width: 2px;
+    border-top-color: #C5AB79;
+    background-color: var(--fleet-surface);
+    background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/Upgrade-Chart-Fleet-Backdrop.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    color: var(--fleet-text);
+    
+}
+.fleet-screen > .screen-header { height: 104px; margin-bottom: 24px; align-items: flex-start; }
+.fleet-header-copy { flex-grow: 1; min-width: 0; }
+.fleet-close-button { width: 112px; height: 64px; min-height: 64px; flex-shrink: 0; margin: 4px 0 0 16px; padding: 0 8px; font-size: var(--ui-font-caption); background-color: #303A31; border-width: 2px; border-color: #59604F; color: var(--fleet-text); }
+.fleet-screen .screen-title { flex-grow: 0; font-size: var(--ui-font-title); color: var(--fleet-text); }
+.fleet-header-copy > .subtitle { color: var(--fleet-info-text); font-size: var(--ui-font-caption); margin: 8px 0 0; }
+.side-title { flex-shrink: 0; font-size: var(--ui-font-item); color: var(--fleet-text); margin: 0; padding: 0; }
+.formation-side-header { flex-direction: row; align-items: center; height: 52px; flex-shrink: 0; margin-bottom: 12px; border-bottom-width: 1px; border-bottom-color: var(--fleet-line); }
+.formation-side-title { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; text-align: center; }
+.formation-side-header > .formation-clear-button { margin-left: auto; }
+.formation-clear-button { width: 132px; height: 44px; min-height: 44px; flex-shrink: 0; padding: 0 8px; margin: 0; border-width: 2px; border-color: #74765C; background-color: #383C31; color: #E5DDC6; font-size: var(--ui-font-caption); }
+.formation-clear-button:hover { background-color: #454A3B; }
+.formation-clear-button:active { background-color: #2A3029; }
+.formation-comparison { flex-direction: row; flex-shrink: 0; margin-bottom: 16px; }
+.formation-side { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.enemy-side-title { flex-grow: 1; font-size: var(--ui-font-body); color: var(--fleet-info-text); }
+.formation-columns { flex-direction: row; flex-grow: 1; min-height: 0; }
+.formation-column { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 2px; margin-right: 2px; }
+.column-title { height: 40px; flex-shrink: 0; font-size: 24px; color: #D4D4CA; margin: 0; padding: 0; align-items: center; justify-content: center; text-align: center; }
+.formation-cells { flex-grow: 1; min-height: 0; }
+.formation-slot {
+    flex-grow: 0; flex-shrink: 0; min-height: 0; margin: 2px 0; padding: 16px;
+    border-width: 0; background-color: rgba(0,0,0,0);
+    background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png");
+    background-size: 100% 100%; background-repeat: no-repeat;
+        
+}
+.formation-slot:hover { background-color: rgba(197,171,121,0.08); }
+.formation-slot .ship-icon { flex-grow: 1; min-height: 0; }
+.formation-slot .ship-name { font-size: 18px; color: var(--fleet-muted); align-items: center; justify-content: center; text-align: center; }
+.formation-slot .ship-name.hidden { display: none; }
+.formation-slot .ship-count { position: absolute; left: 18px; bottom: 14px; font-size: 16px; margin: 0; padding: 0; color: var(--fleet-gold); }
+.formation-slot.is-affected { background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-protected.png"); }
+.formation-slot.is-selected { border-width: 0; background-color: rgba(0,0,0,0); background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-selected.png"); }
+.affected-badge { display: none; position: absolute; right: 18px; bottom: 14px; font-size: 16px; margin: 0; padding: 0; color: var(--fleet-support); }
+.formation-slot.is-affected > .affected-badge { display: flex; }
+.comparison-arrow { width: 36px; flex-shrink: 0; margin: 0; padding: 0; align-items: center; justify-content: center; text-align: center; font-size: 38px; color: #799694; }
+.enemy-column { padding: 2px 0; }
+.enemy-marker-cell { flex-grow: 1; flex-basis: 0; min-height: 0; align-items: center; justify-content: center; }
+.enemy-marker { width: 28px; height: 28px; background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Enemy-Position-Pixel.png"); background-size: 100% 100%; background-repeat: no-repeat; }
+.enemy-column.is-target > .enemy-marker-cell > .enemy-marker { -unity-background-image-tint-color: #F3D18B; }
+.attack-details { flex-direction: row; align-items: center; min-height: 128px; flex-shrink: 0; margin-bottom: 24px; padding: 16px 20px; background-color: var(--fleet-info-surface); background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/Upgrade-Chart-Backdrop.png"); background-repeat: no-repeat; background-size: 1080px 640px; background-position: center top; border-top-width: 1px; border-bottom-width: 1px; border-top-color: var(--fleet-line); border-bottom-color: var(--fleet-line); }
+.selected-ship-frame { width: 88px; height: 88px; flex-shrink: 0; margin-right: 16px; padding: 12px; background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png"); background-size: 100% 100%; background-repeat: no-repeat; }
+.selected-ship-icon { flex-grow: 1; background-size: contain; background-repeat: no-repeat; background-position: center; }
+.attack-copy { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.attack-heading { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.attack-role { flex-shrink: 0; font-size: var(--ui-font-caption); color: var(--fleet-support); margin: 0 0 0 16px; padding: 0; }
+.attack-name { flex-shrink: 0; font-size: var(--ui-font-item); color: var(--fleet-text); margin: 0; padding: 0; }
+.attack-description { font-size: var(--ui-font-description); color: var(--fleet-info-text); white-space: normal; margin: 8px 0 0; padding: 0; }
+.affected-summary { flex-grow: 1; flex-shrink: 0; margin: 0 0 0 16px; padding: 0; align-items: center; justify-content: flex-end; text-align: right; font-size: var(--ui-font-caption); color: var(--fleet-support); white-space: normal; }
+.inventory-heading { flex-direction: row; align-items: center; min-height: 56px; flex-shrink: 0; margin-bottom: 16px; border-bottom-width: 1px; border-bottom-color: var(--fleet-line); }
+.fleet-screen .harbor-scroll { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.fleet-inventory-card { width: 16%; height: 224px; margin: 0 0.33% 12px; padding: 0; border-width: 0; background-color: rgba(0,0,0,0); }
+.fleet-inventory-card.is-selected { border-width: 0; }
+.fleet-card-frame { height: 160px; flex-shrink: 0; padding: 16px; background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png"); background-size: 100% 100%; background-repeat: no-repeat;      }
+.fleet-inventory-card.is-selected > .fleet-card-frame { background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-selected.png"); }
+.fleet-card-frame > .ship-icon { flex-grow: 1; min-height: 0; }
+.fleet-inventory-card .ship-count { position: absolute; right: 14px; bottom: 14px; font-size: var(--ui-font-caption); margin: 0; padding: 0 4px; color: var(--fleet-text); background-color: rgba(37,45,39,0.9); }
+.fleet-screen .fleet-inventory-card > .ship-name { height: 44px; flex-shrink: 0; font-size: var(--ui-font-caption); color: var(--fleet-text); margin: 8px 2px 0; white-space: normal; align-items: flex-start; justify-content: center; text-align: center; }
+.fleet-screen .fleet-inventory-card > .ship-grade, .fleet-screen .fleet-inventory-card > .ship-selected-mark { display: none; }
+.fleet-screen .status { min-height: 0; flex-shrink: 0; margin: 8px 0 0; padding: 0; font-size: var(--ui-font-caption); color: var(--fleet-gold); }
+.fleet-footer { flex-shrink: 0; padding-top: 12px; margin-top: 12px; border-top-width: 1px; border-top-color: var(--fleet-line); }
+.fleet-hint { flex-shrink: 0; margin: 0 0 12px; padding: 0; font-size: var(--ui-font-caption); color: var(--fleet-muted); align-items: center; justify-content: center; text-align: center; }
+.fleet-footer > .action-row { margin-top: 0; }
+.fleet-footer > .action-row > .harbor-button { margin: 0; height: 88px; min-height: 88px; border-width: 0; color: var(--fleet-text); font-size: var(--ui-font-item); background-color: #383C31; background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png"); background-size: 100% 100%; background-repeat: no-repeat;      }
+.fleet-screen #mergeButton,
+.fleet-screen #recruitButton {
+    border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px;
+    border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent;
+}
+.fleet-footer > .action-row > .fleet-merge-button { margin-right: 16px; }
+.fleet-footer > .action-row > .fleet-recruit-button { background-color: #6D5A3B; background-image: url("file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-selected.png"); }
+
+
+
+</style></head><body><div id="device"><div class="money"><div><img src="file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/Gold.png">24,859</div><div><img src="file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/Diamond.png">53</div><div><img src="file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/Emerald.png">3,160</div></div><div class="xp"><span>Lv. 28</span><img src="file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/Experience-Ship.png"><span>6.73K / 13.7K</span></div><div id="fleetViewport" class="harbor-root fleet-viewport"><div id="fleetPanel" class="screen fleet-screen"><div class="screen-header"><div class="fleet-header-copy"><div class="screen-title ui-label">함대 편성</div><div class="subtitle ui-label">편성 변경은 다음 전투부터 적용됩니다.</div></div><button id="closeButton" class="harbor-button fleet-close-button"><span class="preview-button-text">닫기</span></button></div><div id="formationComparison" class="formation-comparison"><div id="playerSide" class="formation-side"><div class="formation-side-header"><div class="side-title formation-side-title ui-label">아군 배치</div><button id="removeAllButton" class="harbor-button formation-clear-button"><span class="preview-button-text">전체 해제</span></button></div><div id="playerColumns" class="formation-columns"><div class="formation-column"><div class="column-title ui-label">후열</div><div class="formation-cells"><button class="formation-slot fleet-frame" style="height: 159.328px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image: none;"></div><div class="ship-name ui-label ">비어 있음</div></button><button class="formation-slot fleet-frame" style="height: 159.328px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/MainShip.png')"></div><div class="ship-name ui-label hidden">비어 있음</div><div class="ship-count ui-label">본선 고정</div></button><button class="formation-slot fleet-frame" style="height: 159.328px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image: none;"></div><div class="ship-name ui-label ">비어 있음</div></button></div></div><div class="formation-column"><div class="column-title ui-label">중열</div><div class="formation-cells"><button class="formation-slot fleet-frame" style="height: 159.344px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_C.png')"></div><div class="ship-name ui-label hidden">비어 있음</div></button><button class="formation-slot fleet-frame" style="height: 159.344px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_C.png')"></div><div class="ship-name ui-label hidden">비어 있음</div></button><button class="formation-slot fleet-frame" style="height: 159.344px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_C.png')"></div><div class="ship-name ui-label hidden">비어 있음</div></button></div></div><div class="formation-column"><div class="column-title ui-label">전열</div><div class="formation-cells"><button class="formation-slot fleet-frame" style="height: 159.328px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_C.png')"></div><div class="ship-name ui-label hidden">비어 있음</div></button><button class="formation-slot fleet-frame" style="height: 159.328px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image: none;"></div><div class="ship-name ui-label ">비어 있음</div></button><button class="formation-slot fleet-frame" style="height: 159.328px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_C.png')"></div><div class="ship-name ui-label hidden">비어 있음</div></button></div></div></div></div><div class="comparison-arrow ui-label">›</div><div id="enemySide" class="formation-side"><div class="formation-side-header"><div class="side-title formation-side-title enemy-side-title ui-label">적 위치 기준</div></div><div id="enemyColumns" class="formation-columns"><div class="formation-column"><div class="column-title ui-label">전열</div><div class="formation-cells enemy-column"><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div></div></div><div class="formation-column"><div class="column-title ui-label">중열</div><div class="formation-cells enemy-column"><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div></div></div><div class="formation-column"><div class="column-title ui-label">후열</div><div class="formation-cells enemy-column"><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div><div class="enemy-marker-cell"><div class="enemy-marker"></div></div></div></div></div></div></div><div class="attack-details"><div id="selectedShipFrame" class="selected-ship-frame hidden fleet-frame" style="--preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div id="selectedShipIcon" class="selected-ship-icon"></div></div><div class="attack-copy"><div class="attack-heading"><div id="attackName" class="attack-name ui-label">함선을 선택하세요</div><div id="attackRole" class="attack-role ui-label" style="display: none;"></div><div id="affectedSummary" class="affected-summary ui-label" style="display: none;"></div></div><div id="attackDescription" class="attack-description ui-label">함선을 누르면 공격 우선순위와 아군 지원 범위를 확인합니다.</div><div id="statusLabel" class="status ui-label" style="display: none;"></div></div></div><div class="inventory-heading"><div class="side-title ui-label">미편성 함선</div></div><div id="inventoryScroll" class="harbor-scroll unity-scroll-view"><div class="unity-scroll-view__content-viewport"><div class="unity-scroll-view__content-container"><div id="inventoryGrid" class="card-grid"><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_A.png')"></div><div class="ship-count ui-label">×8</div></div><div class="ship-name ui-label">전설 호위선</div></button><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_B.png')"></div><div class="ship-count ui-label">×4</div></div><div class="ship-name ui-label">정예 호위선</div></button><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_C.png')"></div><div class="ship-count ui-label">×3</div></div><div class="ship-name ui-label">정규 호위선</div></button><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_IroncladDefender.png')"></div><div class="ship-count ui-label">×3</div></div><div class="ship-name ui-label">철갑 방어함</div></button><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/HarpoonRaider.png')"></div><div class="ship-count ui-label">×2</div></div><div class="ship-name ui-label">작살 습격함</div></button><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_CrusherShip.png')"></div><div class="ship-count ui-label">×1</div></div><div class="ship-name ui-label">파쇄선</div></button><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_HealingSupportShip.png')"></div><div class="ship-count ui-label">×1</div></div><div class="ship-name ui-label">회복 지원함</div></button><button class="ship-card fleet-inventory-card"><div class="fleet-card-frame fleet-frame" style="height: 162.547px; --preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><div class="ship-icon" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Artifacts/UIAudit-20261026/Proposal/assets/Escort_SmokeSupportShip.png')"></div><div class="ship-count ui-label">×3</div></div><div class="ship-name ui-label">연막 교란함</div></button></div></div></div></div><div class="fleet-footer"><div class="fleet-hint ui-label">배치된 함선을 두 번 누르면 편성 해제</div><div class="action-row"><button id="mergeButton" class="harbor-button fleet-merge-button fleet-frame" style="--preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-idle.png&quot;);"><span class="preview-button-text">함선 합성</span></button><button id="recruitButton" class="harbor-button primary-button fleet-recruit-button fleet-frame" style="--preview-frame: url(&quot;file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/Fleet/Art/Fleet-Frame-selected.png&quot;);"><span class="preview-button-text">함선 모집</span></button></div></div></div></div><div class="preview-nav"><div><i style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/UiUpgrade.png')"></i><span>강화</span></div><div><i class="fruit" style="background-image:url('file:///C:/Users/sobin/Slave_Ship_Tycoon/Slave%20Ship%20Tycoon/Assets/SB/UI/InGame/Icons/Pixel/UiSkillFruit-v9.png')"></i><span>스킬</span></div><div class="active"><i class="atlas fleet"></i><span>함대</span></div><div><i class="atlas recruit"></i><span>모집</span></div></div></div></body></html>

@@ -1,0 +1,11 @@
+{
+  "hierarchy": "BountyPursuit",
+  "parentDisabled": true,
+  "completionEvents": 0,
+  "restoredPlayer": "(0.00000, -2.57000, 0.00000)",
+  "restoredEnemy": "(3.88400, 0.91000, 0.00000)",
+  "restoredCamera": "(0.86000, -0.65000, -10.00000)",
+  "cameraSize": 6.65,
+  "rootsAndCameraRestored": true,
+  "shakeRestored": true
+}

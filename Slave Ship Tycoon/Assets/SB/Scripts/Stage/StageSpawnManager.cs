@@ -20,6 +20,7 @@ namespace SB.Scripts
         private CargoManager cargoManager;
         [SerializeField, Tooltip("1~6: 기존 중열/전열 3행. 7: 메인 함선 위 후열. 8: 메인 함선 아래 후열.")] private Transform[] escortShipSpawnPoints = Array.Empty<Transform>();
         [SerializeField] private StageEncounterDirector stageEncounterDirector;
+        [SerializeField] private SB.Scripts.Visual.BossBattlePresentation bossPresentation;
 
         [Header("Enemies")]
         [SerializeField, Tooltip("연속 크리쳐 전투처럼 외부 디렉터가 적 생성을 맡을 때 켭니다.")]
@@ -101,6 +102,7 @@ namespace SB.Scripts
 
         public void SpawnStageBattle(int chapter, int stage, bool isBossBattle)
         {
+            bool continueSailing = stageEncounterDirector != null && stageEncounterDirector.IsDeparturePreviewPlaying;
             pirateSeaCreatureDirector?.StopEncounter();
             ClearSpawnedEnemies();
 
@@ -111,7 +113,7 @@ namespace SB.Scripts
                 chapterDatabase != null && chapterDatabase.TryGetChapter(chapter, out ChapterContainer container) &&
                 container.RouteType == ChapterRouteType.Obtain && container.EnemyFaction == ChapterEnemyFaction.Pirate)
             {
-                pirateSeaCreatureDirector.StartPreparedEncounter(mainShip, escortShips);
+                pirateSeaCreatureDirector.StartPreparedEncounter(mainShip, escortShips, container.EnvironmentProfile);
                 return;
             }
 
@@ -138,8 +140,9 @@ namespace SB.Scripts
                 foreach (Enemy enemy in spawnedEnemies)
                     if (enemy.myShipData.SpawnSlot.y * StageEnemyLayout.ColumnCount + enemy.myShipData.SpawnSlot.x == layout.EncounterFocusSlot)
                         focus = enemy;
+            if (isBossBattle && bossPresentation != null && bossPresentation.TryPlayIntroduction(battleSpawnData, focus)) return;
             stageEncounterDirector.PlayEncounterSequence(battleSpawnData,
-                showBossEntrance ? EncounterPresentation.Boss : isTransport ? EncounterPresentation.Transport : EncounterPresentation.Standard, focus);
+                showBossEntrance ? EncounterPresentation.Boss : isTransport ? EncounterPresentation.Transport : EncounterPresentation.Standard, focus, continueSailing, isTransport);
         }
 
         public void SpawnStageEnemies(int chapter, int stage)
@@ -147,8 +150,31 @@ namespace SB.Scripts
             SpawnStageBattle(chapter, stage);
         }
 
+#if UNITY_EDITOR
+        // Explicit editor action: bypasses chapter selection and creature encounters.
+        public bool TrySpawnContentTest(StageEnemyLayout layout, PlayerFleetLoadout testLoadout, out BattleSpawnData battle)
+        {
+            battle = default;
+            if (layout == null || stageEncounterDirector == null || !ValidateLayout(layout)) return false;
+            pirateSeaCreatureDirector?.StopEncounter();
+            ClearSpawnedBattleParticipants();
+            PlayerFleetLoadout originalLoadout = runtimePlayerFleetLoadout;
+            if (testLoadout != null) runtimePlayerFleetLoadout = testLoadout;
+            try
+            {
+                if (!TryPreparePlayerFleet(out MainShip mainShip, out List<Ship> escorts) ||
+                    !TrySpawnLayout(layout, out List<Enemy> enemies)) return false;
+                battle = new BattleSpawnData(mainShip, escorts, new StageEnemySpawnData(enemies));
+            }
+            finally { runtimePlayerFleetLoadout = originalLoadout; }
+            Bus<StageBattleInitializedEvent>.Raise(new StageBattleInitializedEvent(battle));
+            stageEncounterDirector.PlayEncounterSequence(battle, EncounterPresentation.Standard);
+            return true;
+        }
+#endif
+
         public bool SpawnPursuitBattle(StageEnemyLayout layout, int targetSlot,
-            out Enemy target, out BattleSpawnData battle)
+            out Enemy target, out BattleSpawnData battle, bool playEncounterSequence = true)
         {
             target = null;
             battle = default;
@@ -167,7 +193,8 @@ namespace SB.Scripts
             foreach (Ship ship in escorts) ship.GetCompo<SB.Core.EntityHealth>()?.ResetHealth();
             battle = new BattleSpawnData(mainShip, escorts, new StageEnemySpawnData(enemies));
             Bus<StageBattleInitializedEvent>.Raise(new StageBattleInitializedEvent(battle));
-            stageEncounterDirector.PlayEncounterSequence(battle, EncounterPresentation.Pursuit);
+            if (playEncounterSequence)
+                stageEncounterDirector.PlayEncounterSequence(battle, EncounterPresentation.Pursuit);
             return true;
         }
 
@@ -179,6 +206,7 @@ namespace SB.Scripts
 
         public void ClearSpawnedEnemies()
         {
+            bossPresentation?.Cancel();
             stageEncounterDirector?.CancelEncounterSequence();
             participantTracker.ClearEnemies();
         }
@@ -193,6 +221,7 @@ namespace SB.Scripts
 
         private void HandleBattleEnded(StageBattleEndedEvent evt)
         {
+            if (!evt.IsClear) bossPresentation?.Cancel();
             // Failed attempts retain their existing full-reset retry behavior.
             shouldResetPlayerFleetOnNextBattle = !evt.IsClear;
         }
@@ -348,6 +377,8 @@ namespace SB.Scripts
             escortShips = new List<Ship>();
 
             PrepareShipForBattle(spawnedMainShip, mainShipSpawnPoint);
+            if (spawnedMainShip != null && spawnedMainShip.CargoVisualizer != null)
+                spawnedMainShip.CargoVisualizer.BindCargo(cargoManager);
 
             for (int i = 0; i < spawnedEscortShipsBySlot.Length; i++)
             {

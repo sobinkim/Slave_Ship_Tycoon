@@ -1,0 +1,256 @@
+[
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_A.asset",
+    "name": "Escort_A",
+    "values": {
+      "_stableId": "escort_a",
+      "_displayName": "전설 호위선",
+      "_icon": {
+        "file": "1b4f34398a65c474eb2a824491c3d23c-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/Animations/ApprenticeGunship/ApprenticeGunship_Idle_Sheet.png"
+      },
+      "_grade": "Common"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_B.asset",
+    "name": "Escort_B",
+    "values": {
+      "_stableId": "escort_b",
+      "_displayName": "정예 호위선",
+      "_icon": {
+        "file": "365cef7df00a79f4bb169b5242e8a533-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/Animations/ApprenticeGunship/ApprenticeGunship_Idle_Sheet.png"
+      },
+      "_grade": "Uncommon"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_C.asset",
+    "name": "Escort_C",
+    "values": {
+      "_stableId": "escort_c",
+      "_displayName": "정규 호위선",
+      "_icon": {
+        "file": "14f94e569641f7943b06edc4385c39d9-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/Animations/ApprenticeGunship/ApprenticeGunship_Idle_Sheet.png"
+      },
+      "_grade": "Rare"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_CrusherShip.asset",
+    "name": "Escort_CrusherShip",
+    "values": {
+      "_stableId": "escort_crusher_ship",
+      "_displayName": "파쇄선",
+      "_icon": {
+        "file": "cb9be5390449b0348a5f1d799277bcc1-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/CrusherShip.png"
+      },
+      "_grade": "Uncommon"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_D.asset",
+    "name": "Escort_D",
+    "values": {
+      "_stableId": "escort_d",
+      "_displayName": "수습 호위선",
+      "_icon": {
+        "file": "cb20a08f9d3f0234b858a38676764af9-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/Animations/ApprenticeGunship/ApprenticeGunship_Idle_Sheet.png"
+      },
+      "_grade": "Epic"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_E.asset",
+    "name": "Escort_E",
+    "values": {
+      "_stableId": "escort_e",
+      "_displayName": "견습 호위선",
+      "_icon": {
+        "file": "9ff2cb53343e75b46b2ed5c26690b6fc-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/Animations/ApprenticeGunship/ApprenticeGunship_Idle_Sheet.png"
+      },
+      "_grade": "Legendary"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_HealingSupportShip.asset",
+    "name": "Escort_HealingSupportShip",
+    "values": {
+      "_stableId": "escort_healing_support_ship",
+      "_displayName": "회복 지원함",
+      "_icon": {
+        "file": "9118758f64a3d824683e5bb28e1a79e2-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/HealingSupportShip.png"
+      },
+      "_grade": "Uncommon"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_InterceptorShip.asset",
+    "name": "Escort_InterceptorShip",
+    "values": {
+      "_stableId": "escort_interceptor_ship",
+      "_displayName": "요격 호위함",
+      "_icon": {
+        "file": "3343ac9cd038c954a8f0182ee18fbb6e-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/InterceptorShip.png"
+      },
+      "_grade": "Uncommon"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_IroncladDefender.asset",
+    "name": "Escort_IroncladDefender",
+    "values": {
+      "_stableId": "escort_ironclad_defender",
+      "_displayName": "철갑 방어함",
+      "_icon": {
+        "file": "f9b883b2ca63c72488e823462df6af4e-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/IroncladDefender.png"
+      },
+      "_grade": "Common"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/EscortShips/Escort_SmokeSupportShip.asset",
+    "name": "Escort_SmokeSupportShip",
+    "values": {
+      "_stableId": "escort_smoke_support_ship",
+      "_displayName": "연막 교란함",
+      "_icon": {
+        "file": "e568657e0282fc443bdf2c952973324e-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/SmokeSupportShip.png"
+      },
+      "_grade": "Uncommon"
+    }
+  },
+  {
+    "type": "EscortShipData",
+    "path": "Assets/SB/Data/PlayerFleet/HarpoonRaider.asset",
+    "name": "HarpoonRaider",
+    "values": {
+      "_stableId": "harpoon_raider",
+      "_displayName": "작살 습격함",
+      "_icon": {
+        "file": "c0e89d0f58dae13479063c168a7066c2-_icon.png",
+        "source": "Assets/SB/Art/Sprites/Ships/HarpoonRaider.png"
+      },
+      "_grade": "Uncommon"
+    }
+  },
+  {
+    "type": "CommanderSkillData",
+    "path": "Assets/SB/Data/Commander/FocusFire.asset",
+    "name": "FocusFire",
+    "values": {
+      "_skillId": "focus_fire",
+      "_displayName": "일제 사격",
+      "_description": "전방의 적 열을 집중 공격합니다."
+    }
+  },
+  {
+    "type": "CommanderSkillData",
+    "path": "Assets/SB/Data/Commander/TotalOffensive.asset",
+    "name": "TotalOffensive",
+    "values": {
+      "_skillId": "total_offensive",
+      "_displayName": "총공세",
+      "_description": "일정 시간 모든 아군 함선의 공격 속도가 증가합니다."
+    }
+  },
+  {
+    "type": "TransportItemSO",
+    "path": "Assets/SB/SO/TransportItemSOs/DiamondBox.asset",
+    "name": "DiamondBox",
+    "values": {
+      "displayName": "다이아 화물",
+      "Icon": {
+        "file": "8203024986420194292c57e5969a5004-Icon.png",
+        "source": "Assets/SB/Art/Sprites/Cargo/DiamondInventoryIcon.asset"
+      },
+      "Type": "Diamond",
+      "Rewards.Array.data[0].CurrencyType": "Gold",
+      "Rewards.Array.data[1].CurrencyType": "Diamond",
+      "Rewards.Array.data[2].CurrencyType": "Emerald"
+    }
+  },
+  {
+    "type": "TransportItemSO",
+    "path": "Assets/SB/SO/TransportItemSOs/EmeraldBox.asset",
+    "name": "EmeraldBox",
+    "values": {
+      "displayName": "에메랄드 화물",
+      "Icon": {
+        "file": "15b616cf7a6fbba4cb1d006b9ba67676-Icon.png",
+        "source": "Assets/SB/Art/Sprites/Cargo/EmeraldInventoryIcon.asset"
+      },
+      "Type": "Emerald",
+      "Rewards.Array.data[0].CurrencyType": "Gold",
+      "Rewards.Array.data[1].CurrencyType": "Diamond",
+      "Rewards.Array.data[2].CurrencyType": "Emerald"
+    }
+  },
+  {
+    "type": "TransportItemSO",
+    "path": "Assets/SB/SO/TransportItemSOs/GoldBox.asset",
+    "name": "GoldBox",
+    "values": {
+      "displayName": "금괴 화물",
+      "Icon": {
+        "file": "a5202e66b0e52764cbfeeda628864608-Icon.png",
+        "source": "Assets/SB/Art/Sprites/Cargo/GoldInventoryIcon.asset"
+      },
+      "Type": "Gold",
+      "Rewards.Array.data[0].CurrencyType": "Gold",
+      "Rewards.Array.data[1].CurrencyType": "Diamond",
+      "Rewards.Array.data[2].CurrencyType": "Emerald"
+    }
+  },
+  {
+    "type": "TransportItemSO",
+    "path": "Assets/SB/SO/TransportItemSOs/OtherCargoBox.asset",
+    "name": "OtherCargoBox",
+    "values": {
+      "displayName": "기타 화물",
+      "Icon": {
+        "file": "13fcad4be931bf6488e0668dad9d3842-Icon.png",
+        "source": "Assets/SB/Art/Sprites/Cargo/OtherInventoryIcon.asset"
+      },
+      "Type": "Other",
+      "Rewards.Array.data[0].CurrencyType": "Gold",
+      "Rewards.Array.data[1].CurrencyType": "Diamond",
+      "Rewards.Array.data[2].CurrencyType": "Emerald"
+    }
+  },
+  {
+    "type": "TransportItemSO",
+    "path": "Assets/SB/SO/TransportItemSOs/ShipElementBox.asset",
+    "name": "ShipElementBox",
+    "values": {
+      "displayName": "선박 자재",
+      "Icon": {
+        "file": "591ee81e890166249b30064d220b797b-Icon.png",
+        "source": "Assets/SB/Art/Sprites/Cargo/ShipElementInventoryIcon.asset"
+      },
+      "Type": "Ship Element",
+      "Rewards.Array.data[0].CurrencyType": "Gold",
+      "Rewards.Array.data[1].CurrencyType": "Diamond",
+      "Rewards.Array.data[2].CurrencyType": "Emerald"
+    }
+  }
+]

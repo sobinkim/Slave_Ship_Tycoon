@@ -60,6 +60,21 @@ namespace SB.Scripts
         public void SetSelectionMode(TargetSelectionMode mode) => selectionMode = mode;
         public void SetRequiresEngagedSeaCreatures(bool required) => requiresEngagedSeaCreatures = required;
         public IReadOnlyList<TargetRule> TargetRules => targetRules;
+
+        public bool CanSupportFormationSlot(Ship candidatePrefab, Vector2Int slot, bool isMainShip = false)
+        {
+            if (targetTeam != TargetTeam.SameTeam || (!isMainShip && candidatePrefab == null)) return false;
+            if (excludesHealingSupportShips && candidatePrefab != null &&
+                candidatePrefab.GetComponentInChildren<SB.Scripts.AttackCompo.HealingProjectileAttackCompo>(true) != null) return false;
+            if (targetRules == null || targetRules.Length == 0 || allowsRuleFallback) return true;
+            TargetLine line = isMainShip || slot.x == 0 ? TargetLine.Back :
+                slot.x == PlayerFleetLoadout.ColumnCount - 1 ? TargetLine.Front : TargetLine.Middle;
+            ShipRole role = candidatePrefab != null ? candidatePrefab.myShipData.Role : ShipRole.None;
+            foreach (TargetRule rule in targetRules)
+                if ((rule.Line == TargetLine.Any || rule.Line == line) &&
+                    (rule.Role == ShipRole.None || (role & rule.Role) != 0)) return true;
+            return false;
+        }
         private Ship myship;
         private BattleSpawnData currentStageBattleSpawnData;
         private int _commanderTargetColumn = -1;
@@ -225,6 +240,9 @@ namespace SB.Scripts
             bool isTargetEnemy = target is Enemy || target.myShipData.ShipType == ShipType.Enemy;
             bool isSameTeam = isOwnerEnemy == isTargetEnemy;
             if ((targetTeam == TargetTeam.SameTeam) != isSameTeam)
+                return false;
+            if (targetTeam == TargetTeam.Opponent &&
+                (!myship.CanEngageOpponents || !target.CanEngageOpponents))
                 return false;
             if (targetTeam == TargetTeam.SameTeam && target == myship)
                 return false;

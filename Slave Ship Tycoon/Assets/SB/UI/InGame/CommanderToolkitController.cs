@@ -74,10 +74,22 @@ namespace SB.UI.InGame
             {
                 int slotIndex = i;
                 var skillCell = new VisualElement(); skillCell.AddToClassList("skill-cell");
-                var use = new Button(() =>
+                Button use = null;
+                IVisualElementScheduledItem settingsRequest = null;
+                use = new Button(() =>
                 {
                     CommanderSkillData skill = manager.GetEquippedSkill(slotIndex);
                     if (skill != null) manager.TryUseSkill(skill.SkillType);
+                    else
+                    {
+                        use.AddToClassList("is-tapped");
+                        settingsRequest?.Pause();
+                        settingsRequest = use.schedule.Execute(() =>
+                        {
+                            use.RemoveFromClassList("is-tapped");
+                            Bus<CommanderSkillSettingsRequestedEvent>.Raise(new CommanderSkillSettingsRequestedEvent());
+                        }).StartingIn(160);
+                    }
                 });
                 use.AddToClassList("harbor-button"); use.AddToClassList("command-skill");
                 AddIcon(use);
@@ -87,7 +99,8 @@ namespace SB.UI.InGame
                 cost.AddToClassList("skill-cost"); use.Add(cost);
                 var track = new VisualElement { pickingMode = PickingMode.Ignore }; track.AddToClassList("skill-charge-track");
                 var fill = new VisualElement { name = "chargeFill", pickingMode = PickingMode.Ignore }; fill.AddToClassList("skill-charge-fill");
-                track.Add(fill); use.Add(track); skillCell.Add(use);
+                track.Add(fill); use.Insert(1, track); skillCell.Add(use);
+                var skillName = new Label { name = "skillName", pickingMode = PickingMode.Ignore }; skillName.AddToClassList("skill-caption"); skillCell.Add(skillName);
                 var state = new Label { name = "state", pickingMode = PickingMode.Ignore }; state.AddToClassList("skill-state"); skillCell.Add(state);
                 bar.Add(skillCell); skillButtons.Add(use);
 
@@ -177,23 +190,24 @@ namespace SB.UI.InGame
             root.Q<Label>("gaugeText").text = manager.MaxGauge > 0 ? $"{manager.CurrentGauge:0} / {manager.MaxGauge:0}" : "전투 대기";
             root.Q("gaugeFill").style.width = Length.Percent(manager.MaxGauge > 0 ? Mathf.Clamp01(manager.CurrentGauge / manager.MaxGauge) * 100 : 0);
             Button auto = root.Q<Button>("autoButton");
-            auto.text = manager.IsAutoUseEnabled ? "AUTO ON" : "AUTO OFF";
+            auto.text = manager.IsAutoUseEnabled ? "자동 사용 켬" : "자동 사용 끔";
             auto.tooltip = "지휘 스킬 자동 사용";
             auto.EnableInClassList("primary-button", manager.IsAutoUseEnabled);
             for (int i = 0; i < skillButtons.Count; i++)
             {
                 Button button = skillButtons[i];
                 CommanderSkillData skill = manager.GetEquippedSkill(i);
+                button.parent.Q<Label>("skillName").text = skill != null ? skill.DisplayName : "미장착";
                 SetIcon(button, skill);
                 bool hasSkill = skill != null && manager.TryGetRuntimeState(skill.SkillType, out _);
                 button.Q<Label>("skillCost").text = hasSkill ? $"{skill.GaugeCost:0}" : "";
                 if (!hasSkill)
                 {
-                    button.SetEnabled(false); button.tooltip = "스킬 탭에서 장착";
+                    button.SetEnabled(skill == null); button.tooltip = skill == null ? "눌러서 스킬 장착" : "스킬 설정을 확인하세요";
                     button.parent.Q<Label>("state").text = "미장착";
                     button.Q<Label>("cooldown").text = "";
-                    button.Q("chargeFill").style.width = Length.Percent(0);
-                    button.RemoveFromClassList("is-active"); button.RemoveFromClassList("is-ready");
+                    button.Q("chargeFill").style.height = Length.Percent(0);
+                    button.RemoveFromClassList("is-active"); button.RemoveFromClassList("is-ready"); button.RemoveFromClassList("is-cooling");
                     continue;
                 }
                 manager.TryGetRuntimeState(skill.SkillType, out CommanderSkillRuntimeState state);
@@ -202,6 +216,7 @@ namespace SB.UI.InGame
                 float cooldown = skill.Cooldown > 0 ? 1 - Mathf.Clamp01(state.RemainingCooldown / skill.Cooldown) : 1;
                 button.SetEnabled(canUse);
                 button.EnableInClassList("is-active", state.IsActive); button.EnableInClassList("is-ready", canUse);
+                button.EnableInClassList("is-cooling", state.RemainingCooldown > 0);
                 string status = state.IsActive ? "사용 중"
                     : state.RemainingCooldown > 0 ? "재사용 대기"
                     : !manager.IsBattleRunning ? "전투 대기"
@@ -210,11 +225,11 @@ namespace SB.UI.InGame
                 button.tooltip = $"{skill.DisplayName} · 지휘 {skill.GaugeCost:0} · {status}";
                 button.Q<Label>("cooldown").text = state.IsActive ? $"{state.RemainingDuration:0.0}"
                     : state.RemainingCooldown > 0 ? $"{state.RemainingCooldown:0.0}" : "";
-                float progress = state.IsActive
-                    ? (skill.Duration > 0 ? Mathf.Clamp01(state.RemainingDuration / skill.Duration) : 0)
-                    : Mathf.Min(gauge, cooldown);
-                button.Q("chargeFill").style.width = Length.Percent(progress * 100);
+                // The warm cooldown fill grows upward from the bottom of the icon.
+                button.Q("chargeFill").style.height = Length.Percent(cooldown * 100f);
             }
         }
     }
 }
+
+

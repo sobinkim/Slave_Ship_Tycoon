@@ -1,0 +1,43 @@
+PASS: UpgradeToolkitPanel is active
+PASS: HUD has the expected ten registered upgrade rows
+PASS: QA begins from the base upgrade/skill HUD without opening another screen
+PASS: Actual bottom upgrade button opens the upgrade screen
+PASS: Common tab displays the original eight upgrade rows
+PASS: Common tab alone has the selected underline class
+PASS: Content tab displays only the two pursuit rows
+PASS: Content tab alone has the selected underline class
+PASS: Content section is labelled 현상금 추적
+PASS: Pursuit rows use the configured player-facing names
+PASS: Current/next pursuit effect labels match the live upgrade data
+PASS: Acceleration detail recomputes seconds to the current maximum speed
+PASS: Pursuit cost labels match the live growth data
+PASS: Pointer down arms the speed hold through its real UI callback
+PASS: Switching category cancels all held upgrade input
+PASS: Cancelled hidden speed hold cannot purchase after the repeat delay
+PASS: Pointer down arms the acceleration hold
+PASS: Switching the bottom screen hides upgrades and cancels held input
+PASS: Inactive upgrade screen cannot continue its cancelled acceleration hold
+PASS: Both pursuit buttons disable and explain insufficient gold
+PASS: Pointer input on an unaffordable upgrade spends nothing and changes no stat
+PASS: CurrencyChangedEvent enables affordable pursuit upgrades
+PASS: Paid upgrade button is visible and enabled
+PASS: Paused but active speed button performs one paid upgrade
+PASS: Speed upgrade retains the configured cost and increment growth rules
+PASS: Current/next pursuit effect labels match the live upgrade data
+PASS: Acceleration detail recomputes seconds to the current maximum speed
+PASS: Pursuit cost labels match the live growth data
+PASS: Paid upgrade button is visible and enabled
+PASS: Paused but active acceleration button performs one paid upgrade
+PASS: Acceleration upgrade retains the configured cost and increment growth rules
+PASS: Current/next pursuit effect labels match the live upgrade data
+PASS: Acceleration detail recomputes seconds to the current maximum speed
+PASS: Pursuit cost labels match the live growth data
+PASS: Upgrade input uses unscaled UI time without unpausing gameplay
+PASS: Current/next pursuit effect labels match the live upgrade data
+PASS: Acceleration detail recomputes seconds to the current maximum speed
+PASS: Pursuit cost labels match the live growth data
+PASS: Restored screenshot state still displays only the pursuit rows
+PASS: Native ScreenCapture wrote the content-tab screenshot
+Paid speed effect: 5.05 → 5.3 거리/초
+Paid acceleration effect: 2.1 → 2.4 거리/초²
+Paid acceleration detail: 최고 속도 도달 2.4초 → 2.1초

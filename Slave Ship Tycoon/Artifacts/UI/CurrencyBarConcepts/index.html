@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>재화바 디자인 시안</title><style>
+@font-face{font-family:galmuri;src:url('../../../Assets/SB/Fonts/Pixel/Galmuri11.ttf')}
+*{box-sizing:border-box}body{margin:0;width:1080px;background:#1d2622;color:#e5ddc6;font-family:galmuri,sans-serif}header{padding:25px 28px 19px}h1{font-weight:400;font-size:29px;margin:0 0 10px}header p{font-size:17px;color:#a6b4a7;margin:0}.option{margin:0 20px 18px}.caption{display:flex;gap:16px;align-items:center;padding:8px 8px 12px;font-size:22px}.caption small{font-size:17px;color:#a4b5a8}.scene{height:112px;position:relative;overflow:hidden;background:#80b2c3 url('Backdrop.png') center/cover no-repeat}.bar{height:64px;display:flex;align-items:center;width:100%;gap:24px;padding:0 24px}.slot{display:flex;align-items:center;flex:1;min-width:0;position:relative}.amount{font-size:30px;line-height:1;white-space:nowrap}.icon{width:38px;height:38px;object-fit:contain;image-rendering:pixelated;flex:none}.step{clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,100% 2px,100% calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),0 calc(100% - 2px),0 2px,4px 2px)}
+/* A: a continuous shipboard brass rail. */
+.a .bar{background:#26362ef2;border-bottom:2px solid #827b54;gap:0;padding:0 28px}.a .slot{justify-content:center;gap:18px;height:40px}.a .slot+.slot{border-left:2px solid #4a5847}.a .bar:after{content:"";position:absolute;left:10px;right:10px;top:3px;height:2px;background:#4b5946}.a .amount{color:#ece2c8}
+/* B: small raised badges, with an open numeric ticket. */
+.b .bar{gap:22px;padding:0 32px}.b .slot{height:48px;isolation:isolate;padding-left:2px;gap:14px}.b .slot:before{content:"";position:absolute;inset:8px 0 3px 25px;background:#23372eee;border-bottom:2px solid #53634d;z-index:-1;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}.b .badge{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#2a3c30;border:2px solid #718263;box-shadow:2px 3px #1a2b24;transform:rotate(0deg);flex:none}.b .icon{width:38px;height:38px}.b .amount{font-size:28px;padding-top:4px;color:#e5e7cb}
+/* C: slim parchment account labels, without metal fittings. */
+.c .bar{gap:20px;padding:0 26px}.c .slot{height:44px;background:#c9bd98;color:#343c30;gap:16px;padding:0 18px;border-top:2px solid #eee0b5;border-bottom:4px solid #938d70;clip-path:polygon(4px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,100% 2px,100% 38px,calc(100% - 4px) 38px,calc(100% - 4px) 100%,0 100%,0 4px,4px 4px)}.c .slot:after{content:"";position:absolute;right:8px;top:7px;width:10px;height:2px;background:#a69e7d}.c .icon{width:34px;height:34px}.c .amount{font-size:28px}
+/* D: open indicators with restrained resource-color accents. */
+.d .bar{padding:0 36px;gap:34px;background:linear-gradient(#1c3028c9,#1c302800)}.d .slot{height:48px;gap:14px;padding:0 8px}.d .slot:after{content:"";position:absolute;bottom:1px;left:8px;right:8px;height:2px;background:#263c30b8}.d .slot:before{content:"";position:absolute;bottom:1px;left:8px;width:42px;height:3px;background:var(--accent);z-index:1}.d .amount{font-size:30px;color:#f1e9d2;text-shadow:2px 2px #20352b}.d .icon{width:38px;height:38px}
+footer{padding:0 28px 20px;color:#899e90;font-size:15px}
+</style></head><body>
+<header><h1>재화바 디자인 시안</h1><p>같은 높이·같은 재화로 비교 · 게임 화면에는 아직 적용하지 않은 시안</p></header>
+<section class="option a"><div class="caption">A. 일체형 금속 레일 <small>상단에 하나로 붙는 안정적인 형태</small></div><div class="scene"><div class="bar">
+<div class="slot"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Gold.png"><span class="amount">382,262</span></div><div class="slot"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Diamond.png"><span class="amount">491</span></div><div class="slot"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Emerald.png"><span class="amount">26,333</span></div>
+</div></div></section>
+<section class="option b"><div class="caption">B. 아이콘 배지 + 숫자 티켓 <small>아이콘을 포인트로 살리는 형태</small></div><div class="scene"><div class="bar">
+<div class="slot"><span class="badge step"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Gold.png"></span><span class="amount">382,262</span></div><div class="slot"><span class="badge step"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Diamond.png"></span><span class="amount">491</span></div><div class="slot"><span class="badge step"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Emerald.png"></span><span class="amount">26,333</span></div>
+</div></div></section>
+<section class="option c"><div class="caption">C. 항해 장부 조각 <small>밝은 종이 재질로 대비를 주는 형태</small></div><div class="scene"><div class="bar">
+<div class="slot"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Gold.png"><span class="amount">382,262</span></div><div class="slot"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Diamond.png"><span class="amount">491</span></div><div class="slot"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Emerald.png"><span class="amount">26,333</span></div>
+</div></div></section>
+<section class="option d"><div class="caption">D. 재화색 포인트 <small>넓은 박스 없이 가장 가볍게 보이는 형태</small></div><div class="scene"><div class="bar">
+<div class="slot" style="--accent:#bda05e"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Gold.png"><span class="amount">382,262</span></div><div class="slot" style="--accent:#78b9c6"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Diamond.png"><span class="amount">491</span></div><div class="slot" style="--accent:#88ac6a"><img class="icon" src="../../../Assets/SB/UI/InGame/Icons/Pixel/Emerald.png"><span class="amount">26,333</span></div>
+</div></div></section>
+<footer>아이콘·폰트는 현재 게임 에셋 사용. 실제 적용 시 선택한 형태에 맞춰 픽셀 장식을 다듬습니다.</footer>
+</body></html>
+

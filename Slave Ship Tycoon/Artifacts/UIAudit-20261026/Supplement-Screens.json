@@ -1,0 +1,3286 @@
+[
+  {
+    "name": "12-Battle-Restarted",
+    "provenance": "Actual runtime screen",
+    "timeScale": 1.0,
+    "documents": [
+      {
+        "name": "InGameScreen",
+        "source": "Assets/SB/UI/InGame/InGameScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "208,386",
+            "bounds": "(x:84.00, y:8.00, width:127.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "292",
+            "bounds": "(x:432.00, y:8.00, width:60.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "13,744",
+            "bounds": "(x:780.00, y:8.00, width:108.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "bossButtonLabel",
+            "text": "보스도전",
+            "bounds": "(x:941.00, y:180.00, width:102.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "bountyButtonLabel",
+            "text": "현상금 추격",
+            "bounds": "(x:924.00, y:348.00, width:136.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "+1",
+            "bounds": "(x:82.00, y:841.00, width:33.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "",
+            "text": "+57",
+            "bounds": "(x:82.00, y:898.00, width:47.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "",
+            "text": "지휘력",
+            "bounds": "(x:16.00, y:1116.00, width:727.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "gaugeText",
+            "text": "100 / 100",
+            "bounds": "(x:743.00, y:1112.00, width:141.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "총공세",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "40",
+            "bounds": "(x:84.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "일제 사격",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "60",
+            "bounds": "(x:228.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "본선 체력",
+            "bounds": "(x:48.00, y:1307.00, width:140.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:212.00, y:1307.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:1358.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1308.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1364.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 공격력",
+            "bounds": "(x:48.00, y:1475.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1475.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 5%",
+            "bounds": "(x:48.00, y:1526.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "120 골드",
+            "bounds": "(x:781.00, y:1476.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1532.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 사격 속도",
+            "bounds": "(x:48.00, y:1643.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:1643.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 3%",
+            "bounds": "(x:48.00, y:1694.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:1644.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1700.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "최대 적재량",
+            "bounds": "(x:48.00, y:1811.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1811.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "300 → 305",
+            "bounds": "(x:48.00, y:1862.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1812.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1868.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "운 · 시세 호황",
+            "bounds": "(x:48.00, y:1979.00, width:201.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:273.00, y:1979.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "50% → 51%",
+            "bounds": "(x:48.00, y:2030.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "200 골드",
+            "bounds": "(x:781.00, y:1980.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2036.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 최대치",
+            "bounds": "(x:48.00, y:2147.00, width:204.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:276.00, y:2147.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:2198.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2148.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2204.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 회복",
+            "bounds": "(x:48.00, y:2315.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:2315.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "10/초 → 11/초",
+            "bounds": "(x:48.00, y:2366.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2316.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2372.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "체력 회복 속도",
+            "bounds": "(x:48.00, y:2483.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:2483.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0/초 → 0.5/초",
+            "bounds": "(x:48.00, y:2534.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:2484.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2540.00, width:222.00, height:30.00)",
+            "size": 22.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "bossButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:924.00, y:64.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "bountyButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:924.00, y:228.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "autoButton",
+            "text": "AUTO OFF",
+            "enabled": true,
+            "bounds": "(x:900.00, y:1113.00, width:164.00, height:40.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:0.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:144.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "commonUpgradeTab",
+            "text": "공통 강화",
+            "enabled": true,
+            "bounds": "(x:32.00, y:1187.00, width:192.00, height:72.00)"
+          },
+          {
+            "name": "contentUpgradeTab",
+            "text": "콘텐츠 강화",
+            "enabled": true,
+            "bounds": "(x:812.00, y:1187.00, width:236.00, height:72.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1299.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1467.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1635.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1803.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1971.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2139.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2307.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2475.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeNav",
+            "text": "강화",
+            "enabled": true,
+            "bounds": "(x:22.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "skillsNav",
+            "text": "스킬",
+            "enabled": true,
+            "bounds": "(x:284.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "fleetNav",
+            "text": "함대",
+            "enabled": true,
+            "bounds": "(x:546.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "recruitNav",
+            "text": "모집",
+            "enabled": true,
+            "bounds": "(x:808.00, y:1802.00, width:250.00, height:100.00)"
+          }
+        ]
+      },
+      {
+        "name": "InGameFeedback",
+        "source": "Assets/SB/UI/InGame/InGameFeedback.uxml",
+        "labels": [],
+        "buttons": []
+      },
+      {
+        "name": "BountyScreen",
+        "source": "Assets/SB/UI/Bounty/BountyPursuit.uxml",
+        "labels": [],
+        "buttons": []
+      }
+    ]
+  },
+  {
+    "name": "13-Merge-Result",
+    "provenance": "Existing renderer with display-only sample; no merge/reward performed",
+    "timeScale": 0.0,
+    "documents": [
+      {
+        "name": "FleetScreen",
+        "source": "Assets/SB/UI/Fleet/FleetScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "함선 합성",
+            "bounds": "(x:32.00, y:51.00, width:858.00, height:59.00)",
+            "size": 44.0
+          },
+          {
+            "name": "",
+            "text": "같은 등급의 미편성 함선 3척을 직접 선택하세요.",
+            "bounds": "(x:32.00, y:144.00, width:1016.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "sourceLabel",
+            "text": "재료 선택",
+            "bounds": "(x:56.00, y:401.00, width:434.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "",
+            "text": "›",
+            "bounds": "(x:490.00, y:222.00, width:100.00, height:222.00)",
+            "size": 60.0
+          },
+          {
+            "name": "targetLabel",
+            "text": "상위 등급",
+            "bounds": "(x:590.00, y:401.00, width:434.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "shipName",
+            "text": "비어 있음",
+            "bounds": "(x:48.00, y:675.00, width:307.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "1번 재료",
+            "bounds": "(x:48.00, y:718.00, width:307.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "shipName",
+            "text": "비어 있음",
+            "bounds": "(x:387.00, y:675.00, width:306.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "2번 재료",
+            "bounds": "(x:387.00, y:718.00, width:306.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "shipName",
+            "text": "비어 있음",
+            "bounds": "(x:725.00, y:675.00, width:307.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "3번 재료",
+            "bounds": "(x:725.00, y:718.00, width:307.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "statusLabel",
+            "text": "같은 등급의 미편성 함선 3척 필요 (0/3)\n선택한 재료를 누르면 해제됩니다.",
+            "bounds": "(x:32.00, y:780.00, width:1016.00, height:70.00)",
+            "size": 26.0
+          },
+          {
+            "name": "",
+            "text": "보유 함선",
+            "bounds": "(x:32.00, y:874.00, width:1016.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "편성 중인 함선은 재료에서 제외됩니다.",
+            "bounds": "(x:32.00, y:938.00, width:1016.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:46.00, y:1189.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:46.00, y:1232.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:245.00, y:1189.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:245.00, y:1232.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:445.00, y:1189.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:445.00, y:1232.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:644.00, y:1189.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:644.00, y:1232.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:843.00, y:1189.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:843.00, y:1232.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:46.00, y:1481.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:46.00, y:1524.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:245.00, y:1481.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:245.00, y:1524.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:445.00, y:1481.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:445.00, y:1524.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:644.00, y:1481.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:644.00, y:1524.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:843.00, y:1481.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:843.00, y:1524.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:46.00, y:1773.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:46.00, y:1816.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:245.00, y:1773.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:245.00, y:1816.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:445.00, y:1773.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:445.00, y:1816.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:644.00, y:1773.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:644.00, y:1816.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:843.00, y:1773.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:843.00, y:1816.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "",
+            "text": "합성 완료",
+            "bounds": "(x:36.00, y:36.00, width:1008.00, height:59.00)",
+            "size": 44.0
+          },
+          {
+            "name": "resultSummary",
+            "text": "합성 1회 완료 · 편성 함선 유지\n획득한 함선은 미편성 상태입니다.",
+            "bounds": "(x:36.00, y:119.00, width:1008.00, height:70.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:50.00, y:460.00, width:305.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "+1척",
+            "bounds": "(x:50.00, y:503.00, width:305.00, height:38.00)",
+            "size": 28.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "closeButton",
+            "text": "돌아가기",
+            "enabled": true,
+            "bounds": "(x:894.00, y:44.00, width:150.00, height:72.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:40.00, y:500.00, width:323.00, height:256.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:379.00, y:500.00, width:322.00, height:256.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:717.00, y:500.00, width:323.00, height:256.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:38.00, y:998.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:237.00, y:998.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:437.00, y:998.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:636.00, y:998.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:835.00, y:998.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:38.00, y:1290.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:237.00, y:1290.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:437.00, y:1290.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:636.00, y:1290.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:835.00, y:1290.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:38.00, y:1582.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:237.00, y:1582.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:437.00, y:1582.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:636.00, y:1582.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:835.00, y:1582.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "confirmButton",
+            "text": "선택한 함선 합성",
+            "enabled": false,
+            "bounds": "(x:36.00, y:1796.00, width:500.00, height:88.00)"
+          },
+          {
+            "name": "mergeAllButton",
+            "text": "일괄 합성",
+            "enabled": false,
+            "bounds": "(x:544.00, y:1796.00, width:500.00, height:88.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:42.00, y:219.00, width:321.00, height:330.00)"
+          },
+          {
+            "name": "resultCloseButton",
+            "text": "확인",
+            "enabled": true,
+            "bounds": "(x:40.00, y:1792.00, width:1000.00, height:88.00)"
+          }
+        ]
+      },
+      {
+        "name": "InGameScreen",
+        "source": "Assets/SB/UI/InGame/InGameScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "208,386",
+            "bounds": "(x:84.00, y:8.00, width:127.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "292",
+            "bounds": "(x:432.00, y:8.00, width:60.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "13,744",
+            "bounds": "(x:780.00, y:8.00, width:108.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "bossButtonLabel",
+            "text": "보스도전",
+            "bounds": "(x:941.00, y:180.00, width:102.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "bountyButtonLabel",
+            "text": "현상금 추격",
+            "bounds": "(x:924.00, y:348.00, width:136.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "지휘력",
+            "bounds": "(x:16.00, y:1116.00, width:727.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "gaugeText",
+            "text": "100 / 100",
+            "bounds": "(x:743.00, y:1112.00, width:141.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "총공세",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "40",
+            "bounds": "(x:84.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "일제 사격",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "60",
+            "bounds": "(x:228.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "bossButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:924.00, y:64.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "bountyButton",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:924.00, y:228.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "autoButton",
+            "text": "AUTO OFF",
+            "enabled": true,
+            "bounds": "(x:900.00, y:1113.00, width:164.00, height:40.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:0.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:144.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "upgradeNav",
+            "text": "강화",
+            "enabled": true,
+            "bounds": "(x:22.00, y:1177.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "skillsNav",
+            "text": "스킬",
+            "enabled": true,
+            "bounds": "(x:284.00, y:1177.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "fleetNav",
+            "text": "함대",
+            "enabled": true,
+            "bounds": "(x:546.00, y:1177.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "recruitNav",
+            "text": "모집",
+            "enabled": true,
+            "bounds": "(x:808.00, y:1177.00, width:250.00, height:100.00)"
+          }
+        ]
+      },
+      {
+        "name": "InGameFeedback",
+        "source": "Assets/SB/UI/InGame/InGameFeedback.uxml",
+        "labels": [],
+        "buttons": []
+      },
+      {
+        "name": "BountyScreen",
+        "source": "Assets/SB/UI/Bounty/BountyPursuit.uxml",
+        "labels": [],
+        "buttons": []
+      },
+      {
+        "name": "MergeScreen",
+        "source": "Assets/SB/UI/Fleet/FleetMergeScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "함선 합성",
+            "bounds": "(x:32.00, y:51.00, width:858.00, height:59.00)",
+            "size": 44.0
+          },
+          {
+            "name": "",
+            "text": "같은 등급의 미편성 함선 3척을 직접 선택하세요.",
+            "bounds": "(x:32.00, y:144.00, width:1016.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "sourceLabel",
+            "text": "재료 선택",
+            "bounds": "(x:56.00, y:401.00, width:434.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "",
+            "text": "›",
+            "bounds": "(x:490.00, y:222.00, width:100.00, height:222.00)",
+            "size": 60.0
+          },
+          {
+            "name": "targetLabel",
+            "text": "상위 등급",
+            "bounds": "(x:590.00, y:401.00, width:434.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "shipName",
+            "text": "비어 있음",
+            "bounds": "(x:48.00, y:675.00, width:307.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "1번 재료",
+            "bounds": "(x:48.00, y:718.00, width:307.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "shipName",
+            "text": "비어 있음",
+            "bounds": "(x:387.00, y:675.00, width:306.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "2번 재료",
+            "bounds": "(x:387.00, y:718.00, width:306.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "shipName",
+            "text": "비어 있음",
+            "bounds": "(x:725.00, y:675.00, width:307.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "3번 재료",
+            "bounds": "(x:725.00, y:718.00, width:307.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "statusLabel",
+            "text": "같은 등급의 미편성 함선 3척 필요 (0/3)\n선택한 재료를 누르면 해제됩니다.",
+            "bounds": "(x:32.00, y:780.00, width:1016.00, height:70.00)",
+            "size": 26.0
+          },
+          {
+            "name": "",
+            "text": "보유 함선",
+            "bounds": "(x:32.00, y:874.00, width:1016.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "편성 중인 함선은 재료에서 제외됩니다.",
+            "bounds": "(x:32.00, y:938.00, width:1016.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:46.00, y:1189.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:46.00, y:1232.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:245.00, y:1189.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:245.00, y:1232.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:445.00, y:1189.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:445.00, y:1232.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:644.00, y:1189.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:644.00, y:1232.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:843.00, y:1189.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:843.00, y:1232.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:46.00, y:1481.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:46.00, y:1524.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "전설 호위선",
+            "bounds": "(x:245.00, y:1481.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:245.00, y:1524.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:445.00, y:1481.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:445.00, y:1524.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:644.00, y:1481.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:644.00, y:1524.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:843.00, y:1481.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:843.00, y:1524.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정예 호위선",
+            "bounds": "(x:46.00, y:1773.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:46.00, y:1816.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:245.00, y:1773.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "대기",
+            "bounds": "(x:245.00, y:1816.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:445.00, y:1773.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:445.00, y:1816.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:644.00, y:1773.00, width:171.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:644.00, y:1816.00, width:171.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:843.00, y:1773.00, width:172.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "편성됨",
+            "bounds": "(x:843.00, y:1816.00, width:172.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "",
+            "text": "합성 완료",
+            "bounds": "(x:36.00, y:36.00, width:1008.00, height:59.00)",
+            "size": 44.0
+          },
+          {
+            "name": "resultSummary",
+            "text": "합성 1회 완료 · 편성 함선 유지\n획득한 함선은 미편성 상태입니다.",
+            "bounds": "(x:36.00, y:119.00, width:1008.00, height:70.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:50.00, y:460.00, width:305.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipCount",
+            "text": "+1척",
+            "bounds": "(x:50.00, y:503.00, width:305.00, height:38.00)",
+            "size": 28.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "closeButton",
+            "text": "돌아가기",
+            "enabled": true,
+            "bounds": "(x:894.00, y:44.00, width:150.00, height:72.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:40.00, y:500.00, width:323.00, height:256.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:379.00, y:500.00, width:322.00, height:256.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:717.00, y:500.00, width:323.00, height:256.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:38.00, y:998.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:237.00, y:998.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:437.00, y:998.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:636.00, y:998.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:835.00, y:998.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:38.00, y:1290.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:237.00, y:1290.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:437.00, y:1290.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:636.00, y:1290.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:835.00, y:1290.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:38.00, y:1582.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:237.00, y:1582.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:437.00, y:1582.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:636.00, y:1582.00, width:187.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:835.00, y:1582.00, width:188.00, height:280.00)"
+          },
+          {
+            "name": "confirmButton",
+            "text": "선택한 함선 합성",
+            "enabled": false,
+            "bounds": "(x:36.00, y:1796.00, width:500.00, height:88.00)"
+          },
+          {
+            "name": "mergeAllButton",
+            "text": "일괄 합성",
+            "enabled": false,
+            "bounds": "(x:544.00, y:1796.00, width:500.00, height:88.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:42.00, y:219.00, width:321.00, height:330.00)"
+          },
+          {
+            "name": "resultCloseButton",
+            "text": "확인",
+            "enabled": true,
+            "bounds": "(x:40.00, y:1792.00, width:1000.00, height:88.00)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "14-Recruitment-Result",
+    "provenance": "Existing cards with display-only 11-copy sample; no summon/purchase performed",
+    "timeScale": 0.0,
+    "documents": [
+      {
+        "name": "InGameScreen",
+        "source": "Assets/SB/UI/InGame/InGameScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "208,386",
+            "bounds": "(x:84.00, y:8.00, width:127.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "292",
+            "bounds": "(x:432.00, y:8.00, width:60.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "13,744",
+            "bounds": "(x:780.00, y:8.00, width:108.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "bossButtonLabel",
+            "text": "보스도전",
+            "bounds": "(x:941.00, y:180.00, width:102.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "bountyButtonLabel",
+            "text": "현상금 추격",
+            "bounds": "(x:924.00, y:348.00, width:136.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "지휘력",
+            "bounds": "(x:16.00, y:1116.00, width:727.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "gaugeText",
+            "text": "100 / 100",
+            "bounds": "(x:743.00, y:1112.00, width:141.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "총공세",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "40",
+            "bounds": "(x:84.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "일제 사격",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "60",
+            "bounds": "(x:228.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "본선 체력",
+            "bounds": "(x:48.00, y:1307.00, width:140.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:212.00, y:1307.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:1358.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1308.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1364.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 공격력",
+            "bounds": "(x:48.00, y:1475.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1475.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 5%",
+            "bounds": "(x:48.00, y:1526.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "120 골드",
+            "bounds": "(x:781.00, y:1476.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1532.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 사격 속도",
+            "bounds": "(x:48.00, y:1643.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:1643.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 3%",
+            "bounds": "(x:48.00, y:1694.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:1644.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1700.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "최대 적재량",
+            "bounds": "(x:48.00, y:1811.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1811.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "300 → 305",
+            "bounds": "(x:48.00, y:1862.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1812.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1868.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "운 · 시세 호황",
+            "bounds": "(x:48.00, y:1979.00, width:201.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:273.00, y:1979.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "50% → 51%",
+            "bounds": "(x:48.00, y:2030.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "200 골드",
+            "bounds": "(x:781.00, y:1980.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2036.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 최대치",
+            "bounds": "(x:48.00, y:2147.00, width:204.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:276.00, y:2147.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:2198.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2148.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2204.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 회복",
+            "bounds": "(x:48.00, y:2315.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:2315.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "10/초 → 11/초",
+            "bounds": "(x:48.00, y:2366.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2316.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2372.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "체력 회복 속도",
+            "bounds": "(x:48.00, y:2483.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:2483.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0/초 → 0.5/초",
+            "bounds": "(x:48.00, y:2534.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:2484.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2540.00, width:222.00, height:30.00)",
+            "size": 22.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "bossButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:924.00, y:64.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "bountyButton",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:924.00, y:228.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "autoButton",
+            "text": "AUTO OFF",
+            "enabled": true,
+            "bounds": "(x:900.00, y:1113.00, width:164.00, height:40.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:0.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:144.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "commonUpgradeTab",
+            "text": "공통 강화",
+            "enabled": true,
+            "bounds": "(x:32.00, y:1187.00, width:192.00, height:72.00)"
+          },
+          {
+            "name": "contentUpgradeTab",
+            "text": "콘텐츠 강화",
+            "enabled": true,
+            "bounds": "(x:812.00, y:1187.00, width:236.00, height:72.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1299.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1467.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1635.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1803.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1971.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2139.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2307.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2475.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeNav",
+            "text": "강화",
+            "enabled": true,
+            "bounds": "(x:22.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "skillsNav",
+            "text": "스킬",
+            "enabled": true,
+            "bounds": "(x:284.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "fleetNav",
+            "text": "함대",
+            "enabled": true,
+            "bounds": "(x:546.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "recruitNav",
+            "text": "모집",
+            "enabled": true,
+            "bounds": "(x:808.00, y:1802.00, width:250.00, height:100.00)"
+          }
+        ]
+      },
+      {
+        "name": "InGameFeedback",
+        "source": "Assets/SB/UI/InGame/InGameFeedback.uxml",
+        "labels": [],
+        "buttons": []
+      },
+      {
+        "name": "BountyScreen",
+        "source": "Assets/SB/UI/Bounty/BountyPursuit.uxml",
+        "labels": [],
+        "buttons": []
+      },
+      {
+        "name": "RecruitmentScreen",
+        "source": "Assets/SB/UI/Recruitment/RecruitmentScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "선착장 · 함선 모집",
+            "bounds": "(x:24.00, y:1194.00, width:866.00, height:59.00)",
+            "size": 44.0
+          },
+          {
+            "name": "",
+            "text": "호위선 모집",
+            "bounds": "(x:275.00, y:1315.00, width:698.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "",
+            "text": "새 호위선을 모집해 함대를 꾸리세요.",
+            "bounds": "(x:275.00, y:1354.00, width:698.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "",
+            "text": "1회 모집",
+            "bounds": "(x:120.00, y:1449.00, width:407.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "singleCost",
+            "text": "5 다이아",
+            "bounds": "(x:120.00, y:1495.00, width:407.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "multiTitle",
+            "text": "15회 모집",
+            "bounds": "(x:553.00, y:1449.00, width:407.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "multiCost",
+            "text": "75 다이아",
+            "bounds": "(x:553.00, y:1495.00, width:407.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "새 호위선 입항",
+            "bounds": "(x:36.00, y:36.00, width:1008.00, height:59.00)",
+            "size": 44.0
+          },
+          {
+            "name": "resultSummary",
+            "text": "새 호위선 11척이 합류했습니다.\n함대에 배치하면 다음 전투부터 출전합니다.",
+            "bounds": "(x:36.00, y:119.00, width:1008.00, height:70.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:50.00, y:448.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:302.00, y:448.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:554.00, y:448.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:806.00, y:448.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:50.00, y:740.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:302.00, y:740.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:554.00, y:740.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:806.00, y:740.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:50.00, y:1032.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:302.00, y:1032.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "shipName",
+            "text": "정규 호위선",
+            "bounds": "(x:554.00, y:1032.00, width:224.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "repeatTitle",
+            "text": "1회 다시 모집",
+            "bounds": "(x:393.00, y:1773.00, width:294.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "repeatCost",
+            "text": "5 다이아",
+            "bounds": "(x:393.00, y:1817.00, width:294.00, height:35.00)",
+            "size": 26.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "closeButton",
+            "text": "닫기",
+            "enabled": true,
+            "bounds": "(x:906.00, y:1188.00, width:150.00, height:72.00)"
+          },
+          {
+            "name": "singleButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:111.00, y:1448.00, width:425.00, height:96.00)"
+          },
+          {
+            "name": "multiButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:544.00, y:1448.00, width:425.00, height:96.00)"
+          },
+          {
+            "name": "formationButton",
+            "text": "함대 편성으로 이동",
+            "enabled": true,
+            "bounds": "(x:107.00, y:1560.00, width:866.00, height:72.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:42.00, y:219.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:294.00, y:219.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:546.00, y:219.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:798.00, y:219.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:42.00, y:511.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:294.00, y:511.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:546.00, y:511.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:798.00, y:511.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:42.00, y:803.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:294.00, y:803.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "shipCard",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:546.00, y:803.00, width:240.00, height:280.00)"
+          },
+          {
+            "name": "confirmButton",
+            "text": "확인",
+            "enabled": true,
+            "bounds": "(x:40.00, y:1760.00, width:328.00, height:120.00)"
+          },
+          {
+            "name": "repeatButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:376.00, y:1760.00, width:328.00, height:120.00)"
+          },
+          {
+            "name": "resultFormationButton",
+            "text": "함대 편성",
+            "enabled": true,
+            "bounds": "(x:712.00, y:1760.00, width:328.00, height:120.00)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "15-Settlement",
+    "provenance": "Existing renderer with display-only settlement sample; no reward event or payout",
+    "timeScale": 0.0,
+    "documents": [
+      {
+        "name": "InGameScreen",
+        "source": "Assets/SB/UI/InGame/InGameScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "208,386",
+            "bounds": "(x:84.00, y:8.00, width:127.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "292",
+            "bounds": "(x:432.00, y:8.00, width:60.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "13,744",
+            "bounds": "(x:780.00, y:8.00, width:108.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "bossButtonLabel",
+            "text": "보스도전",
+            "bounds": "(x:941.00, y:180.00, width:102.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "bountyButtonLabel",
+            "text": "현상금 추격",
+            "bounds": "(x:924.00, y:348.00, width:136.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "지휘력",
+            "bounds": "(x:16.00, y:1116.00, width:727.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "gaugeText",
+            "text": "100 / 100",
+            "bounds": "(x:743.00, y:1112.00, width:141.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "총공세",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "40",
+            "bounds": "(x:84.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "일제 사격",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "60",
+            "bounds": "(x:228.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "본선 체력",
+            "bounds": "(x:48.00, y:1307.00, width:140.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:212.00, y:1307.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:1358.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1308.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1364.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 공격력",
+            "bounds": "(x:48.00, y:1475.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1475.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 5%",
+            "bounds": "(x:48.00, y:1526.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "120 골드",
+            "bounds": "(x:781.00, y:1476.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1532.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 사격 속도",
+            "bounds": "(x:48.00, y:1643.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:1643.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 3%",
+            "bounds": "(x:48.00, y:1694.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:1644.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1700.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "최대 적재량",
+            "bounds": "(x:48.00, y:1811.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1811.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "300 → 305",
+            "bounds": "(x:48.00, y:1862.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1812.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1868.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "운 · 시세 호황",
+            "bounds": "(x:48.00, y:1979.00, width:201.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:273.00, y:1979.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "50% → 51%",
+            "bounds": "(x:48.00, y:2030.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "200 골드",
+            "bounds": "(x:781.00, y:1980.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2036.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 최대치",
+            "bounds": "(x:48.00, y:2147.00, width:204.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:276.00, y:2147.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:2198.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2148.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2204.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 회복",
+            "bounds": "(x:48.00, y:2315.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:2315.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "10/초 → 11/초",
+            "bounds": "(x:48.00, y:2366.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2316.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2372.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "체력 회복 속도",
+            "bounds": "(x:48.00, y:2483.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:2483.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0/초 → 0.5/초",
+            "bounds": "(x:48.00, y:2534.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:2484.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2540.00, width:222.00, height:30.00)",
+            "size": 22.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "bossButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:924.00, y:64.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "bountyButton",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:924.00, y:228.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "autoButton",
+            "text": "AUTO OFF",
+            "enabled": true,
+            "bounds": "(x:900.00, y:1113.00, width:164.00, height:40.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:0.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:144.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "commonUpgradeTab",
+            "text": "공통 강화",
+            "enabled": true,
+            "bounds": "(x:32.00, y:1187.00, width:192.00, height:72.00)"
+          },
+          {
+            "name": "contentUpgradeTab",
+            "text": "콘텐츠 강화",
+            "enabled": true,
+            "bounds": "(x:812.00, y:1187.00, width:236.00, height:72.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1299.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1467.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1635.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1803.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1971.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2139.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2307.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2475.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeNav",
+            "text": "강화",
+            "enabled": true,
+            "bounds": "(x:22.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "skillsNav",
+            "text": "스킬",
+            "enabled": true,
+            "bounds": "(x:284.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "fleetNav",
+            "text": "함대",
+            "enabled": true,
+            "bounds": "(x:546.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "recruitNav",
+            "text": "모집",
+            "enabled": true,
+            "bounds": "(x:808.00, y:1802.00, width:250.00, height:100.00)"
+          }
+        ]
+      },
+      {
+        "name": "InGameFeedback",
+        "source": "Assets/SB/UI/InGame/InGameFeedback.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "봉쇄선 돌파 · 항구 도착",
+            "bounds": "(x:68.00, y:308.00, width:944.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "settlementTitle",
+            "text": "항로 4 운송 완주",
+            "bounds": "(x:68.00, y:354.00, width:944.00, height:59.00)",
+            "size": 44.0
+          },
+          {
+            "name": "cargoSummary",
+            "text": "화물 13개 하역 완료 · 최고 시세 x3",
+            "bounds": "(x:68.00, y:437.00, width:944.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "settlementGoalTitle",
+            "text": "이번 운송 목표 · 골드",
+            "bounds": "(x:405.00, y:520.00, width:270.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "settlementGoalAmount",
+            "text": "383.61M",
+            "bounds": "(x:416.00, y:566.00, width:249.00, height:86.00)",
+            "size": 64.0
+          },
+          {
+            "name": "",
+            "text": "최종 지급",
+            "bounds": "(x:492.00, y:660.00, width:96.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "이번 운송으로 지급된 재화",
+            "bounds": "(x:68.00, y:738.00, width:944.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "",
+            "text": "골드",
+            "bounds": "(x:84.00, y:813.00, width:57.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "",
+            "text": "383.61M",
+            "bounds": "(x:855.00, y:808.00, width:141.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "다이아",
+            "bounds": "(x:84.00, y:901.00, width:85.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "",
+            "text": "22K",
+            "bounds": "(x:935.00, y:896.00, width:61.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "에메랄드",
+            "bounds": "(x:84.00, y:989.00, width:113.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "",
+            "text": "2.01K",
+            "bounds": "(x:907.00, y:984.00, width:89.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "settlementStatus",
+            "text": "운송 수익 지급 완료",
+            "bounds": "(x:68.00, y:1072.00, width:944.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "settlementGrowthHint",
+            "text": "지켜낸 수익으로 함대를 강화해 다음 항로를 준비하세요.",
+            "bounds": "(x:68.00, y:1378.00, width:944.00, height:30.00)",
+            "size": 22.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "settlementUpgrade",
+            "text": "함대 강화",
+            "enabled": true,
+            "bounds": "(x:72.00, y:1428.00, width:464.00, height:88.00)"
+          },
+          {
+            "name": "settlementRecruit",
+            "text": "호위선 모집",
+            "enabled": true,
+            "bounds": "(x:544.00, y:1428.00, width:464.00, height:88.00)"
+          },
+          {
+            "name": "settlementClose",
+            "text": "다음 항로 준비",
+            "enabled": true,
+            "bounds": "(x:72.00, y:1528.00, width:936.00, height:80.00)"
+          }
+        ]
+      },
+      {
+        "name": "BountyScreen",
+        "source": "Assets/SB/UI/Bounty/BountyPursuit.uxml",
+        "labels": [],
+        "buttons": []
+      }
+    ]
+  },
+  {
+    "name": "16-Stage-Popup",
+    "provenance": "Actual runtime screen",
+    "timeScale": 0.0,
+    "documents": [
+      {
+        "name": "InGameScreen",
+        "source": "Assets/SB/UI/InGame/InGameScreen.uxml",
+        "labels": [
+          {
+            "name": "",
+            "text": "208,386",
+            "bounds": "(x:84.00, y:8.00, width:127.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "292",
+            "bounds": "(x:432.00, y:8.00, width:60.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "",
+            "text": "13,744",
+            "bounds": "(x:780.00, y:8.00, width:108.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "bossButtonLabel",
+            "text": "보스도전",
+            "bounds": "(x:941.00, y:180.00, width:102.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "bountyButtonLabel",
+            "text": "현상금 추격",
+            "bounds": "(x:924.00, y:348.00, width:136.00, height:29.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "지휘력",
+            "bounds": "(x:16.00, y:1116.00, width:727.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "gaugeText",
+            "text": "100 / 100",
+            "bounds": "(x:743.00, y:1112.00, width:141.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "총공세",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:1.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "40",
+            "bounds": "(x:84.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "missingIcon",
+            "text": "일제 사격",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 26.0
+          },
+          {
+            "name": "cooldown",
+            "text": "",
+            "bounds": "(x:145.00, y:980.00, width:126.00, height:126.00)",
+            "size": 36.0
+          },
+          {
+            "name": "skillCost",
+            "text": "60",
+            "bounds": "(x:228.00, y:1064.00, width:39.00, height:34.00)",
+            "size": 24.0
+          },
+          {
+            "name": "",
+            "text": "본선 체력",
+            "bounds": "(x:48.00, y:1307.00, width:140.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:212.00, y:1307.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:1358.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1308.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1364.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 공격력",
+            "bounds": "(x:48.00, y:1475.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1475.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 5%",
+            "bounds": "(x:48.00, y:1526.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "120 골드",
+            "bounds": "(x:781.00, y:1476.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1532.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "함대 사격 속도",
+            "bounds": "(x:48.00, y:1643.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:1643.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0% → 3%",
+            "bounds": "(x:48.00, y:1694.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:1644.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1700.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "최대 적재량",
+            "bounds": "(x:48.00, y:1811.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:1811.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "300 → 305",
+            "bounds": "(x:48.00, y:1862.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "100 골드",
+            "bounds": "(x:781.00, y:1812.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:1868.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "운 · 시세 호황",
+            "bounds": "(x:48.00, y:1979.00, width:201.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:273.00, y:1979.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "50% → 51%",
+            "bounds": "(x:48.00, y:2030.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "200 골드",
+            "bounds": "(x:781.00, y:1980.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2036.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 최대치",
+            "bounds": "(x:48.00, y:2147.00, width:204.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:276.00, y:2147.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "100 → 110",
+            "bounds": "(x:48.00, y:2198.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2148.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2204.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "지휘력 회복",
+            "bounds": "(x:48.00, y:2315.00, width:172.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:244.00, y:2315.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "10/초 → 11/초",
+            "bounds": "(x:48.00, y:2366.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "250 에메랄드",
+            "bounds": "(x:781.00, y:2316.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2372.00, width:222.00, height:30.00)",
+            "size": 22.0
+          },
+          {
+            "name": "",
+            "text": "체력 회복 속도",
+            "bounds": "(x:48.00, y:2483.00, width:215.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "level",
+            "text": "Lv. 0",
+            "bounds": "(x:287.00, y:2483.00, width:63.00, height:43.00)",
+            "size": 32.0
+          },
+          {
+            "name": "effect",
+            "text": "추가 0/초 → 0.5/초",
+            "bounds": "(x:48.00, y:2534.00, width:700.00, height:38.00)",
+            "size": 28.0
+          },
+          {
+            "name": "cost",
+            "text": "150 골드",
+            "bounds": "(x:781.00, y:2484.00, width:222.00, height:48.00)",
+            "size": 36.0
+          },
+          {
+            "name": "actionLabel",
+            "text": "강화 +",
+            "bounds": "(x:781.00, y:2540.00, width:222.00, height:30.00)",
+            "size": 22.0
+          }
+        ],
+        "buttons": [
+          {
+            "name": "bossButton",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:924.00, y:64.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "bountyButton",
+            "text": "",
+            "enabled": false,
+            "bounds": "(x:924.00, y:228.00, width:136.00, height:152.00)"
+          },
+          {
+            "name": "autoButton",
+            "text": "AUTO OFF",
+            "enabled": true,
+            "bounds": "(x:900.00, y:1113.00, width:164.00, height:40.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:0.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:144.00, y:979.00, width:128.00, height:128.00)"
+          },
+          {
+            "name": "commonUpgradeTab",
+            "text": "공통 강화",
+            "enabled": true,
+            "bounds": "(x:32.00, y:1187.00, width:192.00, height:72.00)"
+          },
+          {
+            "name": "contentUpgradeTab",
+            "text": "콘텐츠 강화",
+            "enabled": true,
+            "bounds": "(x:812.00, y:1187.00, width:236.00, height:72.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1299.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1467.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1635.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1803.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:1971.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2139.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2307.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeAction",
+            "text": "",
+            "enabled": true,
+            "bounds": "(x:772.00, y:2475.00, width:240.00, height:104.00)"
+          },
+          {
+            "name": "upgradeNav",
+            "text": "강화",
+            "enabled": true,
+            "bounds": "(x:22.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "skillsNav",
+            "text": "스킬",
+            "enabled": true,
+            "bounds": "(x:284.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "fleetNav",
+            "text": "함대",
+            "enabled": true,
+            "bounds": "(x:546.00, y:1802.00, width:250.00, height:100.00)"
+          },
+          {
+            "name": "recruitNav",
+            "text": "모집",
+            "enabled": true,
+            "bounds": "(x:808.00, y:1802.00, width:250.00, height:100.00)"
+          }
+        ]
+      },
+      {
+        "name": "InGameFeedback",
+        "source": "Assets/SB/UI/InGame/InGameFeedback.uxml",
+        "labels": [
+          {
+            "name": "stageNumber",
+            "text": "1-1",
+            "bounds": "(x:128.00, y:604.00, width:824.00, height:35.00)",
+            "size": 26.0
+          },
+          {
+            "name": "stageResult",
+            "text": "전투 패배",
+            "bounds": "(x:128.00, y:647.00, width:824.00, height:59.00)",
+            "size": 44.0
+          }
+        ],
+        "buttons": []
+      },
+      {
+        "name": "BountyScreen",
+        "source": "Assets/SB/UI/Bounty/BountyPursuit.uxml",
+        "labels": [],
+        "buttons": []
+      }
+    ]
+  },
+  {
+    "name": "17-Boss-Entry",
+    "provenance": "Actual runtime screen",
+    "timeScale": 0.0,
+    "documents": [
+      {
+        "name": "InGameScreen",
+        "source": "Assets/SB/UI/InGame/InGameScreen.uxml",
+        "labels": [],
+        "buttons": []
+      },
+      {
+        "name": "InGameFeedback",
+        "source": "Assets/SB/UI/InGame/InGameFeedback.uxml",
+        "labels": [
+          {
+            "name": "entryWarning",
+            "text": "DANGER",
+            "bounds": "(x:0.00, y:90.00, width:1080.00, height:83.00)",
+            "size": 72.0
+          },
+          {
+            "name": "entryCaption",
+            "text": "보스 도전",
+            "bounds": "(x:713.00, y:1052.00, width:319.00, height:85.00)",
+            "size": 72.0
+          }
+        ],
+        "buttons": []
+      },
+      {
+        "name": "BountyScreen",
+        "source": "Assets/SB/UI/Bounty/BountyPursuit.uxml",
+        "labels": [],
+        "buttons": []
+      }
+    ]
+  }
+]

@@ -102,7 +102,8 @@ namespace SB.Scripts.AttackCompo
                 flightData,
                 ProjectileAmount,
                 HitMode,
-                OwnerShip != null ? OwnerShip.OutgoingHitChanceMultiplier : 1f);
+                OwnerShip != null ? OwnerShip.OutgoingHitChanceMultiplier : 1f,
+                ImpactType);
 
             bool isStraightMode = travelMode == ProjectileTravelMode.AcceleratingStraight;
             float launchSpeed = isStraightMode ? initialStraightSpeed : initialArcSpeed;
@@ -123,6 +124,14 @@ namespace SB.Scripts.AttackCompo
                 (nextPosition - startPosition).sqrMagnitude > Mathf.Epsilon)
                 muzzleDirection = nextPosition - startPosition;
             PlayMuzzleEffect(firePoint, muzzleDirection);
+        }
+
+        public ShipMuzzleEffect PlayPresentationMuzzle(Vector3 direction, out Transform source)
+        {
+            source = null;
+            if (IsBattleRunning) return null;
+            source = GetNextFirePoint();
+            return PlayMuzzleEffect(source, direction);
         }
 
         public bool TryGetFirePosition(out Vector3 firePosition)

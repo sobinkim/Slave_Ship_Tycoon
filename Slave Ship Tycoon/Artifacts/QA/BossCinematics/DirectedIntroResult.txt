@@ -1,0 +1,6 @@
+phase=0;time=1.10015239194036;camera=(0.86, -0.65, -10.00);boss=(2.57, 1.35, 0.00);player=(-4.00, -2.57, 0.00);ui=BottomNavigationScreen:Flex,InGameFeedback:Flex,BountyScreen:Flex,InGameScreen:Flex
+phase=1;time=2.70145139313536;camera=(1.64, -0.65, -10.00);boss=(1.57, 1.35, 0.00);player=(-4.00, -2.57, 0.00);ui=BottomNavigationScreen:Flex,InGameFeedback:Flex,BountyScreen:Flex,InGameScreen:Flex
+phase=2;time=4.25165069015929;camera=(-4.00, -0.65, -10.00);boss=(1.57, 1.35, 0.00);player=(-4.00, -2.57, 0.00);ui=BottomNavigationScreen:Flex,InGameFeedback:Flex,BountyScreen:Flex,InGameScreen:Flex
+phase=3;time=6.30239508269005;camera=(-0.16, -0.65, -10.00);boss=(1.57, 1.35, 0.00);player=(-0.84, -2.57, 0.00);ui=BottomNavigationScreen:Flex,InGameFeedback:Flex,BountyScreen:Flex,InGameScreen:Flex
+crates=9;particles=0;ui=BottomNavigationScreen:Flex,InGameFeedback:Flex,BountyScreen:Flex,InGameScreen:Flex
+complete=True;starts=1;clears=1;deathSeconds=1.834587;cameraRestored=True;backgroundRestored=True;sameSize=True
