@@ -77,15 +77,6 @@ namespace SB.Editor.Tests
             Assert.That(selector.GetTarget(), Is.SameAs(heavy));
         }
 
-        [Test]
-        public void CommanderColumnStillOverridesNormalPriority()
-        {
-            selector.SetCommanderTargetColumn(1);
-            Assert.That(selector.GetTarget(), Is.SameAs(heavy));
-            selector.ClearCommanderTargetCommand();
-            Assert.That(selector.GetTarget(), Is.SameAs(defender));
-        }
-
         private Enemy CreateEnemy(string name, ShipRole role, float health, Vector3 position)
         {
             var root = CreateObject(name);

@@ -13,7 +13,7 @@ namespace SB.Scripts.Projectiles
         Intercepted
     }
 
-    public abstract class BaseProjectile : MonoBehaviour, IPoolable
+    public abstract class BaseProjectile : MonoBehaviour, IPoolable, IInterceptableFlight
     {
         private const float ArcPeakMultiplier = 4f;
         private const float ArcTangentSampleDistance = 0.01f;
@@ -56,6 +56,7 @@ namespace SB.Scripts.Projectiles
         private bool isLuckMiss;
         private TrailRenderer[] trailRenderers;
         private Renderer projectileRenderer;
+        private Renderer[] focusRenderers;
         private ShipIncomingFireDisplay incomingFireDisplay;
         private ShipProjectileAnchorCompo movingTargetAnchors;
         private static readonly System.Collections.Generic.List<BaseProjectile> interceptableFlights = new();
@@ -65,16 +66,32 @@ namespace SB.Scripts.Projectiles
         public static System.Collections.Generic.IReadOnlyList<BaseProjectile> InterceptableFlights => interceptableFlights;
         public int FlightGeneration { get; private set; }
         public Ship IntendedTarget => launchData.Target;
+        internal bool PrioritizeInterception => launchData.PrioritizeInterception;
         public bool CanBeIntercepted => SupportsInterception && IsFlying && !isMissPath && !isLuckMiss &&
-                                        IsOriginalTargetAlive() && interceptorReservation == null;
+                                        IsOriginalTargetValid() && interceptorReservation == null;
         protected virtual bool SupportsInterception => false;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetInterceptionRegistry() => interceptableFlights.Clear();
 
         public event System.Action<BaseProjectile, ProjectileResolution> Resolved;
+        private event System.Action<IInterceptableFlight> InterceptionFlightEnded;
+        event System.Action<IInterceptableFlight> IInterceptableFlight.FlightEnded
+        {
+            add => InterceptionFlightEnded += value;
+            remove => InterceptionFlightEnded -= value;
+        }
+        bool IInterceptableFlight.IsFlying => this != null && IsFlying;
+        Vector3 IInterceptableFlight.FlightPosition => transform.position;
+        float IInterceptableFlight.LastStepImpactFraction => LastStepImpactFraction;
+        Vector3 IInterceptableFlight.EvaluateLastStepPosition(float fraction) => EvaluateLastStepPosition(fraction);
+        bool IInterceptableFlight.TryReserveInterception(InterceptorProjectile interceptor) => TryReserveInterception(interceptor);
+        void IInterceptableFlight.ReleaseInterceptionReservation(InterceptorProjectile interceptor) => ReleaseInterceptionReservation(interceptor);
+        bool IInterceptableFlight.TryIntercept(InterceptorProjectile interceptor, int generation, Vector3 targetPosition)
+            => TryIntercept(interceptor, generation);
         protected virtual bool RegistersIncomingDamage => true;
         protected AttackImpactType ImpactType => launchData.ImpactType;
+        protected ProjectileLaunchData LaunchData => launchData;
 
         public float RemainingFlightSeconds => Mathf.Max(0f, flightDuration - flightElapsed);
         public bool IsLuckMiss => isLuckMiss;
@@ -94,6 +111,7 @@ namespace SB.Scripts.Projectiles
 
         private void OnDisable()
         {
+            PlayerProjectileVisuals.Unregister(focusRenderers);
             UnregisterIncomingFire();
             Bus<StageBattleEndedEvent>.OnEvent -= HandleStageBattleEnded;
             Bus<MainShipFinalSalvoStartedEvent>.OnEvent -= HandleFinalSalvoStarted;
@@ -109,6 +127,7 @@ namespace SB.Scripts.Projectiles
             RemoveFromInterceptionRegistry();
             UnregisterIncomingFire();
             launchData = data;
+            PlayerProjectileVisuals.SetSource(this, data.Source, ref focusRenderers);
             var targetAnchors = data.Target != null ? data.Target.GetCompo<ShipProjectileAnchorCompo>() : null;
             movingTargetAnchors = targetAnchors != null && targetAnchors.TrackMovementDuringFlight ? targetAnchors : null;
             unchecked { FlightGeneration++; }
@@ -134,9 +153,9 @@ namespace SB.Scripts.Projectiles
             impactHoldRemainingSeconds = 0f;
             isMissPath = false;
 
-            isLuckMiss = false;
-            Vector3 destination = data.TargetImpactPosition;
-            if (data.HitMode == ProjectileHitMode.Normal && IsOriginalTargetAlive())
+            isLuckMiss = data.Target is SeaCreatureEnemy { IsInterceptionOnly: true };
+            Vector3 destination = isLuckMiss ? data.WaterImpactPosition : data.TargetImpactPosition;
+            if (data.HitMode == ProjectileHitMode.Normal && IsOriginalTargetValid())
             {
                 var evasion = data.Target.GetComponent<ShipProjectileEvasion>();
                 float sample = Random.value;
@@ -155,7 +174,7 @@ namespace SB.Scripts.Projectiles
             travelDirection = (destination - data.StartPosition).normalized;
             BuildFlightPath(data.StartPosition, destination);
             if (SupportsInterception) interceptableFlights.Add(this);
-            if (RegistersIncomingDamage && IsOriginalTargetAlive())
+            if (RegistersIncomingDamage && IsOriginalTargetValid())
             {
                 incomingFireDisplay = data.Target.GetComponent<ShipIncomingFireDisplay>();
                 incomingFireDisplay?.Register(this, data.Damage, data.TargetSpawnGeneration);
@@ -183,7 +202,7 @@ namespace SB.Scripts.Projectiles
             }
 
             if (travelMode == ProjectileTravelMode.Arc &&
-                isMissPath == false && IsOriginalTargetAlive() == false)
+                isMissPath == false && IsOriginalTargetValid() == false)
             {
                 if (isLuckMiss)
                     UnregisterIncomingFire(); // Preserve the committed water arc after target loss.
@@ -191,7 +210,7 @@ namespace SB.Scripts.Projectiles
                     SwitchToMissPath();
             }
 
-            if (!isMissPath && !isLuckMiss && movingTargetAnchors != null && IsOriginalTargetAlive())
+            if (!isMissPath && !isLuckMiss && movingTargetAnchors != null && IsOriginalTargetValid())
             {
                 pathEndPosition = movingTargetAnchors.HitPosition;
                 travelDirection = (pathEndPosition - pathStartPosition).normalized;
@@ -403,7 +422,7 @@ namespace SB.Scripts.Projectiles
         {
             RemoveFromInterceptionRegistry();
             UnregisterIncomingFire();
-            bool didHitTarget = isMissPath == false && !isLuckMiss && IsOriginalTargetAlive() &&
+            bool didHitTarget = isMissPath == false && !isLuckMiss && IsOriginalTargetValid() &&
                                 (!IsBallisticTravel() ||
                                  DidSegmentReachTarget(previousFramePosition, transform.position,
                                      movingTargetAnchors != null ? pathEndPosition : launchData.TargetImpactPosition));
@@ -411,7 +430,7 @@ namespace SB.Scripts.Projectiles
                 OnTargetImpact(launchData.Target, launchData.Damage, pathEndPosition);
             else
             {
-                if (isLuckMiss && IsOriginalTargetAlive())
+                if (isLuckMiss && IsOriginalTargetValid())
                     launchData.Target.GetComponent<ShipMissFeedback>()?.Play();
                 OnWaterImpact(pathEndPosition);
             }
@@ -432,11 +451,13 @@ namespace SB.Scripts.Projectiles
             ReleaseToPool(resolution);
         }
 
-        private bool IsOriginalTargetAlive()
+        private bool IsOriginalTargetValid()
         {
             return launchData.Target != null &&
                    launchData.Target.isActiveAndEnabled &&
                    launchData.Target.IsDead == false &&
+                   launchData.Target is not Enemy { IsProtectedByUndertow: true } &&
+                   launchData.Target is not SeaCreatureEnemy { IsInterceptionOnly: true } &&
                    launchData.Target.SpawnGeneration == launchData.TargetSpawnGeneration;
         }
 
@@ -573,6 +594,7 @@ namespace SB.Scripts.Projectiles
 
         public void OnDespawnedToPool()
         {
+            PlayerProjectileVisuals.Unregister(focusRenderers);
             movingTargetAnchors = null;
             UnregisterIncomingFire();
             NotifyCancelledFlight();
@@ -596,6 +618,7 @@ namespace SB.Scripts.Projectiles
                 return;
 
             hasReportedResolution = true;
+            InterceptionFlightEnded?.Invoke(this);
             Resolved?.Invoke(this, resolution);
         }
 

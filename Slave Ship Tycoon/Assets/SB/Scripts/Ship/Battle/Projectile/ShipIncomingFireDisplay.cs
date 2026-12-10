@@ -78,7 +78,7 @@ namespace SB.Scripts.Projectiles
                 if (entry.Key != null && entry.Key.RemainingFlightSeconds <= dangerWindowSeconds)
                     damageSoon += health.EstimateIncomingDamage(entry.Value);
             Danger01 = health.CurrentHealth > 0f
-                ? Mathf.Clamp01(damageSoon / health.CurrentHealth / dangerHealthRatio) : 0f;
+                ? Mathf.Clamp01(Mathf.Max(0f, damageSoon - health.Barrier) / health.CurrentHealth / dangerHealthRatio) : 0f;
             float targetAlpha = incoming.Count > 0
                 ? Mathf.Lerp(idleAlpha, dangerAlpha, Danger01) : 0f;
             alpha = Mathf.MoveTowards(alpha, targetAlpha,

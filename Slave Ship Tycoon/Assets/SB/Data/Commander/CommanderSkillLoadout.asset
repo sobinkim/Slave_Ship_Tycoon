@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CommanderSkillLoadout
   m_EditorClassIdentifier: 
   _equippedSkills:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 47bd474c855270244ba0f4d8a04bc7e8, type: 2}
+  - {fileID: 11400000, guid: 66c2f2276ea8433eba6311a92787b7bd, type: 2}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}

@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 1619431bb9dec4f46a46ef9a90637d1c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6977370057198273798
+    second: GhostCormorantWing2_0
+  - first:
+      213: 5316210368103598901
+    second: GhostCormorantWing2_1
+  - first:
+      213: 2910826001104223069
+    second: GhostCormorantWing2_2
+  - first:
+      213: 7197921837422895129
+    second: GhostCormorantWing2_3
+  - first:
+      213: 3137158722388090772
+    second: GhostCormorantWing2_4
+  - first:
+      213: 5882965974739003724
+    second: GhostCormorantWing2_5
+  - first:
+      213: -2083700859558603129
+    second: GhostCormorantWing2_6
+  - first:
+      213: 5650840867666189929
+    second: GhostCormorantWing2_7
+  - first:
+      213: -7626533637428799495
+    second: GhostCormorantWing2_8
+  - first:
+      213: 4329992229617523206
+    second: GhostCormorantWing2_9
+  - first:
+      213: 8666079138271870707
+    second: GhostCormorantWing2_10
+  - first:
+      213: 6678138052333803277
+    second: GhostCormorantWing2_11
+  - first:
+      213: -3698445878950101801
+    second: GhostCormorantWing2_12
+  - first:
+      213: -6201824880181369511
+    second: GhostCormorantWing2_13
+  - first:
+      213: 3189667744853797325
+    second: GhostCormorantWing2_14
+  - first:
+      213: 1776455349629544967
+    second: GhostCormorantWing2_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 184.13
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GhostCormorantWing2_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 0
+        width: 481
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60500cd691994d060800000000000000
+      internalID: 6977370057198273798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_1
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 305
+        width: 31
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b401ec929f6c940800000000000000
+      internalID: 5316210368103598901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_2
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 153
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5bb9c663d4556820800000000000000
+      internalID: 2910826001104223069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_3
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 27
+        width: 43
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9106e9066c724e360800000000000000
+      internalID: 7197921837422895129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_4
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 74
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49fd5f39c3d698b20800000000000000
+      internalID: 3137158722388090772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_5
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 72
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49270e726e74a150800000000000000
+      internalID: 5882965974739003724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 45
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78655dfab153513e0800000000000000
+      internalID: -2083700859558603129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_7
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 45
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ed08764d1db6e40800000000000000
+      internalID: 5650840867666189929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_8
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 45
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f71d79501c192690800000000000000
+      internalID: -7626533637428799495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_9
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 40
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60add86ddf8371c30800000000000000
+      internalID: 4329992229617523206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_10
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 33
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe3e18bf09144870800000000000000
+      internalID: 8666079138271870707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_11
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 18
+        width: 30
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0710622d238dac50800000000000000
+      internalID: 6678138052333803277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_12
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 31
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcfb2c711b7cacc0800000000000000
+      internalID: -3698445878950101801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_13
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 1
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9552c915121bee9a0800000000000000
+      internalID: -6201824880181369511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_14
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 3
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc928831ae9f34c20800000000000000
+      internalID: 3189667744853797325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostCormorantWing2_15
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 0
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ae20a7abc37a810800000000000000
+      internalID: 1776455349629544967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GhostCormorantWing2_0: 6977370057198273798
+      GhostCormorantWing2_1: 5316210368103598901
+      GhostCormorantWing2_10: 8666079138271870707
+      GhostCormorantWing2_11: 6678138052333803277
+      GhostCormorantWing2_12: -3698445878950101801
+      GhostCormorantWing2_13: -6201824880181369511
+      GhostCormorantWing2_14: 3189667744853797325
+      GhostCormorantWing2_15: 1776455349629544967
+      GhostCormorantWing2_2: 2910826001104223069
+      GhostCormorantWing2_3: 7197921837422895129
+      GhostCormorantWing2_4: 3137158722388090772
+      GhostCormorantWing2_5: 5882965974739003724
+      GhostCormorantWing2_6: -2083700859558603129
+      GhostCormorantWing2_7: 5650840867666189929
+      GhostCormorantWing2_8: -7626533637428799495
+      GhostCormorantWing2_9: 4329992229617523206
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

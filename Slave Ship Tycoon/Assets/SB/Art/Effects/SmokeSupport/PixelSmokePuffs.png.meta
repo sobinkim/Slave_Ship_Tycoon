@@ -1,0 +1,936 @@
+fileFormatVersion: 2
+guid: 7b4503f1e7247034bbc8e40cbb29877a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8446906824355239655
+    second: PixelSmokePuffs_0
+  - first:
+      213: -5951022593950803437
+    second: PixelSmokePuffs_1
+  - first:
+      213: 4257167223704010516
+    second: PixelSmokePuffs_2
+  - first:
+      213: -2116303012804795404
+    second: PixelSmokePuffs_3
+  - first:
+      213: 4231486815954984086
+    second: PixelSmokePuffs_4
+  - first:
+      213: -7560359076033754716
+    second: PixelSmokePuffs_5
+  - first:
+      213: 3610437392087644621
+    second: PixelSmokePuffs_6
+  - first:
+      213: 6198270836445468984
+    second: PixelSmokePuffs_7
+  - first:
+      213: 7123127418639510206
+    second: PixelSmokePuffs_8
+  - first:
+      213: 3327048248694405485
+    second: PixelSmokePuffs_9
+  - first:
+      213: 3820553980597068291
+    second: PixelSmokePuffs_10
+  - first:
+      213: -6918261654153984804
+    second: PixelSmokePuffs_11
+  - first:
+      213: 8752933804618140690
+    second: PixelSmokePuffs_12
+  - first:
+      213: 6106931919476684124
+    second: PixelSmokePuffs_13
+  - first:
+      213: -6876191530759975253
+    second: PixelSmokePuffs_14
+  - first:
+      213: -8804622178355219020
+    second: PixelSmokePuffs_15
+  - first:
+      213: 6567137359377689596
+    second: PixelSmokePuffs_16
+  - first:
+      213: 8950006615285371267
+    second: PixelSmokePuffs_17
+  - first:
+      213: 1613736679843273846
+    second: PixelSmokePuffs_18
+  - first:
+      213: -6347973107046109091
+    second: PixelSmokePuffs_19
+  - first:
+      213: -8145329377218328515
+    second: PixelSmokePuffs_20
+  - first:
+      213: 3345221231310031671
+    second: PixelSmokePuffs_21
+  - first:
+      213: 3160036615035537540
+    second: PixelSmokePuffs_22
+  - first:
+      213: 7279272588609535596
+    second: PixelSmokePuffs_23
+  - first:
+      213: -9120821236804415525
+    second: PixelSmokePuffs_24
+  - first:
+      213: 2736470320789089815
+    second: PixelSmokePuffs_25
+  - first:
+      213: -7974271447354334044
+    second: PixelSmokePuffs_26
+  - first:
+      213: 4426189269405165393
+    second: PixelSmokePuffs_27
+  - first:
+      213: -1876811064171463494
+    second: PixelSmokePuffs_28
+  - first:
+      213: -447298629687270324
+    second: PixelSmokePuffs_29
+  - first:
+      213: 7181658134953252416
+    second: PixelSmokePuffs_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PixelSmokePuffs_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 71
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6548cc001793570800000000000000
+      internalID: 8446906824355239655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_1
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 70
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a1d3d0b78b96da0800000000000000
+      internalID: -5951022593950803437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_2
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 70
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f3056d80f741b30800000000000000
+      internalID: 4257167223704010516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_3
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 70
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f36eac5f9161a2e0800000000000000
+      internalID: -2116303012804795404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 71
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cdeb8f6d249ba30800000000000000
+      internalID: 4231486815954984086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_5
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 71
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a98b921a75341790800000000000000
+      internalID: -7560359076033754716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_6
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 72
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9fb2fdda9da1230800000000000000
+      internalID: 3610437392087644621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_7
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 82
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839def36c7ea40650800000000000000
+      internalID: 6198270836445468984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_8
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 74
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba6ad5b5ae6ad260800000000000000
+      internalID: 7123127418639510206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_9
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 84
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69f30631cc0c2e20800000000000000
+      internalID: 3327048248694405485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_10
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 73
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30261ba6a95550530800000000000000
+      internalID: 3820553980597068291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_11
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 75
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd402f81ea56dff90800000000000000
+      internalID: -6918261654153984804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_12
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 38
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21cc5c69beaa87970800000000000000
+      internalID: 8752933804618140690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_13
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 38
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55f6ef893e20c450800000000000000
+      internalID: 6106931919476684124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_14
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 38
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae80810c3cd290a0800000000000000
+      internalID: -6876191530759975253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_15
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 39
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b57c9517c2bfc580800000000000000
+      internalID: -8804622178355219020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_16
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 39
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb67e852a8232b50800000000000000
+      internalID: 6567137359377689596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_17
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 40
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3811b71f89fc43c70800000000000000
+      internalID: 8950006615285371267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_18
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 41
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c931bd5f4256610800000000000000
+      internalID: 1613736679843273846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_19
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 42
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50b8c6971877e7a0800000000000000
+      internalID: -6347973107046109091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_20
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 6
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d380954561af5fe80800000000000000
+      internalID: -8145329377218328515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_21
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 6
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b44537cfc9c6e20800000000000000
+      internalID: 3345221231310031671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_22
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 6
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488cb6c0f84badb20800000000000000
+      internalID: 3160036615035537540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_23
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 6
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e3f432adb250560800000000000000
+      internalID: 7279272588609535596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_24
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 6
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf0f68c8655c6180800000000000000
+      internalID: -9120821236804415525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_25
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 7
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e68012245e9f520800000000000000
+      internalID: 2736470320789089815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_26
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 8
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4a7ed3e52b55190800000000000000
+      internalID: -7974271447354334044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_27
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1576a8780bbfc6d30800000000000000
+      internalID: 4426189269405165393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_28
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 9
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc7989e74a34f5e0800000000000000
+      internalID: -1876811064171463494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_29
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 9
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44a8f42440eac9f0800000000000000
+      internalID: -447298629687270324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PixelSmokePuffs_30
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046de2016006aa360800000000000000
+      internalID: 7181658134953252416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PixelSmokePuffs_0: 8446906824355239655
+      PixelSmokePuffs_1: -5951022593950803437
+      PixelSmokePuffs_10: 3820553980597068291
+      PixelSmokePuffs_11: -6918261654153984804
+      PixelSmokePuffs_12: 8752933804618140690
+      PixelSmokePuffs_13: 6106931919476684124
+      PixelSmokePuffs_14: -6876191530759975253
+      PixelSmokePuffs_15: -8804622178355219020
+      PixelSmokePuffs_16: 6567137359377689596
+      PixelSmokePuffs_17: 8950006615285371267
+      PixelSmokePuffs_18: 1613736679843273846
+      PixelSmokePuffs_19: -6347973107046109091
+      PixelSmokePuffs_2: 4257167223704010516
+      PixelSmokePuffs_20: -8145329377218328515
+      PixelSmokePuffs_21: 3345221231310031671
+      PixelSmokePuffs_22: 3160036615035537540
+      PixelSmokePuffs_23: 7279272588609535596
+      PixelSmokePuffs_24: -9120821236804415525
+      PixelSmokePuffs_25: 2736470320789089815
+      PixelSmokePuffs_26: -7974271447354334044
+      PixelSmokePuffs_27: 4426189269405165393
+      PixelSmokePuffs_28: -1876811064171463494
+      PixelSmokePuffs_29: -447298629687270324
+      PixelSmokePuffs_3: -2116303012804795404
+      PixelSmokePuffs_30: 7181658134953252416
+      PixelSmokePuffs_4: 4231486815954984086
+      PixelSmokePuffs_5: -7560359076033754716
+      PixelSmokePuffs_6: 3610437392087644621
+      PixelSmokePuffs_7: 6198270836445468984
+      PixelSmokePuffs_8: 7123127418639510206
+      PixelSmokePuffs_9: 3327048248694405485
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

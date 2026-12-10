@@ -1,0 +1,2698 @@
+fileFormatVersion: 2
+guid: 17ef213c3f98aac4ebf13f915a3b06a3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1396910812566261263
+    second: KrakenGuardOriginalWrapMiddle_0
+  - first:
+      213: -1033176437107529536
+    second: KrakenGuardOriginalWrapMiddle_1
+  - first:
+      213: -717671195310508428
+    second: KrakenGuardOriginalWrapMiddle_2
+  - first:
+      213: 3104145187436952174
+    second: KrakenGuardOriginalWrapMiddle_3
+  - first:
+      213: -2064637363302045379
+    second: KrakenGuardOriginalWrapMiddle_4
+  - first:
+      213: 6759172507495769483
+    second: KrakenGuardOriginalWrapMiddle_5
+  - first:
+      213: -3092352409832296343
+    second: KrakenGuardOriginalWrapMiddle_6
+  - first:
+      213: 8352536295334450745
+    second: KrakenGuardOriginalWrapMiddle_7
+  - first:
+      213: -4344059173700484449
+    second: KrakenGuardOriginalWrapMiddle_8
+  - first:
+      213: -1636112242334055172
+    second: KrakenGuardOriginalWrapMiddle_9
+  - first:
+      213: -6145081061363599628
+    second: KrakenGuardOriginalWrapMiddle_10
+  - first:
+      213: -2233101402735496906
+    second: KrakenGuardOriginalWrapMiddle_11
+  - first:
+      213: -1555660541340105805
+    second: KrakenGuardOriginalWrapMiddle_12
+  - first:
+      213: -4052435359751917492
+    second: KrakenGuardOriginalWrapMiddle_13
+  - first:
+      213: -6734847018079397426
+    second: KrakenGuardOriginalWrapMiddle_14
+  - first:
+      213: 1257089806758667845
+    second: KrakenGuardOriginalWrapMiddle_15
+  - first:
+      213: 9026903511986344336
+    second: KrakenGuardOriginalWrapMiddle_16
+  - first:
+      213: 2069876138534892213
+    second: KrakenGuardOriginalWrapMiddle_17
+  - first:
+      213: -1681587272307642266
+    second: KrakenGuardOriginalWrapMiddle_18
+  - first:
+      213: 4807753020625404142
+    second: KrakenGuardOriginalWrapMiddle_19
+  - first:
+      213: -5443268165556882996
+    second: KrakenGuardOriginalWrapMiddle_20
+  - first:
+      213: 3320366033664443827
+    second: KrakenGuardOriginalWrapMiddle_21
+  - first:
+      213: 5380151094049926544
+    second: KrakenGuardOriginalWrapMiddle_22
+  - first:
+      213: 9017318414768260359
+    second: KrakenGuardOriginalWrapMiddle_23
+  - first:
+      213: -9145479998491337767
+    second: KrakenGuardOriginalWrapMiddle_24
+  - first:
+      213: -2362402090629958042
+    second: KrakenGuardOriginalWrapMiddle_25
+  - first:
+      213: -7537420045502762104
+    second: KrakenGuardOriginalWrapMiddle_26
+  - first:
+      213: 1196722695686134638
+    second: KrakenGuardOriginalWrapMiddle_27
+  - first:
+      213: 8702216830861592539
+    second: KrakenGuardOriginalWrapMiddle_28
+  - first:
+      213: -6266231145035368523
+    second: KrakenGuardOriginalWrapMiddle_29
+  - first:
+      213: 6654640465025071247
+    second: KrakenGuardOriginalWrapMiddle_30
+  - first:
+      213: -5978093899964385737
+    second: KrakenGuardOriginalWrapMiddle_31
+  - first:
+      213: 7473771312687727759
+    second: KrakenGuardOriginalWrapMiddle_32
+  - first:
+      213: -5495107327019873664
+    second: KrakenGuardOriginalWrapMiddle_33
+  - first:
+      213: -3016966224100590322
+    second: KrakenGuardOriginalWrapMiddle_34
+  - first:
+      213: -6061229923554923274
+    second: KrakenGuardOriginalWrapMiddle_35
+  - first:
+      213: -4259943932143863683
+    second: KrakenGuardOriginalWrapMiddle_36
+  - first:
+      213: -2421808870821968173
+    second: KrakenGuardOriginalWrapMiddle_37
+  - first:
+      213: 8758202232080952732
+    second: KrakenGuardOriginalWrapMiddle_38
+  - first:
+      213: -8035518462707175042
+    second: KrakenGuardOriginalWrapMiddle_39
+  - first:
+      213: -2953419572597682108
+    second: KrakenGuardOriginalWrapMiddle_40
+  - first:
+      213: 8224470194059299226
+    second: KrakenGuardOriginalWrapMiddle_41
+  - first:
+      213: -1538906050780985404
+    second: KrakenGuardOriginalWrapMiddle_42
+  - first:
+      213: 1651783839709342679
+    second: KrakenGuardOriginalWrapMiddle_43
+  - first:
+      213: -3382804647644441469
+    second: KrakenGuardOriginalWrapMiddle_44
+  - first:
+      213: -75068999055294317
+    second: KrakenGuardOriginalWrapMiddle_45
+  - first:
+      213: -8921617123715539222
+    second: KrakenGuardOriginalWrapMiddle_46
+  - first:
+      213: 7025118127689367165
+    second: KrakenGuardOriginalWrapMiddle_47
+  - first:
+      213: -5010863029599508732
+    second: KrakenGuardOriginalWrapMiddle_48
+  - first:
+      213: -8895839323954733573
+    second: KrakenGuardOriginalWrapMiddle_49
+  - first:
+      213: -6441263557677426293
+    second: KrakenGuardOriginalWrapMiddle_50
+  - first:
+      213: -4437054478420698265
+    second: KrakenGuardOriginalWrapMiddle_51
+  - first:
+      213: 8329988384159265641
+    second: KrakenGuardOriginalWrapMiddle_52
+  - first:
+      213: 7831280243603771725
+    second: KrakenGuardOriginalWrapMiddle_53
+  - first:
+      213: 1513906421995216429
+    second: KrakenGuardOriginalWrapMiddle_54
+  - first:
+      213: -5371959357805427854
+    second: KrakenGuardOriginalWrapMiddle_55
+  - first:
+      213: -2223737645147354730
+    second: KrakenGuardOriginalWrapMiddle_56
+  - first:
+      213: -7308507991799942931
+    second: KrakenGuardOriginalWrapMiddle_57
+  - first:
+      213: 3978977258302768573
+    second: KrakenGuardOriginalWrapMiddle_58
+  - first:
+      213: 7672839795054521762
+    second: KrakenGuardOriginalWrapMiddle_59
+  - first:
+      213: 7322799446730579934
+    second: KrakenGuardOriginalWrapMiddle_60
+  - first:
+      213: -8907001817470490822
+    second: KrakenGuardOriginalWrapMiddle_61
+  - first:
+      213: -5290062904012600011
+    second: KrakenGuardOriginalWrapMiddle_62
+  - first:
+      213: -4604098135887476054
+    second: KrakenGuardOriginalWrapMiddle_63
+  - first:
+      213: -6213473531134280894
+    second: KrakenGuardOriginalWrapMiddle_64
+  - first:
+      213: -6556796916493040483
+    second: KrakenGuardOriginalWrapMiddle_65
+  - first:
+      213: 4850650714036496179
+    second: KrakenGuardOriginalWrapMiddle_66
+  - first:
+      213: 332287049541634743
+    second: KrakenGuardOriginalWrapMiddle_67
+  - first:
+      213: 5411103466181185810
+    second: KrakenGuardOriginalWrapMiddle_68
+  - first:
+      213: 3913520588572837116
+    second: KrakenGuardOriginalWrapMiddle_69
+  - first:
+      213: 7548027904101334379
+    second: KrakenGuardOriginalWrapMiddle_70
+  - first:
+      213: -7126473589849798957
+    second: KrakenGuardOriginalWrapMiddle_71
+  - first:
+      213: 5282931229451139638
+    second: KrakenGuardOriginalWrapMiddle_72
+  - first:
+      213: 4243307309971017343
+    second: KrakenGuardOriginalWrapMiddle_73
+  - first:
+      213: 6924664430758380165
+    second: KrakenGuardOriginalWrapMiddle_74
+  - first:
+      213: 6694020003543944473
+    second: KrakenGuardOriginalWrapMiddle_75
+  - first:
+      213: 1534219549758822942
+    second: KrakenGuardOriginalWrapMiddle_76
+  - first:
+      213: -4954312915356953269
+    second: KrakenGuardOriginalWrapMiddle_77
+  - first:
+      213: 4001051095085680100
+    second: KrakenGuardOriginalWrapMiddle_78
+  - first:
+      213: 6818625748079810087
+    second: KrakenGuardOriginalWrapMiddle_79
+  - first:
+      213: 5249854805814081964
+    second: KrakenGuardOriginalWrapMiddle_80
+  - first:
+      213: 741313392103514347
+    second: KrakenGuardOriginalWrapMiddle_81
+  - first:
+      213: 2990831389777909542
+    second: KrakenGuardOriginalWrapMiddle_82
+  - first:
+      213: -1177092666238548605
+    second: KrakenGuardOriginalWrapMiddle_83
+  - first:
+      213: 5169365283458487037
+    second: KrakenGuardOriginalWrapMiddle_84
+  - first:
+      213: -3681162501700421490
+    second: KrakenGuardOriginalWrapMiddle_85
+  - first:
+      213: 7187185909764280810
+    second: KrakenGuardOriginalWrapMiddle_86
+  - first:
+      213: -1622381635881391644
+    second: KrakenGuardOriginalWrapMiddle_87
+  - first:
+      213: -2166397660148663763
+    second: KrakenGuardOriginalWrapMiddle_88
+  - first:
+      213: 2972063184849567388
+    second: KrakenGuardOriginalWrapMiddle_89
+  - first:
+      213: 5338748993863758234
+    second: KrakenGuardOriginalWrapMiddle_90
+  - first:
+      213: 3294920583491151360
+    second: KrakenGuardOriginalWrapMiddle_91
+  - first:
+      213: 6836916273224454135
+    second: KrakenGuardOriginalWrapMiddle_92
+  - first:
+      213: 5173146738918501149
+    second: KrakenGuardOriginalWrapMiddle_93
+  - first:
+      213: -7900695777324540444
+    second: KrakenGuardOriginalWrapMiddle_94
+  - first:
+      213: 7109994757668346675
+    second: KrakenGuardOriginalWrapMiddle_95
+  - first:
+      213: -8936223229790387876
+    second: KrakenGuardOriginalWrapMiddle_96
+  - first:
+      213: 5855443280095628749
+    second: KrakenGuardOriginalWrapMiddle_97
+  - first:
+      213: -3001958894536249638
+    second: KrakenGuardOriginalWrapMiddle_98
+  - first:
+      213: -2203349789100570169
+    second: KrakenGuardOriginalWrapMiddle_99
+  - first:
+      213: -1690572336353733354
+    second: KrakenGuardOriginalWrapMiddle_100
+  - first:
+      213: 1561581512094177191
+    second: KrakenGuardOriginalWrapMiddle_101
+  - first:
+      213: 4443887940034152315
+    second: KrakenGuardOriginalWrapMiddle_102
+  - first:
+      213: 7104675457792751519
+    second: KrakenGuardOriginalWrapMiddle_103
+  - first:
+      213: -4556150556080497845
+    second: KrakenGuardOriginalWrapMiddle_00
+  - first:
+      213: 8050755920585682096
+    second: KrakenGuardOriginalWrapMiddle_01
+  - first:
+      213: -2945105201190066016
+    second: KrakenGuardOriginalWrapMiddle_02
+  - first:
+      213: 6264247520296122261
+    second: KrakenGuardOriginalWrapMiddle_03
+  - first:
+      213: 425029544442898366
+    second: KrakenGuardOriginalWrapMiddle_04
+  - first:
+      213: 5711633654777997769
+    second: KrakenGuardOriginalWrapMiddle_05
+  - first:
+      213: 4261135081024937100
+    second: KrakenGuardOriginalWrapMiddle_06
+  - first:
+      213: -5508732047453074073
+    second: KrakenGuardOriginalWrapMiddle_07
+  - first:
+      213: -9221359419921666609
+    second: KrakenGuardOriginalWrapMiddle_08
+  - first:
+      213: 9008045041681064060
+    second: KrakenGuardOriginalWrapMiddle_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 143.61783
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b9f91753d45c0c0800000000000000
+      internalID: -4556150556080497845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_01
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bce1e3ead70abf60800000000000000
+      internalID: 8050755920585682096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_02
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a829e06c62e027d0800000000000000
+      internalID: -2945105201190066016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_03
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5973f582ee31fe650800000000000000
+      internalID: 6264247520296122261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_04
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7a0976e1206e500800000000000000
+      internalID: 425029544442898366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_05
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c965382c8cc34f40800000000000000
+      internalID: 5711633654777997769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_06
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c527c97c7922b30800000000000000
+      internalID: 4261135081024937100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_07
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76dcfbca36d0d83b0800000000000000
+      internalID: -5508732047453074073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_08
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcded55e676270080800000000000000
+      internalID: -9221359419921666609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_09
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c706e1e1d31030d70800000000000000
+      internalID: 9008045041681064060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_10
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6317d255948baa0800000000000000
+      internalID: -6145081061363599628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_11
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 1617
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631368e0b1e6201e0800000000000000
+      internalID: -2233101402735496906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3c45adafe296ae0800000000000000
+      internalID: -1555660541340105805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_13
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4031c2d28bd2c7c0800000000000000
+      internalID: -4052435359751917492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_14
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec957ced1540982a0800000000000000
+      internalID: -6734847018079397426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_15
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5466d96d484127110800000000000000
+      internalID: 1257089806758667845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_16
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0911ca5eae0064d70800000000000000
+      internalID: 9026903511986344336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_17
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2fd6e916da9bc10800000000000000
+      internalID: 2069876138534892213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_18
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660f847094dc9a8e0800000000000000
+      internalID: -1681587272307642266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_19
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0403256e198b240800000000000000
+      internalID: 4807753020625404142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_20
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc13ace6170a574b0800000000000000
+      internalID: -5443268165556882996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_21
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b587d8c05f441e20800000000000000
+      internalID: 3320366033664443827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_22
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d66ce2ae22aaa40800000000000000
+      internalID: 5380151094049926544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_23
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 1386
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705c9da8253f32d70800000000000000
+      internalID: 9017318414768260359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dbdb7d656ab41180800000000000000
+      internalID: -9145479998491337767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_25
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6667c5ba0df073fd0800000000000000
+      internalID: -2362402090629958042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_26
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88336e05764b56790800000000000000
+      internalID: -7537420045502762104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_27
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b150383fc9b9010800000000000000
+      internalID: 1196722695686134638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_28
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd74ee1f91c74c870800000000000000
+      internalID: 8702216830861592539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_29
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b77da739ffd909a0800000000000000
+      internalID: -6266231145035368523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_30
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8872c1ce380a5c50800000000000000
+      internalID: 6654640465025071247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_31
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73671b2754b890da0800000000000000
+      internalID: -5978093899964385737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_32
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84c141496b28b760800000000000000
+      internalID: 7473771312687727759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_33
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a855a10057db3b0800000000000000
+      internalID: -5495107327019873664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_34
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0df12924359126d0800000000000000
+      internalID: -3016966224100590322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_35
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 1155
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc6a809f7f22eba0800000000000000
+      internalID: -6061229923554923274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78fb795093a1e4c0800000000000000
+      internalID: -4259943932143863683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_37
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d644ccc9a1046ed0800000000000000
+      internalID: -2421808870821968173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_38
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9de732f6826b8970800000000000000
+      internalID: 8758202232080952732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_39
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71fe3c388a1c7090800000000000000
+      internalID: -8035518462707175042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_40
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44011aeeb885307d0800000000000000
+      internalID: -2953419572597682108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_41
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9941bef010332270800000000000000
+      internalID: 8224470194059299226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_42
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7008ca915b4aae0800000000000000
+      internalID: -1538906050780985404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_43
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db2b9396a05ce610800000000000000
+      internalID: 1651783839709342679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_44
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384dc98881ddd01d0800000000000000
+      internalID: -3382804647644441469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_45
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3904aa1a42d45fef0800000000000000
+      internalID: -75068999055294317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_46
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee94e6ae7c003480800000000000000
+      internalID: -8921617123715539222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_47
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 924
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ef41a67bb3e7160800000000000000
+      internalID: 7025118127689367165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407659e8f96d57ab0800000000000000
+      internalID: -5010863029599508732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_49
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd1abc5441ab8480800000000000000
+      internalID: -8895839323954733573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_50
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89d7fbebe80c96a0800000000000000
+      internalID: -6441263557677426293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_51
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76b9dacd57a6c62c0800000000000000
+      internalID: -4437054478420698265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_52
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96371fc1d401a9370800000000000000
+      internalID: 8329988384159265641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_53
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d419980c3eb4eac60800000000000000
+      internalID: 7831280243603771725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_54
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e153aaed9720510800000000000000
+      internalID: 1513906421995216429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_55
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2730c2a0d67f275b0800000000000000
+      internalID: -5371959357805427854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_56
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6990453c462b321e0800000000000000
+      internalID: -2223737645147354730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_57
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de039ae14b6f29a90800000000000000
+      internalID: -7308507991799942931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_58
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db58e722cba283730800000000000000
+      internalID: 3978977258302768573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_59
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 693
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ada4b224276b7a60800000000000000
+      internalID: 7672839795054521762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf9dc78c4fcf9560800000000000000
+      internalID: 7322799446730579934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_61
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37a9efc909f36480800000000000000
+      internalID: -8907001817470490822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_62
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d8bd611dbe596b0800000000000000
+      internalID: -5290062904012600011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_63
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa83639325fa10c0800000000000000
+      internalID: -4604098135887476054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_64
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bf27b6ebe45c9a0800000000000000
+      internalID: -6213473531134280894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_65
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d944e00a1f39105a0800000000000000
+      internalID: -6556796916493040483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_66
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337e3a3ef19f05340800000000000000
+      internalID: 4850650714036496179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_67
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba446f9f458c9400800000000000000
+      internalID: 332287049541634743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_68
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2115d98eee9181b40800000000000000
+      internalID: 5411103466181185810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_69
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4cf079d3e9f4630800000000000000
+      internalID: 3913520588572837116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_70
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d32ba336bffb860800000000000000
+      internalID: 7548027904101334379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_71
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 462
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6ccc7170ea91d90800000000000000
+      internalID: -7126473589849798957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ab04886fdb05940800000000000000
+      internalID: 5282931229451139638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_73
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e04a3348143ea30800000000000000
+      internalID: 4243307309971017343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_74
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582c2208c99591060800000000000000
+      internalID: 6924664430758380165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_75
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d889e0abfe5ec50800000000000000
+      internalID: 6694020003543944473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_76
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a95d64d84aa4510800000000000000
+      internalID: 1534219549758822942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_77
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45d40e07aebe3bb0800000000000000
+      internalID: -4954312915356953269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_78
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e505c2c5c6968730800000000000000
+      internalID: 4001051095085680100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_79
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72611a2cdff90ae50800000000000000
+      internalID: 6818625748079810087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_80
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9fce6812b3bd840800000000000000
+      internalID: 5249854805814081964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_81
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0e19b3a9ca94a00800000000000000
+      internalID: 741313392103514347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_82
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627dcca8d41918920800000000000000
+      internalID: 2990831389777909542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_83
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 231
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3854221e4702aafe0800000000000000
+      internalID: -1177092666238548605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df297ca36564db740800000000000000
+      internalID: 5169365283458487037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_85
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8878a55532e9ecc0800000000000000
+      internalID: -3681162501700421490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_86
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1513e61830eb360800000000000000
+      internalID: 7187185909764280810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_87
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e92c277f742c79e0800000000000000
+      internalID: -1622381635881391644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_88
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2af9906ec86fe1e0800000000000000
+      internalID: -2166397660148663763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_89
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e79fe48b3ee3920800000000000000
+      internalID: 2972063184849567388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_90
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91393c8ceb071a40800000000000000
+      internalID: 5338748993863758234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_91
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006ec1e30d8e9bd20800000000000000
+      internalID: 3294920583491151360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_92
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff81a0802b91ee50800000000000000
+      internalID: 6836916273224454135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_93
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b2530fc85bac740800000000000000
+      internalID: 5173146738918501149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_94
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed542adc071b5290800000000000000
+      internalID: -7900695777324540444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenGuardOriginalWrapMiddle_95
+      rect:
+        serializedVersion: 2
+        x: 2618
+        y: 0
+        width: 238
+        height: 231
+      alignment: 9
+      pivot: {x: 0.6764706, y: 0.17316018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b16bdcf86cba260800000000000000
+      internalID: 7109994757668346675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenGuardOriginalWrapMiddle_0: 1396910812566261263
+      KrakenGuardOriginalWrapMiddle_00: -4556150556080497845
+      KrakenGuardOriginalWrapMiddle_01: 8050755920585682096
+      KrakenGuardOriginalWrapMiddle_02: -2945105201190066016
+      KrakenGuardOriginalWrapMiddle_03: 6264247520296122261
+      KrakenGuardOriginalWrapMiddle_04: 425029544442898366
+      KrakenGuardOriginalWrapMiddle_05: 5711633654777997769
+      KrakenGuardOriginalWrapMiddle_06: 4261135081024937100
+      KrakenGuardOriginalWrapMiddle_07: -5508732047453074073
+      KrakenGuardOriginalWrapMiddle_08: -9221359419921666609
+      KrakenGuardOriginalWrapMiddle_09: 9008045041681064060
+      KrakenGuardOriginalWrapMiddle_1: -1033176437107529536
+      KrakenGuardOriginalWrapMiddle_10: -6145081061363599628
+      KrakenGuardOriginalWrapMiddle_100: -1690572336353733354
+      KrakenGuardOriginalWrapMiddle_101: 1561581512094177191
+      KrakenGuardOriginalWrapMiddle_102: 4443887940034152315
+      KrakenGuardOriginalWrapMiddle_103: 7104675457792751519
+      KrakenGuardOriginalWrapMiddle_11: -2233101402735496906
+      KrakenGuardOriginalWrapMiddle_12: -1555660541340105805
+      KrakenGuardOriginalWrapMiddle_13: -4052435359751917492
+      KrakenGuardOriginalWrapMiddle_14: -6734847018079397426
+      KrakenGuardOriginalWrapMiddle_15: 1257089806758667845
+      KrakenGuardOriginalWrapMiddle_16: 9026903511986344336
+      KrakenGuardOriginalWrapMiddle_17: 2069876138534892213
+      KrakenGuardOriginalWrapMiddle_18: -1681587272307642266
+      KrakenGuardOriginalWrapMiddle_19: 4807753020625404142
+      KrakenGuardOriginalWrapMiddle_2: -717671195310508428
+      KrakenGuardOriginalWrapMiddle_20: -5443268165556882996
+      KrakenGuardOriginalWrapMiddle_21: 3320366033664443827
+      KrakenGuardOriginalWrapMiddle_22: 5380151094049926544
+      KrakenGuardOriginalWrapMiddle_23: 9017318414768260359
+      KrakenGuardOriginalWrapMiddle_24: -9145479998491337767
+      KrakenGuardOriginalWrapMiddle_25: -2362402090629958042
+      KrakenGuardOriginalWrapMiddle_26: -7537420045502762104
+      KrakenGuardOriginalWrapMiddle_27: 1196722695686134638
+      KrakenGuardOriginalWrapMiddle_28: 8702216830861592539
+      KrakenGuardOriginalWrapMiddle_29: -6266231145035368523
+      KrakenGuardOriginalWrapMiddle_3: 3104145187436952174
+      KrakenGuardOriginalWrapMiddle_30: 6654640465025071247
+      KrakenGuardOriginalWrapMiddle_31: -5978093899964385737
+      KrakenGuardOriginalWrapMiddle_32: 7473771312687727759
+      KrakenGuardOriginalWrapMiddle_33: -5495107327019873664
+      KrakenGuardOriginalWrapMiddle_34: -3016966224100590322
+      KrakenGuardOriginalWrapMiddle_35: -6061229923554923274
+      KrakenGuardOriginalWrapMiddle_36: -4259943932143863683
+      KrakenGuardOriginalWrapMiddle_37: -2421808870821968173
+      KrakenGuardOriginalWrapMiddle_38: 8758202232080952732
+      KrakenGuardOriginalWrapMiddle_39: -8035518462707175042
+      KrakenGuardOriginalWrapMiddle_4: -2064637363302045379
+      KrakenGuardOriginalWrapMiddle_40: -2953419572597682108
+      KrakenGuardOriginalWrapMiddle_41: 8224470194059299226
+      KrakenGuardOriginalWrapMiddle_42: -1538906050780985404
+      KrakenGuardOriginalWrapMiddle_43: 1651783839709342679
+      KrakenGuardOriginalWrapMiddle_44: -3382804647644441469
+      KrakenGuardOriginalWrapMiddle_45: -75068999055294317
+      KrakenGuardOriginalWrapMiddle_46: -8921617123715539222
+      KrakenGuardOriginalWrapMiddle_47: 7025118127689367165
+      KrakenGuardOriginalWrapMiddle_48: -5010863029599508732
+      KrakenGuardOriginalWrapMiddle_49: -8895839323954733573
+      KrakenGuardOriginalWrapMiddle_5: 6759172507495769483
+      KrakenGuardOriginalWrapMiddle_50: -6441263557677426293
+      KrakenGuardOriginalWrapMiddle_51: -4437054478420698265
+      KrakenGuardOriginalWrapMiddle_52: 8329988384159265641
+      KrakenGuardOriginalWrapMiddle_53: 7831280243603771725
+      KrakenGuardOriginalWrapMiddle_54: 1513906421995216429
+      KrakenGuardOriginalWrapMiddle_55: -5371959357805427854
+      KrakenGuardOriginalWrapMiddle_56: -2223737645147354730
+      KrakenGuardOriginalWrapMiddle_57: -7308507991799942931
+      KrakenGuardOriginalWrapMiddle_58: 3978977258302768573
+      KrakenGuardOriginalWrapMiddle_59: 7672839795054521762
+      KrakenGuardOriginalWrapMiddle_6: -3092352409832296343
+      KrakenGuardOriginalWrapMiddle_60: 7322799446730579934
+      KrakenGuardOriginalWrapMiddle_61: -8907001817470490822
+      KrakenGuardOriginalWrapMiddle_62: -5290062904012600011
+      KrakenGuardOriginalWrapMiddle_63: -4604098135887476054
+      KrakenGuardOriginalWrapMiddle_64: -6213473531134280894
+      KrakenGuardOriginalWrapMiddle_65: -6556796916493040483
+      KrakenGuardOriginalWrapMiddle_66: 4850650714036496179
+      KrakenGuardOriginalWrapMiddle_67: 332287049541634743
+      KrakenGuardOriginalWrapMiddle_68: 5411103466181185810
+      KrakenGuardOriginalWrapMiddle_69: 3913520588572837116
+      KrakenGuardOriginalWrapMiddle_7: 8352536295334450745
+      KrakenGuardOriginalWrapMiddle_70: 7548027904101334379
+      KrakenGuardOriginalWrapMiddle_71: -7126473589849798957
+      KrakenGuardOriginalWrapMiddle_72: 5282931229451139638
+      KrakenGuardOriginalWrapMiddle_73: 4243307309971017343
+      KrakenGuardOriginalWrapMiddle_74: 6924664430758380165
+      KrakenGuardOriginalWrapMiddle_75: 6694020003543944473
+      KrakenGuardOriginalWrapMiddle_76: 1534219549758822942
+      KrakenGuardOriginalWrapMiddle_77: -4954312915356953269
+      KrakenGuardOriginalWrapMiddle_78: 4001051095085680100
+      KrakenGuardOriginalWrapMiddle_79: 6818625748079810087
+      KrakenGuardOriginalWrapMiddle_8: -4344059173700484449
+      KrakenGuardOriginalWrapMiddle_80: 5249854805814081964
+      KrakenGuardOriginalWrapMiddle_81: 741313392103514347
+      KrakenGuardOriginalWrapMiddle_82: 2990831389777909542
+      KrakenGuardOriginalWrapMiddle_83: -1177092666238548605
+      KrakenGuardOriginalWrapMiddle_84: 5169365283458487037
+      KrakenGuardOriginalWrapMiddle_85: -3681162501700421490
+      KrakenGuardOriginalWrapMiddle_86: 7187185909764280810
+      KrakenGuardOriginalWrapMiddle_87: -1622381635881391644
+      KrakenGuardOriginalWrapMiddle_88: -2166397660148663763
+      KrakenGuardOriginalWrapMiddle_89: 2972063184849567388
+      KrakenGuardOriginalWrapMiddle_9: -1636112242334055172
+      KrakenGuardOriginalWrapMiddle_90: 5338748993863758234
+      KrakenGuardOriginalWrapMiddle_91: 3294920583491151360
+      KrakenGuardOriginalWrapMiddle_92: 6836916273224454135
+      KrakenGuardOriginalWrapMiddle_93: 5173146738918501149
+      KrakenGuardOriginalWrapMiddle_94: -7900695777324540444
+      KrakenGuardOriginalWrapMiddle_95: 7109994757668346675
+      KrakenGuardOriginalWrapMiddle_96: -8936223229790387876
+      KrakenGuardOriginalWrapMiddle_97: 5855443280095628749
+      KrakenGuardOriginalWrapMiddle_98: -3001958894536249638
+      KrakenGuardOriginalWrapMiddle_99: -2203349789100570169
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

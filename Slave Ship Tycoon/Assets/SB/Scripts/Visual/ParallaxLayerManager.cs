@@ -11,6 +11,8 @@ namespace SB.Scripts
         private ParallaxLayer[] childRarallaxLayers;
 
         public float SeaTravelSpeed => seaTravelLayer != null ? seaTravelLayer.CurrentScrollSpeed : 0f;
+        public double SeaTravelDistance => seaTravelLayer != null ? seaTravelLayer.TravelDistance : 0d;
+        internal float SeaTopY => seaTravelLayer != null ? seaTravelLayer.FirstTileTopY : float.PositiveInfinity;
         public float SeaCruiseSpeed => seaTravelLayer != null ? seaTravelLayer.CruiseScrollSpeed : 0f;
 
         private void Awake()

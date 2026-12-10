@@ -40,7 +40,7 @@ namespace SB.Scripts.UI.Fleet
 
         public event Action<EscortShipData> OnEscortSelected;
         public event Action<EscortShipData, EscortInventoryItemView> OnInventoryItemSelected;
-        public event Action<int> OnFormationSlotClicked;
+        public event Action<int, int> OnFormationSlotClicked;
         public event Action<int> OnFormationRemoveClicked;
         public event Action OnSelectionCancelled;
         public event Action OnSummonClicked;
@@ -324,9 +324,9 @@ namespace SB.Scripts.UI.Fleet
                 OnSelectionCancelled?.Invoke();
         }
 
-        private void HandleFormationSlotClicked(int slotIndex)
+        private void HandleFormationSlotClicked(int slotIndex, int clickCount)
         {
-            OnFormationSlotClicked?.Invoke(slotIndex);
+            OnFormationSlotClicked?.Invoke(slotIndex, clickCount);
         }
 
         private void HandleFormationRemoveClicked(int slotIndex)

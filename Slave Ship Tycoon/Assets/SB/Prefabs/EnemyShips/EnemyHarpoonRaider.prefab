@@ -458,14 +458,15 @@ MonoBehaviour:
   hull: {fileID: 3892361369428444242}
   healthFill: {fileID: 967778901783722952}
   healthBar: {fileID: 4111112901102810190}
+  healthBarSorting: {fileID: 6667451905370652974}
   hitColor: {r: 1, g: 0.91, b: 0.68, a: 1}
   healthyColor: {r: 0.88, g: 0.25, b: 0.31, a: 1}
   dangerColor: {r: 1, g: 0.56, b: 0.23, a: 1}
   dangerThreshold: 0.3
   hitSeconds: 0.16
   healthDrainSeconds: 0.12
-  barWidth: 0.68
-  barHeight: 0.045
+  barWidth: 0.72875
+  barHeight: 0.036750004
   alwaysShowHealth: 1
   showHealthBar: 1
 --- !u!114 &1108729667820346522
@@ -1200,6 +1201,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8973330397201672587}
+  - component: {fileID: 6667451905370652974}
   m_Layer: 0
   m_Name: HullCondition
   m_TagString: Untagged
@@ -1216,7 +1218,7 @@ Transform:
   m_GameObject: {fileID: 4111112901102810190}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.6, z: 0}
+  m_LocalPosition: {x: -0.0032142857, y: -0.42571428, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1224,6 +1226,18 @@ Transform:
   - {fileID: 2095520392538157224}
   m_Father: {fileID: 7574500807846065020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &6667451905370652974
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4111112901102810190}
+  m_Enabled: 1
+  m_SortingLayerID: 628891709
+  m_SortingLayer: 2
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &4562378348115701149
 GameObject:
   m_ObjectHideFlags: 0
@@ -1487,9 +1501,11 @@ MonoBehaviour:
   requiresDamagedTarget: 0
   excludesHealingSupportShips: 0
   allowsRuleFallback: 1
-  ignoresCommanderTargetCommand: 0
   includesMainShipWithEscorts: 0
   requiresEngagedSeaCreatures: 0
+  supportsNextAllyColumnOnly: 0
+  formationAttackRange: 0
+  preferredFormationTargetRole: 0
 --- !u!1 &5421337880255869661
 GameObject:
   m_ObjectHideFlags: 0
@@ -1596,13 +1612,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4000
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 0.025, g: 0.05, b: 0.055, a: 0.85}
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 042e539e5ee77b644bee8c69f3183e8d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.72, y: 0.08}
+  m_Size: {x: 0.76, y: 0.068}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1998,13 +2014,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4001
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 0ad1fb9fd9c81064c870a8f6769ddb07, type: 3}
   m_Color: {r: 0.88, g: 0.25, b: 0.31, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.68, y: 0.045}
+  m_Size: {x: 0.72875, y: 0.036750004}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2123,8 +2139,6 @@ MonoBehaviour:
   _playerFleet_AttackSpeedPercent_Stat: {fileID: 11400000, guid: 6599574ae37549b6a4ed656027bf6c6d, type: 2}
   _mainShip_CargoCapacity_Stat: {fileID: 11400000, guid: 4d5524dab23e43c3b636f724c96322e0, type: 2}
   _mainShip_Luck_Stat: {fileID: 11400000, guid: 1cc2eb38aa4947d4981265fb799e4a39, type: 2}
-  _commander_MaxGauge_Stat: {fileID: 0}
-  _commander_GaugeRecoveryPerSecond_Stat: {fileID: 0}
 --- !u!1 &7599284211595642230
 GameObject:
   m_ObjectHideFlags: 0

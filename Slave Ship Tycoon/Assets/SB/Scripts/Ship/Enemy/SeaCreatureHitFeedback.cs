@@ -31,6 +31,9 @@ namespace SB.Scripts
         [SerializeField, Min(0.01f)] private float burstSize = 0.32f;
         [SerializeField, Range(0.05f, 0.25f)] private float burstSeconds = 0.18f;
         [SerializeField] private Color burstColor = new Color(1f, 0.87f, 0.53f, 1f);
+        [SerializeField, Min(0.01f), Tooltip("Contact flash size on the final damaging hit.")]
+        private float lethalBurstSize = 0.9f;
+        [SerializeField, Min(0.01f)] private float lethalBurstSeconds = 0.2f;
 
         [Header("Water chips")]
         [SerializeField, Range(4, 6)] private int chipCount = 5;
@@ -88,7 +91,7 @@ namespace SB.Scripts
             pendingDamage = false;
             // EntityHealth invokes OnHit before Die, so the final damaging hit still emits.
             BeginHitEmission();
-            if (projectileAnchors != null) PlayHitAt(projectileAnchors.HitPosition);
+            if (projectileAnchors != null) PlayHitAt(projectileAnchors.HitPosition, health != null && health.CurrentHealth <= 0f);
         }
 
         private void BeginHitEmission()
@@ -147,6 +150,11 @@ namespace SB.Scripts
         /// <summary>Emit at an explicit world point; normal creature hits use the projectile hit anchor.</summary>
         public void PlayHitAt(Vector3 hitPosition)
         {
+            PlayHitAt(hitPosition, false);
+        }
+
+        private void PlayHitAt(Vector3 hitPosition, bool lethal)
+        {
             if (!initialized || !isActiveAndEnabled) return;
             ApplySorting(contactRenderer, 1);
             ApplySorting(chipRenderer, 0);
@@ -158,9 +166,9 @@ namespace SB.Scripts
                 {
                     position = hitPosition,
                     velocity = Vector3.zero,
-                    startLifetime = burstSeconds,
-                    startSize = burstSize * Random.Range(0.92f, 1.08f),
-                    startColor = burstColor,
+                    startLifetime = lethal ? lethalBurstSeconds : burstSeconds,
+                    startSize = (lethal ? lethalBurstSize : burstSize) * Random.Range(0.92f, 1.08f),
+                    startColor = lethal ? Color.white : burstColor,
                     rotation = Random.Range(-22.5f, 22.5f)
                 };
                 contactBurst.Emit(burst, 1);

@@ -19,8 +19,12 @@
           <ui:Label text="함대" class="growth-nav-label" picking-mode="Ignore" />
         </ui:Button>
         <ui:Button name="recruitNav" class="harbor-button">
-          <ui:VisualElement class="growth-nav-icon nav-recruit" picking-mode="Ignore" />
-          <ui:Label text="모집" class="growth-nav-label" picking-mode="Ignore" />
+          <ui:VisualElement class="growth-nav-icon nav-shop" picking-mode="Ignore" />
+          <ui:Label text="잡화점" class="growth-nav-label" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="constellationNav" class="harbor-button">
+          <ui:VisualElement name="constellationNavArt" class="growth-nav-icon nav-constellation" picking-mode="Ignore" />
+          <ui:Label text="별자리" class="growth-nav-label" picking-mode="Ignore" />
         </ui:Button>
       </ui:VisualElement>
     </ui:VisualElement>

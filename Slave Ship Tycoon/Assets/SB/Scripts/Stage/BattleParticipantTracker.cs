@@ -63,10 +63,14 @@ namespace SB.Scripts
 
             Ship[] ships = new Ship[playerShips.Count];
             playerShips.CopyTo(ships);
-            playerShips.Clear();
-
             for (int i = 0; i < ships.Length; i++)
-                ReleasePlayerShip(ships[i]);
+                RemoveEscortShip(ships[i]);
+        }
+
+        internal void RemoveEscortShip(Ship ship)
+        {
+            if (playerShips.Remove(ship))
+                ReleasePlayerShip(ship);
         }
 
         public void ClearEnemies()

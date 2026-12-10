@@ -114,7 +114,6 @@ namespace SB.Scripts
                 skillData,
                 runtimeState,
                 skillData != null && _commanderSkillManager.CanUseSkill(skillData.SkillType),
-                _commanderSkillManager.CurrentGauge,
                 _commanderSkillManager.IsBattleRunning);
         }
 

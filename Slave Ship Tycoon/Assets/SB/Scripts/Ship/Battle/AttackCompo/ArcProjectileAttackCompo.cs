@@ -44,9 +44,11 @@ namespace SB.Scripts.AttackCompo
         protected virtual ProjectileHitMode HitMode => ProjectileHitMode.Normal;
 
         protected virtual bool PrepareProjectile(BaseProjectile projectile) { return true; }
+        protected virtual void OnProjectileLaunched(BaseProjectile projectile) { }
 
         protected override void Fire()
         {
+            Ship target = CurrentTarget;
             if (projectilePrefab == null)
             {
                 Debug.LogError($"{name} needs a projectile prefab.", this);
@@ -59,14 +61,14 @@ namespace SB.Scripts.AttackCompo
                 return;
             }
 
-            if (HasAliveTarget == false || !HasClearFireLane())
+            if (target == null || !HasAliveTarget || !HasClearFireLane())
                 return;
 
             ShipProjectileAnchorCompo targetAnchors =
-                CurrentTarget.GetCompo<ShipProjectileAnchorCompo>();
+                target.GetCompo<ShipProjectileAnchorCompo>();
             if (targetAnchors == null)
             {
-                Debug.LogError($"{CurrentTarget.name} needs a {nameof(ShipProjectileAnchorCompo)}.", CurrentTarget);
+                Debug.LogError($"{target.name} needs a {nameof(ShipProjectileAnchorCompo)}.", target);
                 return;
             }
 
@@ -94,16 +96,22 @@ namespace SB.Scripts.AttackCompo
                 PoolingManager.Instance.Release(projectile);
                 return;
             }
+            float speedMultiplier = CombatStatCompo != null ? CombatStatCompo.ProjectileSpeedMultiplier : 1f;
+            ProjectileFlightData launchFlightData = flightData.GetValidated();
+            launchFlightData.FlightSpeed *= speedMultiplier;
+            launchFlightData.MinimumFlightDuration /= speedMultiplier;
             ProjectileLaunchData launchData = new ProjectileLaunchData(
-                CurrentTarget,
+                target,
                 startPosition,
                 targetImpactPosition,
                 waterImpactPosition,
-                flightData,
+                launchFlightData,
                 ProjectileAmount,
                 HitMode,
                 OwnerShip != null ? OwnerShip.OutgoingHitChanceMultiplier : 1f,
-                ImpactType);
+                ImpactType,
+                OwnerShip,
+                triggersFruitPassive: true);
 
             bool isStraightMode = travelMode == ProjectileTravelMode.AcceleratingStraight;
             float launchSpeed = isStraightMode ? initialStraightSpeed : initialArcSpeed;
@@ -111,19 +119,21 @@ namespace SB.Scripts.AttackCompo
             projectile.Launch(
                 launchData,
                 travelMode,
-                launchSpeed,
-                maximumTravelSpeed,
+                launchSpeed * speedMultiplier,
+                maximumTravelSpeed * speedMultiplier,
                 ballisticApexHeight,
-                ballisticTimeToApex,
+                ballisticTimeToApex / speedMultiplier,
                 ballisticDescentTimeMultiplier,
                 ballisticHitRadius,
                 ballisticTargetClearance);
+            OnProjectileLaunched(projectile);
 
             Vector3 muzzleDirection = targetImpactPosition - startPosition;
             if (projectile.TryPredictPosition(0f, out Vector3 nextPosition) &&
                 (nextPosition - startPosition).sqrMagnitude > Mathf.Epsilon)
                 muzzleDirection = nextPosition - startPosition;
             PlayMuzzleEffect(firePoint, muzzleDirection);
+            NotifyShotFired();
         }
 
         public ShipMuzzleEffect PlayPresentationMuzzle(Vector3 direction, out Transform source)

@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 6d7b792ce15e3864cbf819266474394e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8900610360497801119
+    second: KrakenSmoothMiddle_0
+  - first:
+      213: -646597982245966570
+    second: KrakenSmoothMiddle_1
+  - first:
+      213: 5895075912464940708
+    second: KrakenSmoothMiddle_2
+  - first:
+      213: 4155921814926094928
+    second: KrakenSmoothMiddle_3
+  - first:
+      213: -6107035502906430283
+    second: KrakenSmoothMiddle_4
+  - first:
+      213: 3436598086640507344
+    second: KrakenSmoothMiddle_5
+  - first:
+      213: -7759878687552140952
+    second: KrakenSmoothMiddle_6
+  - first:
+      213: -8902874582478299605
+    second: KrakenSmoothMiddle_7
+  - first:
+      213: -1254295869084555680
+    second: KrakenSmoothMiddle_8
+  - first:
+      213: 6562893827345446049
+    second: KrakenSmoothMiddle_9
+  - first:
+      213: -3611169581962644823
+    second: KrakenSmoothMiddle_10
+  - first:
+      213: 6348606804761701835
+    second: KrakenSmoothMiddle_11
+  - first:
+      213: -9000600717682975959
+    second: KrakenSmoothMiddle_12
+  - first:
+      213: -1585611508581264222
+    second: KrakenSmoothMiddle_13
+  - first:
+      213: 4186497120422954255
+    second: KrakenSmoothMiddle_14
+  - first:
+      213: -4020192542992740619
+    second: KrakenSmoothMiddle_15
+  - first:
+      213: -7931401475737647798
+    second: KrakenSmoothMiddle_16
+  - first:
+      213: 4158414577096038697
+    second: KrakenSmoothMiddle_17
+  - first:
+      213: 3846359758716827649
+    second: KrakenSmoothMiddle_18
+  - first:
+      213: 5268718543629299757
+    second: KrakenSmoothMiddle_19
+  - first:
+      213: 1008178490393496176
+    second: KrakenSmoothMiddle_20
+  - first:
+      213: 5039485955017435118
+    second: KrakenSmoothMiddle_21
+  - first:
+      213: -508476121609048693
+    second: KrakenSmoothMiddle_22
+  - first:
+      213: -4839698966500140624
+    second: KrakenSmoothMiddle_23
+  - first:
+      213: 51775022026321912
+    second: KrakenSmoothMiddle_24
+  - first:
+      213: 1804034340543427247
+    second: KrakenSmoothMiddle_25
+  - first:
+      213: -716526013550816049
+    second: KrakenSmoothMiddle_26
+  - first:
+      213: -5570172976716559175
+    second: KrakenSmoothMiddle_27
+  - first:
+      213: -4787836216574484042
+    second: KrakenSmoothMiddle_28
+  - first:
+      213: 3655039781265141658
+    second: KrakenSmoothMiddle_29
+  - first:
+      213: -8741331252442716102
+    second: KrakenSmoothMiddle_30
+  - first:
+      213: 8396910275090267406
+    second: KrakenSmoothMiddle_31
+  - first:
+      213: -924796618282553370
+    second: KrakenSmoothMiddle_32
+  - first:
+      213: 5571643055676906359
+    second: KrakenSmoothMiddle_33
+  - first:
+      213: -3266929024105867298
+    second: KrakenSmoothMiddle_34
+  - first:
+      213: -485109192207609073
+    second: KrakenSmoothMiddle_35
+  - first:
+      213: 3198255609779241653
+    second: KrakenSmoothMiddle_36
+  - first:
+      213: -1821922348177934346
+    second: KrakenSmoothMiddle_37
+  - first:
+      213: -885839402592572076
+    second: KrakenSmoothMiddle_38
+  - first:
+      213: -999651219354001614
+    second: KrakenSmoothMiddle_39
+  - first:
+      213: -7566698333914636170
+    second: KrakenSmoothMiddle_40
+  - first:
+      213: 2066100453643070769
+    second: KrakenSmoothMiddle_41
+  - first:
+      213: -7670523410326142833
+    second: KrakenSmoothMiddle_42
+  - first:
+      213: 2290582840993405362
+    second: KrakenSmoothMiddle_43
+  - first:
+      213: 6936218757164196646
+    second: KrakenSmoothMiddle_44
+  - first:
+      213: 7093519413326546685
+    second: KrakenSmoothMiddle_45
+  - first:
+      213: -4360172038410445778
+    second: KrakenSmoothMiddle_46
+  - first:
+      213: 1472823325645945372
+    second: KrakenSmoothMiddle_47
+  - first:
+      213: 8521195529310258936
+    second: KrakenSmoothMiddle_48
+  - first:
+      213: 3177583540306199315
+    second: KrakenSmoothMiddle_49
+  - first:
+      213: -7615387651835103725
+    second: KrakenSmoothMiddle_50
+  - first:
+      213: 288864314987256944
+    second: KrakenSmoothMiddle_51
+  - first:
+      213: 1769665370547622543
+    second: KrakenSmoothMiddle_52
+  - first:
+      213: 1302913899607386879
+    second: KrakenSmoothMiddle_53
+  - first:
+      213: 8869579725635902386
+    second: KrakenSmoothMiddle_54
+  - first:
+      213: -8107401868952192299
+    second: KrakenSmoothMiddle_55
+  - first:
+      213: 1155005302150846496
+    second: KrakenSmoothMiddle_56
+  - first:
+      213: -369780702665380547
+    second: KrakenSmoothMiddle_57
+  - first:
+      213: -4165069015839147414
+    second: KrakenSmoothMiddle_58
+  - first:
+      213: 5473079393818570502
+    second: KrakenSmoothMiddle_59
+  - first:
+      213: 4416253228343988302
+    second: KrakenSmoothMiddle_60
+  - first:
+      213: -3600112239481375335
+    second: KrakenSmoothMiddle_61
+  - first:
+      213: 2200078006510474037
+    second: KrakenSmoothMiddle_62
+  - first:
+      213: -8440147056638062616
+    second: KrakenSmoothMiddle_63
+  - first:
+      213: -8244446385760422945
+    second: KrakenSmoothMiddle_64
+  - first:
+      213: 5475338927777054055
+    second: KrakenSmoothMiddle_65
+  - first:
+      213: -1940718027279078242
+    second: KrakenSmoothMiddle_66
+  - first:
+      213: -5997920254163827040
+    second: KrakenSmoothMiddle_67
+  - first:
+      213: 7342091332683824822
+    second: KrakenSmoothMiddle_68
+  - first:
+      213: -8977461712808689761
+    second: KrakenSmoothMiddle_69
+  - first:
+      213: 7778213292770282987
+    second: KrakenSmoothMiddle_70
+  - first:
+      213: 302328394070570409
+    second: KrakenSmoothMiddle_71
+  - first:
+      213: -6777982308296584069
+    second: KrakenSmoothMiddle_72
+  - first:
+      213: -233324467942458056
+    second: KrakenSmoothMiddle_73
+  - first:
+      213: 7110106918159008823
+    second: KrakenSmoothMiddle_74
+  - first:
+      213: 8312814450542681677
+    second: KrakenSmoothMiddle_75
+  - first:
+      213: 6207489146731394941
+    second: KrakenSmoothMiddle_76
+  - first:
+      213: -412066726412515539
+    second: KrakenSmoothMiddle_77
+  - first:
+      213: 992387529565833458
+    second: KrakenSmoothMiddle_78
+  - first:
+      213: -4792831996858710534
+    second: KrakenSmoothMiddle_79
+  - first:
+      213: -2557766642454654321
+    second: KrakenSmoothMiddle_80
+  - first:
+      213: 293090110215230808
+    second: KrakenSmoothMiddle_81
+  - first:
+      213: 4846301172657090115
+    second: KrakenSmoothMiddle_82
+  - first:
+      213: -518836384690745984
+    second: KrakenSmoothMiddle_83
+  - first:
+      213: 1948071020560661671
+    second: KrakenSmoothMiddle_84
+  - first:
+      213: -5012331588880294639
+    second: KrakenSmoothMiddle_85
+  - first:
+      213: 2580691365363437704
+    second: KrakenSmoothMiddle_86
+  - first:
+      213: -2047756588707383597
+    second: KrakenSmoothMiddle_87
+  - first:
+      213: 8188827984158377692
+    second: KrakenSmoothMiddle_88
+  - first:
+      213: 3317204103443414470
+    second: KrakenSmoothMiddle_89
+  - first:
+      213: -1106193440482040911
+    second: KrakenSmoothMiddle_90
+  - first:
+      213: 5077562351397386400
+    second: KrakenSmoothMiddle_91
+  - first:
+      213: 8944478439599507284
+    second: KrakenSmoothMiddle_92
+  - first:
+      213: 7673480147385301123
+    second: KrakenSmoothMiddle_93
+  - first:
+      213: 7409383111816600656
+    second: KrakenSmoothMiddle_00
+  - first:
+      213: 8508415288712341767
+    second: KrakenSmoothMiddle_01
+  - first:
+      213: 8148437982654497943
+    second: KrakenSmoothMiddle_02
+  - first:
+      213: 8103600841221580763
+    second: KrakenSmoothMiddle_03
+  - first:
+      213: -517101694125281831
+    second: KrakenSmoothMiddle_04
+  - first:
+      213: 433914732386753340
+    second: KrakenSmoothMiddle_05
+  - first:
+      213: -2077252858591177175
+    second: KrakenSmoothMiddle_06
+  - first:
+      213: 7536663475512035956
+    second: KrakenSmoothMiddle_07
+  - first:
+      213: 3387904612819987189
+    second: KrakenSmoothMiddle_08
+  - first:
+      213: 5865506036156492469
+    second: KrakenSmoothMiddle_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 204.48895
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 945
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.7009646, y: 0.10031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c5b900faa63d660800000000000000
+      internalID: 7409383111816600656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_01
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 945
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.67363346, y: 0.10031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709a33520a6f31670800000000000000
+      internalID: 8508415288712341767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_02
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 945
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.65434086, y: 0.10031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7940c664c21151170800000000000000
+      internalID: 8148437982654497943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_03
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 945
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6414791, y: 0.10031746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7a196c706c57070800000000000000
+      internalID: 8103600841221580763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 630
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6881029, y: 0.12571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dde8e8bfb2e2d8f0800000000000000
+      internalID: -517101694125281831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_05
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 630
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6655949, y: 0.12571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b98be6623950600800000000000000
+      internalID: 433914732386753340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_06
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 630
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6446945, y: 0.12571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9261207e78d1c23e0800000000000000
+      internalID: -2077252858591177175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_07
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 630
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6237942, y: 0.12571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a4e81008b979860800000000000000
+      internalID: 7536663475512035956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 315
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.66398716, y: 0.15746032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5faea04ab41440f20800000000000000
+      internalID: 3387904612819987189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_09
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 315
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6414791, y: 0.15746032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba6401c9a6766150800000000000000
+      internalID: 5865506036156492469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_10
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 315
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.63022506, y: 0.15746032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2bb63e56c82edc0800000000000000
+      internalID: -3611169581962644823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_11
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 315
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6243865, y: 0.15746032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcde278a048ca1850800000000000000
+      internalID: 6348606804761701835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.68488747, y: 0.17968254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b5161a551771380800000000000000
+      internalID: -9000600717682975959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_13
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 0
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.670418, y: 0.18285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a41e3fdbb6cef9e0800000000000000
+      internalID: -1585611508581264222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_14
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 0
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.6655949, y: 0.17968254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f05810433fc691a30800000000000000
+      internalID: 4186497120422954255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothMiddle_15
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 0
+        width: 311
+        height: 315
+      alignment: 9
+      pivot: {x: 0.63022506, y: 0.17968254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe4e3a9e286538c0800000000000000
+      internalID: -4020192542992740619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenSmoothMiddle_0: -8900610360497801119
+      KrakenSmoothMiddle_00: 7409383111816600656
+      KrakenSmoothMiddle_01: 8508415288712341767
+      KrakenSmoothMiddle_02: 8148437982654497943
+      KrakenSmoothMiddle_03: 8103600841221580763
+      KrakenSmoothMiddle_04: -517101694125281831
+      KrakenSmoothMiddle_05: 433914732386753340
+      KrakenSmoothMiddle_06: -2077252858591177175
+      KrakenSmoothMiddle_07: 7536663475512035956
+      KrakenSmoothMiddle_08: 3387904612819987189
+      KrakenSmoothMiddle_09: 5865506036156492469
+      KrakenSmoothMiddle_1: -646597982245966570
+      KrakenSmoothMiddle_10: -3611169581962644823
+      KrakenSmoothMiddle_11: 6348606804761701835
+      KrakenSmoothMiddle_12: -9000600717682975959
+      KrakenSmoothMiddle_13: -1585611508581264222
+      KrakenSmoothMiddle_14: 4186497120422954255
+      KrakenSmoothMiddle_15: -4020192542992740619
+      KrakenSmoothMiddle_16: -7931401475737647798
+      KrakenSmoothMiddle_17: 4158414577096038697
+      KrakenSmoothMiddle_18: 3846359758716827649
+      KrakenSmoothMiddle_19: 5268718543629299757
+      KrakenSmoothMiddle_2: 5895075912464940708
+      KrakenSmoothMiddle_20: 1008178490393496176
+      KrakenSmoothMiddle_21: 5039485955017435118
+      KrakenSmoothMiddle_22: -508476121609048693
+      KrakenSmoothMiddle_23: -4839698966500140624
+      KrakenSmoothMiddle_24: 51775022026321912
+      KrakenSmoothMiddle_25: 1804034340543427247
+      KrakenSmoothMiddle_26: -716526013550816049
+      KrakenSmoothMiddle_27: -5570172976716559175
+      KrakenSmoothMiddle_28: -4787836216574484042
+      KrakenSmoothMiddle_29: 3655039781265141658
+      KrakenSmoothMiddle_3: 4155921814926094928
+      KrakenSmoothMiddle_30: -8741331252442716102
+      KrakenSmoothMiddle_31: 8396910275090267406
+      KrakenSmoothMiddle_32: -924796618282553370
+      KrakenSmoothMiddle_33: 5571643055676906359
+      KrakenSmoothMiddle_34: -3266929024105867298
+      KrakenSmoothMiddle_35: -485109192207609073
+      KrakenSmoothMiddle_36: 3198255609779241653
+      KrakenSmoothMiddle_37: -1821922348177934346
+      KrakenSmoothMiddle_38: -885839402592572076
+      KrakenSmoothMiddle_39: -999651219354001614
+      KrakenSmoothMiddle_4: -6107035502906430283
+      KrakenSmoothMiddle_40: -7566698333914636170
+      KrakenSmoothMiddle_41: 2066100453643070769
+      KrakenSmoothMiddle_42: -7670523410326142833
+      KrakenSmoothMiddle_43: 2290582840993405362
+      KrakenSmoothMiddle_44: 6936218757164196646
+      KrakenSmoothMiddle_45: 7093519413326546685
+      KrakenSmoothMiddle_46: -4360172038410445778
+      KrakenSmoothMiddle_47: 1472823325645945372
+      KrakenSmoothMiddle_48: 8521195529310258936
+      KrakenSmoothMiddle_49: 3177583540306199315
+      KrakenSmoothMiddle_5: 3436598086640507344
+      KrakenSmoothMiddle_50: -7615387651835103725
+      KrakenSmoothMiddle_51: 288864314987256944
+      KrakenSmoothMiddle_52: 1769665370547622543
+      KrakenSmoothMiddle_53: 1302913899607386879
+      KrakenSmoothMiddle_54: 8869579725635902386
+      KrakenSmoothMiddle_55: -8107401868952192299
+      KrakenSmoothMiddle_56: 1155005302150846496
+      KrakenSmoothMiddle_57: -369780702665380547
+      KrakenSmoothMiddle_58: -4165069015839147414
+      KrakenSmoothMiddle_59: 5473079393818570502
+      KrakenSmoothMiddle_6: -7759878687552140952
+      KrakenSmoothMiddle_60: 4416253228343988302
+      KrakenSmoothMiddle_61: -3600112239481375335
+      KrakenSmoothMiddle_62: 2200078006510474037
+      KrakenSmoothMiddle_63: -8440147056638062616
+      KrakenSmoothMiddle_64: -8244446385760422945
+      KrakenSmoothMiddle_65: 5475338927777054055
+      KrakenSmoothMiddle_66: -1940718027279078242
+      KrakenSmoothMiddle_67: -5997920254163827040
+      KrakenSmoothMiddle_68: 7342091332683824822
+      KrakenSmoothMiddle_69: -8977461712808689761
+      KrakenSmoothMiddle_7: -8902874582478299605
+      KrakenSmoothMiddle_70: 7778213292770282987
+      KrakenSmoothMiddle_71: 302328394070570409
+      KrakenSmoothMiddle_72: -6777982308296584069
+      KrakenSmoothMiddle_73: -233324467942458056
+      KrakenSmoothMiddle_74: 7110106918159008823
+      KrakenSmoothMiddle_75: 8312814450542681677
+      KrakenSmoothMiddle_76: 6207489146731394941
+      KrakenSmoothMiddle_77: -412066726412515539
+      KrakenSmoothMiddle_78: 992387529565833458
+      KrakenSmoothMiddle_79: -4792831996858710534
+      KrakenSmoothMiddle_8: -1254295869084555680
+      KrakenSmoothMiddle_80: -2557766642454654321
+      KrakenSmoothMiddle_81: 293090110215230808
+      KrakenSmoothMiddle_82: 4846301172657090115
+      KrakenSmoothMiddle_83: -518836384690745984
+      KrakenSmoothMiddle_84: 1948071020560661671
+      KrakenSmoothMiddle_85: -5012331588880294639
+      KrakenSmoothMiddle_86: 2580691365363437704
+      KrakenSmoothMiddle_87: -2047756588707383597
+      KrakenSmoothMiddle_88: 8188827984158377692
+      KrakenSmoothMiddle_89: 3317204103443414470
+      KrakenSmoothMiddle_9: 6562893827345446049
+      KrakenSmoothMiddle_90: -1106193440482040911
+      KrakenSmoothMiddle_91: 5077562351397386400
+      KrakenSmoothMiddle_92: 8944478439599507284
+      KrakenSmoothMiddle_93: 7673480147385301123
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

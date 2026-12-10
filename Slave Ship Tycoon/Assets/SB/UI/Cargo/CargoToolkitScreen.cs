@@ -58,8 +58,6 @@ namespace SB.UI.Cargo
         private readonly List<CargoCard> cards = new List<CargoCard>();
         private readonly List<ToolkitHoldRepeatInput> holds = new List<ToolkitHoldRepeatInput>();
         private VisualElement root;
-        private float previousTimeScale;
-        private bool hasPaused;
         private bool isRefreshPending;
 
         public bool IsOpen => gameObject.activeSelf;
@@ -70,7 +68,7 @@ namespace SB.UI.Cargo
                 cardTemplate == null)
             { Debug.LogError("CargoToolkitScreen의 Document, Manager, Card Template을 연결하세요.", this); return; }
             root = document.rootVisualElement; root.AddToClassList("harbor-document"); root.pickingMode = PickingMode.Ignore;
-            previousTimeScale = Time.timeScale; Time.timeScale = 0; hasPaused = true;
+            BattleTimePause.Pause(this);
             root.Q<Button>("closeButton").clicked += Close;
             root.Q<Button>("confirmButton").clicked += Confirm;
             BindRewardPreviews(); BuildCards();
@@ -88,7 +86,7 @@ namespace SB.UI.Cargo
                 if (root.Q<Button>("closeButton") is Button closeButtonBinding) closeButtonBinding.clicked -= Close;
                 if (root.Q<Button>("confirmButton") is Button confirmButtonBinding) confirmButtonBinding.clicked -= Confirm;
             }
-            if (hasPaused) { Time.timeScale = previousTimeScale; hasPaused = false; }
+            BattleTimePause.Resume(this);
             root = null;
         }
         private void LateUpdate()

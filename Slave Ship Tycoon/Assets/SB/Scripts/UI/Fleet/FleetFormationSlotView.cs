@@ -24,7 +24,7 @@ namespace SB.Scripts.UI.Fleet
         private bool _hasEscort;
         private bool _isSelected;
 
-        public event Action<int> OnSlotClicked;
+        public event Action<int, int> OnSlotClicked;
         public event Action<int> OnRemoveClicked;
 
         private void Awake()
@@ -101,13 +101,7 @@ namespace SB.Scripts.UI.Fleet
             if (eventData.button != PointerEventData.InputButton.Left)
                 return;
 
-            if (_hasEscort && eventData.clickCount >= 2)
-            {
-                OnRemoveClicked?.Invoke(_slotIndex);
-                return;
-            }
-
-            OnSlotClicked?.Invoke(_slotIndex);
+            OnSlotClicked?.Invoke(_slotIndex, eventData.clickCount);
         }
 
         private void HandleRemoveClicked()

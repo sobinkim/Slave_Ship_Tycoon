@@ -31,6 +31,7 @@ Shader "Fleet/Ship Water Contact"
             #pragma multi_compile_instancing
             #pragma multi_compile _ ETC1_EXTERNAL_ALPHA
             #include "UnitySprites.cginc"
+            #include "WaterPixel.cginc"
 
             struct contact_v2f
             {
@@ -58,27 +59,28 @@ Shader "Fleet/Ship Water Contact"
 
             fixed4 frag(contact_v2f i) : SV_Target
             {
-                float2 p = i.uv * 2.0 - 1.0;
+                float2 p = WaterPixelSample(i.uv, i.vertex.xy) * 2.0 - 1.0;
                 // Shadow stays close to the hull; only the surrounding water breathes.
                 float shadowDistance = length(p / float2(0.94, 0.65));
-                float shadow = (1.0 - smoothstep(0.48, 1.0, shadowDistance))
+                float shadow = WaterPixelTone(1.0 - smoothstep(0.48, 1.0, shadowDistance), 3.0)
                     * _ShadowOpacity * _ShadowColor.a;
 
+                float2 world = WaterPixelSample(i.worldXY, i.vertex.xy);
                 float phase = _Time.y * _RippleSpeed * 6.283185
-                    + i.worldXY.x * 1.8 + i.worldXY.y * 0.75;
+                    + world.x * 1.8 + world.y * 0.75;
                 float breath = sin(phase);
                 float rippleRadius = 1.0 + breath * _RippleAmount;
                 float2 rippleP = float2(p.x / (0.96 * rippleRadius), (p.y + 0.02) / 0.55);
                 float edge = abs(length(rippleP) - 1.0);
-                float aa = max(fwidth(edge), 0.012);
-                float ring = 1.0 - smoothstep(_FoamWidth, _FoamWidth + aa, edge);
+                float pixelWidth = fwidth(i.uv.y) * WaterPixelSize() * 1.35;
+                float ring = step(edge, max(_FoamWidth, pixelWidth));
                 // Lower-facing broken arcs sit at the waterline instead of encircling the whole ship.
-                float front = 1.0 - smoothstep(-0.10, 0.25, p.y);
-                float fragments = smoothstep(0.15, 0.80,
+                float front = step(p.y, 0.08);
+                float fragments = step(0.42,
                     sin(p.x * 11.0 + phase * 0.45) * 0.5 + 0.5);
                 float foam = ring * front * fragments * _FoamOpacity * _FoamColor.a
                     * lerp(0.85, 1.0, breath * 0.5 + 0.5);
-                foam *= 1.0 - smoothstep(0.88, 1.0, abs(p.x));
+                foam *= step(abs(p.x), 0.96);
 
                 float coverage = SampleSpriteTexture(i.uv).a * i.color.a;
                 float alpha = foam + shadow * (1.0 - foam);

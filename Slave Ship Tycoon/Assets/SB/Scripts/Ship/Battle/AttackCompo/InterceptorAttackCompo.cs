@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using SB.Scripts.Projectiles;
-using SB.Scripts;
 using UnityEngine;
 
 namespace SB.Scripts.AttackCompo
@@ -13,23 +13,21 @@ namespace SB.Scripts.AttackCompo
         [SerializeField, Min(.1f), Tooltip("발사점에서 예상 요격 지점까지의 최대 거리")]
         private float interceptionRange = 5f;
         [SerializeField, Min(.001f)] private float minimumFlightSeconds = .04f;
-        [SerializeField, Min(0f), Tooltip("적 포탄 착탄 전 확보할 최소 여유 시간")]
+        [SerializeField, Min(0f), Tooltip("요격 표적이 아군에게 닿기 전 확보할 최소 여유 시간")]
         private float impactMarginSeconds = .06f;
-        [SerializeField, Tooltip("같은 가로 라인에 배치된 호위함을 보호합니다.")]
-        private bool protectsSameRowOnly = true;
-        [SerializeField, Tooltip("본선을 향하는 포탄은 배치 라인에 관계없이 보호합니다.")]
+        [SerializeField, Tooltip("본선을 향하는 위협도 요격합니다.")]
         private bool protectsMainShip = true;
 
-        private BaseProjectile selectedProjectile;
+        private IInterceptableFlight selectedFlight;
         private Vector3 meetingPoint;
         private float meetingSeconds;
+        private float selectedProjectileSpeed;
         private bool animationCommitted;
 
         public override bool TicksCooldownWithoutTarget => true;
         public override bool FinishesAnimationWithoutTarget => true;
         public int ShotsFired { get; private set; }
-        public bool CoversFormationSlot(Vector2Int sourceSlot, Vector2Int targetSlot, bool isMainShip) =>
-            isMainShip ? protectsMainShip : !protectsSameRowOnly || sourceSlot.y == targetSlot.y;
+        public bool ProtectsMainShip => protectsMainShip;
 
         public override bool TryAcquireTarget() => EnsureTarget();
 
@@ -38,79 +36,53 @@ namespace SB.Scripts.AttackCompo
             if (!IsBattleRunning || OwnerShip == null || !OwnerShip.isActiveAndEnabled || OwnerShip.IsDead)
                 return false;
             if (animationCommitted) return true;
-            selectedProjectile = null;
+            selectedFlight = null;
             if (!CanAttack || firePoint == null || projectilePrefab == null || PoolingManager.Instance == null)
                 return false;
-            int highestPriorityLine = int.MaxValue;
-            float soonestImpact = float.MaxValue;
-            var flights = BaseProjectile.InterceptableFlights;
-            for (int i = 0; i < flights.Count; i++)
+            Vector3 origin = firePoint.position;
+            return TrySelectFlight(BaseProjectile.InterceptableFlights, origin, priorityOnly: true) ||
+                   TrySelectFlight(InterceptableCreatureFlights.Active, origin) ||
+                   TrySelectFlight(BaseProjectile.InterceptableFlights, origin) ||
+                   (OwnerShip.myShipData.ShipType == ShipType.EscortShip &&
+                    TrySelectFlight(CormorantAirTarget.Active, origin, protectAlly: false));
+        }
+
+        private bool TrySelectFlight(IReadOnlyList<IInterceptableFlight> candidates, Vector3 origin,
+            bool priorityOnly = false, bool protectAlly = true)
+        {
+            float launchSpeed = projectileSpeed * (CombatStatCompo != null ? CombatStatCompo.ProjectileSpeedMultiplier : 1f);
+            float soonestImpact = float.PositiveInfinity;
+            float rangeSquared = interceptionRange * interceptionRange;
+            for (int i = 0; i < candidates.Count; i++)
             {
-                BaseProjectile candidate = flights[i];
-                Ship protectedShip = candidate != null ? candidate.IntendedTarget : null;
-                int linePriority = GetProtectionLinePriority(protectedShip);
-                if (!ProtectsTarget(candidate) ||
-                    !InterceptionPrediction.TrySolve(candidate, firePoint.position, projectileSpeed,
-                        minimumFlightSeconds, impactMarginSeconds, out Vector3 point, out float seconds) ||
-                    (point - firePoint.position).sqrMagnitude > interceptionRange * interceptionRange)
-                    continue;
+                IInterceptableFlight candidate = candidates[i];
+                if (priorityOnly && candidate is not BaseProjectile { PrioritizeInterception: true }) continue;
+                if (protectAlly && !ProtectsTarget(candidate.IntendedTarget)) continue;
 
                 float remainingImpact = candidate.RemainingPredictionSeconds;
-                if (linePriority > highestPriorityLine ||
-                    (linePriority == highestPriorityLine && remainingImpact >= soonestImpact))
+                if ((protectAlly && remainingImpact >= soonestImpact) ||
+                    !InterceptionPrediction.TrySolve(candidate, origin, launchSpeed,
+                        minimumFlightSeconds, impactMarginSeconds, out Vector3 point, out float seconds) ||
+                    (point - origin).sqrMagnitude > rangeSquared ||
+                    (!protectAlly && seconds >= soonestImpact))
                     continue;
 
-                selectedProjectile = candidate;
+                selectedFlight = candidate;
                 meetingPoint = point;
                 meetingSeconds = seconds;
-                highestPriorityLine = linePriority;
-                soonestImpact = remainingImpact;
+                selectedProjectileSpeed = launchSpeed;
+                soonestImpact = protectAlly ? remainingImpact : seconds;
             }
-            return selectedProjectile != null;
+            return selectedFlight != null;
         }
 
-        private static int GetProtectionLinePriority(Ship target)
+        private bool ProtectsTarget(Ship ally)
         {
-            if (target == null || target.myShipData.ShipType == ShipType.MainShip)
-                return 0; // The main ship occupies the rear line.
-
-            int column = target.myShipData.SpawnSlot.x;
-            bool targetEnemy = target.myShipData.ShipType == ShipType.Enemy;
-            TargetLine line = targetEnemy
-                ? column switch
-                {
-                    0 => TargetLine.Front,
-                    1 => TargetLine.Middle,
-                    2 => TargetLine.Back,
-                    _ => TargetLine.Any
-                }
-                : column switch
-                {
-                    0 => TargetLine.Back,
-                    1 => TargetLine.Middle,
-                    2 => TargetLine.Front,
-                    _ => TargetLine.Any
-                };
-
-            return line switch
-            {
-                TargetLine.Back => 0,
-                TargetLine.Front => 1,
-                TargetLine.Middle => 2,
-                _ => 3
-            };
-        }
-
-        private bool ProtectsTarget(BaseProjectile projectile)
-        {
-            if (projectile == null || !projectile.CanBeIntercepted) return false;
-            Ship ally = projectile.IntendedTarget;
             if (ally == null) return false;
             bool ownerEnemy = OwnerShip.myShipData.ShipType == ShipType.Enemy;
-            bool targetEnemy = ally.myShipData.ShipType == ShipType.Enemy;
-            if (ownerEnemy != targetEnemy) return false;
-            return CoversFormationSlot(OwnerShip.myShipData.SpawnSlot, ally.myShipData.SpawnSlot,
-                ally.myShipData.ShipType == ShipType.MainShip);
+            ShipType targetType = ally.myShipData.ShipType;
+            return ownerEnemy == (targetType == ShipType.Enemy) &&
+                   (targetType != ShipType.MainShip || protectsMainShip);
         }
 
         // Fire on attack entry: a windup long enough for artillery would miss fast incoming shells.
@@ -123,17 +95,19 @@ namespace SB.Scripts.AttackCompo
 
         protected override void Fire()
         {
-            if (animationCommitted || selectedProjectile == null || !selectedProjectile.CanBeIntercepted) return;
+            if (animationCommitted || selectedFlight == null || !selectedFlight.CanBeIntercepted) return;
             var projectile = PoolingManager.Instance.Get(projectilePrefab, firePoint.position, Quaternion.identity);
             if (projectile == null) return;
-            if (!projectile.Launch(selectedProjectile, firePoint.position, meetingPoint, projectileSpeed, meetingSeconds))
+            if (!projectile.Launch(selectedFlight, firePoint.position, meetingPoint,
+                    selectedProjectileSpeed, meetingSeconds, OwnerShip, FinalAttackDamage))
             {
                 PoolingManager.Instance.Release(projectile);
                 return;
             }
             ShotsFired++;
             PlayMuzzleEffect(firePoint, meetingPoint - firePoint.position);
-            selectedProjectile = null;
+            selectedFlight = null;
+            NotifyShotFired();
         }
 
         protected override void OnAttackExit()
@@ -144,7 +118,7 @@ namespace SB.Scripts.AttackCompo
 
         public override void ResetAttackState()
         {
-            selectedProjectile = null;
+            selectedFlight = null;
             animationCommitted = false;
             base.ResetAttackState();
         }

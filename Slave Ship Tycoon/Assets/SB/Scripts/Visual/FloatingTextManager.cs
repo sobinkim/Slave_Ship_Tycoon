@@ -28,10 +28,13 @@ namespace SB.Scripts.Visual
         [SerializeField] private FloatingTextViewData[] viewDatas = Array.Empty<FloatingTextViewData>();
         [Header("Damage origin (canvas pixels)")]
         [SerializeField] private Vector2 damagePositionOffset = new Vector2(0f, 20f);
+        [SerializeField, Min(0.01f)] private float damageRiseSpeedMultiplier = 1.55f;
+        [SerializeField, Min(0f)] private float damageHorizontalSpread = 18f;
         [SerializeField, Min(0.01f), Tooltip("POP 텍스트에 적용할 MISS 확대 배율")]
         private float interceptionTextScaleMultiplier = 1.35f;
 
         private readonly List<FloatingTextView> activeDamageTexts = new List<FloatingTextView>();
+        private readonly System.Random damagePositionRandom = new System.Random();
 
         private RectTransform canvasRectTransform;
 
@@ -100,9 +103,15 @@ namespace SB.Scripts.Visual
             float scaleMultiplier = evt.TextType == FloatingTextType.Interception && evt.StyleSource == null
                 ? interceptionTextScaleMultiplier
                 : 1f;
-            view.Play(message, anchoredPosition + (isDamage ? damagePositionOffset : Vector2.zero),
+            if (isDamage)
+            {
+                anchoredPosition += damagePositionOffset;
+                anchoredPosition.x += ((float)damagePositionRandom.NextDouble() * 2f - 1f) * damageHorizontalSpread;
+            }
+            view.Play(message, anchoredPosition,
                 scaleMultiplier, evt.StyleSource, evt.StyleWorldHeight, worldCamera, targetCanvas.scaleFactor,
-                evt.TextType == FloatingTextType.Interception ? new Color(0.95f, 0.25f, 0.22f, 1f) : null);
+                evt.TextType == FloatingTextType.Interception ? new Color(0.95f, 0.25f, 0.22f, 1f) : null,
+                riseSpeedMultiplier: isDamage ? damageRiseSpeedMultiplier : 1f);
             if (isBattleFeedback) activeDamageTexts.Add(view);
         }
 

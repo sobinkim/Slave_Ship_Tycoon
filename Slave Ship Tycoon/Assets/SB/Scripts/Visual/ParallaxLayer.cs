@@ -22,6 +22,7 @@ namespace SB.Scripts
         [SerializeField, Tooltip("같은 이미지의 좌우 반전 타일을 번갈아 연결합니다. 초기 타일도 정방향/반전 순으로 배치하세요.")]
         private bool alternateMirroredTiles;
         private SpriteRenderer[] tileRenderers;
+        private double[] spriteLocalX;
         private bool[] shaderWaveTiles;
         private MaterialPropertyBlock waveProperties;
         private float waveTravelDistance;
@@ -33,7 +34,18 @@ namespace SB.Scripts
         private float travelSpeedMultiplier;
 
         public float CurrentScrollSpeed => currentScrollSpeed;
+        public double TravelDistance { get; private set; }
         public float CruiseScrollSpeed => Mathf.Max(0f, scrollSpeed);
+        internal float FirstTileTopY
+        {
+            get
+            {
+                if (tileRenderers != null)
+                    foreach (SpriteRenderer tile in tileRenderers)
+                        if (tile != null && tile.enabled && tile.gameObject.activeInHierarchy) return tile.bounds.max.y;
+                return float.PositiveInfinity;
+            }
+        }
 
         private void Awake()
         {
@@ -41,10 +53,12 @@ namespace SB.Scripts
             previousReferenceX = scrollReference != null ? scrollReference.position.x : 0f;
             waveProperties = new MaterialPropertyBlock();
             tileRenderers = new SpriteRenderer[sprites.Length];
+            spriteLocalX = new double[sprites.Length];
             shaderWaveTiles = new bool[sprites.Length];
             for (int i = 0; i < sprites.Length; i++)
                 if (sprites[i] != null)
                 {
+                    spriteLocalX[i] = sprites[i].localPosition.x;
                     tileRenderers[i] = sprites[i].GetComponent<SpriteRenderer>();
                     SpriteRenderer tile = tileRenderers[i];
                     shaderWaveTiles[i] = tile != null && tile.sharedMaterial != null
@@ -126,14 +140,32 @@ namespace SB.Scripts
 
         private void MoveSprites(float speed)
         {
+            if (spriteLocalX == null || spriteLocalX.Length != sprites.Length)
+            {
+                spriteLocalX = new double[sprites.Length];
+                for (int i = 0; i < sprites.Length; i++)
+                    if (sprites[i] != null) spriteLocalX[i] = sprites[i].localPosition.x;
+            }
+
             float moveAmount = speed * Time.deltaTime;
+            if (_isScrolling || (hasTravelSpeedMultiplier && travelSpeedMultiplier > 0f))
+                TravelDistance += moveAmount;
 
             for (int i = 0; i < sprites.Length; i++)
             {
                 if (sprites[i] == null)
                     continue;
 
-                sprites[i].position += Vector3.left * moveAmount;
+                Transform tile = sprites[i];
+                Vector3 localMove = tile.parent != null
+                    ? tile.parent.InverseTransformVector(Vector3.left * moveAmount)
+                    : Vector3.left * moveAmount;
+                spriteLocalX[i] += localMove.x;
+                Vector3 localPosition = tile.localPosition;
+                localPosition.x = (float)spriteLocalX[i];
+                localPosition.y += localMove.y;
+                localPosition.z += localMove.z;
+                tile.localPosition = localPosition;
             }
         }
 
@@ -171,6 +203,12 @@ namespace SB.Scripts
             Vector3 position = targetSprite.position;
             position.x = rightMostX + spriteWidth;
             targetSprite.position = position;
+            for (int i = 0; i < sprites.Length; i++)
+                if (sprites[i] == targetSprite)
+                {
+                    spriteLocalX[i] = targetSprite.localPosition.x;
+                    break;
+                }
         }
 
         private float GetRightMostX()

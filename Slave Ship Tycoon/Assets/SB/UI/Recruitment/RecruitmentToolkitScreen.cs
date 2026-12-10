@@ -108,12 +108,16 @@ namespace SB.UI.Recruitment
             Bus<CurrencyChangedEvent>.OnEvent += OnCurrencyChanged;
             panelManager.PanelChanged += OnPanelChanged;
             statusLabel.text = string.Empty;
+            BindConstellations();
+            BindFruitShop();
             Refresh();
             OpenStateChanged?.Invoke(true);
         }
 
         private void OnDisable()
         {
+            UnbindConstellations();
+            UnbindFruitShop();
             Bus<CurrencyChangedEvent>.OnEvent -= OnCurrencyChanged;
             if (panelManager != null) panelManager.PanelChanged -= OnPanelChanged;
             if (revealRoutine != null) StopCoroutine(revealRoutine);
@@ -135,23 +139,30 @@ namespace SB.UI.Recruitment
 
         public void Open()
         {
+            if (IsFruitOfferOpen) return;
             if (panelManager != null && panelManager.CurrentPanel == PanelType.Fleet)
                 panelManager.CloseFleet();
             gameObject.SetActive(true);
+            if (IsAtlasOpen && !TryExitAtlas(returnToShop: true)) SetAtlasOpen(false);
         }
-        public void Close() => gameObject.SetActive(false);
+        public void Close()
+        {
+            if (IsFruitOfferOpen) return;
+            if (!TryExitAtlas(returnToShop: false)) gameObject.SetActive(false);
+        }
         private void OpenFormation()
         {
             panelManager.ClickPanelButton(PanelType.Fleet);
         }
         private void OnPanelChanged(PanelType type)
         {
-            if (type == PanelType.Fleet && panelManager.IsFleetOpening) return;
+            if (type == PanelType.Fleet && panelManager.IsFleetOpening && !IsAtlasOpen) return;
             Close();
         }
         private void OnCurrencyChanged(CurrencyChangedEvent evt)
         {
             if (evt.CurrencyType == gachaManager.CurrencyType) Refresh();
+            if (evt.CurrencyType == CurrencyType.Diamond) RefreshObservation();
         }
 
         private void Refresh()

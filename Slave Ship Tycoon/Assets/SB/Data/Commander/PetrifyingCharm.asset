@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d55730ecc0a25469ac9b9fcb01dd39, type: 3}
+  m_Name: PetrifyingCharm
+  m_EditorClassIdentifier: 
+  _skillId: petrifying_charm
+  _displayName: "\uB9E4\uB8CC\uB9E4\uB8CC \uC5F4\uB9E4"
+  _description: "\uC801 \uD568\uC120\uACFC \uD574\uC591 \uD06C\uB9AC\uCCD0\uB97C
+    \uC11C\uC11C\uD788 \uC11D\uD654\uC2DC\uCF1C \uD589\uB3D9\uC744 \uBA48\uCDA5\uB2C8\uB2E4."
+  _icon: {fileID: 21300000, guid: 20c925344c50b77459b933f290dc7c5f, type: 3}
+  _fruitIcon: {fileID: 21300000, guid: 1691c348add86d449b96be7ec9d3439b, type: 3}
+  offerFruitArt: {fileID: 0}
+  offerCardBackdrop: {fileID: 0}
+  offerCardEffect: {fileID: 0}
+  _ownedAtStart: 0
+  _cooldown: 20
+  _duration: 2
+  _useBlackout: 1
+  visibleEnvironment: 0
+  heartOpacity: 0.8
+  heartGrowthSeconds: 0.42
+  heartPulseCount: 3
+  chargeShakeDistance: 0.21
+  burstFlashSeconds: 0.2
+  burstShakeDistance: 0.65
+  burstShakeSeconds: 0.3
+  burstHitStopSeconds: 0
+  burstZoomAmount: 0.08
+  burstZoomInSeconds: 0.08
+  burstZoomOutSeconds: 0.14
+  heartFlightSeconds: {x: 0.15, y: 0.26}
+  petrifySeconds: 0.5
+  petrifyTimingVariation: 0.1
+  minimumFreezeInterval: 0.065
+  releaseSeconds: 0.3
+  heartSprite: {fileID: 21300000, guid: 5b7551380fa0d484181dfb0450ec93cd, type: 3}
+  stoneShardSprite: {fileID: 21300000, guid: f0c72da1959e2fa42a9761e213573629, type: 3}
+  plainSpriteStoneMaterial: {fileID: 2100000, guid: 8904cd7f96ff7434486c0524bf80b340, type: 2}
+  impactShakeDistance: 0.065
+  impactShakeSeconds: 0.1

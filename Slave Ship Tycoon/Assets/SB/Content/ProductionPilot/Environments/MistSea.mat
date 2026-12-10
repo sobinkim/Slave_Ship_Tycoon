@@ -51,6 +51,7 @@ Material:
     - _SwaySpeed: 0.6
     - _SwellScale: 1.22
     - _SwellStrength: 0.6
+    - _TravelOffset: 0
     - _WaveArtOpacity: 0
     - _WaveBaseBlend: 0.4
     - _WaveHeight: 1.5

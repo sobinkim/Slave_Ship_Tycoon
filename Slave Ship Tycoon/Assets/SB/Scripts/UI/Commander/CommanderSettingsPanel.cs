@@ -41,17 +41,12 @@ namespace SB.Scripts
         private void OnLoadout(CommanderSkillLoadoutChangedEvent evt) => Refresh();
         public void ShowMaintenance() { maintenance.SetActive(true); settings.SetActive(false); Refresh(); }
         public void ShowSettings() { maintenance.SetActive(false); settings.SetActive(true); Refresh(); }
-        public void OpenSettings() { panelManager.ClickPanelButton(SB.Scripts.Visual.PanelType.Upgrade); ShowSettings(); }
+        public void OpenSettings() => Bus<CommanderSkillSettingsRequestedEvent>.Raise(new CommanderSkillSettingsRequestedEvent());
         public void SelectFirst() { selectedSlot=0; Refresh(); }
         public void SelectSecond() { selectedSlot=1; Refresh(); }
-        public void RemoveFirst() { manager.UnequipSkill(0); Refresh(); }
-        public void RemoveSecond() { manager.UnequipSkill(1); Refresh(); }
-        private void Equip(int index)
-        {
-            bool success = manager.TryEquipSkill(selectedSlot, rows[index].skill.SkillType);
-            Refresh();
-            status.text = success ? $"{selectedSlot+1}번 슬롯에 {rows[index].skill.DisplayName} 장착" : "이미 장착된 스킬입니다. 기존 슬롯에서 해제하세요.";
-        }
+        public void RemoveFirst() => OpenSettings();
+        public void RemoveSecond() => OpenSettings();
+        private void Equip(int index) => OpenSettings();
         private void Refresh()
         {
             if (manager == null) return;
@@ -67,10 +62,8 @@ namespace SB.Scripts
             foreach(var row in rows)
             {
                 var skill=row.skill;
-                string effect=skill is TotalOffensiveSkillData offensive
-                    ? $"아군 전체 공격 속도 +{offensive.AttackSpeedIncreasePercent:0.#}%"
-                    : skill.Description;
-                row.description.text=$"{skill.DisplayName}  ·  {(skill.Category==CommanderSkillCategory.Support?"지원":"공격")}\n{effect}\n지휘력 {skill.GaugeCost:0.#}  ·  지속 {skill.Duration:0.#}초  ·  재사용 {skill.Cooldown:0.#}초";
+                string effect=skill.Description;
+                row.description.text=$"{skill.DisplayName}  ·  {(skill.Category==CommanderSkillCategory.Support?"지원":"공격")}\n{effect}\n지속 {skill.Duration:0.#}초  ·  재사용 {skill.Cooldown:0.#}초";
                 int equipped=-1;
                 for(int i=0;i<manager.EquippedSlotCount;i++) if(manager.GetEquippedSkill(i)==skill)equipped=i;
                 row.actionLabel.text=equipped>=0?$"{equipped+1}번 장착 중":$"{selectedSlot+1}번에 장착";

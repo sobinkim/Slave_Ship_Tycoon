@@ -680,7 +680,7 @@ namespace SB.UI.InGame
                 out long marketBonus, out long equipmentBonus)) return;
             long total = (long)((decimal)baseValue + marketBonus + equipmentBonus);
             string goalName = currency == CurrencyType.Diamond ? "호위선 모집" :
-                currency == CurrencyType.Emerald ? "지휘 강화" : "함대 강화";
+                currency == CurrencyType.Emerald ? CurrencyTextFormatter.FormatName(currency) : "함대 강화";
             if (transportGoal != null) transportGoal.text = "도착 예상";
             if (transportGoalIcon != null)
                 foreach (CurrencySlot slot in currencySlots)

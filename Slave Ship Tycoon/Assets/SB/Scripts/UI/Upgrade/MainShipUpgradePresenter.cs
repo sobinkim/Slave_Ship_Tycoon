@@ -62,8 +62,6 @@ namespace SB.Scripts.UI.Upgrade
             RefreshSlot(MainShipUpgradeType.AttackSpeedPercent);
             RefreshSlot(MainShipUpgradeType.CargoCapacity);
             RefreshSlot(MainShipUpgradeType.Luck);
-            RefreshSlot(MainShipUpgradeType.CommanderGaugeMax);
-            RefreshSlot(MainShipUpgradeType.CommanderGaugeRecoveryPerSecond);
             RefreshSlot(MainShipUpgradeType.HealthRecoveryPerSecond);
         }
 

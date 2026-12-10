@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using SB.Core.EventBus;
 using SB.Scripts.Commander;
+using SB.Scripts.Fleet;
+using SB.Scripts.Fleet.Effects;
+using SB.UI.Recruitment;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,36 +16,295 @@ namespace SB.UI.InGame
         [SerializeField] private UIDocument document;
         [SerializeField] private CommanderSkillManager manager;
 
-        private readonly List<Button> skillButtons = new List<Button>();
-        private readonly List<Button> slotButtons = new List<Button>();
-        private readonly List<Button> libraryButtons = new List<Button>();
+        [Header("Auto Use Feedback")]
+        [SerializeField, Min(0f)] private float autoGearDegreesPerSecond = 80f;
+
+        private readonly List<(Button Button, SkillCooldownWater Cooldown)> skillButtons = new();
+        private readonly List<(CommanderSkillData Skill, Button Icon, VisualElement Charge)> passiveIcons = new();
+        private VisualElement passiveHud;
+        private VisualElement passiveTooltip;
+        private Button constellationPassiveIcon;
+        private Button bulwarkPassiveIcon;
+        private FrontlineBulwark displayedBulwark;
+        private Constellation? displayedConstellation;
         private VisualElement root;
-        private CommanderSkillData selectedSkill;
-        private int selectedSlot;
+        private Button autoButton;
+        private VisualElement autoGear;
+        private float autoGearAngle;
         private int builtSlotCount = -1;
+
+        private sealed class SkillCooldownWater : VisualElement
+        {
+            private const float ColumnWidth = 6f;
+            private const float PixelHeight = 3f;
+            private const float MaxWaveHeight = 7f;
+            private const float DrainSmoothTime = 0.09f;
+            private static readonly Color32 SurfaceTint = new(85, 121, 111, 86);
+            private static readonly Color32 DepthTint = new(59, 91, 82, 110);
+            private static readonly Color32 RippleTint = new(117, 143, 130, 130);
+            private static readonly Color32 CrestTint = new(158, 179, 162, 174);
+            private static readonly Color32 ReadyGlintTint = new(206, 224, 195, 246);
+            private readonly float slotPhase;
+            private float progress;
+            private float drainVelocity;
+            private float waveTime;
+            private float readyProgress;
+
+            public SkillCooldownWater(int slotIndex)
+            {
+                pickingMode = PickingMode.Ignore;
+                AddToClassList("skill-cooldown-water");
+                slotPhase = slotIndex * 1.7f;
+                generateVisualContent += DrawWater;
+            }
+
+            public void SetProgress(float targetProgress, bool animateDrain = false, float readiness = 0f)
+            {
+                float newProgress = targetProgress;
+                if (animateDrain && targetProgress < progress - 0.005f)
+                    newProgress = Mathf.SmoothDamp(progress, targetProgress, ref drainVelocity, DrainSmoothTime);
+                else
+                    drainVelocity = 0f;
+                float newWaveTime = newProgress > 0f ? Time.time : 0f;
+                if (newProgress == progress && newWaveTime == waveTime && readiness == readyProgress) return;
+                progress = newProgress;
+                waveTime = newWaveTime;
+                readyProgress = readiness;
+                MarkDirtyRepaint();
+            }
+
+            private void DrawWater(MeshGenerationContext context)
+            {
+                float width = contentRect.width;
+                float height = contentRect.height;
+                if (!(progress > 0f && width > 0f && height > 0f)) return;
+
+                float fullWaterline = PixelHeight;
+                float waterline = Mathf.Lerp(height, Mathf.Min(fullWaterline, height), progress);
+                float rippleHeight = Mathf.Lerp(MaxWaveHeight, PixelHeight, Mathf.InverseLerp(0.85f, 1f, progress));
+                float waveHeight = Mathf.Min(rippleHeight, height - waterline);
+                float drainTilt = 13f * Mathf.Clamp01(-drainVelocity * 0.14f);
+                float phase = waveTime * 3.2f + slotPhase;
+                float glintProgress = readyProgress > 0f ? readyProgress : 1f;
+                float glintCenter = Mathf.Lerp(-0.14f, 1.14f, glintProgress);
+                float glintStrength = 1f - Mathf.SmoothStep(0f, 1f, glintProgress);
+                int columnCount = Mathf.CeilToInt(width / ColumnWidth);
+                MeshWriteData mesh = context.Allocate(columnCount * 12, columnCount * 18);
+                ushort vertex = 0;
+
+                for (int column = 0; column < columnCount; column++)
+                {
+                    float left = column * ColumnWidth;
+                    float right = Mathf.Min(left + ColumnWidth, width);
+                    float x = (left + right) * 0.5f / width;
+                    float swell = Mathf.Sin(x * 9.5f - phase);
+                    float ripple = Mathf.Sin(x * 16f - phase * 1.4f);
+                    float surface = waterline + (swell * 0.78f + ripple * 0.22f) * waveHeight + (x - 0.5f) * drainTilt;
+                    surface = Mathf.Clamp(Mathf.Round(surface / PixelHeight) * PixelHeight, 0f, height);
+                    Color32 foam = swell < -0.35f ? CrestTint : RippleTint;
+                    float glint = glintStrength * Mathf.Clamp01(1f - Mathf.Abs(x - glintCenter) * 5f);
+                    foam = Color32.Lerp(foam, ReadyGlintTint, glint);
+                    float foamHeight = glint > 0.55f ? PixelHeight * 2f : PixelHeight;
+                    float foamBottom = Mathf.Min(surface + foamHeight, height);
+                    float shallowBottom = Mathf.Min(foamBottom + PixelHeight * 2f, height);
+
+                    WriteQuad(mesh, vertex, left, shallowBottom, right, height, DepthTint);
+                    WriteQuad(mesh, (ushort)(vertex + 4), left, foamBottom, right, shallowBottom, SurfaceTint);
+                    WriteQuad(mesh, (ushort)(vertex + 8), left, surface, right, foamBottom, foam);
+                    vertex += 12;
+                }
+            }
+
+            private static void WriteQuad(MeshWriteData mesh, ushort first, float left, float top, float right,
+                float bottom, Color32 tint)
+            {
+                mesh.SetNextVertex(new Vertex { position = new Vector3(left, top, Vertex.nearZ), tint = tint });
+                mesh.SetNextVertex(new Vertex { position = new Vector3(right, top, Vertex.nearZ), tint = tint });
+                mesh.SetNextVertex(new Vertex { position = new Vector3(right, bottom, Vertex.nearZ), tint = tint });
+                mesh.SetNextVertex(new Vertex { position = new Vector3(left, bottom, Vertex.nearZ), tint = tint });
+                mesh.SetNextIndex(first);
+                mesh.SetNextIndex((ushort)(first + 1));
+                mesh.SetNextIndex((ushort)(first + 2));
+                mesh.SetNextIndex(first);
+                mesh.SetNextIndex((ushort)(first + 2));
+                mesh.SetNextIndex((ushort)(first + 3));
+            }
+        }
 
         private void OnEnable()
         {
             if (document == null || manager == null)
             { Debug.LogError("CommanderToolkitController의 Document와 Manager를 연결하세요.", this); return; }
             root = document.rootVisualElement;
-            root.Q<Button>("autoButton").clicked += ToggleAuto;
-            root.Q<Button>("equipSkillButton").clicked += EquipSelected;
-            root.Q<Button>("removeSkillButton").clicked += RemoveSelected;
-            Bus<CommanderSkillLoadoutChangedEvent>.OnEvent += OnLoadout;
-            BuildSkills(); RefreshSettings();
+            autoButton = root.Q<Button>("autoButton");
+            autoGear = autoButton.Q("autoGear");
+            autoGearAngle = 0f;
+            autoButton.clicked += ToggleAuto;
+            passiveHud = root.Q("captainPassiveHud");
+            passiveTooltip = root.Q("captainPassiveTooltip");
+            Bus<CommanderSkillLoadoutChangedEvent>.OnEvent += OnPassiveLoadoutChanged;
+            manager.PassiveTriggered += OnPassiveTriggered;
+            BuildPassiveIcons();
+            BuildSkills();
         }
-        private void Start() { BuildSkills(); RefreshSettings(); }
+        private void Start() { BuildSkills(); BuildPassiveIcons(); }
         private void OnDisable()
         {
-            Bus<CommanderSkillLoadoutChangedEvent>.OnEvent -= OnLoadout;
+            Bus<CommanderSkillLoadoutChangedEvent>.OnEvent -= OnPassiveLoadoutChanged;
+            if (manager != null) manager.PassiveTriggered -= OnPassiveTriggered;
             if (root == null) return;
-            root.Q<Button>("autoButton").clicked -= ToggleAuto;
-            root.Q<Button>("equipSkillButton").clicked -= EquipSelected;
-            root.Q<Button>("removeSkillButton").clicked -= RemoveSelected;
-            skillButtons.Clear(); slotButtons.Clear(); libraryButtons.Clear(); root = null;
+            autoButton.clicked -= ToggleAuto;
+            autoButton = null;
+            autoGear = null;
+            skillButtons.Clear();
+            passiveHud?.Q("captainPassiveIcons")?.Clear();
+            passiveIcons.Clear();
+            constellationPassiveIcon = null;
+            bulwarkPassiveIcon = null;
+            displayedBulwark = null;
+            displayedConstellation = null;
+            HidePassiveTooltip();
+            root = null;
         }
-        private void OnLoadout(CommanderSkillLoadoutChangedEvent evt) { BuildSkills(); RefreshSettings(); }
+
+        private void OnPassiveLoadoutChanged(CommanderSkillLoadoutChangedEvent evt) => BuildPassiveIcons();
+
+        private void BuildPassiveIcons()
+        {
+            if (passiveHud == null) return;
+            VisualElement row = passiveHud.Q("captainPassiveIcons");
+            row.Clear();
+            passiveIcons.Clear();
+            HidePassiveTooltip();
+            for (int i = 0; i < manager.EquippedSlotCount; i++)
+            {
+                CommanderSkillData skill = manager.GetEquippedSkill(i);
+                if (skill == null) continue;
+                var passive = CaptainFruitPassive.Get(skill);
+                if (string.IsNullOrEmpty(passive.Name)) continue;
+                var icon = new Button { name = "passive-" + skill.SkillType };
+                icon.AddToClassList("captain-passive-icon");
+                var art = new VisualElement { pickingMode = PickingMode.Ignore };
+                art.AddToClassList("captain-passive-art");
+                ShipCardPresentation.SetIcon(art, skill.FruitIcon != null ? skill.FruitIcon : skill.Icon);
+                icon.Add(art);
+                VisualElement charge = null;
+                if (skill.SkillType == CommanderSkillType.FleetQuickfire)
+                {
+                    charge = new Label { pickingMode = PickingMode.Ignore };
+                    charge.AddToClassList("captain-passive-speed");
+                    icon.Add(charge);
+                }
+                else if (skill.SkillType == CommanderSkillType.FleetIronclad)
+                {
+                    charge = new VisualElement { pickingMode = PickingMode.Ignore };
+                    charge.AddToClassList("captain-passive-charge");
+                    for (int pip = 0; pip < CaptainFruitPassive.ShieldHits; pip++)
+                    {
+                        var marker = new VisualElement { pickingMode = PickingMode.Ignore };
+                        marker.AddToClassList("captain-passive-pip");
+                        charge.Add(marker);
+                    }
+                    icon.Add(charge);
+                }
+                BindPassiveHint(icon, () => ShowPassiveTooltip(skill));
+                row.Add(icon);
+                passiveIcons.Add((skill, icon, charge));
+            }
+            if (constellationPassiveIcon != null) row.Add(constellationPassiveIcon);
+            if (bulwarkPassiveIcon != null) row.Add(bulwarkPassiveIcon);
+        }
+
+        private void UpdateBulwarkPassive()
+        {
+            FrontlineBulwark wall = manager.ActiveFrontlineBulwark;
+            if (passiveHud == null || ReferenceEquals(displayedBulwark, wall)) return;
+
+            if (bulwarkPassiveIcon != null) HidePassiveTooltip();
+            bulwarkPassiveIcon?.RemoveFromHierarchy();
+            bulwarkPassiveIcon = null;
+            displayedBulwark = wall;
+            if (wall == null || wall.PassiveIcon == null) return;
+
+            var icon = new Button { name = "frontlineBulwarkPassiveIcon" };
+            icon.AddToClassList("captain-passive-icon");
+            var art = new VisualElement { pickingMode = PickingMode.Ignore };
+            art.AddToClassList("captain-passive-art");
+            ShipCardPresentation.SetIcon(art, wall.PassiveIcon);
+            icon.Add(art);
+            BindPassiveHint(icon, () => ShowPassiveTooltip("방벽 · 방어 타입 시너지",
+                "방어 타입 함선 3척으로 같은 세로 열을 채우면 발동합니다. " +
+                $"해당 열의 방어함이 받는 피해 {(1f - wall.IncomingDamageMultiplier) * 100f:0.#}% 감소. " +
+                $"방벽에 닿은 크리쳐 이동 속도 {(1f - Mathf.Clamp(wall.CreatureSpeedMultiplier, .1f, 1f)) * 100f:0.#}% 감소."));
+            passiveHud.Q("captainPassiveIcons").Add(icon);
+            bulwarkPassiveIcon = icon;
+        }
+
+        private void UpdateConstellationPassive()
+        {
+            ConstellationBattle battle = ConstellationBattle.Current;
+            Constellation? active = battle?.Active;
+            if (active != displayedConstellation)
+            {
+                if (constellationPassiveIcon != null) HidePassiveTooltip();
+                constellationPassiveIcon?.RemoveFromHierarchy();
+                constellationPassiveIcon = null;
+                displayedConstellation = active;
+                if (active is Constellation kind && passiveHud != null)
+                {
+                    var icon = new Button { name = "constellationPassiveIcon" };
+                    icon.AddToClassList("captain-passive-icon");
+                    var art = new ConstellationChart();
+                    art.AddToClassList("captain-passive-art");
+                    art.Show(kind, (1 << ConstellationCollection.StarCount) - 1);
+                    icon.Add(art);
+                    BindPassiveHint(icon, () => ShowPassiveTooltip(ConstellationArt.Name(kind), ConstellationArt.Effect(kind)));
+                    passiveHud.Q("captainPassiveIcons").Add(icon);
+                    constellationPassiveIcon = icon;
+                }
+            }
+            if (constellationPassiveIcon != null)
+                constellationPassiveIcon.EnableInClassList("just-triggered", Time.time - battle.LastActivation < 0.38f);
+        }
+
+        private void OnPassiveTriggered(CommanderSkillType type)
+        {
+            foreach (var entry in passiveIcons)
+            {
+                if (entry.Skill.SkillType != type) continue;
+                entry.Icon.AddToClassList("just-triggered");
+                if (entry.Icon.userData is IVisualElementScheduledItem pending) pending.Pause();
+                Button icon = entry.Icon;
+                icon.userData = icon.schedule.Execute(() => icon.RemoveFromClassList("just-triggered")).StartingIn(380);
+                return;
+            }
+        }
+
+        private void ShowPassiveTooltip(CommanderSkillData skill)
+        {
+            var passive = CaptainFruitPassive.Get(skill);
+            ShowPassiveTooltip(passive.Name, $"{passive.Description}\n추천 · {CaptainFruitPassive.RecommendedShip(skill.SkillType)}");
+        }
+
+        private void BindPassiveHint(Button icon, System.Action show)
+        {
+            icon.RegisterCallback<PointerEnterEvent>(_ => show());
+            icon.RegisterCallback<PointerLeaveEvent>(_ => HidePassiveTooltip());
+            icon.RegisterCallback<FocusInEvent>(_ => show());
+            icon.RegisterCallback<FocusOutEvent>(_ => HidePassiveTooltip());
+            icon.clicked += show;
+        }
+
+        private void ShowPassiveTooltip(string name, string description)
+        {
+            if (passiveTooltip == null) return;
+            passiveTooltip.Q<Label>("captainPassiveName").text = name;
+            passiveTooltip.Q<Label>("captainPassiveDescription").text = description;
+            passiveTooltip.RemoveFromClassList("hidden");
+        }
+
+        private void HidePassiveTooltip() => passiveTooltip?.AddToClassList("hidden");
+
         private void ToggleAuto() => manager.SetAutoUseEnabled(!manager.IsAutoUseEnabled);
 
         private static void AddIcon(Button button)
@@ -54,22 +316,21 @@ namespace SB.UI.InGame
         }
         private static void SetIcon(Button button, CommanderSkillData skill)
         {
-            ShipCardPresentation.SetIcon(button.Q("icon"), skill != null ? skill.Icon : null);
+            ShipCardPresentation.SetIcon(button.Q("icon"), skill != null ? skill.FruitIcon : null);
             Label missing = button.Q<Label>("missingIcon");
             missing.text = skill != null ? skill.DisplayName : "+";
             missing.EnableInClassList("skill-icon-fallback", skill != null);
-            button.EnableInClassList("has-text-icon", skill != null && skill.Icon == null);
-            missing.EnableInClassList("hidden", skill != null && skill.Icon != null);
+            button.EnableInClassList("has-text-icon", skill != null && skill.FruitIcon == null);
+            missing.EnableInClassList("hidden", skill != null && skill.FruitIcon != null);
         }
         private void BuildSkills()
         {
             if (root == null) return;
-            skillButtons.Clear(); slotButtons.Clear(); libraryButtons.Clear();
-            VisualElement bar = root.Q("skillBar"); bar.Clear();
-            VisualElement slots = root.Q("commanderSlots"); slots.Clear();
-            VisualElement library = root.Q("commanderRows"); library.Clear();
+            skillButtons.Clear();
+            VisualElement bar = root.Q("skillBar");
+            bar.Clear();
             builtSlotCount = manager.EquippedSlotCount;
-            selectedSlot = Mathf.Clamp(selectedSlot, 0, Mathf.Max(0, builtSlotCount - 1));
+            bar.EnableInClassList("has-extra-slots", builtSlotCount > 6);
             for (int i = 0; i < builtSlotCount; i++)
             {
                 int slotIndex = i;
@@ -92,141 +353,103 @@ namespace SB.UI.InGame
                     }
                 });
                 use.AddToClassList("harbor-button"); use.AddToClassList("command-skill");
+                var cooldownWater = new SkillCooldownWater(slotIndex);
+                use.Add(cooldownWater);
                 AddIcon(use);
-                var cooldown = new Label { name = "cooldown", pickingMode = PickingMode.Ignore };
-                cooldown.AddToClassList("skill-cooldown"); use.Add(cooldown);
-                var cost = new Label { name = "skillCost", pickingMode = PickingMode.Ignore };
-                cost.AddToClassList("skill-cost"); use.Add(cost);
-                var track = new VisualElement { pickingMode = PickingMode.Ignore }; track.AddToClassList("skill-charge-track");
-                var fill = new VisualElement { name = "chargeFill", pickingMode = PickingMode.Ignore }; fill.AddToClassList("skill-charge-fill");
-                track.Add(fill); use.Insert(1, track); skillCell.Add(use);
+                var status = new Label { name = "skillStatus", pickingMode = PickingMode.Ignore };
+                status.AddToClassList("skill-status"); status.AddToClassList("hidden"); use.Add(status);
+                skillCell.Add(use);
                 var skillName = new Label { name = "skillName", pickingMode = PickingMode.Ignore }; skillName.AddToClassList("skill-caption"); skillCell.Add(skillName);
-                var state = new Label { name = "state", pickingMode = PickingMode.Ignore }; state.AddToClassList("skill-state"); skillCell.Add(state);
-                bar.Add(skillCell); skillButtons.Add(use);
+                bar.Add(skillCell); skillButtons.Add((use, cooldownWater));
 
-                var slot = new Button(() =>
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (root == null) return;
+            UpdateConstellationPassive();
+            UpdateBulwarkPassive();
+            bool showPassives = bulwarkPassiveIcon != null || constellationPassiveIcon != null ||
+                (manager.IsBattleRunning && passiveIcons.Count > 0);
+            passiveHud?.EnableInClassList("hidden", !showPassives);
+            if (!showPassives) HidePassiveTooltip();
+            foreach (var entry in passiveIcons)
+            {
+                entry.Icon.EnableInClassList("is-captain-down", !manager.HasLivingCaptain(entry.Skill.SkillType));
+                if (entry.Charge == null) continue;
+                int count = manager.GetPassiveCharge(entry.Skill.SkillType);
+                if (entry.Charge is Label speed)
                 {
-                    selectedSlot = slotIndex;
-                    CommanderSkillData equipped = manager.GetEquippedSkill(slotIndex);
-                    if (equipped != null) selectedSkill = equipped;
-                    RefreshSettings();
-                });
-                slot.AddToClassList("harbor-button"); slot.AddToClassList("loadout-slot"); AddIcon(slot);
-                var number = new Label((i + 1).ToString()) { pickingMode = PickingMode.Ignore };
-                number.AddToClassList("slot-number"); slot.Add(number);
-                var caption = new Label { name = "caption", pickingMode = PickingMode.Ignore }; caption.AddToClassList("slot-caption"); slot.Add(caption);
-                slots.Add(slot); slotButtons.Add(slot);
+                    if (speed.userData is not int previousCount || previousCount != count)
+                    {
+                        speed.text = $"+{count * CaptainFruitPassive.QuickfireSpeedPerShot * 100f:0}%";
+                        speed.userData = count;
+                    }
+                    continue;
+                }
+                for (int i = 0; i < entry.Charge.childCount; i++)
+                    entry.Charge[i].EnableInClassList("is-filled", i < count);
             }
-            // The manager's database is the single catalog used by combat and the skill page.
-            foreach (CommanderSkillData skill in manager.AvailableSkills)
+            if (builtSlotCount != manager.EquippedSlotCount) BuildSkills();
+            bool autoEnabled = manager.IsAutoUseEnabled;
+            autoButton.tooltip = autoEnabled ? "스킬 자동 사용 켬" : "스킬 자동 사용 끔";
+            autoButton.EnableInClassList("is-auto-enabled", autoEnabled);
+            if (autoEnabled && autoGear != null)
             {
-                if (skill == null) continue;
-                CommanderSkillData entry = skill;
-                if (selectedSkill == null) selectedSkill = entry;
-                var card = new Button(() => { selectedSkill = entry; RefreshSettings(); }) { userData = entry };
-                card.AddToClassList("harbor-button"); card.AddToClassList("library-skill"); AddIcon(card); SetIcon(card, entry);
-                var name = new Label(entry.DisplayName) { pickingMode = PickingMode.Ignore }; name.AddToClassList("library-name"); card.Add(name);
-                var badge = new Label { name = "badge", pickingMode = PickingMode.Ignore }; badge.AddToClassList("library-badge"); card.Add(badge);
-                library.Add(card); libraryButtons.Add(card);
+                autoGearAngle = Mathf.Repeat(autoGearAngle + autoGearDegreesPerSecond * Time.unscaledDeltaTime, 360f);
+                autoGear.style.rotate = new Rotate(Angle.Degrees(autoGearAngle));
             }
-        }
-        private int EquippedIndex(CommanderSkillData skill)
-        {
-            if (skill == null) return -1;
-            for (int i = 0; i < manager.EquippedSlotCount; i++)
-                if (manager.GetEquippedSkill(i) == skill) return i;
-            return -1;
-        }
-        private void EquipSelected()
-        {
-            if (selectedSkill == null) return;
-            bool success = manager.TryEquipSkill(selectedSlot, selectedSkill.SkillType);
-            RefreshSettings();
-            root.Q<Label>("commanderStatus").text = success
-                ? $"{selectedSlot + 1}번에 {selectedSkill.DisplayName} 장착"
-                : "이미 장착된 스킬이거나 사용할 수 없는 슬롯입니다.";
-        }
-        private void RemoveSelected()
-        {
-            manager.UnequipSkill(selectedSlot);
-            RefreshSettings();
-            root.Q<Label>("commanderStatus").text = $"{selectedSlot + 1}번 슬롯 해제";
-        }
-        public void RefreshSettings()
-        {
-            if (root == null) return;
-            for (int i = 0; i < slotButtons.Count; i++)
-            {
-                CommanderSkillData skill = manager.GetEquippedSkill(i);
-                SetIcon(slotButtons[i], skill);
-                slotButtons[i].Q<Label>("caption").text = skill != null ? skill.DisplayName : "빈 슬롯";
-                slotButtons[i].EnableInClassList("is-selected", i == selectedSlot);
-            }
-            foreach (Button card in libraryButtons)
-            {
-                var skill = (CommanderSkillData)card.userData;
-                int equipped = EquippedIndex(skill);
-                card.Q<Label>("badge").text = equipped >= 0 ? $"{equipped + 1}번 장착 중" : "미장착";
-                card.EnableInClassList("is-selected", selectedSkill == skill);
-            }
-            root.Q<Label>("selectedSkillName").text = selectedSkill != null ? selectedSkill.DisplayName : "등록된 스킬 없음";
-            string effect = selectedSkill is TotalOffensiveSkillData offensive
-                ? $"아군 전체 공격 속도 +{offensive.AttackSpeedIncreasePercent:0.#}%"
-                : selectedSkill != null ? selectedSkill.Description : "아직 사용할 수 있는 스킬이 없습니다.";
-            root.Q<Label>("selectedSkillDescription").text = selectedSkill != null
-                ? $"{effect}\n지휘 {selectedSkill.GaugeCost:0.#} · 지속 {selectedSkill.Duration:0.#}초 · 재사용 {selectedSkill.Cooldown:0.#}초"
-                : effect;
-            int equippedIndex = EquippedIndex(selectedSkill);
-            Button equip = root.Q<Button>("equipSkillButton");
-            equip.text = equippedIndex >= 0 ? $"{equippedIndex + 1}번 장착 중" : $"{selectedSlot + 1}번에 장착";
-            equip.SetEnabled(selectedSkill != null && equippedIndex < 0 && builtSlotCount > 0);
-            root.Q<Button>("removeSkillButton").SetEnabled(manager.GetEquippedSkill(selectedSlot) != null);
-            root.Q<Label>("commanderStatus").text = "장착은 즉시 반영됩니다 · 재사용 대기 유지";
-        }
-        private void Update()
-        {
-            if (root == null) return;
-            if (builtSlotCount != manager.EquippedSlotCount) { BuildSkills(); RefreshSettings(); }
-            root.Q<Label>("gaugeText").text = manager.MaxGauge > 0 ? $"{manager.CurrentGauge:0} / {manager.MaxGauge:0}" : "전투 대기";
-            root.Q("gaugeFill").style.width = Length.Percent(manager.MaxGauge > 0 ? Mathf.Clamp01(manager.CurrentGauge / manager.MaxGauge) * 100 : 0);
-            Button auto = root.Q<Button>("autoButton");
-            auto.text = manager.IsAutoUseEnabled ? "자동 사용 켬" : "자동 사용 끔";
-            auto.tooltip = "지휘 스킬 자동 사용";
-            auto.EnableInClassList("primary-button", manager.IsAutoUseEnabled);
             for (int i = 0; i < skillButtons.Count; i++)
             {
-                Button button = skillButtons[i];
+                var (button, cooldownWater) = skillButtons[i];
                 CommanderSkillData skill = manager.GetEquippedSkill(i);
                 button.parent.Q<Label>("skillName").text = skill != null ? skill.DisplayName : "미장착";
                 SetIcon(button, skill);
-                bool hasSkill = skill != null && manager.TryGetRuntimeState(skill.SkillType, out _);
-                button.Q<Label>("skillCost").text = hasSkill ? $"{skill.GaugeCost:0}" : "";
+                CommanderSkillRuntimeState state = null;
+                bool hasSkill = skill != null && manager.TryGetRuntimeState(skill.SkillType, out state);
+                VisualElement icon = button.Q("icon");
+                Label statusLabel = button.Q<Label>("skillStatus");
                 if (!hasSkill)
                 {
+                    icon.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+                    statusLabel.AddToClassList("hidden");
                     button.SetEnabled(skill == null); button.tooltip = skill == null ? "눌러서 스킬 장착" : "스킬 설정을 확인하세요";
-                    button.parent.Q<Label>("state").text = "미장착";
-                    button.Q<Label>("cooldown").text = "";
-                    button.Q("chargeFill").style.height = Length.Percent(0);
-                    button.RemoveFromClassList("is-active"); button.RemoveFromClassList("is-ready"); button.RemoveFromClassList("is-cooling");
+                    cooldownWater.SetProgress(0f);
+                    button.RemoveFromClassList("is-active"); button.RemoveFromClassList("is-ready");
+                    button.RemoveFromClassList("is-casting");
+                    button.RemoveFromClassList("is-captain-down");
                     continue;
                 }
-                manager.TryGetRuntimeState(skill.SkillType, out CommanderSkillRuntimeState state);
+
                 bool canUse = manager.CanUseSkill(skill.SkillType);
-                float gauge = skill.GaugeCost > 0 ? Mathf.Clamp01(manager.CurrentGauge / skill.GaugeCost) : 1;
+                bool captainDown = manager.IsBattleRunning && !state.IsActive && !manager.HasLivingCaptain(skill.SkillType);
+                float readiness = state.ReadyProgress;
+                icon.style.unityBackgroundImageTintColor = state.IsActive || captainDown
+                    ? new StyleColor(StyleKeyword.Null)
+                    : new StyleColor(state.ShowReadyBrightness ? Color.white : (Color)new Color32(144, 149, 144, 255));
                 float cooldown = skill.Cooldown > 0 ? 1 - Mathf.Clamp01(state.RemainingCooldown / skill.Cooldown) : 1;
                 button.SetEnabled(canUse);
-                button.EnableInClassList("is-active", state.IsActive); button.EnableInClassList("is-ready", canUse);
-                button.EnableInClassList("is-cooling", state.RemainingCooldown > 0);
-                string status = state.IsActive ? "사용 중"
-                    : state.RemainingCooldown > 0 ? "재사용 대기"
-                    : !manager.IsBattleRunning ? "전투 대기"
-                    : gauge < 1 ? "지휘력 부족" : canUse ? "사용 가능" : "대상 없음";
-                button.parent.Q<Label>("state").text = status;
-                button.tooltip = $"{skill.DisplayName} · 지휘 {skill.GaugeCost:0} · {status}";
-                button.Q<Label>("cooldown").text = state.IsActive ? $"{state.RemainingDuration:0.0}"
-                    : state.RemainingCooldown > 0 ? $"{state.RemainingCooldown:0.0}" : "";
-                // The warm cooldown fill grows upward from the bottom of the icon.
-                button.Q("chargeFill").style.height = Length.Percent(cooldown * 100f);
+                button.EnableInClassList("is-active", state.IsActive);
+                button.EnableInClassList("is-ready", canUse);
+                button.EnableInClassList("is-casting", state.IsCasting && !captainDown);
+                button.EnableInClassList("is-captain-down", captainDown);
+
+                (string shortStatus, string status) = state switch
+                {
+                    _ when captainDown => ("침몰", "함선 침몰"),
+                    { IsCasting: true } => (string.Empty, "시전 중"),
+                    { IsActive: true } => ($"{state.RemainingDuration:0.0}초", "사용 중"),
+                    { RemainingCooldown: > 0f } => ($"{Mathf.Ceil(state.RemainingCooldown * 10f) * 0.1f:0.0}초", "재사용 대기"),
+                    _ when canUse => (string.Empty, "사용 가능"),
+                    _ when state.ShowReadyBrightness => (string.Empty, "사용 준비 중"),
+                    _ when manager.IsBattleRunning => ("대기", "사용 대기"),
+                    _ => ("전투 대기", "전투 대기")
+                };
+                statusLabel.text = shortStatus;
+                statusLabel.EnableInClassList("hidden", string.IsNullOrEmpty(shortStatus));
+                button.tooltip = $"{skill.DisplayName} · {status}";
+                cooldownWater.SetProgress(captainDown || state.IsCasting ? 0f : cooldown, animateDrain: !captainDown, readiness: readiness);
             }
         }
     }

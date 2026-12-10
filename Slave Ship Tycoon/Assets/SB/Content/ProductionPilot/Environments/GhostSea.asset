@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be6e9155c81a522488bc999fbd2303f8, type: 3}
+  m_Name: GhostSea
+  m_EditorClassIdentifier: 
+  skySprite: {fileID: 0}
+  skyTint: {r: 0.29, g: 0.34, b: 0.54, a: 1}
+  distantSprite: {fileID: 21300000, guid: a8ea9394e1aa9ea4fafaa00ff9fff2a0, type: 3}
+  distantTint: {r: 0.33, g: 0.46, b: 0.57, a: 1}
+  seaMaterial: {fileID: 2100000, guid: 79f16d55fa8efe34393bcf2aca3e4de7, type: 2}
+  swarmerSprite: {fileID: 21300000, guid: a8ef0810a14048242a51b80bb75ab6ef, type: 3}
+  chargerSprite: {fileID: 21300000, guid: a67a9bcd3fc5c5e4cb6aa393e4c0a2f2, type: 3}
+  seaCreaturePrefabs:
+  - {fileID: 2511432137152508320, guid: c779fa4fe5a399047b20eaa63747a7ec, type: 3}
+  - {fileID: 1520602702519332224, guid: 3c6e2008ab242f74589744dd30d54ade, type: 3}
+  - {fileID: 1437203041526696796, guid: 1d2f90e33fff24949ae028691ffa178f, type: 3}
+  aerialCreaturePrefab: {fileID: 852175587439468474, guid: e2a506b12154bd04da4f746c1f46a6b1, type: 3}

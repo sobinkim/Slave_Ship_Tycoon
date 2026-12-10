@@ -257,12 +257,7 @@ SellChapterCompletedEvent
 - `Assets/SB/Scripts/Ship/ShipStatCompo.cs`
 - `Assets/SB/Scripts/Ship/MainShip.cs`
 
-추가 강화 타입:
-
-- `CommanderGaugeMax`
-- `CommanderGaugeRecoveryPerSecond`
-
-두 강화는 씬에서 Emerald를 비용으로 사용한다. `UpgradeGrowthData`가 `CurrencyType`을 직접 가지므로 강화마다 비용 재화를 다르게 설정할 수 있다.
+`UpgradeGrowthData`가 `CurrencyType`을 직접 가지므로 강화마다 비용 재화를 다르게 설정할 수 있다.
 
 강화 비용도 재화와 같은 `long` 경로를 사용한다.
 

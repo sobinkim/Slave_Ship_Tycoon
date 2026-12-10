@@ -8,7 +8,7 @@ using UnityEngine;
 namespace SB.Scripts.Bounty
 {
     public enum PursuitState { Inactive, Entering, Chasing, Result }
-    public enum PursuitResult { Success, Escaped, MainShipLost, Retreated }
+    public enum PursuitResult { Success, Escaped, FleetLost, Retreated }
 
     [DisallowMultipleComponent]
     public sealed class BountyPursuitController : MonoBehaviour
@@ -28,8 +28,8 @@ namespace SB.Scripts.Bounty
 
         private readonly List<Ship> playerShips = new List<Ship>();
         private readonly List<ShipWakeEffect> sailingWakes = new List<ShipWakeEffect>();
-        private readonly Dictionary<Vector2Int, float> previousHealth = new Dictionary<Vector2Int, float>();
-        private float previousMainHealth = 1f;
+        private readonly Dictionary<PlayerFleetLoadout.EscortDeployment, float> previousHealth =
+            new Dictionary<PlayerFleetLoadout.EscortDeployment, float>();
         private float enteringSeconds;
         private float resultSeconds;
         private EntityHealth targetHealth;
@@ -90,9 +90,10 @@ namespace SB.Scripts.Bounty
             spawner.CollectPlayerShips(playerShips);
             foreach (Ship ship in playerShips)
             {
+                var deployment = spawner.GetSpawnedDeployment(ship);
                 var health = ship.GetCompo<EntityHealth>();
-                if (ship is MainShip) previousMainHealth = health != null ? health.NormalizedHealth : 1f;
-                else previousHealth[ship.myShipData.SpawnSlot] = health != null ? health.NormalizedHealth : 1f;
+                if (deployment != null && health != null)
+                    previousHealth[deployment] = health.IsAlive ? health.NormalizedHealth : spawner.EscortRevivalHealthRatio;
             }
             // Ends projectiles, commander skills and creature encounters before switching the roster.
             Bus<StageBattleEndedEvent>.Raise(new StageBattleEndedEvent(false));
@@ -190,10 +191,13 @@ namespace SB.Scripts.Bounty
         {
             if (!restoringHealth || IsActive) return;
             restoringHealth = false;
-            evt.BattleSpawnData.MainShip?.GetCompo<EntityHealth>()?.ResetHealth(previousMainHealth);
             foreach (Ship ship in evt.BattleSpawnData.EscortShips)
-                if (previousHealth.TryGetValue(ship.myShipData.SpawnSlot, out float ratio))
+            {
+                var deployment = spawner.GetSpawnedDeployment(ship);
+                if (deployment != null && previousHealth.TryGetValue(deployment, out float ratio))
                     ship.GetCompo<EntityHealth>()?.ResetHealth(ratio);
+            }
+            previousHealth.Clear();
         }
 
         private void HandleBattleStarted(BattleStartEvent evt)
@@ -254,13 +258,7 @@ namespace SB.Scripts.Bounty
             if (State != PursuitState.Chasing) return;
             if (evt.IsClear) Result = PursuitResult.Success;
             else if (Result != PursuitResult.Escaped && Result != PursuitResult.Retreated)
-                Result = PursuitResult.MainShipLost;
-            else if (Result == PursuitResult.Retreated)
-            {
-                spawner.CollectPlayerShips(playerShips);
-                foreach (Ship ship in playerShips)
-                    if (ship is MainShip && ship.IsDead) Result = PursuitResult.MainShipLost;
-            }
+                Result = PursuitResult.FleetLost;
             State = PursuitState.Result;
             pursuitMotor.Stop();
             resultSeconds = 0f;

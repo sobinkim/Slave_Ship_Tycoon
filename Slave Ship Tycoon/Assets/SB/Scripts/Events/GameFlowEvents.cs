@@ -26,10 +26,14 @@ namespace SB.Core.EventBus
     public readonly struct StageBattleEndedEvent : IEvent
     {
         public readonly bool IsClear;
+        public readonly bool BossTimeExpired;
+        public readonly bool IsBossBattle;
 
-        public StageBattleEndedEvent(bool isClear)
+        public StageBattleEndedEvent(bool isClear, bool bossTimeExpired = false, bool isBossBattle = false)
         {
             IsClear = isClear;
+            BossTimeExpired = !isClear && bossTimeExpired;
+            IsBossBattle = isBossBattle;
         }
     }
 
@@ -52,12 +56,14 @@ namespace SB.Core.EventBus
         public readonly int Chapter;
         public readonly int Stage;
         public readonly bool IsBossBattle;
+        public readonly bool BossTimeExpired;
 
-        public StageFailedEvent(int chapter, int stage, bool isBossBattle)
+        public StageFailedEvent(int chapter, int stage, bool isBossBattle, bool bossTimeExpired = false)
         {
             Chapter = chapter;
             Stage = stage;
             IsBossBattle = isBossBattle;
+            BossTimeExpired = isBossBattle && bossTimeExpired;
         }
     }
 

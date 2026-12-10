@@ -11,11 +11,14 @@ namespace SB.Scripts
         public MainShip MainShip { get; }
         public IReadOnlyList<Ship> EscortShips => escortShips ?? Array.Empty<Ship>();
         public StageEnemySpawnData EnemySpawnData { get; }
+        internal Enemy Boss { get; }
 
-        public BattleSpawnData(MainShip mainShip, IReadOnlyList<Ship> spawnedEscortShips, StageEnemySpawnData enemySpawnData)
+        public BattleSpawnData(MainShip mainShip, IReadOnlyList<Ship> spawnedEscortShips,
+            StageEnemySpawnData enemySpawnData, Enemy boss = null)
         {
             MainShip = mainShip;
             EnemySpawnData = enemySpawnData;
+            Boss = boss;
 
             escortShips = new Ship[spawnedEscortShips?.Count ?? 0];
 
@@ -30,10 +33,12 @@ namespace SB.Core.EventBus
     public readonly struct StageBattleInitializedEvent : IEvent
     {
         public readonly BattleSpawnData BattleSpawnData;
+        public readonly bool ContinuesVoyage;
 
-        public StageBattleInitializedEvent(BattleSpawnData battleSpawnData)
+        public StageBattleInitializedEvent(BattleSpawnData battleSpawnData, bool continuesVoyage = false)
         {
             BattleSpawnData = battleSpawnData;
+            ContinuesVoyage = continuesVoyage;
         }
     }
 

@@ -29,10 +29,10 @@ namespace SB.Scripts
         {
             Distance = distance;
             Vector3 travel = Vector3.right * distance;
-            fleetSpawnRoot.position = fleetOrigin + travel;
-            followingCamera.position = cameraOrigin + travel;
-            backgroundRoot.position = backgroundOrigin + travel;
-            entryRoot.position = entryOrigin + travel;
+            if (fleetSpawnRoot != null) fleetSpawnRoot.position = fleetOrigin + travel;
+            if (followingCamera != null) followingCamera.position = cameraOrigin + travel;
+            if (backgroundRoot != null) backgroundRoot.position = backgroundOrigin + travel;
+            if (entryRoot != null) entryRoot.position = entryOrigin + travel;
         }
 
         private void OnDisable()

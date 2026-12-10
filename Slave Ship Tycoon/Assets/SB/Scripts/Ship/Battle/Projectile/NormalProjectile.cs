@@ -1,6 +1,8 @@
 using System;
 using SB.Core;
 using SB.Scripts.AttackCompo;
+using SB.Scripts.Commander;
+using SB.Scripts.Fleet;
 using UnityEngine;
 
 namespace SB.Scripts.Projectiles
@@ -25,12 +27,20 @@ namespace SB.Scripts.Projectiles
         protected override void OnTargetImpact(Ship target, float damage, Vector3 impactPosition)
         {
             AttackImpactType impactType = ImpactType;
+            ProjectileLaunchData shot = LaunchData;
             TargetImpacted?.Invoke();
             EntityHealth health = target.GetCompo<EntityHealth>();
             float previousHealth = health != null ? health.CurrentHealth : 0f;
+            ConstellationBattle constellation = ConstellationBattle.Current;
+            if (constellation != null && health != null)
+                damage = constellation.ModifyHit(shot, target, damage);
             health?.ApplyDamage(damage, impactPosition);
             if (health != null && health.CurrentHealth < previousHealth)
             {
+                constellation?.RecordHit(shot, target);
+                if (shot.TriggersFruitPassive)
+                    CommanderSkillManager.PassiveManager?.OnPassiveShotHit(shot, target, impactPosition,
+                        previousHealth - health.CurrentHealth);
                 target.GetComponent<ShipWoodImpactFeedback>()?.Play(impactPosition);
                 AttackImpactFeedback.ReportHit(impactType);
             }

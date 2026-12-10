@@ -11,12 +11,7 @@ namespace SB.Scripts.Projectiles
 
         protected override void OnTargetImpact(Ship target, float amount, Vector3 impactPosition)
         {
-            if (target == null || target.IsDead || smokeCloudPrefab == null || PoolingManager.Instance == null) return;
-            // A second hit refreshes the same cloud rather than stacking accuracy penalties.
-            SmokeCloudEffect cloud = target.SmokeCloud;
-            if (cloud == null)
-                cloud = PoolingManager.Instance.Get(smokeCloudPrefab, impactPosition, Quaternion.identity);
-            cloud?.Play(target);
+            SmokeCloudEffect.ApplyTo(target, smokeCloudPrefab, impactPosition);
         }
 
         protected override void OnWaterImpact(Vector3 impactPosition)

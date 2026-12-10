@@ -1,0 +1,305 @@
+.recruitment-root {
+    --constellation-ink: #E5DDC6;
+    --constellation-muted: #B3BDB5;
+    --constellation-gold: #C5AB79;
+    --constellation-night: #1B2A35;
+    --constellation-chart: #172833;
+    --constellation-line: #4D6572;
+    -unity-font-definition: url("project://database/Assets/SB/Fonts/Pixel/Galmuri11%20UI.asset?fileID=11400000&guid=ea463bc9118de694aad10d4e33827969&type=2#Galmuri11%20UI");
+}
+
+.recruitment-content { justify-content: flex-start; }
+.recruitment-scroll { flex-grow: 1; min-height: 0; }
+.constellation-observation {
+    width: 100%; min-height: 560px; flex-shrink: 0; margin-top: 28px;
+    padding-top: 12px; padding-bottom: 24px;
+    border-top-width: 1px; border-top-color: #56594D;
+}
+.constellation-row { flex-direction: row; align-items: center; justify-content: space-between; }
+.constellation-section-header { min-height: 72px; }
+.constellation-flex { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.constellation-title { font-size: var(--ui-font-title); color: var(--constellation-ink); margin: 0; padding: 0; }
+.constellation-name { font-size: var(--ui-font-item); color: var(--constellation-ink); margin: 0; padding: 0; }
+.constellation-muted { font-size: var(--ui-font-caption); color: var(--constellation-muted); margin: 0; padding: 0; white-space: normal; }
+.constellation-quiet {
+    min-height: 48px; padding: 0 12px; margin: 0; border-width: 0;
+    background-color: rgba(0,0,0,0); color: var(--constellation-gold);
+    font-size: var(--ui-font-caption);
+}
+.constellation-button {
+    min-height: 64px; margin: 0; padding: 4px 16px; border-width: 1px;
+    border-color: #6D715C; background-color: #353B33; color: var(--constellation-ink);
+    font-size: var(--ui-font-body);
+    justify-content: center; align-items: center;
+}
+.constellation-button:hover { -unity-background-image-tint-color: #FFF4D4; }
+.constellation-button, .constellation-focus-icon,
+.constellation-preview, .constellation-atlas-chart {
+    border-width: 0;
+    background-image: url("../Fleet/Art/Fleet-Frame-idle.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px;
+}
+.constellation-button.constellation-primary {
+    background-image: url("../Fleet/Art/Fleet-Frame-selected.png");
+}
+.constellation-focus-card { background-color: #272B26; min-height: 116px; padding: 12px 18px; margin-bottom: 12px; }
+.constellation-focus-icon { width: 82px; height: 82px; margin-right: 20px; padding: 18px; }
+.constellation-focus-icon > .constellation-star { flex-grow: 1; }
+.constellation-star-art {
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+}
+.constellation-star-leo { background-image: url("Art/Star-Leo.png"); }
+.constellation-star-taurus { background-image: url("Art/Star-Taurus.png"); }
+.constellation-star-sagittarius { background-image: url("Art/Star-Sagittarius.png"); }
+.constellation-star-material { background-image: url("Art/Star-Material.png"); }
+.constellation-rotation { align-items: flex-end; margin-left: 16px; }
+.constellation-countdown { font-size: var(--ui-font-description); color: var(--constellation-gold); margin: 4px 0 0; padding: 0; }
+.constellation-price { color: var(--constellation-ink); font-size: var(--ui-font-value); padding: 0; }
+.constellation-preview, .constellation-atlas-chart {
+    padding: 13px;
+}
+.constellation-canvas {
+    background-color: var(--constellation-chart);
+    border-width: 1px; border-color: #515D59;
+    overflow: hidden;
+}
+.constellation-preview { height: 158px; margin-bottom: 16px; }
+.constellation-observation-actions { flex-shrink: 0; }
+.constellation-observation-actions > .constellation-button { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 104px; }
+.constellation-observation-actions > .constellation-primary { margin-left: 16px; }
+.constellation-diamond-row { flex-direction: row; align-items: center; justify-content: center; }
+.constellation-diamond { width: 28px; height: 28px; margin-right: 8px; background-image: url("../InGame/Icons/Pixel/Diamond.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+#observationStatus { margin-top: 8px; }
+
+.constellation-atlas, .constellation-result {
+    position: absolute; top: 0; right: 0; left: 0;
+    background-color: var(--constellation-night); color: var(--constellation-ink);
+}
+.constellation-atlas {
+    --constellation-ink: #E9E5F6;
+    --constellation-muted: #BCB9D3;
+    --constellation-gold: #C8BAE9;
+    --constellation-chart: #16172C;
+    --constellation-line: #555578;
+    --constellation-frame-tint: #AFA9DF;
+    --fleet-text: #E9E5F6;
+    --fleet-support: #C6B9E6;
+    --fleet-line: var(--constellation-line);
+    --fleet-info-surface: #23233A;
+    --fleet-info-text: #C3BEDA;
+    bottom: 0; background-color: #23223A;
+    background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Fleet-Backdrop.png");
+    -unity-background-image-tint-color: #AEACFF;
+    background-size: 100% 100%; background-repeat: no-repeat;
+}
+.constellation-result { bottom: 0; padding: 0 36px 36px; overflow: hidden; }
+.constellation-currency-bar {
+    height: 56px; flex-shrink: 0; padding: 0 36px;
+    background-color: #292F29; color: var(--constellation-ink);
+    border-bottom-width: 2px; border-bottom-color: #716C57;
+}
+.constellation-result > .constellation-currency-bar {
+    margin: 0 -36px 24px; background-color: rgba(21, 24, 45, 0.82); border-bottom-color: #555578;
+}
+.constellation-atlas-scroll, .constellation-result-scroll { flex-grow: 1; min-height: 0; }
+.constellation-panel { position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
+.constellation-atlas-header { flex-shrink: 0; margin: 24px 36px 0; }
+.constellation-atlas-body { flex-grow: 1; min-height: 0; padding: 0 36px; }
+.constellation-pager {
+    flex-shrink: 0;
+    margin: 8px 0 16px; padding: 12px 0 0 12px;
+    border-top-width: 1px; border-top-color: var(--constellation-line);
+}
+.constellation-chart-controls {
+    position: absolute; top: 0; bottom: 0; left: 18px; right: 18px;
+    flex-direction: row; align-items: center; justify-content: space-between;
+}
+.constellation-page-arrow {
+    width: 88px; height: 88px; flex-shrink: 0; margin: 0; padding: 0;
+    align-items: center; justify-content: center;
+    background-color: rgba(0, 0, 0, 0); background-image: none; border-width: 0;
+}
+.constellation-page-arrow:hover,
+.constellation-page-arrow:focus,
+.constellation-page-arrow:active {
+    background-color: rgba(0, 0, 0, 0);
+}
+.constellation-chevron {
+    width: 24px; height: 24px; margin-right: 6px;
+    border-right-width: 4px; border-bottom-width: 4px; border-color: var(--constellation-muted);
+    rotate: -45deg;
+    transition-property: border-color, scale; transition-duration: 100ms;
+}
+.constellation-chevron-previous { rotate: 135deg; margin-right: 0; margin-left: 6px; }
+.constellation-page-arrow:hover > .constellation-chevron,
+.constellation-page-arrow:focus > .constellation-chevron { border-color: var(--constellation-ink); }
+.constellation-page-arrow:active > .constellation-chevron { scale: 0.8 0.8; }
+.constellation-title-group { flex-grow: 1; min-width: 0; justify-content: center; align-items: flex-start; }
+.constellation-title-group > .constellation-name { font-size: var(--ui-font-title); }
+.constellation-title-group > .constellation-muted { margin-top: 4px; font-size: var(--ui-font-item); }
+.constellation-atlas-chart {
+    height: 600px; min-height: 160px; flex-shrink: 1;
+    -unity-background-image-tint-color: var(--constellation-frame-tint);
+}
+.constellation-atlas-sky { flex-grow: 1; }
+.constellation-atlas-sky > .constellation-canvas { border-color: var(--constellation-line); }
+.constellation-slot {
+    position: absolute; width: 88px; height: 88px; min-height: 0; margin: -44px 0 0 -44px; padding: 0;
+    border-width: 0; background-color: rgba(0,0,0,0);
+}
+.constellation-instruction { margin: 8px 0 0; padding: 0; color: var(--constellation-gold); font-size: var(--ui-font-caption); white-space: normal; }
+.constellation-atlas .fleet-close-button {
+    background-color: var(--fleet-info-surface); border-color: var(--constellation-line);
+}
+.constellation-atlas .fleet-card-frame, .constellation-atlas .constellation-button {
+    -unity-background-image-tint-color: var(--constellation-frame-tint);
+}
+.constellation-atlas .constellation-button:hover { -unity-background-image-tint-color: #DBD4FF; }
+.constellation-inventory { flex-grow: 1; flex-basis: 0; min-height: 140px; margin-top: 4px; }
+.constellation-inventory > .inventory-heading { flex-shrink: 0; }
+.constellation-token {
+    height: 184px; min-height: 184px; flex-shrink: 0; justify-content: flex-start;
+}
+.constellation-token:hover, .constellation-token:active, .constellation-token:focus {
+    background-color: transparent; border-width: 0;
+}
+.constellation-token > .fleet-card-frame { width: 100%; height: 144px; align-self: stretch; }
+.constellation-atlas .constellation-token.is-selected > .fleet-card-frame { -unity-background-image-tint-color: white; }
+.constellation-token .constellation-star { flex-grow: 1; }
+.constellation-token-name { font-size: var(--ui-font-caption); color: var(--constellation-ink); margin: 6px 0 0; padding: 0; -unity-text-align: middle-center; }
+.constellation-effect-panel { flex-shrink: 0; margin-top: 20px; background-image: none; }
+.constellation-effect-panel > .constellation-button { margin-left: 12px; }
+.constellation-bottom-actions { margin: 0 36px 14px; flex-shrink: 0; }
+.constellation-bottom-actions > .constellation-button {
+    flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 82px;
+}
+#constellationEquip { margin-left: 16px; }
+.constellation-workshop-body { flex-grow: 1; min-height: 0; margin: 0 36px; }
+.constellation-workshop-preview {
+    flex-shrink: 0; margin: 12px 0 14px;
+    padding: 9px;
+    background-image: url("../Fleet/Art/Fleet-Frame-idle.png");
+    -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12;
+    -unity-slice-scale: 1.5px; -unity-background-image-tint-color: #BFC3D0;
+    overflow: hidden;
+}
+.constellation-workshop-stage {
+    height: 396px; flex-shrink: 0; overflow: hidden; background-color: #151F2C;
+}
+.constellation-workshop-recipe {
+    min-height: 64px; padding: 6px 20px;
+    background-color: #20272F; border-top-width: 2px; border-top-color: #4B4A43;
+}
+.constellation-workshop-outcome { flex-grow: 1; white-space: normal; font-size: var(--ui-font-description); }
+.workshop-slots { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.constellation-workshop-slot {
+    position: absolute;
+    width: 96px; height: 96px; min-height: 0; margin: -48px 0 0 -48px; padding: 12px;
+    border-width: 0; background-color: rgba(0,0,0,0);
+}
+.constellation-workshop-slot:disabled { opacity: 1; }
+.constellation-workshop-socket {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: center;
+    background-image: url("../Fleet/Art/Fleet-Frame-idle.png");
+    -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12;
+    -unity-slice-scale: 1.25px; -unity-background-image-tint-color: #A0ABB9;
+}
+.constellation-workshop-slot.is-filled > .constellation-workshop-socket {
+    background-image: url("../Fleet/Art/Fleet-Frame-selected.png");
+    -unity-background-image-tint-color: #E4D5B7;
+}
+.constellation-workshop-slot.is-filled:hover > .constellation-workshop-socket {
+    -unity-background-image-tint-color: #FFF1CD;
+}
+.constellation-workshop-socket-mark {
+    margin: 0; padding: 0; color: #9298A4; font-size: 32px; -unity-text-align: middle-center;
+}
+.constellation-workshop-slot.is-filled .constellation-workshop-socket-mark { display: none; }
+.constellation-workshop-slot > .constellation-star { flex-grow: 1; }
+.constellation-workshop-preview-icon {
+    position: absolute; width: 144px; height: 144px; margin: -72px 0 0 -72px;
+}
+.constellation-workshop-preview-icon > .constellation-star { flex-grow: 1; }
+.constellation-workshop-actions { margin: 0 0 12px; flex-shrink: 0; }
+.constellation-workshop-actions > .constellation-button {
+    flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 68px;
+}
+#workshopClear { margin-left: 16px; }
+.constellation-workshop-footer { margin: 0 36px 14px; flex-shrink: 0; }
+.constellation-workshop-confirm {
+    min-height: 82px; font-size: var(--ui-font-value);
+    transition-property: -unity-background-image-tint-color, color, opacity;
+    transition-duration: 170ms;
+    transition-timing-function: ease-out;
+}
+.constellation-workshop-confirm > .constellation-workshop-confirm-light {
+    position: absolute; top: 5px; bottom: 5px; left: 10px; right: 10px;
+    opacity: 0; transition-property: opacity; transition-duration: 170ms;
+    transition-timing-function: ease-out;
+}
+.constellation-workshop-confirm.is-ready > .constellation-workshop-confirm-light { opacity: 1; }
+.constellation-atlas .constellation-workshop-confirm.is-ready {
+    -unity-background-image-tint-color: #FFF0C7;
+    color: #FFF3D6;
+}
+.constellation-atlas .constellation-workshop-confirm.is-ready:hover {
+    -unity-background-image-tint-color: #FFF9E9;
+}
+.constellation-workshop-status { min-height: 48px; margin-bottom: 8px; -unity-text-align: middle-center; }
+.constellation-workshop-status.is-success { color: #DCC9FD; }
+.constellation-workshop-status.is-failure { color: #F1AFA5; }
+.constellation-workshop-odds { margin: 0 0 4px; -unity-text-align: middle-center; }
+.constellation-workshop-reaction, .constellation-workshop-reaction-shade {
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+}
+.constellation-workshop-reaction { overflow: hidden; }
+.constellation-workshop-reaction-shade { background-color: #0B1024; }
+.constellation-workshop-reaction-star {
+    position: absolute; top: 43%; left: 50%; width: 232px; height: 232px; margin: -116px 0 0 -116px;
+}
+.constellation-workshop-reaction-star > .constellation-star { flex-grow: 1; }
+.constellation-workshop-reaction-copy {
+    position: absolute; top: 43%; right: 24px; left: 24px; margin-top: 124px;
+    align-items: center;
+}
+.constellation-workshop-reaction-title, .constellation-workshop-reaction-detail {
+    margin: 0; padding: 0; -unity-text-align: middle-center;
+}
+.constellation-workshop-reaction-title { font-size: var(--ui-font-title); -unity-font-style: bold; }
+.constellation-workshop-reaction-detail {
+    margin-top: 8px; color: #F4EFFB; font-size: var(--ui-font-description);
+}
+.constellation-observation-sky {
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+    background-color: #15182D;
+}
+.constellation-observation-star { position: absolute; left: 0; top: 0; }
+.constellation-observation-space { height: 25%; margin-top: 192px; flex-shrink: 0; }
+.constellation-result-actions > .constellation-result-next { margin-left: 16px; }
+.constellation-result-actions > .constellation-button {
+    background-image: none; background-color: #1E293F;
+    border-width: 2px; border-color: #4B5A78;
+}
+.constellation-result-actions > .constellation-primary {
+    background-image: none; background-color: #304668; border-color: #809BBD;
+}
+.constellation-result-actions > .constellation-button:hover { background-color: #2C3D58; border-color: #829AB8; }
+.constellation-result-actions > .constellation-primary:hover { background-color: #3A537C; }
+.constellation-result-actions > .constellation-button:disabled { opacity: 0.48; }
+.constellation-result-actions .constellation-diamond { width: 23px; height: 23px; }
+.constellation-result-cards { flex-direction: row; flex-wrap: wrap; justify-content: center; padding-top: 20px; }
+.constellation-result-card {
+    width: 204px; height: 204px; flex-shrink: 0; margin: 0 12px 20px; padding: 11px 8px;
+    align-items: center; justify-content: center;
+    transition-property: opacity, scale, translate; transition-duration: 110ms, 230ms, 230ms;
+    transition-timing-function: ease-out, ease-out-back, ease-out;
+}
+.constellation-result-card.is-pending { opacity: 0; scale: 0.86 0.86; translate: 0 14px; }
+.constellation-result-card > .constellation-star { width: 124px; height: 124px; flex-shrink: 0; margin-bottom: 2px; }
+.constellation-result-card > .constellation-name { font-size: var(--ui-font-description); }
+.constellation-result-note { min-height: 26px; color: #C9C4DA; -unity-text-align: middle-center; }
+#observationResultSummary { transition-property: opacity; transition-duration: 220ms; }
+#constellationViewport.hidden, .constellation-atlas.hidden, .constellation-result.hidden,
+.constellation-muted.hidden, .constellation-button.hidden { display: none; }

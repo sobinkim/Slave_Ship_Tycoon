@@ -2,13 +2,15 @@
     <ui:Style src="../Shared/Styles/HarborTheme.uss" />
     <ui:Style src="RecruitmentScreen.uss" />
     <ui:Style src="RecruitmentPixel.uss" />
+    <ui:Style src="../Fleet/FleetScreen.uss" />
+    <ui:Style src="Constellation.uss" />
     <ui:VisualElement class="harbor-root recruitment-root" picking-mode="Ignore">
         <ui:VisualElement name="shopPanel" class="recruitment-panel">
-            <ui:VisualElement class="screen-header">
-                <ui:VisualElement class="recruitment-order-mark" picking-mode="Ignore" />
+            <ui:VisualElement name="shopHeader" class="screen-header recruitment-shop-header">
+                <ui:VisualElement class="recruitment-shop-mark" picking-mode="Ignore" />
                 <ui:Label text="선착장 · 함선 모집" class="screen-title" />
             </ui:VisualElement>
-            <ui:ScrollView class="harbor-scroll recruitment-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:ScrollView name="recruitmentScroll" class="harbor-scroll recruitment-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
                 <ui:VisualElement class="recruitment-content">
                     <ui:VisualElement class="recruitment-cards">
                         <ui:VisualElement class="recruitment-card">
@@ -41,8 +43,183 @@
                         <ui:Label name="statusLabel" class="status" />
                         <ui:Button name="formationButton" text="함대 편성으로 이동" class="harbor-button primary-button formation-button" />
                     </ui:VisualElement>
+                    <ui:VisualElement class="recruitment-cards fruit-shop-section">
+                        <ui:VisualElement class="constellation-row constellation-section-header">
+                            <ui:Label text="열매 뽑기" class="screen-title" />
+                            <ui:Label name="fruitKeyBalance" class="recruitment-category fruit-key-balance" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="recruitment-card">
+                            <ui:VisualElement class="recruitment-hero">
+                                <ui:VisualElement class="recruitment-ship-frame fruit-key-frame" picking-mode="Ignore">
+                                    <ui:VisualElement name="fruitKeyIcon" class="recruitment-card-icon" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="recruitment-copy">
+                                    <ui:Label text="열매 열쇠" class="recruitment-category" />
+                                    <ui:Label text="카드의 효과를 비교하고 열매 하나를 가져가세요." class="recruitment-card-title" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="action-row recruitment-actions">
+                                <ui:Button name="openFruitOffer" class="harbor-button primary-button recruitment-button">
+                                    <ui:Label text="1회 뽑기" picking-mode="Ignore" />
+                                    <ui:Label text="열매 열쇠 1개" class="recruitment-cost" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="observationSection" class="constellation-observation">
+                        <ui:VisualElement class="constellation-row constellation-section-header">
+                            <ui:Label text="별자리 관측" class="screen-title" />
+                            <ui:Button name="observationOdds" text="확률 안내" class="constellation-quiet" />
+                        </ui:VisualElement>
+                        <ui:Label name="observationOddsText" class="constellation-muted hidden" />
+                        <ui:VisualElement class="constellation-row constellation-focus-card">
+                            <ui:VisualElement name="observationFocusIcon" class="constellation-focus-icon" picking-mode="Ignore" />
+                            <ui:VisualElement class="constellation-flex">
+                                <ui:Label text="관측 대상" class="constellation-muted" />
+                                <ui:Label name="observationFocusName" class="constellation-name" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="constellation-rotation">
+                                <ui:Label name="observationNext" class="constellation-muted" />
+                                <ui:Label name="observationCountdown" class="constellation-countdown" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="observationChart" class="constellation-preview" picking-mode="Ignore" />
+                        <ui:VisualElement class="constellation-row constellation-observation-actions">
+                            <ui:Button name="observationSingle" class="harbor-button constellation-button">
+                                <ui:Label text="1회 관측" picking-mode="Ignore" />
+                                <ui:VisualElement class="constellation-diamond-row" picking-mode="Ignore">
+                                    <ui:VisualElement class="constellation-diamond" picking-mode="Ignore" />
+                                    <ui:Label name="observationSingleCost" class="constellation-price" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:Button>
+                            <ui:Button name="observationMulti" class="harbor-button constellation-button constellation-primary">
+                                <ui:Label text="7회 관측" picking-mode="Ignore" />
+                                <ui:VisualElement class="constellation-diamond-row" picking-mode="Ignore">
+                                    <ui:VisualElement class="constellation-diamond" picking-mode="Ignore" />
+                                    <ui:Label name="observationMultiCost" class="constellation-price" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:Label name="observationStatus" class="constellation-muted" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:VisualElement name="constellationViewport" class="fleet-viewport hidden" picking-mode="Ignore">
+         <ui:VisualElement name="constellationPanel" class="constellation-panel" picking-mode="Ignore">
+          <ui:VisualElement name="constellationAtlas" class="constellation-atlas">
+            <ui:VisualElement class="constellation-row constellation-section-header constellation-atlas-header">
+                <ui:Label text="별자리 성도" class="constellation-title" />
+                <ui:VisualElement class="constellation-row">
+                    <ui:Button name="constellationClose" text="닫기" class="harbor-button fleet-close-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="constellation-atlas-body">
+                <ui:VisualElement class="constellation-row constellation-pager">
+                    <ui:VisualElement class="constellation-title-group">
+                        <ui:Label name="constellationTitle" class="constellation-name" />
+                        <ui:Label name="constellationProgress" class="constellation-muted" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="constellation-atlas-chart">
+                    <ui:VisualElement name="atlasChart" class="constellation-atlas-sky" picking-mode="Ignore" />
+                    <ui:VisualElement class="constellation-chart-controls" picking-mode="Ignore">
+                        <ui:Button name="constellationPrevious" tooltip="이전 별자리" class="constellation-page-arrow constellation-page-previous">
+                            <ui:VisualElement picking-mode="Ignore" class="constellation-chevron constellation-chevron-previous" />
+                        </ui:Button>
+                        <ui:Button name="constellationNext" tooltip="다음 별자리" class="constellation-page-arrow constellation-page-next">
+                            <ui:VisualElement picking-mode="Ignore" class="constellation-chevron" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="attack-details constellation-effect-panel">
+                    <ui:VisualElement class="attack-copy">
+                        <ui:VisualElement class="attack-heading">
+                            <ui:Label text="별자리 효과" class="attack-name" />
+                            <ui:Label name="constellationSelection" class="attack-role" />
+                        </ui:VisualElement>
+                        <ui:Label name="constellationEffect" class="attack-description" />
+                        <ui:Label name="constellationInstruction" class="constellation-instruction" />
+                    </ui:VisualElement>
+                    <ui:Button name="constellationClearSelection" text="선택 해제" class="harbor-button constellation-button hidden" />
+                </ui:VisualElement>
+                <ui:VisualElement class="constellation-inventory">
+                    <ui:VisualElement class="inventory-heading constellation-row">
+                        <ui:Label text="보관 중인 별" class="side-title" />
+                        <ui:Label name="constellationInventoryCount" class="constellation-muted" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="constellationInventoryScroll" class="harbor-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                        <ui:VisualElement name="constellationInventory" class="card-grid" />
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="constellation-row constellation-bottom-actions">
+                <ui:Button name="constellationWorkshopOpen" text="별 합성" class="harbor-button constellation-button" />
+                <ui:Button name="constellationEquip" class="harbor-button constellation-button constellation-primary hidden" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="constellationWorkshop" class="constellation-atlas constellation-workshop hidden">
+            <ui:VisualElement class="constellation-row constellation-section-header constellation-atlas-header">
+                <ui:Label text="별 합성" class="constellation-title" />
+                <ui:VisualElement class="constellation-row">
+                    <ui:Button name="constellationWorkshopBack" text="성도로" class="harbor-button fleet-close-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="constellation-workshop-body">
+                <ui:VisualElement name="workshopPreview" class="constellation-workshop-preview">
+                    <ui:VisualElement name="workshopStage" class="constellation-workshop-stage">
+                        <ui:VisualElement name="workshopFocusIcon" class="constellation-workshop-preview-icon" />
+                        <ui:VisualElement name="workshopSlots" class="workshop-slots" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="constellation-row constellation-workshop-recipe">
+                        <ui:Label name="workshopTarget" class="constellation-name constellation-workshop-outcome" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="constellation-row constellation-workshop-actions">
+                    <ui:Button name="workshopAutoFill" text="자동 채우기" class="harbor-button constellation-button" />
+                    <ui:Button name="workshopClear" text="비우기" class="harbor-button constellation-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="inventory-heading constellation-row">
+                    <ui:Label text="합성 재료" class="side-title" />
+                    <ui:Label name="workshopInventoryCount" class="constellation-muted" />
+                </ui:VisualElement>
+                <ui:ScrollView name="workshopMaterialsScroll" class="harbor-scroll constellation-atlas-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement name="workshopCards" class="card-grid" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement class="constellation-workshop-footer">
+                <ui:Label name="workshopOdds" class="constellation-muted constellation-workshop-odds" />
+                <ui:Label name="workshopStatus" class="constellation-muted constellation-workshop-status" />
+                <ui:Button name="workshopConfirm" text="별 5개 합성" class="harbor-button constellation-button constellation-primary constellation-workshop-confirm" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+         </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="observationResult" class="constellation-result hidden">
+            <ui:VisualElement class="constellation-currency-bar constellation-row">
+                <ui:Label text="다이아 보유" class="constellation-muted" />
+                <ui:VisualElement class="constellation-diamond-row">
+                    <ui:VisualElement class="constellation-diamond" />
+                    <ui:Label name="observationResultDiamond" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="observationResultTitle" class="constellation-title" />
+            <ui:Label name="observationResultSummary" class="constellation-muted" />
+            <ui:VisualElement name="observationRewardArea" class="constellation-observation-space" picking-mode="Ignore" />
+            <ui:ScrollView name="observationResultScroll" class="harbor-scroll constellation-result-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement name="observationResultCards" class="constellation-result-cards" />
+            </ui:ScrollView>
+            <ui:VisualElement class="constellation-row constellation-observation-actions constellation-result-actions">
+                <ui:Button name="observationResultClose" text="확인" class="harbor-button constellation-button" />
+                <ui:Button name="observationResultRepeat" class="harbor-button constellation-button constellation-primary constellation-result-next">
+                    <ui:Label name="observationRepeatTitle" class="constellation-name" picking-mode="Ignore" />
+                    <ui:VisualElement class="constellation-diamond-row" picking-mode="Ignore">
+                        <ui:VisualElement class="constellation-diamond" picking-mode="Ignore" />
+                        <ui:Label name="observationRepeatCost" class="constellation-muted" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="observationResultAtlas" text="성도 열기" class="harbor-button constellation-button constellation-result-next" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="resultPanel" class="modal hidden">
             <ui:VisualElement class="recruitment-result-background" picking-mode="Ignore" />
@@ -61,6 +238,47 @@
                 <ui:Button name="resultFormationButton" text="함대 편성" class="harbor-button" />
             </ui:VisualElement>
             <ui:VisualElement name="resultFlash" class="recruitment-screen-flash" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="workshopReaction" class="constellation-workshop-reaction hidden" picking-mode="Ignore">
+            <ui:VisualElement name="workshopReactionShade" class="constellation-workshop-reaction-shade" picking-mode="Ignore" />
+            <ui:VisualElement name="workshopReactionStar" class="constellation-workshop-reaction-star" picking-mode="Ignore" />
+            <ui:VisualElement name="workshopReactionCopy" class="constellation-workshop-reaction-copy" picking-mode="Ignore">
+                <ui:Label name="workshopReactionTitle" class="constellation-workshop-reaction-title" picking-mode="Ignore" />
+                <ui:Label name="workshopReactionDetail" class="constellation-workshop-reaction-detail" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="fruitOffer" class="fruit-offer-shade hidden" focusable="true">
+            <ui:VisualElement class="fruit-offer-scenery" picking-mode="Ignore" />
+            <ui:VisualElement class="fruit-shop-interior" picking-mode="Ignore">
+                <ui:VisualElement name="fruitCabinWindow" class="fruit-cabin-window" picking-mode="Ignore" />
+                <ui:VisualElement class="fruit-cabin-interior" picking-mode="Ignore" />
+                <ui:VisualElement class="fruit-cabin-props" picking-mode="Ignore" />
+                <ui:VisualElement name="fruitCabinLantern" class="fruit-cabin-light" picking-mode="Ignore" />
+                <ui:VisualElement class="fruit-cabin-light fruit-cabin-shade" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="fruitChestShadow" class="fruit-cabin-light" picking-mode="Ignore" />
+            <ui:VisualElement name="fruitChest" class="fruit-chest hidden" picking-mode="Ignore">
+                <ui:VisualElement class="fruit-chest-base" picking-mode="Ignore" />
+                <ui:VisualElement name="fruitChestLight" class="fruit-chest-light" picking-mode="Ignore" />
+                <ui:VisualElement name="fruitChestLid" class="fruit-chest-lid" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="fruit-offer-scrim" picking-mode="Ignore" />
+            <ui:VisualElement name="fruitOfferPanel" class="fruit-offer-panel">
+                <ui:VisualElement class="fruit-offer-heading">
+                    <ui:Label name="fruitOfferTitle" text="열매 뽑기" class="fruit-offer-title" />
+                </ui:VisualElement>
+                <ui:VisualElement name="fruitOfferStage" class="fruit-offer-stage">
+                    <ui:VisualElement name="fruitChestProgress" class="fruit-chest-progress hidden" picking-mode="Ignore" />
+                    <ui:VisualElement name="fruitOfferRays" class="fruit-offer-rays hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="fruit-offer-cards" picking-mode="Ignore">
+                        <ui:VisualElement name="fruitOfferHalo" class="fruit-offer-halo hidden" picking-mode="Ignore" />
+                        <ui:VisualElement name="fruitOfferCards" class="fruit-offer-deck" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="tapFruitChest" class="fruit-chest-tap hidden" />
+                    <ui:VisualElement name="fruitOfferSparks" class="fruit-offer-sparks" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="fruitOfferCaption" text="" class="fruit-offer-caption" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

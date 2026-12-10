@@ -18,6 +18,7 @@ namespace SB.Scripts.UI.Fleet
         private EscortShipData _selectedEscort;
         private EscortInventoryItemView _selectedInventoryItem;
         private int _selectedSlotIndex = -1;
+        private int swapSourceSlot = -1;
         private EscortShipData _mergeSource;
         private EscortShipData _mergeResult;
         private List<KeyValuePair<EscortShipData, int>> _mergeMaterials;
@@ -75,6 +76,7 @@ namespace SB.Scripts.UI.Fleet
             EscortShipData shipData,
             EscortInventoryItemView selectedItem)
         {
+            swapSourceSlot = -1;
             if (_selectedInventoryItem == selectedItem && _selectedSlotIndex < 0)
             {
                 ClearInventorySelection();
@@ -96,24 +98,39 @@ namespace SB.Scripts.UI.Fleet
             RefreshAll();
         }
 
-        private void HandleFormationSlotClicked(int slotIndex)
+        private void HandleFormationSlotClicked(int slotIndex, int clickCount)
         {
             if (_playerFleetManager == null || _view == null)
                 return;
 
+            if (clickCount == 2 && _selectedEscort == null && _selectedSlotIndex == slotIndex)
+            {
+                int sourceSlot = swapSourceSlot;
+                swapSourceSlot = -1;
+                if (sourceSlot < 0)
+                {
+                    if (_playerFleetManager.GetFormationAt(slotIndex) != null)
+                        HandleFormationRemoveClicked(slotIndex);
+                }
+                else if (_playerFleetManager.TrySwapEscorts(sourceSlot, slotIndex))
+                {
+                    _view.SetResult("함선 위치를 변경했습니다. 다음 전투부터 적용됩니다.");
+                    RefreshAll();
+                }
+                return;
+            }
+            if (clickCount != 1) return;
+
+            swapSourceSlot = -1;
             if (_selectedEscort != null)
             {
                 PlaceSelectedEscort(slotIndex);
                 return;
             }
 
-            if (_playerFleetManager.GetFormationAt(slotIndex) == null)
-            {
-                _selectedSlotIndex = _selectedSlotIndex == slotIndex ? -1 : slotIndex;
-                _view.SetResult(_selectedSlotIndex >= 0 ? $"{slotIndex + 1}번 슬롯 선택" : string.Empty);
-                RefreshAll();
-                return;
-            }
+            if (_selectedSlotIndex >= 0 && _selectedSlotIndex != slotIndex &&
+                _playerFleetManager.GetFormationAt(_selectedSlotIndex) != null)
+                swapSourceSlot = _selectedSlotIndex;
 
             _selectedSlotIndex = _selectedSlotIndex == slotIndex ? -1 : slotIndex;
             _view.SetResult(_selectedSlotIndex >= 0 ? $"{slotIndex + 1}번 슬롯 선택" : string.Empty);
@@ -147,6 +164,7 @@ namespace SB.Scripts.UI.Fleet
                 _view.SetResult($"{slotIndex + 1}번 슬롯 해제\n다음 전투부터 적용");
 
             _selectedSlotIndex = -1;
+            swapSourceSlot = -1;
             ClearInventorySelection();
             RefreshAll();
         }

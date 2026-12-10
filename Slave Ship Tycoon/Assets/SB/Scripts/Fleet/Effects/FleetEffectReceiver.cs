@@ -24,6 +24,21 @@ namespace SB.Scripts.Fleet.Effects
             public bool IsSourceVisual;
         }
         private readonly List<Application> applications = new List<Application>();
+        private float commanderDamageMultiplier = 1f;
+        private float frostArmorMultiplier = 1f;
+        private int frostArmorGeneration;
+        internal FrontlineBulwark FrontlineBulwark { get; set; }
+
+        internal void SetCommanderDamageMultiplier(float multiplier)
+        {
+            commanderDamageMultiplier = Mathf.Clamp01(multiplier);
+        }
+
+        internal void SetFrostArmorMultiplier(float multiplier)
+        {
+            frostArmorMultiplier = Mathf.Clamp01(multiplier);
+            frostArmorGeneration = owner.SpawnGeneration;
+        }
         public Ship Owner => owner;
         public int ActiveApplicationCount => applications.Count;
         public event Action EffectsChanged;
@@ -60,7 +75,11 @@ namespace SB.Scripts.Fleet.Effects
                         Mathf.Clamp01(entry.Effect.IncomingDamageMultiplier));
                 }
 
-                return strongestMultiplier;
+                float bulwarkMultiplier = FrontlineBulwark != null && FrontlineBulwark.IsHolding
+                    ? FrontlineBulwark.IncomingDamageMultiplier : 1f;
+                float iceMultiplier = frostArmorMultiplier < 1f && owner != null &&
+                    frostArmorGeneration == owner.SpawnGeneration ? frostArmorMultiplier : 1f;
+                return strongestMultiplier * commanderDamageMultiplier * bulwarkMultiplier * iceMultiplier;
             }
         }
         public void Initialize(Entity entity) { owner = (Ship)entity; }
@@ -132,6 +151,8 @@ namespace SB.Scripts.Fleet.Effects
         }
         private void Clear(bool shouldBreak)
         {
+            commanderDamageMultiplier = 1f;
+            frostArmorMultiplier = 1f;
             while (applications.Count > 0)
             {
                 Application entry = applications[applications.Count - 1];

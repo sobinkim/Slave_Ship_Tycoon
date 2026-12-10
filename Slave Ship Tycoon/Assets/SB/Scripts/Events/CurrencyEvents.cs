@@ -1,4 +1,5 @@
 using SB.Scripts.Currency;
+using UnityEngine;
 
 namespace SB.Core.EventBus
 {
@@ -33,12 +34,27 @@ namespace SB.Core.EventBus
         public readonly CurrencyType CurrencyType;
         public readonly long AddedAmount;
         public readonly long CurrentAmount;
+        public readonly EnemyCurrencyDropVisual? EnemyDrop;
 
-        public CurrencyAddedEvent(CurrencyType currencyType, long addedAmount, long currentAmount)
+        public CurrencyAddedEvent(CurrencyType currencyType, long addedAmount, long currentAmount,
+            EnemyCurrencyDropVisual? enemyDrop = null)
         {
             CurrencyType = currencyType;
             AddedAmount = addedAmount;
             CurrentAmount = currentAmount;
+            EnemyDrop = enemyDrop;
+        }
+    }
+
+    public readonly struct EnemyCurrencyDropVisual
+    {
+        public readonly Vector3 Origin;
+        public readonly float SurfaceY;
+
+        public EnemyCurrencyDropVisual(Vector3 origin, float surfaceY)
+        {
+            Origin = origin;
+            SurfaceY = surfaceY;
         }
     }
 

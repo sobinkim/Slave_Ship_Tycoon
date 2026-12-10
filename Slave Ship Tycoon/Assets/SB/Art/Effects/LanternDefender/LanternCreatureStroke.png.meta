@@ -1,0 +1,606 @@
+fileFormatVersion: 2
+guid: 3c9feb34f4b7cd84486769f69666dbec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8512312402205552546
+    second: LanternCreatureStroke_0
+  - first:
+      213: -2605966829710075506
+    second: LanternCreatureStroke_1
+  - first:
+      213: -7943303620637352444
+    second: LanternCreatureStroke_2
+  - first:
+      213: 426103388839693236
+    second: LanternCreatureStroke_3
+  - first:
+      213: 7874131561213372867
+    second: LanternCreatureStroke_4
+  - first:
+      213: -5184929294179043291
+    second: LanternCreatureStroke_5
+  - first:
+      213: -6438368665753082485
+    second: LanternCreatureStroke_6
+  - first:
+      213: 7021894137579511359
+    second: LanternCreatureStroke_7
+  - first:
+      213: 4454740716003514597
+    second: LanternCreatureStroke_8
+  - first:
+      213: 3149350707171568122
+    second: LanternCreatureStroke_9
+  - first:
+      213: 680504523019605578
+    second: LanternCreatureStroke_10
+  - first:
+      213: 1193360648592872171
+    second: LanternCreatureStroke_11
+  - first:
+      213: -7310154884334366126
+    second: LanternCreatureStroke_12
+  - first:
+      213: 3145494938231543563
+    second: LanternCreatureStroke_13
+  - first:
+      213: 2118387307787949120
+    second: LanternCreatureStroke_14
+  - first:
+      213: 7403493450602599297
+    second: Stroke_00
+  - first:
+      213: 1450324234176145544
+    second: Stroke_01
+  - first:
+      213: 3605657825637367653
+    second: Stroke_02
+  - first:
+      213: -6318840451132155821
+    second: Stroke_03
+  - first:
+      213: -6617683909777198781
+    second: Stroke_04
+  - first:
+      213: -325167607037323967
+    second: Stroke_05
+  - first:
+      213: -2454048957223052132
+    second: Stroke_06
+  - first:
+      213: 609995072285189665
+    second: Stroke_07
+  - first:
+      213: 4220553581221754564
+    second: Stroke_08
+  - first:
+      213: 6642057631790594033
+    second: Stroke_09
+  - first:
+      213: 6769126244950845101
+    second: Stroke_10
+  - first:
+      213: -5697206856240523700
+    second: Stroke_11
+  - first:
+      213: 8604975002394459069
+    second: Stroke_12
+  - first:
+      213: -8139962274036053199
+    second: Stroke_13
+  - first:
+      213: 5598582161420785067
+    second: Stroke_14
+  - first:
+      213: 4688812189701941052
+    second: Stroke_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Stroke_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1835914611e7eb660800000000000000
+      internalID: 7403493450602599297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_01
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888a533f436902410800000000000000
+      internalID: 1450324234176145544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_02
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ff8b650bed90230800000000000000
+      internalID: 3605657825637367653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_03
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35816ed9618fe48a0800000000000000
+      internalID: -6318840451132155821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_04
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34179e9cb834924a0800000000000000
+      internalID: -6617683909777198781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_05
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1459312c8c5cc7bf0800000000000000
+      internalID: -325167607037323967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_06
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c5d4bb97771fdd0800000000000000
+      internalID: -2454048957223052132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_07
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 17
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1262c4e4943277800800000000000000
+      internalID: 609995072285189665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6b934ee1b629a30800000000000000
+      internalID: 4220553581221754564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_09
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7fc8899345d2c50800000000000000
+      internalID: 6642057631790594033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_10
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6a1169474c0fd50800000000000000
+      internalID: 6769126244950845101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_11
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c461dd1ac847fe0b0800000000000000
+      internalID: -5697206856240523700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_12
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb76de6c230b6770800000000000000
+      internalID: 8604975002394459069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_13
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b000b607b090f80800000000000000
+      internalID: -8139962274036053199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_14
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5135130d822bd40800000000000000
+      internalID: 5598582161420785067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stroke_15
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 0
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37a4b918d1021140800000000000000
+      internalID: 4688812189701941052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LanternCreatureStroke_0: 8512312402205552546
+      LanternCreatureStroke_1: -2605966829710075506
+      LanternCreatureStroke_10: 680504523019605578
+      LanternCreatureStroke_11: 1193360648592872171
+      LanternCreatureStroke_12: -7310154884334366126
+      LanternCreatureStroke_13: 3145494938231543563
+      LanternCreatureStroke_14: 2118387307787949120
+      LanternCreatureStroke_2: -7943303620637352444
+      LanternCreatureStroke_3: 426103388839693236
+      LanternCreatureStroke_4: 7874131561213372867
+      LanternCreatureStroke_5: -5184929294179043291
+      LanternCreatureStroke_6: -6438368665753082485
+      LanternCreatureStroke_7: 7021894137579511359
+      LanternCreatureStroke_8: 4454740716003514597
+      LanternCreatureStroke_9: 3149350707171568122
+      Stroke_00: 7403493450602599297
+      Stroke_01: 1450324234176145544
+      Stroke_02: 3605657825637367653
+      Stroke_03: -6318840451132155821
+      Stroke_04: -6617683909777198781
+      Stroke_05: -325167607037323967
+      Stroke_06: -2454048957223052132
+      Stroke_07: 609995072285189665
+      Stroke_08: 4220553581221754564
+      Stroke_09: 6642057631790594033
+      Stroke_10: 6769126244950845101
+      Stroke_11: -5697206856240523700
+      Stroke_12: 8604975002394459069
+      Stroke_13: -8139962274036053199
+      Stroke_14: 5598582161420785067
+      Stroke_15: 4688812189701941052
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

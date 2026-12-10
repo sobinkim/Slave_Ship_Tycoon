@@ -19,6 +19,15 @@ namespace SB.UI.InGame
         private float arrivalHoldSeconds = 0.08f;
         [SerializeField, Min(0.1f)] private float levelNoticeSeconds = 1.4f;
 
+        [Header("Experience shimmer")]
+        [SerializeField, Min(0.1f), Tooltip("빛이 경험치 바를 가로지르는 시간")]
+        private float shimmerTravelSeconds = 1.8f;
+        [SerializeField, Min(0f), Tooltip("빛이 지나간 뒤 다음 빛이 나타날 때까지의 시간")]
+        private float shimmerPauseSeconds = 1.2f;
+
+        private static readonly Color EndpointLight = new Color32(173, 224, 205, 185);
+        private static readonly Color ShimmerLight = new Color32(149, 207, 189, 105);
+
         private VisualElement bar;
         private VisualElement fill;
         private VisualElement course;
@@ -27,7 +36,9 @@ namespace SB.UI.InGame
         private Label experienceLabel;
         private Label notice;
         private IVisualElementScheduledItem hideNotice;
+        private IVisualElementScheduledItem shimmerUpdate;
         private Coroutine sailingRoutine;
+        private float shimmerProgress;
         private int displayedLevel;
         private int targetLevel;
         private float displayedProgress;
@@ -54,6 +65,9 @@ namespace SB.UI.InGame
                 return;
             }
             course.RegisterCallback<GeometryChangedEvent>(OnCourseGeometryChanged);
+            fill.generateVisualContent += DrawExperienceLight;
+            shimmerProgress = 0f;
+            shimmerUpdate = fill.schedule.Execute(UpdateShimmer).Every(16);
             Bus<PlayerProgressionChangedEvent>.OnEvent += OnProgressionChanged;
             Refresh(true);
         }
@@ -66,6 +80,9 @@ namespace SB.UI.InGame
             hideNotice?.Pause();
             hideNotice = null;
             StopSailing();
+            shimmerUpdate?.Pause();
+            shimmerUpdate = null;
+            if (fill != null) fill.generateVisualContent -= DrawExperienceLight;
             course?.UnregisterCallback<GeometryChangedEvent>(OnCourseGeometryChanged);
             notice?.AddToClassList("hidden");
         }
@@ -143,6 +160,57 @@ namespace SB.UI.InGame
             float width = course.resolvedStyle.width;
             if (!float.IsNaN(width) && width > 0f)
                 ship.style.left = Mathf.Round(width * progress / 2f) * 2f;
+        }
+
+        private void UpdateShimmer()
+        {
+            if (displayedProgress <= 0f) return;
+
+            float cycle = shimmerTravelSeconds + shimmerPauseSeconds;
+            float nextProgress = Mathf.Clamp01(Mathf.Repeat(Time.unscaledTime, cycle) / shimmerTravelSeconds);
+            if (shimmerProgress == nextProgress) return;
+
+            shimmerProgress = nextProgress;
+            fill.MarkDirtyRepaint();
+        }
+
+        private void DrawExperienceLight(MeshGenerationContext context)
+        {
+            Rect bounds = fill.contentRect;
+            if (bounds.width <= 0f || bounds.height <= 0f) return;
+
+            float halfWidth = bounds.width * 0.23f;
+            float center = Mathf.Lerp(bounds.xMin - halfWidth, bounds.xMax + halfWidth, shimmerProgress);
+            DrawLightGradient(context, bounds, center - halfWidth, center, ShimmerLight, 0f, 1f);
+            DrawLightGradient(context, bounds, center, center + halfWidth, ShimmerLight, 1f, 0f);
+
+            float endpointWidth = Mathf.Min(bounds.width, Mathf.Clamp(bounds.width * 0.045f, 8f, 32f));
+            DrawLightGradient(context, bounds, bounds.xMax - endpointWidth, bounds.xMax, EndpointLight, 0f, 1f);
+        }
+
+        private static void DrawLightGradient(MeshGenerationContext context, Rect bounds, float from, float to,
+            Color tint, float fromOpacity, float toOpacity)
+        {
+            float left = Mathf.Max(from, bounds.xMin);
+            float right = Mathf.Min(to, bounds.xMax);
+            if (left >= right) return;
+
+            Color leftColor = tint;
+            Color rightColor = tint;
+            leftColor.a *= Mathf.Lerp(fromOpacity, toOpacity, Mathf.InverseLerp(from, to, left));
+            rightColor.a *= Mathf.Lerp(fromOpacity, toOpacity, Mathf.InverseLerp(from, to, right));
+
+            MeshWriteData mesh = context.Allocate(4, 6);
+            mesh.SetNextVertex(new Vertex { position = new Vector3(left, bounds.yMin, Vertex.nearZ), tint = leftColor });
+            mesh.SetNextVertex(new Vertex { position = new Vector3(right, bounds.yMin, Vertex.nearZ), tint = rightColor });
+            mesh.SetNextVertex(new Vertex { position = new Vector3(right, bounds.yMax, Vertex.nearZ), tint = rightColor });
+            mesh.SetNextVertex(new Vertex { position = new Vector3(left, bounds.yMax, Vertex.nearZ), tint = leftColor });
+            mesh.SetNextIndex(0);
+            mesh.SetNextIndex(1);
+            mesh.SetNextIndex(2);
+            mesh.SetNextIndex(0);
+            mesh.SetNextIndex(2);
+            mesh.SetNextIndex(3);
         }
 
         private void StopSailing()

@@ -94,7 +94,7 @@
 .harbor-root { color: #FFFFFF; }
 .screen, .modal, .recruitment-panel, .upgrade-panel, .commander-settings,
 .currency-bar, .bottom-nav, .settlement-card, .stage-popup, .route-card,
-.transport-goal-card, .command-status, .gain-log { background-color: #303030; }
+.transport-goal-card, .gain-log { background-color: #303030; }
 Button { background-color: #505050; color: #FFFFFF; border-width: 1px; border-color: #808080; border-radius: 0; }
 Button:hover { background-color: #606060; }
 Button:active { background-color: #404040; }

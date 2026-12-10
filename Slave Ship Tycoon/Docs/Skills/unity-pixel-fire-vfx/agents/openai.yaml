@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Pixel Fire VFX"
+  short_description: "Pixelate Unity flames and impact effects"
+  default_prompt: "Use $unity-pixel-fire-vfx to make this Unity fire effect match the game's pixel art and frame timing."

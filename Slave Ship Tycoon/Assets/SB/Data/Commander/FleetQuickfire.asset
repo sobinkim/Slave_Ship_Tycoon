@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4132bc60b51a05468c17c2ebabd7553, type: 3}
+  m_Name: FleetQuickfire
+  m_EditorClassIdentifier: 
+  _skillId: fleet_quickfire
+  _displayName: "\uD568\uB300 \uC18D\uC0AC"
+  _description: "\uC7A0\uC2DC \uB3D9\uC548 \uC0B4\uC544 \uC788\uB294 \uC544\uAD70
+    \uD568\uC120 \uC804\uCCB4\uC758 \uACF5\uACA9 \uC18D\uB3C4\uAC00 \uC99D\uAC00\uD569\uB2C8\uB2E4."
+  _icon: {fileID: 0}
+  _fruitIcon: {fileID: 21300000, guid: 82bb52cda5bc63c304bc3da3280845eb, type: 3}
+  _cooldown: 15
+  _duration: 5
+  attackSpeedMultiplier: 3
+  projectileSpeedMultiplier: 1.5
+  activationFocusDuration: 0.5
+  streakRevealDelay: 0.1
+  effectFrames:
+  - {fileID: 1446878195, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: -877430816, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: -1872413093, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: 89436504, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: -2000390589, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: -2053137040, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: 1709565672, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: 1820432466, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: -653510206, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  - {fileID: -551025266, guid: d23a18cf4258322418c25b1534f42a7e, type: 3}
+  effectFramesPerSecond: 28
+  effectBodyScale: 1.12
+  streakHeightMultiplier: 1.3
+  effectFadeOutSeconds: 0.36
+  streakMaterial: {fileID: 2100000, guid: 98b54d263750a0847bb85eeb11234098, type: 2}
+  sparksPrefab: {fileID: 62792125275320205, guid: 6cca6bc5be6f49c49a50cf081f605559, type: 3}

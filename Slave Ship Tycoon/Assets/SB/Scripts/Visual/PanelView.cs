@@ -16,6 +16,7 @@ namespace SB.Scripts.Visual
         private bool _hasNormalColor;
 
         public event Action OnClicked;
+        public GameObject PanelRoot => _panel;
 
         private void OnEnable()
         {

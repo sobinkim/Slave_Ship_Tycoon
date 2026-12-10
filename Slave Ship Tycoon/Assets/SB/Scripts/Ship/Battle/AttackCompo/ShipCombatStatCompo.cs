@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using SB.Core;
 using SB.Scripts.Upgrade;
 using UnityEngine;
@@ -19,8 +18,17 @@ namespace SB.Scripts.AttackCompo
         private Ship ownerShip;
         private ShipStatCompo shipStatCompo;
         private PlayerFleetUpgradeProvider playerFleetUpgradeProvider;
-        private readonly Dictionary<object, float> _commanderAttackSpeedPercentByKey =
-            new Dictionary<object, float>();
+        private float commanderAttackSpeedMultiplier = 1f;
+        private float passiveAttackSpeedMultiplier = 1f;
+        private float orchestraAttackSpeedMultiplier = 1f;
+        private float commanderProjectileSpeedMultiplier = 1f;
+
+        internal float ProjectileSpeedMultiplier => UsesPlayerFleetUpgrade ? commanderProjectileSpeedMultiplier : 1f;
+
+        internal void SetCommanderProjectileSpeedMultiplier(float multiplier)
+        {
+            commanderProjectileSpeedMultiplier = Mathf.Max(1f, multiplier);
+        }
 
         private bool UsesPlayerFleetUpgrade =>
             ownerShip != null &&
@@ -53,12 +61,10 @@ namespace SB.Scripts.AttackCompo
                 {
                     float attackSpeedPercent = GetPlayerFleetAttackSpeedPercent();
                     attackSpeed *= 1f + attackSpeedPercent * PercentMultiplier;
-
-                    float commanderAttackSpeedPercent = GetCommanderAttackSpeedPercent();
-                    attackSpeed *= 1f + commanderAttackSpeedPercent * PercentMultiplier;
+                    attackSpeed *= commanderAttackSpeedMultiplier * passiveAttackSpeedMultiplier * orchestraAttackSpeedMultiplier;
                 }
 
-                return Mathf.Max(MinAttackSpeed, attackSpeed);
+                return Mathf.Max(MinAttackSpeed, attackSpeed) * (ownerShip?.FrostAttackSpeedMultiplier ?? 1f);
             }
         }
 
@@ -75,34 +81,32 @@ namespace SB.Scripts.AttackCompo
             playerFleetUpgradeProvider = upgradeProvider;
         }
 
-        public void AddCommanderAttackSpeedPercent(object key, float attackSpeedPercent)
+        internal void SetCommanderAttackSpeedMultiplier(float multiplier)
         {
-            if (key == null || _commanderAttackSpeedPercentByKey.ContainsKey(key))
+            if (commanderAttackSpeedMultiplier == multiplier)
                 return;
 
-            float previousAttackSpeed = FinalAttackSpeed;
-            _commanderAttackSpeedPercentByKey.Add(key, Mathf.Max(0f, attackSpeedPercent));
-            ownerShip?.RefreshAttackSpeed(previousAttackSpeed);
+            float previousSpeed = FinalAttackSpeed;
+            commanderAttackSpeedMultiplier = multiplier;
+            ownerShip?.RefreshAttackSpeed(previousSpeed);
         }
 
-        public void RemoveCommanderAttackSpeedPercent(object key)
+        internal void SetPassiveAttackSpeedMultiplier(float multiplier)
         {
-            if (key == null || _commanderAttackSpeedPercentByKey.ContainsKey(key) == false)
+            if (passiveAttackSpeedMultiplier == multiplier)
                 return;
 
-            float previousAttackSpeed = FinalAttackSpeed;
-            _commanderAttackSpeedPercentByKey.Remove(key);
-            ownerShip?.RefreshAttackSpeed(previousAttackSpeed);
+            float previousSpeed = FinalAttackSpeed;
+            passiveAttackSpeedMultiplier = multiplier;
+            ownerShip?.RefreshAttackSpeed(previousSpeed);
         }
 
-        public void ClearCommanderModifiers()
+        internal void SetOrchestraAttackSpeedMultiplier(float multiplier)
         {
-            if (_commanderAttackSpeedPercentByKey.Count == 0)
-                return;
-
-            float previousAttackSpeed = FinalAttackSpeed;
-            _commanderAttackSpeedPercentByKey.Clear();
-            ownerShip?.RefreshAttackSpeed(previousAttackSpeed);
+            if (orchestraAttackSpeedMultiplier == multiplier) return;
+            float previousSpeed = FinalAttackSpeed;
+            orchestraAttackSpeedMultiplier = multiplier;
+            ownerShip?.RefreshAttackSpeed(previousSpeed);
         }
 
         private float GetCommonStatValue(ShipCommonStatType statType, float defaultValue)
@@ -122,16 +126,6 @@ namespace SB.Scripts.AttackCompo
         private float GetPlayerFleetAttackSpeedPercent()
         {
             return playerFleetUpgradeProvider != null ? playerFleetUpgradeProvider.AttackSpeedPercent : 0f;
-        }
-
-        private float GetCommanderAttackSpeedPercent()
-        {
-            float totalPercent = 0f;
-
-            foreach (float attackSpeedPercent in _commanderAttackSpeedPercentByKey.Values)
-                totalPercent += attackSpeedPercent;
-
-            return totalPercent;
         }
     }
 }

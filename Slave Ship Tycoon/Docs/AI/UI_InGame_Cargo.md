@@ -1,5 +1,18 @@
 # 인게임·적재 UI Toolkit
 
+## 보스 체력·제한 시간 HUD (2026-11-06)
+
+- 최신 길이·두께 조정: HUD 좌우 여백 156px/높이94px, 각 행32px·게이지30px. 1080px 화면에서 게이지 폭932→692px(약26% 축소), 두께22→30px(약36% 증가)이며 중심 x540을 유지한다. 기존 60초 제한과 버튼 숨김은 유지. 실제 Game 뷰 재시작 후 반영 확인.
+
+- 추가 요청: 보스전/추격전에서는 우측 bossEntry·bountyEntry를 부모의 is-content-encounter 상태 클래스로 숨긴다. InGameToolkitScreen이 기존 보스 스테이지·GameFlowManager.IsPursuitActive 상태를 확인하며, 복귀 시 다시 표시한다. 하단 메뉴·스킬 사용 버튼은 기존대로 유지한다.
+- HUD는 좌우 36px, 게이지 오른쪽에 아이콘+간격과 같은 38px를 남겨 게이지 자체를 중앙 정렬했다. 실제 1080px 화면의 체력바·시간바 중심 모두 x540 확인. VerifyEncounterEntryButtons에서 보스 진입/실패 복귀·실제 추격 진입/철수 복귀의 숨김/복원 검증 통과. 증거: Temp/CenteredBossHud.png, Temp/EncounterEntryButtonsQA.json. 추가 Inspector 연결 없음.
+
+- 후속 사용자 요청으로 두꺼운 패널을 제거하고 제공한 참고 이미지의 두 줄 게이지를 반영했다. `InGameScreen.uxml/.uss`의 `bossHealthHud`는 top100/left36/right180/height78이다. 작은 보스 이름 아래 시계+청색 시간바, 해골+적갈색 체력바를 쌓는다. Galmuri11·짙은 자주색 외곽선·황동 프레임·픽셀 하이라이트를 사용하며 기존 실측 높이 174에서 78로 줄였다. 시계·해골은 UXML/USS 도형이고 추가 텍스처는 없다.
+- `BossHealthToolkit`은 기존 `BossBattlePresentation`의 본체 체력과 명시적 `BattleManager` 참조를 사용한다. 등장 연출 중에는 시간을 차감하지 않고, 마지막 경고 구간에는 시간 숫자와 시간바가 적색으로 바뀐다. 큰 제목·설명·남은 시간 캡션은 제거했다. 승리·실패·비활성화 시 HUD와 체력 구독을 해제한다.
+- `BattleManager` Inspector의 Boss Time Limit Seconds=60은 사용자 지정값이며 코드 기본값과 SampleScene에 함께 반영했다. Boss Time Warning Seconds=15는 기존 조절값을 유지한다. 실제 `BattleStartEvent`부터 scaled time으로 진행하고, 일시정지·본체 사망 시 멈춘다. 시간 초과 사유는 기존 전투 종료→스테이지 실패 이벤트를 통해 전달하며 `InGameFeedbackToolkit`에 전용 안내를 표시한다.
+- SampleScene의 HUD→BattleManager, BattleManager→BossBattleCinematics 연결을 저장했다. 추가 수동 연결은 없다. 씬 변경은 이 두 참조와 제한/경고 시간 필드뿐이다.
+- 실제 1080×1920 보스전 화면에서 경험치·우측 버튼 비겹침, 실제 체력 반영, 경고/실패 안내를 확인했다. `AgentScripts/VerifyBossHudTimer.cs`의 21개 통합 검증 통과: 84px 이하 높이·배경 패널 없음, 등장 중 시간 유지, pause/resume, 실패 1회, 다음 일반 전투 초기화, 재도전 60초 복구, 제한 직전 처치·침몰 연출 중 타이머 정지·운송 진입 포함. 빠른 경계 검증을 위한 남은 시간·체력 조작은 Play Mode에서만 수행하고 종료해 제거했다. 증거는 `Temp/BossHudQA/`에 있다. 새 컴파일/USS/게임 오류는 없으며 기존 MerchantLedger 아이콘 및 Play 종료의 SeaVoyageMotor 참조 오류는 별개다.
+
 ## 재화·화물 아이콘 교체 (2026-10-29)
 
 - 최종 화물 정정: 적용용 시트를 다시 생성하면서 승인 시안과 형태가 달라졌던 문제를 수정했습니다. 사용자가 다시 첨부한 `22b03110` 시안에서 화물 5종을 직접 분리해 기존 아틀라스 rect에 넣었으며, 추가 재생성·40px 재축소는 하지 않습니다. 원본·투명 슬라이스·적용 화면은 `Artifacts/UI/CargoIcons-20261029/ReferenceMatch/`, 재현 스크립트는 `slice_reference_cargo.py --apply`입니다. `CargoScreen.uss`의 아이콘 영역은 144×120, 이름과 간격은 8 UI px이며, 수량 0인 화물 아이콘도 본래 색으로 표시합니다. 재화는 앞서 승인된 3종을 계속 사용합니다. 실제 Game 뷰 적재 화면에서 형태·크기·잘림을 확인했습니다.

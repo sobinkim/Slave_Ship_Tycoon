@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using SB.Core;
 using SB.Core.EventBus;
 using SB.Scripts.Fleet;
+using SB.Scripts.Fleet.Effects;
 using SB.Scripts.AttackCompo;
 using SB.Scripts.Upgrade;
 using UnityEngine;
@@ -9,55 +11,62 @@ using UnityEngine;
 namespace SB.Scripts
 {
     [DisallowMultipleComponent]
-    public sealed class StageSpawnManager : MonoBehaviour
+    public sealed partial class StageSpawnManager : MonoBehaviour
     {
         [Header("Player Fleet")]
         [SerializeField] private PlayerFleetLoadout playerFleetLoadout;
         [SerializeField] private PlayerFleetManager playerFleetManager;
         [SerializeField] private PlayerFleetUpgradeProvider playerFleetUpgradeProvider;
-        [SerializeField] private Transform mainShipSpawnPoint;
-        [SerializeField, Tooltip("주 함선의 궤짝 표시와 연결할 장면 화물 관리자.")]
-        private CargoManager cargoManager;
-        [SerializeField, Tooltip("1~6: 기존 중열/전열 3행. 7: 메인 함선 위 후열. 8: 메인 함선 아래 후열.")] private Transform[] escortShipSpawnPoints = Array.Empty<Transform>();
+        [SerializeField, Range(0.01f, 1f)] private float newEscortHealthRatio = 0.5f;
+        [SerializeField, Range(0.01f, 1f)] private float escortRevivalHealthRatio = 0.5f;
+        [SerializeField, Tooltip("1~6: 중열·전열 3행. 7: 후열 위. 8: 후열 아래. 9: 후열 가운데.")] private Transform[] escortShipSpawnPoints = Array.Empty<Transform>();
         [SerializeField] private StageEncounterDirector stageEncounterDirector;
         [SerializeField] private SB.Scripts.Visual.BossBattlePresentation bossPresentation;
+        [SerializeField, Range(0f, 1f)] private float frontlineBulwarkDamageMultiplier = .9f;
+        [SerializeField, Range(.1f, 1f)] private float frontlineBulwarkCreatureSpeedMultiplier = .6f;
 
         [Header("Enemies")]
         [SerializeField, Tooltip("연속 크리쳐 전투처럼 외부 디렉터가 적 생성을 맡을 때 켭니다.")]
         private bool externalEnemySpawning;
         [SerializeField, Tooltip("해적 챕터의 일반 전투를 항해·크리쳐 웨이브로 진행합니다. 보스 전투는 기존 배치를 사용합니다.")]
         private SeaCreatureSurvivalDirector pirateSeaCreatureDirector;
+        internal bool HasSinkingFlyingFish => pirateSeaCreatureDirector != null && pirateSeaCreatureDirector.HasSinkingFlyingFish;
         [SerializeField] private ChapterDatabase chapterDatabase;
         [SerializeField] private Transform[] spawnPoints = new Transform[StageEnemyLayout.SlotCount];
+        [SerializeField] private SB.Scripts.Boss.Kraken.KrakenSpawnPoints krakenSpawnPoints;
 
         [Header("Gizmos")]
         [SerializeField, Min(0.05f)] private float gizmoRadius = 0.35f;
 
         private readonly BattleParticipantTracker participantTracker = new BattleParticipantTracker();
         private PlayerFleetLoadout runtimePlayerFleetLoadout;
-        private MainShip spawnedMainShip;
         private Ship[] spawnedEscortShipsBySlot = Array.Empty<Ship>();
+        private PlayerFleetLoadout.EscortDeployment[] spawnedDeployments = Array.Empty<PlayerFleetLoadout.EscortDeployment>();
+        private PlayerFleetLoadout spawnedLoadout;
         private int spawnedPlayerFleetVersion = -1;
-        private bool shouldResetPlayerFleetOnNextBattle;
-        private readonly List<Ship> departureShips = new List<Ship>();
+        private FrontlineBulwark frontlineBulwark;
 
         public PlayerFleetLoadout PlayerFleetLoadout => runtimePlayerFleetLoadout;
+        public bool HasConfiguredEscorts => runtimePlayerFleetLoadout != null && runtimePlayerFleetLoadout.HasEscorts;
+
+        public bool HasSpawnedEscorts => Array.Exists(spawnedEscortShipsBySlot, ship => ship != null);
         public PlayerFleetUpgradeProvider PlayerFleetUpgradeProvider => playerFleetUpgradeProvider;
+        internal float EscortRevivalHealthRatio => escortRevivalHealthRatio;
 
-        public void PlayTransportDeparture()
-        {
-            CollectPlayerShips(departureShips);
-            stageEncounterDirector?.PlayDeparturePreview(departureShips);
-        }
-
-        public void CancelTransportDeparture() => stageEncounterDirector?.CancelDeparturePreview();
+        internal StageEnemySpawnData CreateEnemySpawnData(IReadOnlyList<Enemy> enemies) =>
+            new StageEnemySpawnData(enemies, spawnPoints);
 
         public void CollectPlayerShips(List<Ship> ships)
         {
             ships.Clear();
-            if (spawnedMainShip != null) ships.Add(spawnedMainShip);
             foreach (Ship ship in spawnedEscortShipsBySlot)
                 if (ship != null) ships.Add(ship);
+        }
+
+        internal PlayerFleetLoadout.EscortDeployment GetSpawnedDeployment(Ship ship)
+        {
+            int slot = Array.IndexOf(spawnedEscortShipsBySlot, ship);
+            return slot >= 0 ? spawnedDeployments[slot] : null;
         }
 
         private void Awake()
@@ -72,14 +81,18 @@ namespace SB.Scripts
 
         private void OnEnable()
         {
+            SetFormationMarkersVisible(true);
             Bus<StageStartedEvent>.OnEvent += SpawnCurrentStageBattle;
+            Bus<StageBattleInitializedEvent>.OnEvent += HandleBattleInitialized;
             Bus<StageBattleEndedEvent>.OnEvent += HandleBattleEnded;
             participantTracker.StartListening();
         }
 
         private void OnDisable()
         {
+            SetFormationMarkersVisible(false);
             Bus<StageStartedEvent>.OnEvent -= SpawnCurrentStageBattle;
+            Bus<StageBattleInitializedEvent>.OnEvent -= HandleBattleInitialized;
             Bus<StageBattleEndedEvent>.OnEvent -= HandleBattleEnded;
             participantTracker.StopListening();
             pirateSeaCreatureDirector?.StopEncounter();
@@ -88,6 +101,11 @@ namespace SB.Scripts
 
         private void OnDestroy()
         {
+            if (formationMarkers != null)
+                foreach (SpriteRenderer marker in formationMarkers)
+                    if (marker != null) Destroy(marker.gameObject);
+            if (formationMarkerSprite != null) Destroy(formationMarkerSprite);
+            if (formationMarkerTexture != null) Destroy(formationMarkerTexture);
             if (runtimePlayerFleetLoadout != null)
             {
                 playerFleetManager?.ReleaseRuntimeLoadout(runtimePlayerFleetLoadout);
@@ -106,14 +124,14 @@ namespace SB.Scripts
             pirateSeaCreatureDirector?.StopEncounter();
             ClearSpawnedEnemies();
 
-            if (!TryPreparePlayerFleet(out MainShip mainShip, out List<Ship> escortShips))
+            if (!TryPreparePlayerFleet(out List<Ship> escortShips))
                 return;
 
             if (!isBossBattle && pirateSeaCreatureDirector != null &&
                 chapterDatabase != null && chapterDatabase.TryGetChapter(chapter, out ChapterContainer container) &&
                 container.RouteType == ChapterRouteType.Obtain && container.EnemyFaction == ChapterEnemyFaction.Pirate)
             {
-                pirateSeaCreatureDirector.StartPreparedEncounter(mainShip, escortShips, container.EnvironmentProfile);
+                pirateSeaCreatureDirector.StartPreparedEncounter(escortShips, container.EnvironmentProfile);
                 return;
             }
 
@@ -122,8 +140,7 @@ namespace SB.Scripts
                 return;
             }
 
-            StageEnemySpawnData enemySpawnData = new StageEnemySpawnData(spawnedEnemies);
-            BattleSpawnData battleSpawnData = new BattleSpawnData(mainShip, escortShips, enemySpawnData);
+            StageEnemySpawnData enemySpawnData = CreateEnemySpawnData(spawnedEnemies);
 
             if (stageEncounterDirector == null)
             {
@@ -131,8 +148,12 @@ namespace SB.Scripts
                 return;
             }
 
-            Bus<StageBattleInitializedEvent>.Raise(new StageBattleInitializedEvent(battleSpawnData));
             chapterDatabase.TryGetChapter(chapter, out ChapterContainer currentChapter);
+            Material seaMaterial = currentChapter?.EnvironmentProfile?.SeaMaterial;
+            if (seaMaterial != null && seaMaterial.HasProperty("_NearColor"))
+                foreach (Enemy enemy in spawnedEnemies)
+                    if (enemy is SB.Scripts.Boss.Kraken.KrakenPartEnemy part)
+                        part.Presentation.SetSeaColor(seaMaterial.GetColor("_NearColor"));
             bool isTransport = currentChapter != null && currentChapter.RouteType == ChapterRouteType.Sell;
             bool showBossEntrance = isBossBattle || (isTransport && currentChapter.IsFinalStage(stage));
             Enemy focus = null;
@@ -140,6 +161,8 @@ namespace SB.Scripts
                 foreach (Enemy enemy in spawnedEnemies)
                     if (enemy.myShipData.SpawnSlot.y * StageEnemyLayout.ColumnCount + enemy.myShipData.SpawnSlot.x == layout.EncounterFocusSlot)
                         focus = enemy;
+            var battleSpawnData = new BattleSpawnData(null, escortShips, enemySpawnData, focus);
+            Bus<StageBattleInitializedEvent>.Raise(new StageBattleInitializedEvent(battleSpawnData));
             if (isBossBattle && bossPresentation != null && bossPresentation.TryPlayIntroduction(battleSpawnData, focus)) return;
             stageEncounterDirector.PlayEncounterSequence(battleSpawnData,
                 showBossEntrance ? EncounterPresentation.Boss : isTransport ? EncounterPresentation.Transport : EncounterPresentation.Standard, focus, continueSailing, isTransport);
@@ -162,9 +185,9 @@ namespace SB.Scripts
             if (testLoadout != null) runtimePlayerFleetLoadout = testLoadout;
             try
             {
-                if (!TryPreparePlayerFleet(out MainShip mainShip, out List<Ship> escorts) ||
+                if (!TryPreparePlayerFleet(out List<Ship> escorts) ||
                     !TrySpawnLayout(layout, out List<Enemy> enemies)) return false;
-                battle = new BattleSpawnData(mainShip, escorts, new StageEnemySpawnData(enemies));
+                battle = new BattleSpawnData(null, escorts, CreateEnemySpawnData(enemies));
             }
             finally { runtimePlayerFleetLoadout = originalLoadout; }
             Bus<StageBattleInitializedEvent>.Raise(new StageBattleInitializedEvent(battle));
@@ -183,15 +206,14 @@ namespace SB.Scripts
                 return false;
             pirateSeaCreatureDirector?.StopEncounter();
             ClearSpawnedEnemies();
-            if (!TryPreparePlayerFleet(out MainShip mainShip, out List<Ship> escorts) ||
+            if (!TryPreparePlayerFleet(out List<Ship> escorts) ||
                 !TrySpawnLayout(layout, out List<Enemy> enemies)) return false;
             foreach (Enemy enemy in enemies)
                 if (enemy.myShipData.SpawnSlot == new Vector2Int(targetSlot % StageEnemyLayout.ColumnCount,
                     targetSlot / StageEnemyLayout.ColumnCount)) target = enemy;
             if (target == null) return false;
-            mainShip?.GetCompo<SB.Core.EntityHealth>()?.ResetHealth();
             foreach (Ship ship in escorts) ship.GetCompo<SB.Core.EntityHealth>()?.ResetHealth();
-            battle = new BattleSpawnData(mainShip, escorts, new StageEnemySpawnData(enemies));
+            battle = new BattleSpawnData(null, escorts, CreateEnemySpawnData(enemies), target);
             Bus<StageBattleInitializedEvent>.Raise(new StageBattleInitializedEvent(battle));
             if (playEncounterSequence)
                 stageEncounterDirector.PlayEncounterSequence(battle, EncounterPresentation.Pursuit);
@@ -219,113 +241,118 @@ namespace SB.Scripts
             SpawnStageBattle(evt.Chapter, evt.Stage, evt.IsBossBattle);
         }
 
-        private void HandleBattleEnded(StageBattleEndedEvent evt)
+        private void HandleBattleInitialized(StageBattleInitializedEvent evt)
         {
-            if (!evt.IsClear) bossPresentation?.Cancel();
-            // Failed attempts retain their existing full-reset retry behavior.
-            shouldResetPlayerFleetOnNextBattle = !evt.IsClear;
+            IReadOnlyList<Ship> escorts = evt.BattleSpawnData.EscortShips;
+            if (frontlineBulwark == null || !frontlineBulwark.MatchesDefenders(escorts))
+            {
+                StopFrontlineBulwark();
+                frontlineBulwark = FrontlineBulwark.TryCreate(transform, escorts, frontlineBulwarkDamageMultiplier,
+                    escortShipSpawnPoints);
+            }
+            if (frontlineBulwark != null)
+                frontlineBulwark.CreatureSpeedMultiplier = frontlineBulwarkCreatureSpeedMultiplier;
+            foreach (Enemy enemy in evt.BattleSpawnData.EnemySpawnData.Enemies)
+                if (enemy is SeaCreatureEnemy creature) creature.FrontlineBulwark = frontlineBulwark;
         }
 
-        private bool TrySpawnPlayerFleet(out MainShip mainShip, out List<Ship> escortShips)
+        private void StopFrontlineBulwark()
         {
-            mainShip = null;
-            escortShips = new List<Ship>();
-            Ship[] escortShipsBySlot = new Ship[PlayerFleetLoadout.SlotCount];
-
-            if (runtimePlayerFleetLoadout == null)
+            if (frontlineBulwark != null)
             {
-                Debug.LogError($"{nameof(StageSpawnManager)} needs a player fleet loadout.", this);
+                frontlineBulwark.gameObject.SetActive(false);
+                Destroy(frontlineBulwark.gameObject);
+            }
+            frontlineBulwark = null;
+        }
+
+        private void HandleBattleEnded(StageBattleEndedEvent evt)
+        {
+            if (!evt.IsClear)
+            {
+                StopFrontlineBulwark();
+                bossPresentation?.Cancel();
+            }
+        }
+
+        internal void RestoreFleetAfterWave(bool restoreFullHealth = false)
+        {
+            foreach (Ship ship in spawnedEscortShipsBySlot)
+            {
+                if (ship == null) continue;
+                if (ship.IsDead)
+                    ship.ReviveForFormation(restoreFullHealth ? 1f : escortRevivalHealthRatio);
+                else if (restoreFullHealth)
+                {
+                    EntityHealth health = ship.GetCompo<EntityHealth>();
+                    health.ApplyHeal(health.MaxHealth - health.CurrentHealth);
+                }
+            }
+        }
+
+        private bool TryUpdateSpawnedPlayerFleet()
+        {
+            int count = runtimePlayerFleetLoadout.EscortSlotCount;
+            for (int i = 0; i < count; i++)
+            {
+                if (runtimePlayerFleetLoadout.GetEscortAt(i) == null || GetEscortSpawnPoint(i) != null)
+                    continue;
+
+                Debug.LogError($"Escort Ship Spawn Point {i + 1} is required by {runtimePlayerFleetLoadout.name}.", this);
                 return false;
             }
 
-            MainShip mainShipPrefab = runtimePlayerFleetLoadout.MainShipPrefab;
-
-            if (mainShipPrefab != null)
-            {
-                if (mainShipSpawnPoint == null)
-                {
-                    Debug.LogError($"{nameof(StageSpawnManager)} needs a main ship spawn point.", this);
-                    return false;
-                }
-
-                mainShip = SpawnShip(
-                    mainShipPrefab,
-                    mainShipSpawnPoint,
-                    out bool isMainShipPooled);
-
-                if (mainShip == null)
-                    return false;
-
-                ShipCargoVisualizer cargoVisualizer = mainShip.CargoVisualizer;
-                if (cargoVisualizer != null)
-                {
-                    if (cargoManager == null)
-                        Debug.LogError("StageSpawnManager needs a CargoManager for the transport ship.", this);
-                    cargoVisualizer.BindCargo(cargoManager);
-                }
-
-                mainShip.SetSpawnSlot(PlayerFleetLoadout.MainShipSlot);
-                SetPlayerFleetUpgradeProvider(mainShip);
-                participantTracker.RegisterMainShip(mainShip, isMainShipPooled);
-            }
-
-            int count = runtimePlayerFleetLoadout.EscortSlotCount;
-
+            var nextShips = new Ship[count];
+            var nextDeployments = new PlayerFleetLoadout.EscortDeployment[count];
+            var addedShips = new List<Ship>();
             for (int i = 0; i < count; i++)
             {
                 Ship prefab = runtimePlayerFleetLoadout.GetEscortAt(i);
+                if (prefab == null) continue;
 
-                if (prefab == null)
-                    continue;
-
-                if (escortShipSpawnPoints == null || i >= escortShipSpawnPoints.Length)
+                var deployment = runtimePlayerFleetLoadout.GetDeploymentAt(i);
+                nextDeployments[i] = deployment;
+                int previousSlot = spawnedLoadout == runtimePlayerFleetLoadout
+                    ? Array.IndexOf(spawnedDeployments, deployment) : -1;
+                Ship ship = previousSlot >= 0 ? spawnedEscortShipsBySlot[previousSlot] : null;
+                if (ship == null)
                 {
-                    Debug.LogError($"Escort Ship Spawn Point {i + 1} is required by {runtimePlayerFleetLoadout.name}.", this);
-                    ClearSpawnedPlayerFleet();
-                    return false;
+                    ship = SpawnShip(prefab, GetEscortSpawnPoint(i), out bool isPooled);
+                    if (ship == null)
+                    {
+                        foreach (Ship addedShip in addedShips)
+                            participantTracker.RemoveEscortShip(addedShip);
+                        return false;
+                    }
+
+                    SetPlayerFleetUpgradeProvider(ship);
+                    if (deployment.StartsAtPartialHealth)
+                        ship.GetCompo<EntityHealth>()?.ResetHealth(newEscortHealthRatio);
+                    participantTracker.RegisterEscortShip(ship, isPooled);
+                    addedShips.Add(ship);
                 }
-
-                Transform spawnPoint = escortShipSpawnPoints[i];
-
-                if (spawnPoint == null)
-                {
-                    Debug.LogError($"Escort Ship Spawn Point {i + 1} is required.", this);
-                    ClearSpawnedPlayerFleet();
-                    return false;
-                }
-
-                Ship escortShip = SpawnShip(
-                    prefab,
-                    spawnPoint,
-                    out bool isEscortShipPooled);
-
-                if (escortShip == null)
-                    continue;
-
-                escortShip.SetSpawnSlot(PlayerFleetLoadout.GetEscortSlotCoordinates(i));
-
-                SetPlayerFleetUpgradeProvider(escortShip);
-                participantTracker.RegisterEscortShip(escortShip, isEscortShipPooled);
-                escortShipsBySlot[i] = escortShip;
-                escortShips.Add(escortShip);
+                nextShips[i] = ship;
             }
 
-            spawnedMainShip = mainShip;
-            spawnedEscortShipsBySlot = escortShipsBySlot;
+            StopFrontlineBulwark();
+            foreach (Ship ship in spawnedEscortShipsBySlot)
+                if (ship != null && Array.IndexOf(nextShips, ship) < 0)
+                    participantTracker.RemoveEscortShip(ship);
+
+            spawnedEscortShipsBySlot = nextShips;
+            spawnedDeployments = nextDeployments;
+            spawnedLoadout = runtimePlayerFleetLoadout;
             spawnedPlayerFleetVersion = runtimePlayerFleetLoadout.Version;
             return true;
         }
 
-        public bool TryPreparePlayerFleet(out MainShip mainShip, out List<Ship> escortShips)
-        {
-            mainShip = null;
-            escortShips = new List<Ship>();
+        private Transform GetEscortSpawnPoint(int slotIndex) =>
+            escortShipSpawnPoints != null && slotIndex < escortShipSpawnPoints.Length
+                ? escortShipSpawnPoints[slotIndex] : null;
 
-            if (shouldResetPlayerFleetOnNextBattle)
-            {
-                ClearSpawnedPlayerFleet();
-                shouldResetPlayerFleetOnNextBattle = false;
-            }
+        public bool TryPreparePlayerFleet(out List<Ship> escortShips)
+        {
+            escortShips = new List<Ship>();
 
             if (runtimePlayerFleetLoadout == null)
             {
@@ -333,26 +360,20 @@ namespace SB.Scripts
                 return false;
             }
 
-            if (!IsSpawnedPlayerFleetCurrent())
-            {
-                ClearSpawnedPlayerFleet();
-                return TrySpawnPlayerFleet(out mainShip, out escortShips);
-            }
+            if (!IsSpawnedPlayerFleetCurrent() && !TryUpdateSpawnedPlayerFleet())
+                return false;
 
-            ResetSpawnedPlayerFleet(out mainShip, out escortShips);
+            PrepareSpawnedPlayerFleet(escortShips);
             return true;
         }
 
         private bool IsSpawnedPlayerFleetCurrent()
         {
-            if (runtimePlayerFleetLoadout == null ||
+            if (spawnedLoadout != runtimePlayerFleetLoadout ||
                 spawnedPlayerFleetVersion != runtimePlayerFleetLoadout.Version)
             {
                 return false;
             }
-
-            if (runtimePlayerFleetLoadout.MainShipPrefab != null && spawnedMainShip == null)
-                return false;
 
             if (spawnedEscortShipsBySlot == null ||
                 spawnedEscortShipsBySlot.Length != PlayerFleetLoadout.SlotCount)
@@ -371,15 +392,8 @@ namespace SB.Scripts
             return true;
         }
 
-        private void ResetSpawnedPlayerFleet(out MainShip mainShip, out List<Ship> escortShips)
+        private void PrepareSpawnedPlayerFleet(List<Ship> escortShips)
         {
-            mainShip = spawnedMainShip;
-            escortShips = new List<Ship>();
-
-            PrepareShipForBattle(spawnedMainShip, mainShipSpawnPoint);
-            if (spawnedMainShip != null && spawnedMainShip.CargoVisualizer != null)
-                spawnedMainShip.CargoVisualizer.BindCargo(cargoManager);
-
             for (int i = 0; i < spawnedEscortShipsBySlot.Length; i++)
             {
                 Ship escortShip = spawnedEscortShipsBySlot[i];
@@ -387,29 +401,18 @@ namespace SB.Scripts
                 if (escortShip == null)
                     continue;
 
-                Transform spawnPoint = escortShipSpawnPoints != null && i < escortShipSpawnPoints.Length
-                    ? escortShipSpawnPoints[i]
-                    : null;
-                PrepareShipForBattle(escortShip, spawnPoint);
+                Transform spawnPoint = GetEscortSpawnPoint(i);
+                if (spawnPoint != null)
+                {
+                    escortShip.transform.SetParent(spawnPoint, false);
+                    escortShip.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
+                }
+                escortShip.gameObject.SetActive(true);
+                escortShip.SetSpawnSlot(PlayerFleetLoadout.GetEscortSlotCoordinates(i));
+                escortShip.ReviveForFormation(escortRevivalHealthRatio);
+                escortShip.PrepareEncounterState();
                 escortShips.Add(escortShip);
             }
-        }
-
-        private void PrepareShipForBattle(Ship ship, Transform spawnPoint)
-        {
-            if (ship == null)
-                return;
-
-            if (spawnPoint != null)
-            {
-                ship.transform.SetParent(spawnPoint, false);
-                ship.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
-            }
-
-            ship.gameObject.SetActive(true);
-            // Surviving hulls keep current HP; destroyed hulls recover in PrepareForNextBattle.
-            // PlayerFleetRecovery continues healing after the next encounter starts.
-            ship.PrepareForNextBattle();
         }
 
         private bool TrySpawnEnemies(int chapter, int stage, bool isBossBattle, out List<Enemy> spawnedEnemies)
@@ -447,7 +450,7 @@ namespace SB.Scripts
                 if (prefab == null)
                     continue;
 
-                Enemy enemy = SpawnEnemy(prefab, spawnPoints[slotIndex], out bool isPooled);
+                Enemy enemy = SpawnEnemy(prefab, ResolveEnemySpawnPoint(prefab, slotIndex), out bool isPooled);
 
                 if (enemy == null)
                     continue;
@@ -469,9 +472,11 @@ namespace SB.Scripts
 
         private void ClearSpawnedPlayerFleet()
         {
+            StopFrontlineBulwark();
             participantTracker.ClearPlayerFleet();
-            spawnedMainShip = null;
             spawnedEscortShipsBySlot = Array.Empty<Ship>();
+            spawnedDeployments = Array.Empty<PlayerFleetLoadout.EscortDeployment>();
+            spawnedLoadout = null;
             spawnedPlayerFleetVersion = -1;
         }
 
@@ -522,6 +527,14 @@ namespace SB.Scripts
 
             return enemy;
         }
+        private Transform ResolveEnemySpawnPoint(Enemy prefab, int slotIndex)
+        {
+            if (prefab is SB.Scripts.Boss.Kraken.KrakenPartEnemy)
+                return krakenSpawnPoints != null ? krakenSpawnPoints.GetPoint(slotIndex) : null;
+            return spawnPoints != null && slotIndex >= 0 && slotIndex < spawnPoints.Length
+                ? spawnPoints[slotIndex] : null;
+        }
+
         private bool ValidateLayout(StageEnemyLayout layout)
         {
             if (layout.EnemyCount == 0)
@@ -537,9 +550,7 @@ namespace SB.Scripts
                 if (layout.GetEnemyAt(slotIndex) == null)
                     continue;
 
-                Transform spawnPoint = spawnPoints != null && slotIndex < spawnPoints.Length
-                    ? spawnPoints[slotIndex]
-                    : null;
+                Transform spawnPoint = ResolveEnemySpawnPoint(layout.GetEnemyAt(slotIndex), slotIndex);
 
                 if (spawnPoint == null)
                 {
@@ -570,11 +581,6 @@ namespace SB.Scripts
             DrawSpawnPointGizmos(spawnPoints, new Color(1f, 0.35f, 0.15f, 0.9f));
             DrawSpawnPointGizmos(escortShipSpawnPoints, new Color(0.2f, 0.7f, 1f, 0.9f));
 
-            if (mainShipSpawnPoint != null)
-            {
-                Gizmos.color = new Color(0.2f, 1f, 0.45f, 0.9f);
-                Gizmos.DrawWireSphere(mainShipSpawnPoint.position, gizmoRadius);
-            }
         }
 
         private void DrawSpawnPointGizmos(Transform[] points, Color color)
