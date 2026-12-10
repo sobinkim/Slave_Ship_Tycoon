@@ -149,6 +149,18 @@ namespace SB.Core.EventBus
         }
     }
 
+    public readonly struct PlayerFleetFormationSwappedEvent : IEvent
+    {
+        public readonly int SourceSlot;
+        public readonly int DestinationSlot;
+
+        public PlayerFleetFormationSwappedEvent(int sourceSlot, int destinationSlot)
+        {
+            SourceSlot = sourceSlot;
+            DestinationSlot = destinationSlot;
+        }
+    }
+
     public readonly struct EscortGachaResultEvent : IEvent
     {
         public readonly EscortGachaResult Result;

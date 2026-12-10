@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 6e1c8b084aaaabf4e82a252bbc5f3b5e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1277500524010976402
+    second: GhostBombJellyfishReady_0
+  - first:
+      213: 6873536075907752186
+    second: GhostBombJellyfishReady_1
+  - first:
+      213: 2805832453287727737
+    second: GhostBombJellyfishReady_2
+  - first:
+      213: 7393231248136379693
+    second: GhostBombJellyfishReady_3
+  - first:
+      213: -8968495766080570082
+    second: GhostBombJellyfishReady_4
+  - first:
+      213: 7858086743516157010
+    second: GhostBombJellyfishReady_5
+  - first:
+      213: -2379254253950121909
+    second: GhostBombJellyfishReady_6
+  - first:
+      213: 8950401899335008290
+    second: GhostBombJellyfishReady_7
+  - first:
+      213: 6579500235385652002
+    second: GhostBombJellyfishReady_8
+  - first:
+      213: -4139688407732051324
+    second: GhostBombJellyfishReady_9
+  - first:
+      213: -5597013623786868350
+    second: GhostBombJellyfishReady_10
+  - first:
+      213: -7708756591135657592
+    second: GhostBombJellyfishReady_11
+  - first:
+      213: -1928290634444435877
+    second: GhostBombJellyfishReady_12
+  - first:
+      213: -1124469379237104333
+    second: GhostBombJellyfishReady_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 184.85
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 293
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b43f9ba08654ee0800000000000000
+      internalID: -1277500524010976402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_1
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 26
+        width: 433
+        height: 289
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0605bb4a4b36f50800000000000000
+      internalID: 6873536075907752186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_2
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 312
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9725a7510c150f620800000000000000
+      internalID: 2805832453287727737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_3
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 239
+        width: 85
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d9c7f26a80a9660800000000000000
+      internalID: 7393231248136379693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_4
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 287
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d3c2d2e90898380800000000000000
+      internalID: -8968495766080570082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_5
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 212
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2549c7162488d0d60800000000000000
+      internalID: 7858086743516157010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_6
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 176
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4847f2acd03bfed0800000000000000
+      internalID: -2379254253950121909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_7
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 26
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22048de2b17363c70800000000000000
+      internalID: 8950401899335008290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_8
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 30
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223c2c9ba941f4b50800000000000000
+      internalID: 6579500235385652002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_9
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 26
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4822450835fdc86c0800000000000000
+      internalID: -4139688407732051324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_10
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 26
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281792f63c96352b0800000000000000
+      internalID: -5597013623786868350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_11
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 34
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881786d19bef40590800000000000000
+      internalID: -7708756591135657592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_12
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 34
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e0a3e62e55d35e0800000000000000
+      internalID: -1928290634444435877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostBombJellyfishReady_13
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 26
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 335b4c9ae051560f0800000000000000
+      internalID: -1124469379237104333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GhostBombJellyfishReady_0: -1277500524010976402
+      GhostBombJellyfishReady_1: 6873536075907752186
+      GhostBombJellyfishReady_10: -5597013623786868350
+      GhostBombJellyfishReady_11: -7708756591135657592
+      GhostBombJellyfishReady_12: -1928290634444435877
+      GhostBombJellyfishReady_13: -1124469379237104333
+      GhostBombJellyfishReady_2: 2805832453287727737
+      GhostBombJellyfishReady_3: 7393231248136379693
+      GhostBombJellyfishReady_4: -8968495766080570082
+      GhostBombJellyfishReady_5: 7858086743516157010
+      GhostBombJellyfishReady_6: -2379254253950121909
+      GhostBombJellyfishReady_7: 8950401899335008290
+      GhostBombJellyfishReady_8: 6579500235385652002
+      GhostBombJellyfishReady_9: -4139688407732051324
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

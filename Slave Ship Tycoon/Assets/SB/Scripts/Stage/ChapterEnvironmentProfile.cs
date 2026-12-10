@@ -16,9 +16,14 @@ namespace SB.Scripts
 
         [SerializeField] private Sprite swarmerSprite;
         [SerializeField] private Sprite chargerSprite;
+        [Header("Sea encounter roster")]
+        [SerializeField] private SeaCreatureEnemy[] seaCreaturePrefabs = System.Array.Empty<SeaCreatureEnemy>();
+        [SerializeField] private SeaCreatureEnemy aerialCreaturePrefab;
 
         public Sprite SwarmerSprite => swarmerSprite;
         public Sprite ChargerSprite => chargerSprite;
+        public System.Collections.Generic.IReadOnlyList<SeaCreatureEnemy> SeaCreaturePrefabs => seaCreaturePrefabs;
+        public SeaCreatureEnemy AerialCreaturePrefab => aerialCreaturePrefab;
         public Sprite SkySprite => skySprite;
         public Color SkyTint => skyTint;
         public Sprite DistantSprite => distantSprite;

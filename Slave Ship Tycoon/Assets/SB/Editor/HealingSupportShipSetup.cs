@@ -37,14 +37,14 @@ namespace SB.Editor
             Sprite enemyCapsule = ImportSprite(EnemyCapsulePath, .42f);
             Sprite statusIcon = EnsureStatusIcon();
             EnsureFolder(EffectArtFolder);
-            Sprite cross = CreateEffectSprite("HealCross", false);
+
 
             Color playerColor = new Color(.20f, 1f, .55f, 1f);
             Color enemyColor = new Color(1f, .28f, .35f, 1f);
             HealingSupportEffect playerSupport = EnsureSupportEffect("HealingSupport", statusIcon, playerColor);
             HealingSupportEffect enemySupport = EnsureSupportEffect("EnemyHealingSupport", statusIcon, enemyColor);
-            HealingImpactEffect playerImpact = EnsureImpactEffect("HealingImpact", cross, playerColor);
-            HealingImpactEffect enemyImpact = EnsureImpactEffect("EnemyHealingImpact", cross, enemyColor);
+            HealingImpactEffect playerImpact = EnsureImpactEffect("HealingImpact");
+            HealingImpactEffect enemyImpact = EnsureImpactEffect("EnemyHealingImpact");
             HealingProjectile playerProjectile = EnsureProjectile("HealingCapsule", playerCapsule, playerImpact, playerColor);
             HealingProjectile enemyProjectile = EnsureProjectile("EnemyHealingCapsule", enemyCapsule, enemyImpact, enemyColor);
 
@@ -141,43 +141,6 @@ namespace SB.Editor
             destinationFields.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static Sprite CreateEffectSprite(string name, bool isRing)
-        {
-            string path = EffectArtFolder + "/" + name + ".png";
-            if (AssetDatabase.LoadAssetAtPath<Sprite>(path) != null)
-                return AssetDatabase.LoadAssetAtPath<Sprite>(path);
-
-            const int size = 128;
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            var pixels = new Color[size * size];
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    float localX = (x + .5f) / size * 2f - 1f;
-                    float localY = (y + .5f) / size * 2f - 1f;
-                    float alpha;
-                    if (isRing)
-                    {
-                        float radius = Mathf.Sqrt(localX * localX + localY * localY);
-                        alpha = Mathf.Clamp01((.96f - radius) * size) * Mathf.Clamp01((radius - .78f) * size);
-                    }
-                    else
-                    {
-                        float vertical = Mathf.Min(.22f - Mathf.Abs(localX), .80f - Mathf.Abs(localY));
-                        float horizontal = Mathf.Min(.80f - Mathf.Abs(localX), .22f - Mathf.Abs(localY));
-                        alpha = Mathf.Clamp01(Mathf.Max(vertical, horizontal) * size);
-                    }
-                    pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
-                }
-            }
-            texture.SetPixels(pixels);
-            texture.Apply();
-            File.WriteAllBytes(path, texture.EncodeToPNG());
-            Object.DestroyImmediate(texture);
-            return ImportSprite(path, 1f);
-        }
-
         private static Sprite EnsureStatusIcon()
         {
             if (File.Exists(StatusIconPath)) return ImportSprite(StatusIconPath, 1f);
@@ -223,88 +186,42 @@ namespace SB.Editor
             return effect;
         }
 
-        private static HealingImpactEffect EnsureImpactEffect(string name, Sprite cross, Color color)
+        private static HealingImpactEffect EnsureImpactEffect(string name)
         {
             const string folder = "Assets/SB/Prefabs/Effects";
             EnsureFolder(folder);
             string path = folder + "/" + name + ".prefab";
             GameObject existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (existing != null) return existing.GetComponent<HealingImpactEffect>();
+
+            var frames = new List<Sprite>();
+            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(EffectArtFolder + "/" + name + "Pixel.png"))
+                if (asset is Sprite frame) frames.Add(frame);
+            frames.Sort((first, second) => string.CompareOrdinal(first.name, second.name));
+            if (frames.Count == 0)
+                throw new InvalidOperationException($"Pixel frames for {name} have not been imported.");
+
             var root = new GameObject(name);
             try
             {
-                root.AddComponent<HealingImpactEffect>();
-                ConfigureCrossParticles(root, cross, color);
+                var impact = root.AddComponent<HealingImpactEffect>();
+                var animation = root.AddComponent<PixelEffectAnimation>();
+                var renderer = root.GetComponent<SpriteRenderer>();
+                renderer.sortingLayerName = "Ship";
+                renderer.sortingOrder = 4500;
+                renderer.enabled = false;
+                var animationSettings = new SerializedObject(animation);
+                SerializedProperty sprites = Property(animationSettings, "frames");
+                sprites.arraySize = frames.Count;
+                for (int i = 0; i < frames.Count; i++)
+                    sprites.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+                animationSettings.ApplyModifiedPropertiesWithoutUndo();
+                var impactSettings = new SerializedObject(impact);
+                Property(impactSettings, "impactAnimation").objectReferenceValue = animation;
+                impactSettings.ApplyModifiedPropertiesWithoutUndo();
                 return PrefabUtility.SaveAsPrefabAsset(root, path).GetComponent<HealingImpactEffect>();
             }
             finally { Object.DestroyImmediate(root); }
-        }
-
-        private static void ConfigureCrossParticles(GameObject root, Sprite cross, Color color)
-        {
-            int sortingLayerId = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/SB/Prefabs/PlayerShips/IroncladDefender.prefab")
-                .transform.Find("Visual").GetComponent<SpriteRenderer>().sortingLayerID;
-            const string materialPath = "Assets/SB/Art/Materials/Effects/HealingCrossParticles.mat";
-            EnsureFolder("Assets/SB/Art/Materials/Effects");
-            Material material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
-            if (material == null)
-            {
-                material = new Material(Shader.Find("Sprites/Default")) { name = "HealingCrossParticles" };
-                material.mainTexture = cross.texture;
-                AssetDatabase.CreateAsset(material, materialPath);
-            }
-
-            var child = new GameObject("HealingCrossParticles", typeof(ParticleSystem));
-            child.transform.SetParent(root.transform, false);
-            child.transform.localPosition = new Vector3(0f, .05f, 0f);
-            ParticleSystem particles = child.GetComponent<ParticleSystem>();
-            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            ParticleSystem.MainModule main = particles.main;
-            main.duration = .3f;
-            main.loop = false;
-            main.playOnAwake = false;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(.6f, 1f);
-            main.startSpeed = 0f;
-            main.startSize = new ParticleSystem.MinMaxCurve(.11f, .18f);
-            main.startRotation = 0f;
-            main.startColor = color;
-            main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.scalingMode = ParticleSystemScalingMode.Shape;
-            main.maxParticles = 16;
-            ParticleSystem.EmissionModule emission = particles.emission;
-            emission.enabled = true;
-            emission.rateOverTime = 0f;
-            emission.SetBursts(new[] {
-                new ParticleSystem.Burst(0f, 4),
-                new ParticleSystem.Burst(.10f, 3),
-                new ParticleSystem.Burst(.20f, 3)
-            });
-            ParticleSystem.ShapeModule shape = particles.shape;
-            shape.enabled = true;
-            shape.shapeType = ParticleSystemShapeType.Box;
-            shape.scale = new Vector3(.65f, .18f, 0f);
-            ParticleSystem.VelocityOverLifetimeModule velocity = particles.velocityOverLifetime;
-            velocity.enabled = true;
-            velocity.space = ParticleSystemSimulationSpace.World;
-            velocity.x = new ParticleSystem.MinMaxCurve(-.12f, .12f);
-            velocity.y = new ParticleSystem.MinMaxCurve(.45f, .85f);
-            velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
-            var fade = new Gradient();
-            fade.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, .12f), new GradientAlphaKey(1f, .55f), new GradientAlphaKey(0f, 1f) });
-            ParticleSystem.ColorOverLifetimeModule lifetimeColor = particles.colorOverLifetime;
-            lifetimeColor.enabled = true;
-            lifetimeColor.color = new ParticleSystem.MinMaxGradient(fade);
-            ParticleSystemRenderer renderer = child.GetComponent<ParticleSystemRenderer>();
-            renderer.sharedMaterial = material;
-            renderer.renderMode = ParticleSystemRenderMode.Billboard;
-            renderer.alignment = ParticleSystemRenderSpace.View;
-            renderer.sortingLayerID = sortingLayerId;
-            renderer.sortingOrder = 4500;
-            var serialized = new SerializedObject(root.GetComponent<HealingImpactEffect>());
-            Property(serialized, "crossParticles").objectReferenceValue = particles;
-            Property(serialized, "crossParticleRenderer").objectReferenceValue = renderer;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static HealingProjectile EnsureProjectile(string name, Sprite sprite, HealingImpactEffect impact, Color color)

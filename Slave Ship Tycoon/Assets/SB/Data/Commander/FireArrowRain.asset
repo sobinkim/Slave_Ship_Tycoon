@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42dd1f7703263a34aa0bd579afb37bc0, type: 3}
+  m_Name: FireArrowRain
+  m_EditorClassIdentifier: 
+  _skillId: fire_arrow_rain
+  _displayName: "\uBD88\uD654\uC0B4\uBE44"
+  _description: "\uC801 \uC9C4\uC601 \uC704\uC5D0\uC11C \uBD88\uD654\uC0B4\uC744
+    \uD55C\uAEBC\uBC88\uC5D0 \uC3DF\uC544\uBD93\uC2B5\uB2C8\uB2E4."
+  _icon: {fileID: 21300000, guid: f4c3d34d93234a05a2025cbf36c77188, type: 3}
+  _fruitIcon: {fileID: 21300000, guid: c97ec7919979182f357a7b76c78dbde1, type: 3}
+  offerFruitArt: {fileID: 0}
+  offerCardBackdrop: {fileID: 0}
+  offerCardEffect: {fileID: 0}
+  _ownedAtStart: 0
+  _cooldown: 18
+  _duration: 0.585
+  _useBlackout: 1
+  visibleEnvironment: 0
+  arrowSprite: {fileID: 21300000, guid: 7139dbe0b660f1d4384ed975d9c0bf5b, type: 3}
+  effectsMaterial: {fileID: 2100000, guid: ea70a6d0b0141944e80d195a647b80b3, type: 2}
+  trailSeconds: 0.1
+  impactSeconds: 0.3
+  arrowCount: 16
+  dropWindow: 0.085
+  fallSeconds: 0.32
+  fallTimeVariation: 0.2
+  fallHeight: 4.5
+  fallAngleFromVertical: 48
+  arrowSize: 0.9
+  flameSize: 1.32
+  damagePerHit: 105
+  hitRadius: 0.75
+  impactShakeDistance: 0.44
+  impactShakeDuration: 0.15

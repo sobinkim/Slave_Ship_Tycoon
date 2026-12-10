@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: 3fee8cbe8bba6c24fa7f21c0eb78ea60
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2686246353240456940
+    second: KrakenFluidUpper_0
+  - first:
+      213: 5338860597030766599
+    second: KrakenFluidUpper_1
+  - first:
+      213: -94872879292287954
+    second: KrakenFluidUpper_2
+  - first:
+      213: -8927326380154779267
+    second: KrakenFluidUpper_3
+  - first:
+      213: -578983126636410383
+    second: KrakenFluidUpper_4
+  - first:
+      213: 2461951675770673684
+    second: KrakenFluidUpper_5
+  - first:
+      213: -2821739512161358966
+    second: KrakenFluidUpper_6
+  - first:
+      213: -1992255899753807339
+    second: KrakenFluidUpper_7
+  - first:
+      213: -8896318517481721209
+    second: KrakenFluidUpper_8
+  - first:
+      213: -1819988355244241853
+    second: KrakenFluidUpper_9
+  - first:
+      213: -8800719037863969962
+    second: KrakenFluidUpper_10
+  - first:
+      213: 3137015621577569261
+    second: KrakenFluidUpper_11
+  - first:
+      213: 320021287393076480
+    second: KrakenFluidUpper_12
+  - first:
+      213: 814732872660759541
+    second: KrakenFluidUpper_13
+  - first:
+      213: -8243451975893445787
+    second: KrakenFluidUpper_14
+  - first:
+      213: -5371217243560384236
+    second: KrakenFluidUpper_15
+  - first:
+      213: 3327692658628171637
+    second: KrakenFluidUpper_16
+  - first:
+      213: -1826248591927138513
+    second: KrakenFluidUpper_17
+  - first:
+      213: 2933517405458280214
+    second: KrakenFluidUpper_18
+  - first:
+      213: 6842285130028164814
+    second: KrakenFluidUpper_19
+  - first:
+      213: 8679321076092680885
+    second: KrakenFluidUpper_20
+  - first:
+      213: 8041524688569358384
+    second: KrakenFluidUpper_21
+  - first:
+      213: -1013380612292875857
+    second: KrakenFluidUpper_22
+  - first:
+      213: -158624524387290874
+    second: KrakenFluidUpper_23
+  - first:
+      213: 1309188889056528714
+    second: KrakenFluidUpper_24
+  - first:
+      213: 8156404856306109424
+    second: KrakenFluidUpper_25
+  - first:
+      213: 8574454967621701378
+    second: KrakenFluidUpper_26
+  - first:
+      213: 2850613218140160189
+    second: KrakenFluidUpper_27
+  - first:
+      213: -8893795471589901269
+    second: KrakenFluidUpper_28
+  - first:
+      213: 1628901265305615926
+    second: KrakenFluidUpper_29
+  - first:
+      213: 8712015347550868072
+    second: KrakenFluidUpper_30
+  - first:
+      213: 3872346035799909949
+    second: KrakenFluidUpper_31
+  - first:
+      213: 8354780099688707640
+    second: KrakenFluidUpper_32
+  - first:
+      213: 4389233347500282034
+    second: KrakenFluidUpper_33
+  - first:
+      213: -8131510051944762834
+    second: KrakenFluidUpper_34
+  - first:
+      213: 1784819697814287158
+    second: KrakenFluidUpper_00
+  - first:
+      213: 8705214076214829169
+    second: KrakenFluidUpper_01
+  - first:
+      213: 8013694780088791576
+    second: KrakenFluidUpper_02
+  - first:
+      213: -6219191723944403800
+    second: KrakenFluidUpper_03
+  - first:
+      213: -6426565290966619540
+    second: KrakenFluidUpper_04
+  - first:
+      213: 4407236759140385448
+    second: KrakenFluidUpper_05
+  - first:
+      213: 1675178493687978047
+    second: KrakenFluidUpper_06
+  - first:
+      213: 8578742059623207141
+    second: KrakenFluidUpper_07
+  - first:
+      213: -374820664832971525
+    second: KrakenFluidUpper_08
+  - first:
+      213: 8485899837866204112
+    second: KrakenFluidUpper_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 147.95433
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenFluidUpper_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 665
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6599099, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633375c0f04f4c810800000000000000
+      internalID: 1784819697814287158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_01
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 665
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6576577, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170e38284122fc870800000000000000
+      internalID: 8705214076214829169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_02
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 665
+        width: 221
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6561086, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8123891b1fc563f60800000000000000
+      internalID: 8013694780088791576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_03
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 665
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6576577, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac9e38e31ef0b9a0800000000000000
+      internalID: -6219191723944403800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_04
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 665
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6576577, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a6412dae040d6a0800000000000000
+      internalID: -6426565290966619540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_05
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 665
+        width: 221
+        height: 222
+      alignment: 9
+      pivot: {x: 0.65384614, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a24b9d5b76a92d30800000000000000
+      internalID: 4407236759140385448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_06
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 665
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6531532, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3855abe6fd6f3710800000000000000
+      internalID: 1675178493687978047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_07
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 665
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6531532, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e05b8b7370dd0770800000000000000
+      internalID: 8578742059623207141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 444
+        width: 222
+        height: 221
+      alignment: 9
+      pivot: {x: 0.6486486, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfca72a579e5ccaf0800000000000000
+      internalID: -374820664832971525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_09
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 444
+        width: 222
+        height: 221
+      alignment: 9
+      pivot: {x: 0.6509009, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0db5f8b31f8f3c570800000000000000
+      internalID: 8485899837866204112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_10
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 444
+        width: 221
+        height: 221
+      alignment: 9
+      pivot: {x: 0.65384614, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65bb91cc9a09dd580800000000000000
+      internalID: -8800719037863969962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_11
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 444
+        width: 222
+        height: 221
+      alignment: 9
+      pivot: {x: 0.6531532, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de37bf2561be88b20800000000000000
+      internalID: 3137015621577569261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_12
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 444
+        width: 222
+        height: 221
+      alignment: 9
+      pivot: {x: 0.6554054, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005a0a35aa1f07400800000000000000
+      internalID: 320021287393076480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_13
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 444
+        width: 221
+        height: 221
+      alignment: 9
+      pivot: {x: 0.6561086, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f337c52b338e4b00800000000000000
+      internalID: 814732872660759541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_14
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 444
+        width: 222
+        height: 221
+      alignment: 9
+      pivot: {x: 0.6689189, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56311e58a10699d80800000000000000
+      internalID: -8243451975893445787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_15
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 444
+        width: 222
+        height: 221
+      alignment: 9
+      pivot: {x: 0.6734234, y: 0.16217194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419612aff5a9575b0800000000000000
+      internalID: -5371217243560384236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 222
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6621622, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577153797d65e2e20800000000000000
+      internalID: 3327692658628171637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_17
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 222
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2720aed49cd7a6e0800000000000000
+      internalID: -1826248591927138513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_18
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 222
+        width: 221
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6696833, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f24cea982f5b820800000000000000
+      internalID: 2933517405458280214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_19
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 222
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6689189, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec62443e21ea4fe50800000000000000
+      internalID: 6842285130028164814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_20
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 222
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bab010a884237870800000000000000
+      internalID: 8679321076092680885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_21
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 222
+        width: 221
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6719457, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038d5b2391c399f60800000000000000
+      internalID: 8041524688569358384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_22
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 222
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6689189, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9e306c3bfbfe1f0800000000000000
+      internalID: -1013380612292875857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_23
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 222
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6689189, y: 0.16612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601fa33e5d37ccdf0800000000000000
+      internalID: -158624524387290874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6756757, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a494a14bb5c2b2210800000000000000
+      internalID: 1309188889056528714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_25
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 0
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6779279, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb8568900f513170800000000000000
+      internalID: 8156404856306109424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_26
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 0
+        width: 221
+        height: 222
+      alignment: 9
+      pivot: {x: 0.68325794, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fcca71d559ef670800000000000000
+      internalID: 8574454967621701378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_27
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 0
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6801802, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db007436e996f8720800000000000000
+      internalID: 2850613218140160189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_28
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 0
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6779279, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cf7e2d324e29480800000000000000
+      internalID: -8893795471589901269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_29
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 0
+        width: 221
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6923077, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63eb9bc02150b9610800000000000000
+      internalID: 1628901265305615926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_30
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 0
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6734234, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8625584eccb47e870800000000000000
+      internalID: 8712015347550868072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidUpper_31
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 0
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6734234, y: 0.16162163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36ee37f3365db530800000000000000
+      internalID: 3872346035799909949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenFluidUpper_0: 2686246353240456940
+      KrakenFluidUpper_00: 1784819697814287158
+      KrakenFluidUpper_01: 8705214076214829169
+      KrakenFluidUpper_02: 8013694780088791576
+      KrakenFluidUpper_03: -6219191723944403800
+      KrakenFluidUpper_04: -6426565290966619540
+      KrakenFluidUpper_05: 4407236759140385448
+      KrakenFluidUpper_06: 1675178493687978047
+      KrakenFluidUpper_07: 8578742059623207141
+      KrakenFluidUpper_08: -374820664832971525
+      KrakenFluidUpper_09: 8485899837866204112
+      KrakenFluidUpper_1: 5338860597030766599
+      KrakenFluidUpper_10: -8800719037863969962
+      KrakenFluidUpper_11: 3137015621577569261
+      KrakenFluidUpper_12: 320021287393076480
+      KrakenFluidUpper_13: 814732872660759541
+      KrakenFluidUpper_14: -8243451975893445787
+      KrakenFluidUpper_15: -5371217243560384236
+      KrakenFluidUpper_16: 3327692658628171637
+      KrakenFluidUpper_17: -1826248591927138513
+      KrakenFluidUpper_18: 2933517405458280214
+      KrakenFluidUpper_19: 6842285130028164814
+      KrakenFluidUpper_2: -94872879292287954
+      KrakenFluidUpper_20: 8679321076092680885
+      KrakenFluidUpper_21: 8041524688569358384
+      KrakenFluidUpper_22: -1013380612292875857
+      KrakenFluidUpper_23: -158624524387290874
+      KrakenFluidUpper_24: 1309188889056528714
+      KrakenFluidUpper_25: 8156404856306109424
+      KrakenFluidUpper_26: 8574454967621701378
+      KrakenFluidUpper_27: 2850613218140160189
+      KrakenFluidUpper_28: -8893795471589901269
+      KrakenFluidUpper_29: 1628901265305615926
+      KrakenFluidUpper_3: -8927326380154779267
+      KrakenFluidUpper_30: 8712015347550868072
+      KrakenFluidUpper_31: 3872346035799909949
+      KrakenFluidUpper_32: 8354780099688707640
+      KrakenFluidUpper_33: 4389233347500282034
+      KrakenFluidUpper_34: -8131510051944762834
+      KrakenFluidUpper_4: -578983126636410383
+      KrakenFluidUpper_5: 2461951675770673684
+      KrakenFluidUpper_6: -2821739512161358966
+      KrakenFluidUpper_7: -1992255899753807339
+      KrakenFluidUpper_8: -8896318517481721209
+      KrakenFluidUpper_9: -1819988355244241853
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

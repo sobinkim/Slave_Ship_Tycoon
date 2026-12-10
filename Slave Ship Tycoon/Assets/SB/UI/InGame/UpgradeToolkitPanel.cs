@@ -59,6 +59,7 @@ namespace SB.UI.InGame
             container.Clear(); rows.Clear();
             foreach (UpgradeRow definition in upgradeRows)
             {
+                if (definition.upgradeType == MainShipUpgradeType.CargoCapacity) continue;
                 var row = new VisualElement(); row.AddToClassList("upgrade-row");
                 row.AddToClassList("upgrade-" + definition.upgradeType.ToString().ToLowerInvariant());
                 var iconFrame = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -189,8 +190,6 @@ namespace SB.UI.InGame
                 MainShipUpgradeType.AttackSpeedPercent => data.attackSpeedPercent,
                 MainShipUpgradeType.CargoCapacity => data.cargoCapacity,
                 MainShipUpgradeType.Luck => data.luck,
-                MainShipUpgradeType.CommanderGaugeMax => data.commanderGaugeMax,
-                MainShipUpgradeType.CommanderGaugeRecoveryPerSecond => data.commanderGaugeRecoveryPerSecond,
                 MainShipUpgradeType.HealthRecoveryPerSecond => data.healthRecoveryPerSecond,
                 MainShipUpgradeType.PursuitMaxSpeed => data.pursuitMaxSpeed,
                 MainShipUpgradeType.PursuitAcceleration => data.pursuitAcceleration,
@@ -205,7 +204,7 @@ namespace SB.UI.InGame
                 return;
             }
             bool isPercent = type == MainShipUpgradeType.AttackPowerPercent || type == MainShipUpgradeType.AttackSpeedPercent || type == MainShipUpgradeType.Luck;
-            bool isPerSecond = type == MainShipUpgradeType.CommanderGaugeRecoveryPerSecond || type == MainShipUpgradeType.HealthRecoveryPerSecond;
+            bool isPerSecond = type == MainShipUpgradeType.HealthRecoveryPerSecond;
             bool isAdditional = type == MainShipUpgradeType.AttackPowerPercent || type == MainShipUpgradeType.AttackSpeedPercent || type == MainShipUpgradeType.HealthRecoveryPerSecond;
             string unit = isPercent ? "%" : isPerSecond ? "/초" : "";
             SetEffect(row, $"{(isAdditional ? "+" : "")}{current:0.##}{unit}", $"{(isAdditional ? "+" : "")}{current + growth.IncreaseValue:0.##}{unit}");

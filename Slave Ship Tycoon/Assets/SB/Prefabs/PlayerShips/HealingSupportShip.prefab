@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4880881962901675977}
+  - component: {fileID: 8982329197865113432}
   m_Layer: 0
   m_Name: HullCondition
   m_TagString: Untagged
@@ -25,14 +26,26 @@ Transform:
   m_GameObject: {fileID: 47659943270687329}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.547, z: 0}
-  m_LocalScale: {x: 1.3, y: 1, z: 1}
+  m_LocalPosition: {x: 0.005579725, y: -0.5092675, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8835860571410998061}
   - {fileID: 8994113623053958910}
   m_Father: {fileID: 5821724295774500919}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &8982329197865113432
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47659943270687329}
+  m_Enabled: 1
+  m_SortingLayerID: 628891709
+  m_SortingLayer: 2
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &80711913763954660
 GameObject:
   m_ObjectHideFlags: 0
@@ -110,20 +123,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetRules:
-  - Line: 0
-    Role: 0
-  - Line: 1
-    Role: 0
-  - Line: 2
+  - Line: -1
     Role: 0
   selectionMode: 3
   targetTeam: 1
   requiresDamagedTarget: 1
   excludesHealingSupportShips: 1
   allowsRuleFallback: 0
-  ignoresCommanderTargetCommand: 0
   includesMainShipWithEscorts: 0
   requiresEngagedSeaCreatures: 0
+  supportsNextAllyColumnOnly: 1
+  formationAttackRange: 0
+  preferredFormationTargetRole: 0
+  enemyClusterRadius: 0
 --- !u!1 &611273529967290086
 GameObject:
   m_ObjectHideFlags: 0
@@ -715,8 +727,6 @@ MonoBehaviour:
   _playerFleet_AttackSpeedPercent_Stat: {fileID: 11400000, guid: 6599574ae37549b6a4ed656027bf6c6d, type: 2}
   _mainShip_CargoCapacity_Stat: {fileID: 11400000, guid: 4d5524dab23e43c3b636f724c96322e0, type: 2}
   _mainShip_Luck_Stat: {fileID: 11400000, guid: 1cc2eb38aa4947d4981265fb799e4a39, type: 2}
-  _commander_MaxGauge_Stat: {fileID: 0}
-  _commander_GaugeRecoveryPerSecond_Stat: {fileID: 0}
 --- !u!1 &2755987215479559253
 GameObject:
   m_ObjectHideFlags: 0
@@ -1494,13 +1504,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4000
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 0.025, g: 0.05, b: 0.055, a: 0.85}
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 042e539e5ee77b644bee8c69f3183e8d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.72, y: 0.08}
+  m_Size: {x: 0.76, y: 0.068}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1702,13 +1712,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4001
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 0ad1fb9fd9c81064c870a8f6769ddb07, type: 3}
   m_Color: {r: 0.22, g: 0.78, b: 0.62, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.68, y: 0.045}
+  m_Size: {x: 0.72875, y: 0.036750004}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1958,6 +1968,7 @@ MonoBehaviour:
       m_Calls: []
   _myShipType: 1
   _shipRole: 4
+  escortFormationType: 3
   canTargetProtectedShips: 0
 --- !u!114 &4894257405933410140
 MonoBehaviour:
@@ -1975,14 +1986,17 @@ MonoBehaviour:
   hull: {fileID: 4393283281691900321}
   healthFill: {fileID: 1741218100109436802}
   healthBar: {fileID: 47659943270687329}
+  healthBarSorting: {fileID: 8982329197865113432}
   hitColor: {r: 1, g: 0.91, b: 0.68, a: 1}
   healthyColor: {r: 0.22, g: 0.78, b: 0.62, a: 1}
+  warningColor: {r: 1, g: 0.65, b: 0.15, a: 1}
   dangerColor: {r: 0.91, g: 0.39, b: 0.21, a: 1}
+  warningThreshold: 0.6
   dangerThreshold: 0.3
   hitSeconds: 0.16
   healthDrainSeconds: 0.12
-  barWidth: 0.68
-  barHeight: 0.045
+  barWidth: 0.72875
+  barHeight: 0.036750004
   alwaysShowHealth: 1
   showHealthBar: 1
 --- !u!114 &4967212031233894958
@@ -2546,7 +2560,11 @@ MonoBehaviour:
   ballisticDescentTimeMultiplier: 1
   ballisticHitRadius: 0.35
   healAmount: 30
+  healByMaxHealth: 1
+  maxHealthHealRatio: 0.15
   attackIntervalMultiplier: 3
   baselineAttackAnimationDurationSeconds: 0.45833334
+  criticalHealthRatio: 0.4
+  splitHealingHealthRatio: 0.6
   supportEffectProvider: {fileID: 8746114869826392037}
   supportEffect: {fileID: 11400000, guid: fc047ddd586a3c64ba2814757b5aea97, type: 2}

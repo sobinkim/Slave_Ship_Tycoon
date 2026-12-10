@@ -76,8 +76,6 @@ namespace SB.Scripts.UI.Upgrade
                 case MainShipUpgradeType.AttackSpeedPercent: current = data.attackSpeedPercent; unit = "%"; break;
                 case MainShipUpgradeType.CargoCapacity: current = data.cargoCapacity; break;
                 case MainShipUpgradeType.Luck: current = data.luck; unit = "%"; break;
-                case MainShipUpgradeType.CommanderGaugeMax: current = data.commanderGaugeMax; break;
-                case MainShipUpgradeType.CommanderGaugeRecoveryPerSecond: current = data.commanderGaugeRecoveryPerSecond; unit = "/초"; break;
                 case MainShipUpgradeType.HealthRecoveryPerSecond: current = data.healthRecoveryPerSecond; unit = "/초"; break;
             }
             string prefix = _upgradeType == MainShipUpgradeType.AttackPowerPercent ||

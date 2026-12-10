@@ -62,7 +62,8 @@ namespace SB.Scripts.Visual
 
         public void Play(string message, Vector2 anchoredPosition, float scaleMultiplier = 1f,
             TMP_Text matchStyleSource = null, Vector3 styleWorldHeight = default,
-            Camera worldCamera = null, float canvasScaleFactor = 1f, Color? colorOverride = null)
+            Camera worldCamera = null, float canvasScaleFactor = 1f, Color? colorOverride = null,
+            float riseSpeedMultiplier = 1f)
         {
             if (text == null)
             {
@@ -90,7 +91,7 @@ namespace SB.Scripts.Visual
             if (canvasGroup != null)
                 canvasGroup.alpha = 1f;
 
-            playCoroutine = StartCoroutine(PlayRoutine(anchoredPosition));
+            playCoroutine = StartCoroutine(PlayRoutine(anchoredPosition, riseSpeedMultiplier));
         }
 
 
@@ -175,8 +176,10 @@ namespace SB.Scripts.Visual
             transform.localScale = initialScale;
         }
 
-        private IEnumerator PlayRoutine(Vector2 startPosition)
+        private IEnumerator PlayRoutine(Vector2 startPosition, float riseSpeedMultiplier)
         {
+            Vector2 travel = new Vector2(moveOffset.x, moveOffset.y * riseSpeedMultiplier);
+            float entryRise = entryRisePixels * riseSpeedMultiplier;
             float time = 0f;
 
             while (time < duration)
@@ -192,14 +195,14 @@ namespace SB.Scripts.Visual
                         ? Mathf.Lerp(entryScale, peakScale, 1f - Mathf.Pow(1f - pop, 3f))
                         : Mathf.Lerp(peakScale, 1f, Mathf.SmoothStep(0f, 1f, settle));
                     transform.localScale = initialScale * playScaleMultiplier * scale;
-                    rectTransform.anchoredPosition = startPosition + moveOffset * progress +
-                        Vector2.up * (entryRisePixels * (1f - Mathf.Pow(1f - pop, 3f)));
+                    rectTransform.anchoredPosition = startPosition + travel * progress +
+                        Vector2.up * (entryRise * (1f - Mathf.Pow(1f - pop, 3f)));
                     currentAlpha = 1f - Mathf.SmoothStep(0f, 1f,
                         Mathf.InverseLerp(fadeStartNormalized, 1f, progress));
                 }
                 else
                 {
-                    rectTransform.anchoredPosition = Vector2.Lerp(startPosition, startPosition + moveOffset, progress);
+                    rectTransform.anchoredPosition = Vector2.Lerp(startPosition, startPosition + travel, progress);
                     currentAlpha = 1f - progress;
                 }
                 if (canvasGroup != null) canvasGroup.alpha = currentAlpha;

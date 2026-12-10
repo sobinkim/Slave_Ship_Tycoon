@@ -17,9 +17,10 @@ namespace SB.Scripts
         private static readonly int TintId = Shader.PropertyToID("_Tint");
         private MaterialPropertyBlock properties;
         private Color tint;
-        private bool isVisible;
+        private bool hasEffect;
+        private bool presentationReady = true;
         private float hitRemaining;
-        public bool IsVisible => isVisible;
+        public bool IsVisible => hasEffect && presentationReady;
         private void Awake()
         {
             properties = new MaterialPropertyBlock();
@@ -28,21 +29,31 @@ namespace SB.Scripts
         public override void Show(bool isSource)
         {
             tint = isSource ? sourceColor : protectedColor;
-            isVisible = true;
-            shieldRenderer.enabled = true;
-            RefreshColor();
+            hasEffect = true;
+            RefreshVisibility();
+        }
+        public void SetPresentationReady(bool ready)
+        {
+            presentationReady = ready;
+            if (!ready) hitRemaining = 0f;
+            RefreshVisibility();
+        }
+        private void RefreshVisibility()
+        {
+            if (shieldRenderer == null) return;
+            shieldRenderer.enabled = IsVisible;
+            if (IsVisible) RefreshColor();
         }
         public override void Hide()
         {
-            isVisible = false;
+            hasEffect = false;
             hitRemaining = 0f;
             if (shieldRenderer != null) shieldRenderer.enabled = false;
         }
-        public override void PlayHit() { if (isVisible) hitRemaining = hitFlashSeconds; }
+        public override void PlayHit() { if (IsVisible) hitRemaining = hitFlashSeconds; }
         public override void PlayBreak()
         {
-            if (!isVisible) return;
-            if (breakPrefab != null && PoolingManager.Instance != null)
+            if (IsVisible && breakPrefab != null && PoolingManager.Instance != null)
             {
                 ShieldBreakEffect burst = PoolingManager.Instance.Get(breakPrefab, transform.position, transform.rotation);
                 burst.Play(tint, transform.lossyScale, shieldRenderer.sortingLayerID, shieldRenderer.sortingOrder);
@@ -51,7 +62,7 @@ namespace SB.Scripts
         }
         private void Update()
         {
-            if (!isVisible) return;
+            if (!IsVisible) return;
             hitRemaining = Mathf.Max(0f, hitRemaining - Time.deltaTime);
             RefreshColor();
         }

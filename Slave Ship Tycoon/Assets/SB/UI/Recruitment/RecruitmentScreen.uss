@@ -33,3 +33,168 @@
 .recruitment-root > .modal > .action-row > .harbor-button { min-height: 120px; height: 120px; }
 .recruitment-root > .modal > .action-row > .harbor-button > Label { white-space: normal; -unity-text-align: middle-center; }
 .recruitment-root > .modal > .action-row > .harbor-button > .recruitment-cost { margin-top: 6px; font-size: var(--ui-font-description); }
+
+.fruit-offer-shade {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    padding: 20px; align-items: center; justify-content: center;
+    background-color: rgba(8, 16, 20, 0.86);
+}
+.fruit-offer-panel {
+    width: 100%; max-width: 1000px; height: 86%; min-height: 0;
+    align-items: stretch; transform-origin: 50% 43%;
+}
+.fruit-offer-scenery, .fruit-offer-scrim, .fruit-offer-halo {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+}
+.fruit-offer-scenery {
+    background-color: #30352b;
+    background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Fleet-Backdrop.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+.fruit-shop-interior {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+}
+.fruit-cabin-interior {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-image: url("Art/FruitCabin-Interior.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.fruit-cabin-light {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+}
+.fruit-cabin-shade {
+    background-color: rgba(8, 11, 16, 0.28);
+}
+.fruit-cabin-props {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-image: url("Art/FruitCabin-Props.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.fruit-cabin-window {
+    position: absolute; left: 14.5%; right: 14.5%; top: 19.4%; bottom: 41.5%;
+    background-color: #222F37; overflow: hidden;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.fruit-chest-progress {
+    position: absolute; flex-direction: row; align-items: center; justify-content: center;
+}
+.fruit-chest-progress-step {
+    width: 19px; height: 19px; margin: 0 9px; rotate: 45deg;
+    background-color: #282B23; border-width: 2px; border-color: #786344;
+}
+.fruit-chest-progress-step.is-filled { background-color: #EACB8B; border-color: #9B7947; }
+.fruit-offer-scrim {
+    background-color: #080b15; opacity: 0.16;
+    transition-property: opacity; transition-duration: 380ms;
+}
+.fruit-offer-focused .fruit-offer-scrim { opacity: 0.55; }
+.fruit-offer-heading {
+    align-self: center; justify-content: center; flex-shrink: 0;
+    width: 68%; min-height: 86px; margin-bottom: 12px; padding: 8px 12px;
+}
+.fruit-offer-title, .fruit-offer-caption { -unity-text-align: middle-center; white-space: normal; }
+.fruit-offer-title { font-size: var(--ui-font-title); }
+.fruit-offer-caption { font-size: var(--ui-font-item); flex-shrink: 0; min-height: 68px; margin-top: 12px; }
+.fruit-offer-stage { flex-grow: 1; min-height: 0; }
+.fruit-offer-cards { position: absolute; left: 0; right: 0; top: 15%; bottom: 24%; }
+.fruit-offer-deck { position: absolute; }
+.fruit-offer-card {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    transform-origin: center;
+}
+.fruit-card-face, .fruit-card-back, .fruit-card-shell {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+}
+.fruit-card-back { align-items: center; justify-content: center; }
+.fruit-card-compass { width: 160px; height: 160px; }
+.fruit-card-edge, .fruit-card-frame-art { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.fruit-card-portrait {
+    position: absolute; left: 10%; right: 10%; top: 7%; bottom: 56%;
+    align-items: center; justify-content: center; overflow: hidden;
+}
+.fruit-card-art-layer {
+    position: absolute; left: 9px; right: 9px; top: 8px; bottom: 8px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+.fruit-card-icon-socket {
+    position: absolute; top: 2.2%; width: 13%; height: 9%;
+}
+.fruit-card-icon-socket-left { left: 6%; }
+.fruit-offer-icon { width: 69%; height: 77%; -unity-background-scale-mode: scale-to-fit; }
+.fruit-card-header {
+    position: absolute; left: 12%; right: 12%; top: 45.6%; bottom: 48.2%;
+}
+.fruit-card-nameplate { flex-grow: 1; }
+.fruit-card-name {
+    flex-grow: 1; min-width: 0; margin: 0; padding: 0;
+    white-space: normal; font-size: 43px; -unity-font-style: bold; -unity-text-align: middle-center;
+}
+.fruit-card-test {
+    position: absolute; left: 0; right: 0; top: -20px; height: 18px;
+    margin: 0; padding: 0; color: #F1DCA9; font-size: 16px; -unity-text-align: middle-center;
+}
+.fruit-card-effects { position: absolute; left: 13%; right: 13%; top: 55.3%; bottom: 16.7%; }
+.fruit-card-effect-heading {
+    flex-shrink: 0; margin: 0; padding: 1px 2px 5px; border-bottom-width: 2px;
+    font-size: 27px; -unity-font-style: bold; -unity-text-align: middle-center;
+}
+.fruit-card-effect-copy { flex-grow: 1; flex-basis: 0; min-height: 0; }
+.fruit-card-effect-copy > .unity-scroll-view__vertical-scroller { width: 10px; }
+.fruit-card-description {
+    white-space: normal; flex-shrink: 0; font-size: 28px; -unity-font-style: bold;
+    margin: 0; padding: 5px 2px;
+}
+.fruit-card-effect-toggle {
+    align-self: center; flex-shrink: 0; min-width: 200px; height: 46px;
+    flex-direction: row; align-items: center; justify-content: center;
+    margin: 4px 0 0; padding: 0 12px; border-width: 0;
+}
+.fruit-card-effect-plate { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.fruit-card-effect-icon { flex-shrink: 0; width: 31px; height: 30px; margin-right: 7px; }
+.fruit-card-effect-toggle-label {
+    margin: 0; padding: 0; font-size: 25px; -unity-text-align: middle-center;
+}
+.fruit-shop-button {
+    flex-shrink: 0; min-height: 86px; padding: 8px 12px;
+    font-size: var(--ui-font-item); white-space: normal;
+}
+.fruit-card-pick {
+    position: absolute; left: 19%; right: 19%; top: 84.6%; bottom: 4.4%;
+    min-height: 0; margin: 0; padding: 24px 0 0;
+    font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center;
+}
+.fruit-card-sold-stamp {
+    position: absolute; left: 4%; right: 4%; top: 12%; bottom: 14%;
+}
+.fruit-card-launch-flash {
+    position: absolute; left: 5px; right: 5px; top: 5px; bottom: 5px;
+    opacity: 0;
+}
+.fruit-card-confirm-shade {
+    position: absolute; left: 5px; right: 5px; top: 5px; bottom: 5px;
+    background-color: #101617; opacity: 0;
+}
+.fruit-chest, .fruit-chest-tap {
+    position: absolute;
+    transform-origin: center;
+}
+.fruit-chest-tap, .fruit-chest-tap:hover, .fruit-chest-tap:focus, .fruit-chest-tap:active {
+    background-color: rgba(0, 0, 0, 0); background-image: none;
+    margin: 0; padding: 0; border-width: 0;
+}
+.fruit-chest-base, .fruit-chest-lid {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.fruit-chest-lid { transform-origin: 48% 48%; }
+.fruit-chest-light { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.fruit-offer-sparks, .fruit-offer-rays { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.fruit-offer-spark { position: absolute; }
+.fruit-lid-dust {
+    position: absolute; opacity: 0;
+    background-image: url("../../Art/Effects/SmokeSupport/PixelSmokePuffs.png");
+    background-size: 1163.636% 457.143%;
+    background-position: 70.085% 5.333%;
+    background-repeat: no-repeat;
+    -unity-background-image-tint-color: #C2AC85;
+}

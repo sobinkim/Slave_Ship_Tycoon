@@ -1,0 +1,1834 @@
+fileFormatVersion: 2
+guid: 4285f2cbd4b77774f8cf9dd69750f5d3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4128339233329203728
+    second: KrakenInkGuardUpper_0
+  - first:
+      213: -2290126544049725257
+    second: KrakenInkGuardUpper_1
+  - first:
+      213: -5548812517505234714
+    second: KrakenInkGuardUpper_2
+  - first:
+      213: -1871259729741712479
+    second: KrakenInkGuardUpper_3
+  - first:
+      213: -5632823964892854819
+    second: KrakenInkGuardUpper_4
+  - first:
+      213: -2908984440656169931
+    second: KrakenInkGuardUpper_5
+  - first:
+      213: -5106926473951810377
+    second: KrakenInkGuardUpper_6
+  - first:
+      213: -8802648602460165731
+    second: KrakenInkGuardUpper_7
+  - first:
+      213: -2550377268788358904
+    second: KrakenInkGuardUpper_8
+  - first:
+      213: -4220851629798212125
+    second: KrakenInkGuardUpper_9
+  - first:
+      213: -2545784098740885931
+    second: KrakenInkGuardUpper_10
+  - first:
+      213: -2736587229874425866
+    second: KrakenInkGuardUpper_11
+  - first:
+      213: -423367279844441777
+    second: KrakenInkGuardUpper_12
+  - first:
+      213: -5823090761152187856
+    second: KrakenInkGuardUpper_13
+  - first:
+      213: 3487559569589109354
+    second: KrakenInkGuardUpper_14
+  - first:
+      213: 5159467309086244383
+    second: KrakenInkGuardUpper_15
+  - first:
+      213: -6498668780356263356
+    second: KrakenInkGuardUpper_16
+  - first:
+      213: 1962668233878768458
+    second: KrakenInkGuardUpper_17
+  - first:
+      213: 4571973795890964380
+    second: KrakenInkGuardUpper_18
+  - first:
+      213: 6301027063713235097
+    second: KrakenInkGuardUpper_19
+  - first:
+      213: -7250569043354538001
+    second: KrakenInkGuardUpper_20
+  - first:
+      213: -2357443209767607739
+    second: KrakenInkGuardUpper_21
+  - first:
+      213: 3967496697905680948
+    second: KrakenInkGuardUpper_22
+  - first:
+      213: -4181213333943221976
+    second: KrakenInkGuardUpper_23
+  - first:
+      213: -6992150166477537317
+    second: KrakenInkGuardUpper_24
+  - first:
+      213: -6466197947582494096
+    second: KrakenInkGuardUpper_25
+  - first:
+      213: 5922034259176932440
+    second: KrakenInkGuardUpper_26
+  - first:
+      213: 8098695673732927607
+    second: KrakenInkGuardUpper_27
+  - first:
+      213: -6650586625620346471
+    second: KrakenInkGuardUpper_28
+  - first:
+      213: -7083025953651140257
+    second: KrakenInkGuardUpper_29
+  - first:
+      213: 3694649539948500483
+    second: KrakenInkGuardUpper_30
+  - first:
+      213: -3431380928651551972
+    second: KrakenInkGuardUpper_31
+  - first:
+      213: 3998862103954353577
+    second: KrakenInkGuardUpper_32
+  - first:
+      213: 6029068962413629307
+    second: KrakenInkGuardUpper_33
+  - first:
+      213: -1031944610872042935
+    second: KrakenInkGuardUpper_34
+  - first:
+      213: -6971329878436364192
+    second: KrakenInkGuardUpper_35
+  - first:
+      213: -5174380081178457253
+    second: KrakenInkGuardUpper_36
+  - first:
+      213: -7497897976549911727
+    second: KrakenInkGuardUpper_37
+  - first:
+      213: -9191061923664895785
+    second: KrakenInkGuardUpper_38
+  - first:
+      213: -3176724671184665228
+    second: KrakenInkGuardUpper_39
+  - first:
+      213: -3720577203115502599
+    second: KrakenInkGuardUpper_40
+  - first:
+      213: 8617329759024704214
+    second: KrakenInkGuardUpper_41
+  - first:
+      213: -7696162174941123271
+    second: KrakenInkGuardUpper_42
+  - first:
+      213: -2206727003096550612
+    second: KrakenInkGuardUpper_43
+  - first:
+      213: -8689603272103593218
+    second: KrakenInkGuardUpper_44
+  - first:
+      213: 7125122806505633241
+    second: KrakenInkGuardUpper_45
+  - first:
+      213: -5903400934481269639
+    second: KrakenInkGuardUpper_46
+  - first:
+      213: 1408414871056672423
+    second: KrakenInkGuardUpper_47
+  - first:
+      213: -7622284190252159595
+    second: KrakenInkGuardUpper_48
+  - first:
+      213: -3048695995262924560
+    second: KrakenInkGuardUpper_49
+  - first:
+      213: -2834464788445413610
+    second: KrakenInkGuardUpper_50
+  - first:
+      213: -4562911268588376355
+    second: KrakenInkGuardUpper_51
+  - first:
+      213: 2495787099872510187
+    second: KrakenInkGuardUpper_52
+  - first:
+      213: -5324526540532245868
+    second: KrakenInkGuardUpper_53
+  - first:
+      213: 4704329388075310124
+    second: KrakenInkGuardUpper_54
+  - first:
+      213: -2607716446457464532
+    second: KrakenInkGuardUpper_55
+  - first:
+      213: -1617381490030791741
+    second: KrakenInkGuardUpper_56
+  - first:
+      213: 8767857169761085347
+    second: KrakenInkGuardUpper_57
+  - first:
+      213: 8539617007740370839
+    second: KrakenInkGuardUpper_58
+  - first:
+      213: -8788490370364266829
+    second: KrakenInkGuardUpper_59
+  - first:
+      213: 5828682889868620564
+    second: KrakenInkGuardUpper_60
+  - first:
+      213: 3707338318601809293
+    second: KrakenInkGuardUpper_61
+  - first:
+      213: 5919571505165066046
+    second: KrakenInkGuardUpper_62
+  - first:
+      213: 1820922230539783169
+    second: KrakenInkGuardUpper_63
+  - first:
+      213: -4152288708722790470
+    second: KrakenInkGuardUpper_00
+  - first:
+      213: 4235049070390222702
+    second: KrakenInkGuardUpper_01
+  - first:
+      213: -3759987711887640508
+    second: KrakenInkGuardUpper_02
+  - first:
+      213: 6918968291403734462
+    second: KrakenInkGuardUpper_03
+  - first:
+      213: -7790531937858479818
+    second: KrakenInkGuardUpper_04
+  - first:
+      213: -7847291218931549868
+    second: KrakenInkGuardUpper_05
+  - first:
+      213: -4581925587102932947
+    second: KrakenInkGuardUpper_06
+  - first:
+      213: -5400707678563775883
+    second: KrakenInkGuardUpper_07
+  - first:
+      213: -5837820042197311880
+    second: KrakenInkGuardUpper_08
+  - first:
+      213: -5020332423290177900
+    second: KrakenInkGuardUpper_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 139.04143
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf66bf4b6b1066c0800000000000000
+      internalID: -4152288708722790470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_01
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f15f6f0bae5ca30800000000000000
+      internalID: 4235049070390222702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_02
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4487a19e817d1dbc0800000000000000
+      internalID: -3759987711887640508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_03
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd9f45b00d150060800000000000000
+      internalID: 6918968291403734462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_04
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6391c908a7872e390800000000000000
+      internalID: -7790531937858479818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_05
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459fa8e8632d81390800000000000000
+      internalID: -7847291218931549868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_06
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20e47164fab960c0800000000000000
+      internalID: -4581925587102932947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_07
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a4b730bf4dc05b0800000000000000
+      internalID: -5400707678563775883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e5c2a0a95ebfea0800000000000000
+      internalID: -5837820042197311880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_09
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496b9678242345ab0800000000000000
+      internalID: -5020332423290177900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55626bfa9de8bacd0800000000000000
+      internalID: -2545784098740885931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ffe67ad960b50ad0800000000000000
+      internalID: -2736587229874425866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f41495bb3b5ef1af0800000000000000
+      internalID: -423367279844441777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_13
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0323aa60ec9303fa0800000000000000
+      internalID: -5823090761152187856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_14
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a628f5e53fc466030800000000000000
+      internalID: 3487559569589109354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_15
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e735c7e2c1a9740800000000000000
+      internalID: 5159467309086244383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442a1f9fc2710d5a0800000000000000
+      internalID: -6498668780356263356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b894c2c5ccc3b10800000000000000
+      internalID: 1962668233878768458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97a97aa1f9e27f30800000000000000
+      internalID: 4571973795890964380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_19
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99000cceabeb17750800000000000000
+      internalID: 6301027063713235097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_20
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fefa867ceddc06b90800000000000000
+      internalID: -7250569043354538001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_21
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54225a714eda84fd0800000000000000
+      internalID: -2357443209767607739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_22
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432143ed9316f0730800000000000000
+      internalID: 3967496697905680948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_23
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821003430a859f5c0800000000000000
+      internalID: -4181213333943221976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdffae63874e6fe90800000000000000
+      internalID: -6992150166477537317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_25
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a4cfed9337346a0800000000000000
+      internalID: -6466197947582494096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8544fed48ca4f2250800000000000000
+      internalID: 5922034259176932440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_27
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77018d87ec8546070800000000000000
+      internalID: 8098695673732927607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_28
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9997fe743be54b3a0800000000000000
+      internalID: -6650586625620346471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_29
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5950c13c6904bd90800000000000000
+      internalID: -7083025953651140257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_30
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306d0367e28064330800000000000000
+      internalID: 3694649539948500483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_31
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b9ca2c9394160d0800000000000000
+      internalID: -3431380928651551972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad68fb85efce7730800000000000000
+      internalID: 3998862103954353577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_33
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f4ff6274e8ba350800000000000000
+      internalID: 6029068962413629307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_34
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ad71908dbcda1f0800000000000000
+      internalID: -1031944610872042935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_35
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060cbb7496cd04f90800000000000000
+      internalID: -6971329878436364192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_36
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b40803bb8e038b0800000000000000
+      internalID: -5174380081178457253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_37
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1535f91148d12f790800000000000000
+      internalID: -7497897976549911727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_38
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0e55370e9c27080800000000000000
+      internalID: -9191061923664895785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_39
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47581d81eb10ae3d0800000000000000
+      internalID: -3176724671184665228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f352e80fbadd5cc0800000000000000
+      internalID: -3720577203115502599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_41
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dae11f52c7e69770800000000000000
+      internalID: 8617329759024704214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d26d4274db13590800000000000000
+      internalID: -7696162174941123271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_43
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23fa208b712061e0800000000000000
+      internalID: -2206727003096550612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_44
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa713f0dd3586780800000000000000
+      internalID: -8689603272103593218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_45
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d57dc6217581e260800000000000000
+      internalID: 7125122806505633241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_46
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ce88da028e21ea0800000000000000
+      internalID: -5903400934481269639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_47
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6e5b5fcd1bb8310800000000000000
+      internalID: 1408414871056672423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59da1fed9e4383690800000000000000
+      internalID: -7622284190252159595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_49
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8823e152bd0b5d0800000000000000
+      internalID: -3048695995262924560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_50
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61fbb54ea45f9a8d0800000000000000
+      internalID: -2834464788445413610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_51
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddea92660684da0c0800000000000000
+      internalID: -4562911268588376355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_52
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be047e2e421d2a220800000000000000
+      internalID: 2495787099872510187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_53
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a9f6a625b7b16b0800000000000000
+      internalID: -5324526540532245868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_54
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2cd8a267a2294140800000000000000
+      internalID: 4704329388075310124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_55
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2975fd45b78fcbd0800000000000000
+      internalID: -2607716446457464532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c33c64aa18ed89e0800000000000000
+      internalID: -1617381490030791741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_57
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7a8fc44afada970800000000000000
+      internalID: 8767857169761085347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_58
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fbf387c60d28670800000000000000
+      internalID: 8539617007740370839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_59
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b62f725292090680800000000000000
+      internalID: -8788490370364266829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_60
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4133407e434a3e050800000000000000
+      internalID: 5828682889868620564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_61
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d6476fe8c137330800000000000000
+      internalID: 3707338318601809293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_62
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f53e3bbea862250800000000000000
+      internalID: 5919571505165066046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkGuardUpper_63
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6443901, y: 0.18126504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c8feafe17354910800000000000000
+      internalID: 1820922230539783169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenInkGuardUpper_0: -4128339233329203728
+      KrakenInkGuardUpper_00: -4152288708722790470
+      KrakenInkGuardUpper_01: 4235049070390222702
+      KrakenInkGuardUpper_02: -3759987711887640508
+      KrakenInkGuardUpper_03: 6918968291403734462
+      KrakenInkGuardUpper_04: -7790531937858479818
+      KrakenInkGuardUpper_05: -7847291218931549868
+      KrakenInkGuardUpper_06: -4581925587102932947
+      KrakenInkGuardUpper_07: -5400707678563775883
+      KrakenInkGuardUpper_08: -5837820042197311880
+      KrakenInkGuardUpper_09: -5020332423290177900
+      KrakenInkGuardUpper_1: -2290126544049725257
+      KrakenInkGuardUpper_10: -2545784098740885931
+      KrakenInkGuardUpper_11: -2736587229874425866
+      KrakenInkGuardUpper_12: -423367279844441777
+      KrakenInkGuardUpper_13: -5823090761152187856
+      KrakenInkGuardUpper_14: 3487559569589109354
+      KrakenInkGuardUpper_15: 5159467309086244383
+      KrakenInkGuardUpper_16: -6498668780356263356
+      KrakenInkGuardUpper_17: 1962668233878768458
+      KrakenInkGuardUpper_18: 4571973795890964380
+      KrakenInkGuardUpper_19: 6301027063713235097
+      KrakenInkGuardUpper_2: -5548812517505234714
+      KrakenInkGuardUpper_20: -7250569043354538001
+      KrakenInkGuardUpper_21: -2357443209767607739
+      KrakenInkGuardUpper_22: 3967496697905680948
+      KrakenInkGuardUpper_23: -4181213333943221976
+      KrakenInkGuardUpper_24: -6992150166477537317
+      KrakenInkGuardUpper_25: -6466197947582494096
+      KrakenInkGuardUpper_26: 5922034259176932440
+      KrakenInkGuardUpper_27: 8098695673732927607
+      KrakenInkGuardUpper_28: -6650586625620346471
+      KrakenInkGuardUpper_29: -7083025953651140257
+      KrakenInkGuardUpper_3: -1871259729741712479
+      KrakenInkGuardUpper_30: 3694649539948500483
+      KrakenInkGuardUpper_31: -3431380928651551972
+      KrakenInkGuardUpper_32: 3998862103954353577
+      KrakenInkGuardUpper_33: 6029068962413629307
+      KrakenInkGuardUpper_34: -1031944610872042935
+      KrakenInkGuardUpper_35: -6971329878436364192
+      KrakenInkGuardUpper_36: -5174380081178457253
+      KrakenInkGuardUpper_37: -7497897976549911727
+      KrakenInkGuardUpper_38: -9191061923664895785
+      KrakenInkGuardUpper_39: -3176724671184665228
+      KrakenInkGuardUpper_4: -5632823964892854819
+      KrakenInkGuardUpper_40: -3720577203115502599
+      KrakenInkGuardUpper_41: 8617329759024704214
+      KrakenInkGuardUpper_42: -7696162174941123271
+      KrakenInkGuardUpper_43: -2206727003096550612
+      KrakenInkGuardUpper_44: -8689603272103593218
+      KrakenInkGuardUpper_45: 7125122806505633241
+      KrakenInkGuardUpper_46: -5903400934481269639
+      KrakenInkGuardUpper_47: 1408414871056672423
+      KrakenInkGuardUpper_48: -7622284190252159595
+      KrakenInkGuardUpper_49: -3048695995262924560
+      KrakenInkGuardUpper_5: -2908984440656169931
+      KrakenInkGuardUpper_50: -2834464788445413610
+      KrakenInkGuardUpper_51: -4562911268588376355
+      KrakenInkGuardUpper_52: 2495787099872510187
+      KrakenInkGuardUpper_53: -5324526540532245868
+      KrakenInkGuardUpper_54: 4704329388075310124
+      KrakenInkGuardUpper_55: -2607716446457464532
+      KrakenInkGuardUpper_56: -1617381490030791741
+      KrakenInkGuardUpper_57: 8767857169761085347
+      KrakenInkGuardUpper_58: 8539617007740370839
+      KrakenInkGuardUpper_59: -8788490370364266829
+      KrakenInkGuardUpper_6: -5106926473951810377
+      KrakenInkGuardUpper_60: 5828682889868620564
+      KrakenInkGuardUpper_61: 3707338318601809293
+      KrakenInkGuardUpper_62: 5919571505165066046
+      KrakenInkGuardUpper_63: 1820922230539783169
+      KrakenInkGuardUpper_7: -8802648602460165731
+      KrakenInkGuardUpper_8: -2550377268788358904
+      KrakenInkGuardUpper_9: -4220851629798212125
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

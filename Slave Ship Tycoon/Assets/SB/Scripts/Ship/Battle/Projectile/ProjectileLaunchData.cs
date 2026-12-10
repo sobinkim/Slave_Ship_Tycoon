@@ -11,6 +11,7 @@ namespace SB.Scripts.Projectiles
 
     public readonly struct ProjectileLaunchData
     {
+        public readonly Ship Source;
         public readonly Ship Target;
         public readonly int TargetSpawnGeneration;
         public readonly Vector3 StartPosition;
@@ -21,6 +22,9 @@ namespace SB.Scripts.Projectiles
         public readonly ProjectileHitMode HitMode;
         public readonly float HitChanceMultiplier;
         public readonly AttackImpactType ImpactType;
+        public readonly bool PrioritizeInterception;
+        public readonly bool TriggersFruitPassive;
+        public readonly int SourceSpawnGeneration;
 
         public ProjectileLaunchData(
             Ship target,
@@ -31,8 +35,13 @@ namespace SB.Scripts.Projectiles
             float damage,
             ProjectileHitMode hitMode = ProjectileHitMode.Normal,
             float hitChanceMultiplier = 1f,
-            AttackImpactType impactType = AttackImpactType.None)
+            AttackImpactType impactType = AttackImpactType.None,
+            Ship source = null,
+            bool prioritizeInterception = false,
+            bool triggersFruitPassive = false)
         {
+            Source = source;
+            SourceSpawnGeneration = source != null ? source.SpawnGeneration : 0;
             Target = target;
             TargetSpawnGeneration = target != null ? target.SpawnGeneration : 0;
             StartPosition = startPosition;
@@ -43,6 +52,8 @@ namespace SB.Scripts.Projectiles
             HitMode = hitMode;
             HitChanceMultiplier = Mathf.Clamp01(hitChanceMultiplier);
             ImpactType = impactType;
+            PrioritizeInterception = prioritizeInterception;
+            TriggersFruitPassive = triggersFruitPassive;
         }
     }
 }

@@ -1,0 +1,1894 @@
+fileFormatVersion: 2
+guid: 929352972e2d29e4d85b5fe5fd0eb4d8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2955275272709070348
+    second: KrakenRearArmMotion_0
+  - first:
+      213: 6794083903934263768
+    second: KrakenRearArmMotion_1
+  - first:
+      213: 7717722245884730454
+    second: KrakenRearArmMotion_2
+  - first:
+      213: 1688145127220920477
+    second: KrakenRearArmMotion_3
+  - first:
+      213: 6005816471281932913
+    second: KrakenRearArmMotion_4
+  - first:
+      213: 7538206509673079630
+    second: KrakenRearArmMotion_5
+  - first:
+      213: -2170277630533127763
+    second: KrakenRearArmMotion_6
+  - first:
+      213: -2735831813285487885
+    second: KrakenRearArmMotion_7
+  - first:
+      213: 8000745830787867304
+    second: KrakenRearArmMotion_8
+  - first:
+      213: -3169545271098874931
+    second: KrakenRearArmMotion_9
+  - first:
+      213: 1513653070338149169
+    second: KrakenRearArmMotion_10
+  - first:
+      213: -5920194682856892620
+    second: KrakenRearArmMotion_11
+  - first:
+      213: 1733784410977772336
+    second: KrakenRearArmMotion_12
+  - first:
+      213: -6532678853852340774
+    second: KrakenRearArmMotion_13
+  - first:
+      213: -8939179904645773530
+    second: KrakenRearArmMotion_14
+  - first:
+      213: 1474415400781839965
+    second: KrakenRearArmMotion_15
+  - first:
+      213: -603027290520981479
+    second: KrakenRearArmMotion_16
+  - first:
+      213: 6372297265876164501
+    second: KrakenRearArmMotion_17
+  - first:
+      213: 2340001897872639170
+    second: KrakenRearArmMotion_18
+  - first:
+      213: -7605350549474909618
+    second: KrakenRearArmMotion_19
+  - first:
+      213: 1909506792292121697
+    second: KrakenRearArmMotion_20
+  - first:
+      213: 3280017599937753518
+    second: KrakenRearArmMotion_21
+  - first:
+      213: 6956745982896844237
+    second: KrakenRearArmMotion_22
+  - first:
+      213: 7434441800667362945
+    second: KrakenRearArmMotion_23
+  - first:
+      213: 4678184300297818942
+    second: KrakenRearArmMotion_24
+  - first:
+      213: -4744788360662704487
+    second: KrakenRearArmMotion_25
+  - first:
+      213: 7129838065964202016
+    second: KrakenRearArmMotion_26
+  - first:
+      213: -1683962914154729567
+    second: KrakenRearArmMotion_27
+  - first:
+      213: -4002535407178930170
+    second: KrakenRearArmMotion_28
+  - first:
+      213: 5592160817854991454
+    second: KrakenRearArmMotion_29
+  - first:
+      213: -6999848168187850476
+    second: KrakenRearArmMotion_30
+  - first:
+      213: 1851007479421127369
+    second: KrakenRearArmMotion_31
+  - first:
+      213: 2092706230950853444
+    second: KrakenRearArmMotion_32
+  - first:
+      213: 1318002127101014997
+    second: KrakenRearArmMotion_33
+  - first:
+      213: -4189559165694194425
+    second: KrakenRearArmMotion_34
+  - first:
+      213: -5685385967629967335
+    second: KrakenRearArmMotion_35
+  - first:
+      213: 1689272867045076044
+    second: KrakenRearArmMotion_36
+  - first:
+      213: 6297694012894178108
+    second: KrakenRearArmMotion_37
+  - first:
+      213: 4776916845222328798
+    second: KrakenRearArmMotion_38
+  - first:
+      213: -5340667673627265690
+    second: KrakenRearArmMotion_39
+  - first:
+      213: -4005337001188318036
+    second: KrakenRearArmMotion_40
+  - first:
+      213: 2825600052492585832
+    second: KrakenRearArmMotion_41
+  - first:
+      213: 7844853974938861546
+    second: KrakenRearArmMotion_42
+  - first:
+      213: 6173477004054053514
+    second: KrakenRearArmMotion_43
+  - first:
+      213: -2922367923577471494
+    second: KrakenRearArmMotion_44
+  - first:
+      213: 8698910955901390684
+    second: KrakenRearArmMotion_45
+  - first:
+      213: 3402980782068301242
+    second: KrakenRearArmMotion_46
+  - first:
+      213: -6156971255526214074
+    second: KrakenRearArmMotion_47
+  - first:
+      213: 6610289638605596390
+    second: KrakenRearArmMotion_48
+  - first:
+      213: 2734468269095838674
+    second: KrakenRearArmMotion_49
+  - first:
+      213: -5932601369216530578
+    second: KrakenRearArmMotion_50
+  - first:
+      213: -280518120961482052
+    second: KrakenRearArmMotion_51
+  - first:
+      213: 1380234166354423980
+    second: KrakenRearArmMotion_52
+  - first:
+      213: -6368122155759523776
+    second: KrakenRearArmMotion_53
+  - first:
+      213: 7306033792581827272
+    second: KrakenRearArmMotion_54
+  - first:
+      213: 2267894982215832479
+    second: KrakenRearArmMotion_55
+  - first:
+      213: 7425374977820692617
+    second: KrakenRearArmMotion_56
+  - first:
+      213: 2871082879056363228
+    second: KrakenRearArmMotion_57
+  - first:
+      213: -3282401501147733866
+    second: KrakenRearArmMotion_58
+  - first:
+      213: -8751166793919540746
+    second: KrakenRearArmMotion_59
+  - first:
+      213: 3224743694829443615
+    second: KrakenRearArmMotion_60
+  - first:
+      213: -6064397930705047774
+    second: KrakenRearArmMotion_61
+  - first:
+      213: 3374309622707383433
+    second: KrakenRearArmMotion_62
+  - first:
+      213: 5662967448518910694
+    second: KrakenRearArmMotion_63
+  - first:
+      213: 7372277572269281257
+    second: KrakenRearArmMotion_64
+  - first:
+      213: 344419059931110005
+    second: KrakenRearArmMotion_65
+  - first:
+      213: -881319876741099645
+    second: KrakenRearArmMotion_66
+  - first:
+      213: 7168612571836456957
+    second: KrakenRearArmMotion_67
+  - first:
+      213: -140884096580613770
+    second: KrakenRearArmMotion_68
+  - first:
+      213: 5404192964018315831
+    second: KrakenRearArmMotion_69
+  - first:
+      213: 3063150687410619273
+    second: KrakenRearArmMotion_70
+  - first:
+      213: -5491475485121048509
+    second: KrakenRearArmMotion_71
+  - first:
+      213: 9140041103531570261
+    second: KrakenRearArmMotion_72
+  - first:
+      213: -3592479142336144700
+    second: KrakenRearArmMotion_73
+  - first:
+      213: -687194966612843972
+    second: KrakenRearArmMotion_74
+  - first:
+      213: -4643367801150348996
+    second: KrakenRearArmMotion_75
+  - first:
+      213: 7340576459200615113
+    second: KrakenRearArmMotion_76
+  - first:
+      213: 8925764406821015322
+    second: KrakenRearArmMotion_77
+  - first:
+      213: -1655061577675697173
+    second: KrakenRearArmMotion_78
+  - first:
+      213: -7926180874955240613
+    second: KrakenRearArmMotion_00
+  - first:
+      213: 4554064879943621145
+    second: KrakenRearArmMotion_01
+  - first:
+      213: 1836737633035642709
+    second: KrakenRearArmMotion_02
+  - first:
+      213: -8221412164974947310
+    second: KrakenRearArmMotion_03
+  - first:
+      213: 7012100466256716967
+    second: KrakenRearArmMotion_04
+  - first:
+      213: 2023224627035004562
+    second: KrakenRearArmMotion_05
+  - first:
+      213: -1639589210717355032
+    second: KrakenRearArmMotion_06
+  - first:
+      213: 1588951414269134658
+    second: KrakenRearArmMotion_07
+  - first:
+      213: 1660518314000639117
+    second: KrakenRearArmMotion_08
+  - first:
+      213: -5347703626629684686
+    second: KrakenRearArmMotion_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 158.36916
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b4cca2d7c800290800000000000000
+      internalID: -7926180874955240613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_01
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a1f1d31e9433f30800000000000000
+      internalID: 4554064879943621145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_02
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5576ea255276d7910800000000000000
+      internalID: 1836737633035642709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_03
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214d792e13da7ed80800000000000000
+      internalID: -8221412164974947310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_04
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4259ce83cff4160800000000000000
+      internalID: 7012100466256716967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_05
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e5e3b2410f31c10800000000000000
+      internalID: 2023224627035004562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_06
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e301adbc420f39e0800000000000000
+      internalID: -1639589210717355032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_07
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 1932
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247cdd484e61d0610800000000000000
+      internalID: 1588951414269134658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84e909db985b0710800000000000000
+      internalID: 1660518314000639117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_09
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2326baa82e329c5b0800000000000000
+      internalID: -5347703626629684686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_10
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b4fa2a273910510800000000000000
+      internalID: 1513653070338149169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_11
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437982f6d4e37dda0800000000000000
+      internalID: -5920194682856892620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_12
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033a07d5cb3af0810800000000000000
+      internalID: 1733784410977772336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_13
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adddc6ca1334755a0800000000000000
+      internalID: -6532678853852340774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_14
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62747401d37a1f380800000000000000
+      internalID: -8939179904645773530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_15
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 1656
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e77f6cefc267410800000000000000
+      internalID: 1474415400781839965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91071aecfdd91a7f0800000000000000
+      internalID: -603027290520981479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_17
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59fddb7f992fe6850800000000000000
+      internalID: 6372297265876164501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_18
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c44078045b597020800000000000000
+      internalID: 2340001897872639170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_19
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e42e93a58fd547690800000000000000
+      internalID: -7605350549474909618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_20
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c74c28f4eef7a10800000000000000
+      internalID: 1909506792292121697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_21
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1b15df0a6f48d20800000000000000
+      internalID: 3280017599937753518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_22
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd213fec935b8060800000000000000
+      internalID: 6956745982896844237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_23
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 1380
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186f718ad617c2760800000000000000
+      internalID: 7434441800667362945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e339f05c5df3ce040800000000000000
+      internalID: 4678184300297818942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_25
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e9a4cff10272eb0800000000000000
+      internalID: -4744788360662704487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_26
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028badb02f542f260800000000000000
+      internalID: 7129838065964202016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_27
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af20eec6ac51a8e0800000000000000
+      internalID: -1683962914154729567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_28
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6082d26e0432478c0800000000000000
+      internalID: -4002535407178930170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_29
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cca13a2a85b9d40800000000000000
+      internalID: 5592160817854991454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_30
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4119e758d2b8bde90800000000000000
+      internalID: -6999848168187850476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_31
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 1104
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cacc77de7910b910800000000000000
+      internalID: 1851007479421127369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b721bba39ca0d10800000000000000
+      internalID: 2092706230950853444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_33
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3b01793fb7a4210800000000000000
+      internalID: 1318002127101014997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_34
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70dc053d222bbd5c0800000000000000
+      internalID: -4189559165694194425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_35
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910ec6cb5937911b0800000000000000
+      internalID: -5685385967629967335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_36
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c6de0f8b0817710800000000000000
+      internalID: 1689272867045076044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_37
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b69ae8657e56750800000000000000
+      internalID: 6297694012894178108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_38
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed97e01cf840b4240800000000000000
+      internalID: 4776916845222328798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_39
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 828
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665f8020c0322e5b0800000000000000
+      internalID: -5340667673627265690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca42176f73f2a68c0800000000000000
+      internalID: -4005337001188318036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_41
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b452ee64c863720800000000000000
+      internalID: 2825600052492585832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_42
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aefba0b50258edc60800000000000000
+      internalID: 7844853974938861546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_43
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a824faf60a89ca550800000000000000
+      internalID: 6173477004054053514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_44
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd3b2c5bd9a177d0800000000000000
+      internalID: -2922367923577471494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_45
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f8143fc6db8b870800000000000000
+      internalID: 8698910955901390684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_46
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abd79a4ddf0d93f20800000000000000
+      internalID: 3402980782068301242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_47
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 552
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646b11e934b0e8aa0800000000000000
+      internalID: -6156971255526214074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6288b47677cbb50800000000000000
+      internalID: 6610289638605596390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_49
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3e8052768c2f520800000000000000
+      internalID: 2734468269095838674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_50
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e674ad9ac7a2bada0800000000000000
+      internalID: -5932601369216530578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_51
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2e70751466b1cf0800000000000000
+      internalID: -280518120961482052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_52
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0b96859a3972310800000000000000
+      internalID: 1380234166354423980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_53
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048a8ab93a2ef97a0800000000000000
+      internalID: -6368122155759523776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_54
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8caf6db760f346560800000000000000
+      internalID: 7306033792581827272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_55
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 276
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f939dd2787e297f10800000000000000
+      internalID: 2267894982215832479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9809315733b3c0760800000000000000
+      internalID: 7425374977820692617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_57
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde3cd6baa228d720800000000000000
+      internalID: 2871082879056363228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_58
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69061e1c9319272d0800000000000000
+      internalID: -3282401501147733866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_59
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f15b36aa2c9d8680800000000000000
+      internalID: -8751166793919540746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_60
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a5df51e4790cc20800000000000000
+      internalID: 3224743694829443615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_61
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f26bb663ee6dba0800000000000000
+      internalID: -6064397930705047774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_62
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ce7a759b4f3de20800000000000000
+      internalID: 3374309622707383433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenRearArmMotion_63
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 0
+        width: 281
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6227758, y: 0.21376811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2e19704e6e69e40800000000000000
+      internalID: 5662967448518910694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenRearArmMotion_0: -2955275272709070348
+      KrakenRearArmMotion_00: -7926180874955240613
+      KrakenRearArmMotion_01: 4554064879943621145
+      KrakenRearArmMotion_02: 1836737633035642709
+      KrakenRearArmMotion_03: -8221412164974947310
+      KrakenRearArmMotion_04: 7012100466256716967
+      KrakenRearArmMotion_05: 2023224627035004562
+      KrakenRearArmMotion_06: -1639589210717355032
+      KrakenRearArmMotion_07: 1588951414269134658
+      KrakenRearArmMotion_08: 1660518314000639117
+      KrakenRearArmMotion_09: -5347703626629684686
+      KrakenRearArmMotion_1: 6794083903934263768
+      KrakenRearArmMotion_10: 1513653070338149169
+      KrakenRearArmMotion_11: -5920194682856892620
+      KrakenRearArmMotion_12: 1733784410977772336
+      KrakenRearArmMotion_13: -6532678853852340774
+      KrakenRearArmMotion_14: -8939179904645773530
+      KrakenRearArmMotion_15: 1474415400781839965
+      KrakenRearArmMotion_16: -603027290520981479
+      KrakenRearArmMotion_17: 6372297265876164501
+      KrakenRearArmMotion_18: 2340001897872639170
+      KrakenRearArmMotion_19: -7605350549474909618
+      KrakenRearArmMotion_2: 7717722245884730454
+      KrakenRearArmMotion_20: 1909506792292121697
+      KrakenRearArmMotion_21: 3280017599937753518
+      KrakenRearArmMotion_22: 6956745982896844237
+      KrakenRearArmMotion_23: 7434441800667362945
+      KrakenRearArmMotion_24: 4678184300297818942
+      KrakenRearArmMotion_25: -4744788360662704487
+      KrakenRearArmMotion_26: 7129838065964202016
+      KrakenRearArmMotion_27: -1683962914154729567
+      KrakenRearArmMotion_28: -4002535407178930170
+      KrakenRearArmMotion_29: 5592160817854991454
+      KrakenRearArmMotion_3: 1688145127220920477
+      KrakenRearArmMotion_30: -6999848168187850476
+      KrakenRearArmMotion_31: 1851007479421127369
+      KrakenRearArmMotion_32: 2092706230950853444
+      KrakenRearArmMotion_33: 1318002127101014997
+      KrakenRearArmMotion_34: -4189559165694194425
+      KrakenRearArmMotion_35: -5685385967629967335
+      KrakenRearArmMotion_36: 1689272867045076044
+      KrakenRearArmMotion_37: 6297694012894178108
+      KrakenRearArmMotion_38: 4776916845222328798
+      KrakenRearArmMotion_39: -5340667673627265690
+      KrakenRearArmMotion_4: 6005816471281932913
+      KrakenRearArmMotion_40: -4005337001188318036
+      KrakenRearArmMotion_41: 2825600052492585832
+      KrakenRearArmMotion_42: 7844853974938861546
+      KrakenRearArmMotion_43: 6173477004054053514
+      KrakenRearArmMotion_44: -2922367923577471494
+      KrakenRearArmMotion_45: 8698910955901390684
+      KrakenRearArmMotion_46: 3402980782068301242
+      KrakenRearArmMotion_47: -6156971255526214074
+      KrakenRearArmMotion_48: 6610289638605596390
+      KrakenRearArmMotion_49: 2734468269095838674
+      KrakenRearArmMotion_5: 7538206509673079630
+      KrakenRearArmMotion_50: -5932601369216530578
+      KrakenRearArmMotion_51: -280518120961482052
+      KrakenRearArmMotion_52: 1380234166354423980
+      KrakenRearArmMotion_53: -6368122155759523776
+      KrakenRearArmMotion_54: 7306033792581827272
+      KrakenRearArmMotion_55: 2267894982215832479
+      KrakenRearArmMotion_56: 7425374977820692617
+      KrakenRearArmMotion_57: 2871082879056363228
+      KrakenRearArmMotion_58: -3282401501147733866
+      KrakenRearArmMotion_59: -8751166793919540746
+      KrakenRearArmMotion_6: -2170277630533127763
+      KrakenRearArmMotion_60: 3224743694829443615
+      KrakenRearArmMotion_61: -6064397930705047774
+      KrakenRearArmMotion_62: 3374309622707383433
+      KrakenRearArmMotion_63: 5662967448518910694
+      KrakenRearArmMotion_64: 7372277572269281257
+      KrakenRearArmMotion_65: 344419059931110005
+      KrakenRearArmMotion_66: -881319876741099645
+      KrakenRearArmMotion_67: 7168612571836456957
+      KrakenRearArmMotion_68: -140884096580613770
+      KrakenRearArmMotion_69: 5404192964018315831
+      KrakenRearArmMotion_7: -2735831813285487885
+      KrakenRearArmMotion_70: 3063150687410619273
+      KrakenRearArmMotion_71: -5491475485121048509
+      KrakenRearArmMotion_72: 9140041103531570261
+      KrakenRearArmMotion_73: -3592479142336144700
+      KrakenRearArmMotion_74: -687194966612843972
+      KrakenRearArmMotion_75: -4643367801150348996
+      KrakenRearArmMotion_76: 7340576459200615113
+      KrakenRearArmMotion_77: 8925764406821015322
+      KrakenRearArmMotion_78: -1655061577675697173
+      KrakenRearArmMotion_8: 8000745830787867304
+      KrakenRearArmMotion_9: -3169545271098874931
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

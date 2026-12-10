@@ -8,25 +8,43 @@ namespace SB.Scripts
     {
         public const int RowCount = 3;
         public const int ColumnCount = 3;
-        public const int SlotCount = 8;
+        public const int SlotCount = RowCount * ColumnCount;
 
-        // Slots 0-5 retain their saved array indices and physical positions.
-        // The rear column adds slots 6/7 above/below the fixed main ship.
+        // Append the rear-center slot so existing formations keep their slot indices.
         private static readonly Vector2Int[] EscortSlotCoordinates =
         {
             new Vector2Int(1, 0), new Vector2Int(2, 0),
             new Vector2Int(1, 1), new Vector2Int(2, 1),
             new Vector2Int(1, 2), new Vector2Int(2, 2),
-            new Vector2Int(0, 0), new Vector2Int(0, 2)
+            new Vector2Int(0, 0), new Vector2Int(0, 2), new Vector2Int(0, 1)
         };
 
-        public static Vector2Int MainShipSlot => new Vector2Int(0, 1);
-
-        [SerializeField] private MainShip mainShipPrefab;
-        [SerializeField, Tooltip("1~6: 기존 중열/전열 3행. 7: 메인 함선 위 후열. 8: 메인 함선 아래 후열.")]
+        [SerializeField, Tooltip("1~6: 중열·전열 3행. 7: 후열 위. 8: 후열 아래. 9: 후열 가운데.")]
         private Ship[] escortShipPrefabs = new Ship[SlotCount];
+        private EscortDeployment[] deployments;
 
-        public MainShip MainShipPrefab => mainShipPrefab;
+        // Two copies of the same prefab may have different live ship states.
+        internal sealed class EscortDeployment
+        {
+            internal bool StartsAtPartialHealth { get; }
+
+            internal EscortDeployment(bool startsAtPartialHealth)
+            {
+                StartsAtPartialHealth = startsAtPartialHealth;
+            }
+        }
+
+        public bool HasEscorts
+        {
+            get
+            {
+                EnsureSlotCount();
+                foreach (Ship escort in escortShipPrefabs)
+                    if (escort != null) return true;
+                return false;
+            }
+        }
+
         public int EscortSlotCount => SlotCount;
         public int Version { get; private set; }
 
@@ -65,13 +83,25 @@ namespace SB.Scripts
 
         public void SetEscortAt(int index, Ship escortShipPrefab)
         {
-            ValidateSlotIndex(index);
-            EnsureSlotCount();
+            SetEscortAt(index, escortShipPrefab, false);
+        }
 
-            if (escortShipPrefabs[index] == escortShipPrefab)
+        internal EscortDeployment GetDeploymentAt(int index)
+        {
+            EnsureDeployments();
+            return deployments[index];
+        }
+
+        internal void SetEscortAt(int index, Ship escortShipPrefab, bool newlyPlaced)
+        {
+            ValidateSlotIndex(index);
+            EnsureDeployments();
+
+            if (escortShipPrefabs[index] == escortShipPrefab && !newlyPlaced)
                 return;
 
             escortShipPrefabs[index] = escortShipPrefab;
+            deployments[index] = escortShipPrefab != null ? new EscortDeployment(newlyPlaced) : null;
             Version++;
         }
 
@@ -84,14 +114,26 @@ namespace SB.Scripts
         {
             ValidateSlotIndex(firstIndex);
             ValidateSlotIndex(secondIndex);
-            EnsureSlotCount();
+            EnsureDeployments();
 
-            if (escortShipPrefabs[firstIndex] == escortShipPrefabs[secondIndex])
+            if (firstIndex == secondIndex || (deployments[firstIndex] == null && deployments[secondIndex] == null))
                 return;
 
             (escortShipPrefabs[firstIndex], escortShipPrefabs[secondIndex]) =
                 (escortShipPrefabs[secondIndex], escortShipPrefabs[firstIndex]);
+            (deployments[firstIndex], deployments[secondIndex]) = (deployments[secondIndex], deployments[firstIndex]);
             Version++;
+        }
+
+        private void EnsureDeployments()
+        {
+            if (deployments != null)
+                return;
+
+            EnsureSlotCount();
+            deployments = new EscortDeployment[SlotCount];
+            for (int i = 0; i < SlotCount; i++)
+                if (escortShipPrefabs[i] != null) deployments[i] = new EscortDeployment(false);
         }
 
         private void OnValidate()

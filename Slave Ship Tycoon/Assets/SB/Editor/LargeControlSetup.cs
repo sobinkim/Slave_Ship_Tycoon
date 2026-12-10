@@ -75,7 +75,6 @@ namespace SB.Editor
                 var label=(TMP_Text)so.FindProperty("_detailText").objectReferenceValue;Text(label.transform,4,136,166,34,25);
                 var number=(TMP_Text)so.FindProperty("_cooldownText").objectReferenceValue;Text(number.transform,7,7,160,126,40);
             }
-            Place(strip.Find("Slider"),232,8,578,17);Place(strip.Find("CommandLabel"),24,2,200,30);Place(strip.Find("MaxCagoCapacityText"),824,2,196,30);
             Place(strip.Find("AutoUseButton"),882,-66,150,62);
             foreach(var scroll in panel.GetComponentsInChildren<ScrollRect>(true))
             {LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);scroll.content.anchoredPosition=Vector2.zero;scroll.verticalNormalizedPosition=1;}

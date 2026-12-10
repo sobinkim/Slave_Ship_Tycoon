@@ -26,7 +26,7 @@
                 <ui:VisualElement name="enemyColumns" class="formation-columns" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement class="attack-details">
+        <ui:VisualElement name="attackDetails" class="attack-details">
             <ui:VisualElement name="selectedShipFrame" class="selected-ship-frame hidden" picking-mode="Ignore">
                 <ui:VisualElement name="selectedShipIcon" class="selected-ship-icon" picking-mode="Ignore" />
             </ui:VisualElement>
@@ -37,20 +37,32 @@
                     <ui:Label name="affectedSummary" class="affected-summary" />
                 </ui:VisualElement>
                 <ui:Label name="attackDescription" class="attack-description" />
-                <ui:Label name="statusLabel" class="status" />
+                <ui:VisualElement class="fleet-detail-status">
+                    <ui:Label name="statusLabel" class="status" />
+                    <ui:Label name="captainFruitStatus" class="status hidden" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement class="fleet-tabs">
+            <ui:Button name="shipTab" text="함선 배치" class="fleet-tab is-selected" />
+            <ui:Button name="fruitTab" text="함장 열매" class="fleet-tab" />
+        </ui:VisualElement>
         <ui:VisualElement class="inventory-heading">
-            <ui:Label text="미편성 함선" class="side-title" />
+            <ui:Label name="inventoryHeading" text="미편성 함선" class="side-title" />
         </ui:VisualElement>
         <ui:ScrollView name="inventoryScroll" class="harbor-scroll" mode="Vertical">
             <ui:VisualElement name="inventoryGrid" class="card-grid" />
+            <ui:VisualElement name="fruitGrid" class="card-grid hidden" />
         </ui:ScrollView>
         <ui:VisualElement class="fleet-footer">
-            <ui:Label text="배치된 함선을 두 번 누르면 편성 해제" class="fleet-hint" />
-            <ui:VisualElement class="action-row">
+            <ui:Label name="fleetHint" text="끌어서 위치 변경 · 두 번 눌러 편성 해제" class="fleet-hint" />
+            <ui:VisualElement name="shipActions" class="action-row">
                 <ui:Button name="mergeButton" text="함선 합성" class="harbor-button fleet-merge-button" />
                 <ui:Button name="recruitButton" text="함선 모집" class="harbor-button primary-button fleet-recruit-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="fruitActions" class="action-row hidden">
+                <ui:Button name="removeFruitButton" text="열매 해제" class="harbor-button fleet-merge-button" />
+                <ui:Button name="assignFruitButton" text="함장에게 먹이기" class="harbor-button primary-button fleet-recruit-button" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

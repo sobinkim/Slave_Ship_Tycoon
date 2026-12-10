@@ -36,7 +36,7 @@ namespace SB.Scripts
 
         private sealed class RegroupingEnemy
         {
-            public Enemy Owner;
+            public Ship Owner;
             public Transform Parent;
             public int SpawnGeneration;
             public Vector3 OriginalLocalPosition;
@@ -195,31 +195,45 @@ namespace SB.Scripts
             float latestStart = Mathf.Max(0f, entrySeconds - Mathf.Max(regroupDurationRange.x, regroupDurationRange.y) - maxRegroupDelay);
             float distanceStart = distance > 0f ? Mathf.Clamp01(1f - regroupStartDistance / distance) * entrySeconds : 0f;
             float regroupStart = Mathf.Min(latestStart, distanceStart);
+            foreach (Ship ship in playerShips)
+            {
+                if (ship == null || !ship.isActiveAndEnabled || ship.IsDead) continue;
+                AddRegroupingShip(ship, regroupStart, entrySeconds);
+            }
             foreach (Enemy enemy in battleSpawnData.EnemySpawnData.Enemies)
             {
                 if (enemy == null || !enemy.isActiveAndEnabled || enemy.IsDead) continue;
                 bool isFocus = presentation == EncounterPresentation.Boss && enemy == focus;
                 bool isBossEscort = presentation == EncounterPresentation.Boss && focus != null && !isFocus;
-                Vector3 original = enemy.transform.localPosition;
-                Vector3 offset = isFocus ? Vector3.zero : new Vector3(RandomInRange(scatterOffsetXRange, 0f),
-                    RandomBetween(-scatterOffsetY, scatterOffsetY), 0f);
-                if (isBossEscort) offset.x += bossEscortEntryOffsetX;
-                float start = isFocus ? 0f : regroupStart + RandomBetween(0f, maxRegroupDelay);
+                if (isFocus)
+                {
+                    enemy.ChangeState(ShipStateType.Move);
+                    continue;
+                }
+                float start = regroupStart;
                 if (isBossEscort) start = Mathf.Max(start, bossEscortLeadSeconds);
-                start = Mathf.Min(start, entrySeconds - 0.01f);
-                var entry = new RegroupingEnemy {
-                    Owner = enemy, Parent = enemy.transform.parent, SpawnGeneration = enemy.SpawnGeneration,
-                    OriginalLocalPosition = original, ScatteredLocalPosition = original + offset,
-                    StartSeconds = start, Duration = Mathf.Min(RandomInRange(regroupDurationRange, 0.01f), entrySeconds - start)
-                };
-                regroupingEnemies.Add(entry);
-                enemy.transform.localPosition = entry.ScatteredLocalPosition;
-                enemy.ChangeState(ShipStateType.Move);
+                AddRegroupingShip(enemy, start, entrySeconds, isBossEscort ? bossEscortEntryOffsetX : 0f);
             }
             elapsed = 0f;
             _isPlaying = true;
             Bus<StartEncounterSequence>.Raise(new StartEncounterSequence());
             ApplyTravelStrength(wasSailing ? 1f : 0f);
+        }
+
+        private void AddRegroupingShip(Ship ship, float start, float duration, float additionalOffsetX = 0f)
+        {
+            Vector3 original = ship.transform.localPosition;
+            Vector3 offset = new Vector3(RandomInRange(scatterOffsetXRange, 0f) + additionalOffsetX,
+                RandomBetween(-scatterOffsetY, scatterOffsetY), 0f);
+            start = Mathf.Min(start + RandomBetween(0f, maxRegroupDelay), duration - 0.01f);
+            var entry = new RegroupingEnemy {
+                Owner = ship, Parent = ship.transform.parent, SpawnGeneration = ship.SpawnGeneration,
+                OriginalLocalPosition = original, ScatteredLocalPosition = original + offset,
+                StartSeconds = start, Duration = Mathf.Min(RandomInRange(regroupDurationRange, 0.01f), duration - start)
+            };
+            regroupingEnemies.Add(entry);
+            ship.transform.localPosition = entry.ScatteredLocalPosition;
+            ship.ChangeState(ShipStateType.Move);
         }
 
         private void ApplyTravelStrength(float strength)

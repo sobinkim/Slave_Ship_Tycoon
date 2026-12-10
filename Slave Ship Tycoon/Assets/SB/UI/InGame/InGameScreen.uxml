@@ -3,6 +3,8 @@
   <ui:Style src="InGameScreen.uss" />
   <ui:Style src="UpgradePixel.uss" />
   <ui:VisualElement name="hud" class="harbor-root hud" picking-mode="Ignore">
+    <ui:VisualElement name="constellationSky" class="constellation-sky hidden" picking-mode="Ignore" />
+    <ui:VisualElement name="inGameMessage" class="in-game-message is-idle" picking-mode="Ignore" />
     <ui:VisualElement name="currencyBar" class="currency-bar" />
     <ui:VisualElement name="playerLevelBar" class="player-level-bar">
       <ui:VisualElement class="experience-track" picking-mode="Ignore">
@@ -18,12 +20,47 @@
       <ui:Label name="playerLevel" text="Lv. 1" class="player-level" picking-mode="Ignore" />
       <ui:Label name="playerExperience" text="0 / 100" class="player-experience" picking-mode="Ignore" />
     </ui:VisualElement>
+    <ui:VisualElement name="captainPassiveHud" class="captain-passive-hud hidden" picking-mode="Ignore">
+      <ui:VisualElement name="captainPassiveIcons" class="captain-passive-icons" picking-mode="Ignore" />
+      <ui:VisualElement name="captainPassiveTooltip" class="captain-passive-tooltip hidden" picking-mode="Ignore">
+        <ui:Label name="captainPassiveName" class="captain-passive-name" picking-mode="Ignore" />
+        <ui:Label name="captainPassiveDescription" class="captain-passive-description" picking-mode="Ignore" />
+      </ui:VisualElement>
+    </ui:VisualElement>
     <ui:VisualElement name="bossHealthHud" class="boss-health-hud" picking-mode="Ignore">
       <ui:Label name="bossHealthTitle" text="봉쇄 함대" class="boss-health-title" picking-mode="Ignore" />
-      <ui:VisualElement class="boss-health-track" picking-mode="Ignore">
-        <ui:VisualElement class="boss-health-inner" picking-mode="Ignore">
-          <ui:VisualElement name="bossHealthFill" class="boss-health-fill" picking-mode="Ignore">
-            <ui:VisualElement class="boss-health-shine" picking-mode="Ignore" />
+      <ui:VisualElement class="boss-gauge-row boss-time-row" picking-mode="Ignore">
+        <ui:VisualElement class="boss-gauge-icon boss-clock-icon" picking-mode="Ignore">
+          <ui:VisualElement class="boss-clock-crown" picking-mode="Ignore" />
+          <ui:VisualElement class="boss-clock-face" picking-mode="Ignore">
+            <ui:VisualElement class="boss-clock-minute" picking-mode="Ignore" />
+            <ui:VisualElement class="boss-clock-hour" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="boss-gauge-track boss-time-track" picking-mode="Ignore">
+          <ui:VisualElement class="boss-time-inner" picking-mode="Ignore">
+            <ui:VisualElement name="bossTimeFill" class="boss-time-fill" picking-mode="Ignore">
+              <ui:VisualElement class="boss-time-shine" picking-mode="Ignore" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="boss-gauge-row boss-health-row" picking-mode="Ignore">
+        <ui:VisualElement class="boss-gauge-icon boss-skull-icon" picking-mode="Ignore">
+          <ui:VisualElement class="boss-skull-head" picking-mode="Ignore" />
+          <ui:VisualElement class="boss-skull-cheeks" picking-mode="Ignore" />
+          <ui:VisualElement class="boss-skull-jaw" picking-mode="Ignore" />
+          <ui:VisualElement class="boss-skull-eye boss-skull-eye-left" picking-mode="Ignore" />
+          <ui:VisualElement class="boss-skull-eye boss-skull-eye-right" picking-mode="Ignore" />
+          <ui:VisualElement class="boss-skull-nose" picking-mode="Ignore" />
+          <ui:VisualElement class="boss-skull-tooth" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="boss-gauge-track boss-health-track" picking-mode="Ignore">
+          <ui:VisualElement class="boss-health-inner" picking-mode="Ignore">
+            <ui:VisualElement name="bossHealthDamage" class="boss-health-damage" picking-mode="Ignore" />
+            <ui:VisualElement name="bossHealthFill" class="boss-health-fill" picking-mode="Ignore">
+              <ui:VisualElement class="boss-health-shine" picking-mode="Ignore" />
+            </ui:VisualElement>
           </ui:VisualElement>
         </ui:VisualElement>
       </ui:VisualElement>
@@ -37,7 +74,7 @@
           <ui:Label name="stageProgress" class="route-progress hidden" />
           <ui:Button name="transportRevenueToggle" text="예상 수익 ▾" tooltip="마우스를 올려 확인 · 클릭하면 펼침 고정/해제" class="transport-revenue-toggle" />
         </ui:VisualElement>
-        <ui:Label name="routeDetail" text="자동 약탈 중 · 화물을 모아 출항을 준비하세요" class="route-detail" />
+        <ui:Label name="routeDetail" text="해양 크리쳐와 전투 중" class="route-detail" />
         <ui:VisualElement name="stageTrack" class="stage-track hidden" picking-mode="Ignore">
           <ui:VisualElement name="stageFill" class="stage-fill" picking-mode="Ignore" />
           <ui:VisualElement name="transportStops" class="transport-stops" picking-mode="Ignore" />
@@ -72,7 +109,7 @@
       </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="bossEntry" class="boss-entry" picking-mode="Ignore">
-      <ui:Button name="bossButton" tooltip="승리 시 운송 항로 개방" class="boss-icon-button">
+      <ui:Button name="bossButton" tooltip="보스에 도전합니다" class="boss-icon-button">
         <ui:VisualElement name="bossIcon" class="boss-icon-image" picking-mode="Ignore">
           <ui:VisualElement name="bossBattleOverlay" class="boss-battle-overlay hidden" picking-mode="Ignore">
             <ui:VisualElement name="bossSwordLeft" class="boss-battle-sword boss-battle-sword-left" picking-mode="Ignore" />
@@ -90,7 +127,7 @@
         </ui:VisualElement>
         <ui:Label name="bossButtonLabel" text="보스도전" class="boss-icon-label" picking-mode="Ignore" />
       </ui:Button>
-      <ui:Label name="bossHint" text="승리 시 운송 항로 개방" class="small-text hidden" picking-mode="Ignore" />
+      <ui:Label name="bossHint" text="보스에 도전합니다" class="small-text hidden" picking-mode="Ignore" />
     </ui:VisualElement>
     <ui:VisualElement name="bountyEntry" class="bounty-entry" picking-mode="Ignore">
       <ui:Button name="bountyButton" tooltip="현상수배된 해적선을 목적지 도착 전에 격파하세요" class="bounty-icon-button">
@@ -108,22 +145,12 @@
     <ui:VisualElement name="lowerPanelBackground" class="lower-panel-background pixel-growth" picking-mode="Ignore">
       <ui:VisualElement class="command-area">
         <ui:VisualElement class="command-skill-strip">
+          <ui:Button name="autoButton" tooltip="스킬 자동 사용 끔" class="auto-entry-button">
+            <ui:VisualElement name="autoGear" class="auto-entry-icon" picking-mode="Ignore" />
+          </ui:Button>
           <ui:ScrollView name="skillScroll" class="skill-scroll" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
             <ui:VisualElement name="skillBar" class="skill-bar" />
           </ui:ScrollView>
-          <ui:Button name="autoButton" text="자동 사용 끔" class="harbor-button auto-button" />
-          <ui:Button name="transportReturn" text="파밍 복귀" tooltip="운송을 정박하고 파밍합니다. 누적 시세와 출항 장비는 유지됩니다." class="harbor-button transport-return hidden" />
-        </ui:VisualElement>
-        <ui:VisualElement class="command-toolbar">
-          <ui:VisualElement class="command-status">
-            <ui:VisualElement class="command-title-row">
-              <ui:Label text="지휘력" class="command-title" />
-              <ui:Label name="gaugeText" text="전투 대기" class="gauge-value" />
-            </ui:VisualElement>
-            <ui:VisualElement class="gauge-track">
-              <ui:VisualElement name="gaugeFill" class="gauge-fill" />
-            </ui:VisualElement>
-          </ui:VisualElement>
         </ui:VisualElement>
       </ui:VisualElement>
       <ui:VisualElement name="upgradePanel" class="upgrade-panel">
@@ -140,29 +167,6 @@
           <ui:VisualElement name="upgradeRows" />
           <ui:Label name="upgradeHint" text="레벨업마다 1포인트 · 현상금 추적에 적용됩니다." class="upgrade-hint content-upgrade-hint hidden" />
         </ui:ScrollView>
-      </ui:VisualElement>
-      <ui:VisualElement name="commanderSettings" class="commander-settings hidden">
-        <ui:VisualElement class="panel-heading">
-          <ui:Label text="지휘 스킬" class="panel-title" />
-          <ui:Label text="슬롯 선택 → 스킬 선택 → 장착" class="upgrade-hint" />
-        </ui:VisualElement>
-        <ui:ScrollView class="loadout-scroll" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-          <ui:VisualElement name="commanderSlots" class="commander-slots" />
-        </ui:ScrollView>
-        <ui:VisualElement class="skill-detail">
-          <ui:VisualElement class="skill-detail-copy">
-            <ui:Label name="selectedSkillName" class="selected-skill-name" />
-            <ui:Label name="selectedSkillDescription" class="selected-skill-description" />
-          </ui:VisualElement>
-          <ui:VisualElement class="skill-detail-actions">
-            <ui:Button name="equipSkillButton" text="장착" class="harbor-button primary-button" />
-            <ui:Button name="removeSkillButton" text="선택 슬롯 해제" class="harbor-button" />
-          </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:ScrollView name="skillLibraryScroll" class="harbor-scroll skill-library-scroll" mode="Vertical">
-          <ui:VisualElement name="commanderRows" class="skill-library" />
-        </ui:ScrollView>
-        <ui:Label name="commanderStatus" class="small-text" />
       </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>

@@ -78,8 +78,6 @@ MonoBehaviour:
   _playerFleet_AttackSpeedPercent_Stat: {fileID: 11400000, guid: 6599574ae37549b6a4ed656027bf6c6d, type: 2}
   _mainShip_CargoCapacity_Stat: {fileID: 11400000, guid: 4d5524dab23e43c3b636f724c96322e0, type: 2}
   _mainShip_Luck_Stat: {fileID: 11400000, guid: 1cc2eb38aa4947d4981265fb799e4a39, type: 2}
-  _commander_MaxGauge_Stat: {fileID: 0}
-  _commander_GaugeRecoveryPerSecond_Stat: {fileID: 0}
 --- !u!1 &396037886959227325
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,13 +184,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4001
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 0ad1fb9fd9c81064c870a8f6769ddb07, type: 3}
   m_Color: {r: 0.88, g: 0.25, b: 0.31, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.68, y: 0.045}
+  m_Size: {x: 0.72875, y: 0.036750004}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -6986,13 +6984,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4000
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 0.025, g: 0.05, b: 0.055, a: 0.85}
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 042e539e5ee77b644bee8c69f3183e8d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.72, y: 0.08}
+  m_Size: {x: 0.76, y: 0.068}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -12563,14 +12561,17 @@ MonoBehaviour:
   hull: {fileID: 8848866303605860861}
   healthFill: {fileID: 6311919233267947602}
   healthBar: {fileID: 9192321973185926412}
+  healthBarSorting: {fileID: 6018408168570904085}
   hitColor: {r: 1, g: 0.91, b: 0.68, a: 1}
   healthyColor: {r: 0.88, g: 0.25, b: 0.31, a: 1}
+  warningColor: {r: 1, g: 0.65, b: 0.15, a: 1}
   dangerColor: {r: 1, g: 0.56, b: 0.23, a: 1}
+  warningThreshold: 0.6
   dangerThreshold: 0.3
   hitSeconds: 0.16
   healthDrainSeconds: 0.12
-  barWidth: 0.65
-  barHeight: 0.035
+  barWidth: 0.72875
+  barHeight: 0.036750004
   alwaysShowHealth: 1
   showHealthBar: 1
 --- !u!114 &6037314579321595290
@@ -12634,17 +12635,21 @@ MonoBehaviour:
       m_Calls: []
   _myShipType: 2
   _shipRole: 8
+  escortFormationType: 0
   canTargetProtectedShips: 0
   kind: 3
   impactType: 0
   visual: {fileID: 1450600605118582359}
   bodyRenderer: {fileID: 8848866303605860861}
   surfacePresentation: {fileID: 8278931380935692934}
+  flyingFish: {fileID: 0}
   artFacesRight: 0
+  lanternEyeAnchor: {x: 0.23, y: 0.57}
   idleDriftAmplitude: 0.025
   encounterDriftSpeed: 0.35
-  maxHealth: 18
+  maxHealth: 16.2
   swimSpeed: 0.7
+  verticalSwimSpeedMultiplier: 1.2
   bodyRadius: 0.28
   biteRange: 0.72
   biteDamage: 4
@@ -12670,13 +12675,26 @@ MonoBehaviour:
   pufferBurstEffect: {fileID: 0}
   pufferBlastRadius: 1.15
   pufferBlastDamage: 16
+  pufferWarningSeconds: 0.55
+  pufferWarningAudio: {fileID: 0}
+  pufferWarningTick: {fileID: 0}
   extendedSpinesSprite: {fileID: 21300000, guid: c464eb1fa48900d499fa346acc0f1b9f, type: 3}
+  anticipationSprite: {fileID: 0}
+  strikeSprite: {fileID: 0}
   bobAmplitude: 0.035
   deathSeconds: 0.65
+  lethalKnockbackDistance: 0.8
   cannonballPrefab: {fileID: 0}
   muzzle: {fileID: 0}
   cannonMuzzleEffect: {fileID: 0}
   cannonRange: 4.5
+  burstShotCount: 4
+  burstShotInterval: 0.13
+  flightHeight: 1.3
+  fishFlightSpeed: 5
+  aerialWingbeatsPerSecond: 3
+  wingbeatFrames: []
+  heldFish: {fileID: 0}
 --- !u!114 &7973167966616393700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12711,6 +12729,7 @@ MonoBehaviour:
   tailPivot: {fileID: 0}
   finPivot: {fileID: 0}
   jawPivot: {fileID: 0}
+  pufferFoldedSprite: {fileID: 0}
   bodyParts: []
   blinkFrames:
   - open: {fileID: 21300000, guid: d1dbc7c089ae2604cb3e6a26ac5cf156, type: 3}
@@ -12727,6 +12746,13 @@ MonoBehaviour:
   - {fileID: 2763240150098043030}
   - {fileID: 7005599515329186906}
   rippleRenderer: {fileID: 8726917486687129151}
+  emergenceSeconds: 1.4
+  emergenceDepth: 0.58
+  emergenceForwardDistance: 0.45
+  emergenceHealthRenderers:
+  - {fileID: 1191970880240257381}
+  - {fileID: 6311919233267947602}
+  emergencePitchDegrees: 4
   artFacesRight: 0
   idleCyclesPerSecond: 0.75
   swimCyclesPerSecond: 2.2
@@ -12764,6 +12790,8 @@ MonoBehaviour:
   rippleSeconds: 0.42
   rippleExpansion: 0.45
   sinkDistance: 0.45
+  flyingFishPeekDepth: 0.397
+  flyingFishPeekPitch: 61
 --- !u!114 &7920258179152792631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12791,6 +12819,8 @@ MonoBehaviour:
   burstSize: 0.32
   burstSeconds: 0.18
   burstColor: {r: 1, g: 0.87, b: 0.53, a: 1}
+  lethalBurstSize: 0.9
+  lethalBurstSeconds: 0.2
   chipCount: 5
   chipSize: 0.085
   chipSeconds: 0.24
@@ -12917,6 +12947,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7493460982442824982}
+  - component: {fileID: 6018408168570904085}
   m_Layer: 0
   m_Name: HullCondition
   m_TagString: Untagged
@@ -12933,7 +12964,7 @@ Transform:
   m_GameObject: {fileID: 9192321973185926412}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.28500003, z: 0}
+  m_LocalPosition: {x: -0.00097085285, y: -0.23499998, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12941,6 +12972,18 @@ Transform:
   - {fileID: 6653794453002625923}
   m_Father: {fileID: 944452096343982596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &6018408168570904085
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9192321973185926412}
+  m_Enabled: 1
+  m_SortingLayerID: 628891709
+  m_SortingLayer: 2
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1001 &7320162216721538898
 PrefabInstance:
   m_ObjectHideFlags: 0

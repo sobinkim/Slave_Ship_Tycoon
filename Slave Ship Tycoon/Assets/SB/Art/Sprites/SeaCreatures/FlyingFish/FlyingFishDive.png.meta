@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: e6411b25425ec034fa0d79ae07433604
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5479910985884268862
+    second: FlyingFishDive_0
+  - first:
+      213: 2674017964053014260
+    second: FlyingFishDive_1
+  - first:
+      213: -1504603983383799321
+    second: FlyingFishDive_2
+  - first:
+      213: -3298212841898372155
+    second: FlyingFishDive_3
+  - first:
+      213: -6126560725257801242
+    second: FlyingFishDive_4
+  - first:
+      213: 495746647289982638
+    second: FlyingFishDive_5
+  - first:
+      213: 1685369305383750519
+    second: FlyingFishDive_6
+  - first:
+      213: -4218308093736137
+    second: FlyingFishDive_7
+  - first:
+      213: 9102662626730558725
+    second: FlyingFishDive_8
+  - first:
+      213: 5102197524630421601
+    second: FlyingFishDive_9
+  - first:
+      213: -4139713969153460380
+    second: FlyingFishDive_10
+  - first:
+      213: 722087077191583384
+    second: FlyingFishDive_11
+  - first:
+      213: -2984917768782603044
+    second: FlyingFishDive_12
+  - first:
+      213: 4782085524971445144
+    second: FlyingFishDive_13
+  - first:
+      213: 4658931629605891193
+    second: FlyingFishDive_14
+  - first:
+      213: 9108941598011436825
+    second: FlyingFishDive_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.44335938}
+  spritePixelsToUnits: 800
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FlyingFishDive_0
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 411
+        width: 73
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e397462020e8c0c40800000000000000
+      internalID: 5479910985884268862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_1
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 451
+        width: 107
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6a466bb250c1520800000000000000
+      internalID: 2674017964053014260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_2
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 382
+        width: 231
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e955ca16a29e1be0800000000000000
+      internalID: -1504603983383799321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_3
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 474
+        width: 41
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c3140d15e46a32d0800000000000000
+      internalID: -3298212841898372155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_4
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 481
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e13624fa751afaa0800000000000000
+      internalID: -6126560725257801242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_5
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 475
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae6f4af2fe31e600800000000000000
+      internalID: 495746647289982638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 477
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77bceba2472a36710800000000000000
+      internalID: 1685369305383750519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_7
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 437
+        width: 35
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b058c987301fff0800000000000000
+      internalID: -4218308093736137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_8
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 473
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505cf785e67235e70800000000000000
+      internalID: 9102662626730558725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_9
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 403
+        width: 104
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1604975bd95aec640800000000000000
+      internalID: 5102197524630421601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_10
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 443
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467b2e40418cc86c0800000000000000
+      internalID: -4139713969153460380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_11
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 375
+        width: 49
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89687e4fe5e550a00800000000000000
+      internalID: 722087077191583384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_12
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 3
+        width: 696
+        height: 377
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc16f3aa117396d0800000000000000
+      internalID: -2984917768782603044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_13
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 369
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bd579c2716d5240800000000000000
+      internalID: 4782085524971445144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_14
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 83
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97cad7f02a9d7a040800000000000000
+      internalID: 4658931629605891193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlyingFishDive_15
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 81
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f20454f16796e70800000000000000
+      internalID: 9108941598011436825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FlyingFishDive_0: 5479910985884268862
+      FlyingFishDive_1: 2674017964053014260
+      FlyingFishDive_10: -4139713969153460380
+      FlyingFishDive_11: 722087077191583384
+      FlyingFishDive_12: -2984917768782603044
+      FlyingFishDive_13: 4782085524971445144
+      FlyingFishDive_14: 4658931629605891193
+      FlyingFishDive_15: 9108941598011436825
+      FlyingFishDive_2: -1504603983383799321
+      FlyingFishDive_3: -3298212841898372155
+      FlyingFishDive_4: -6126560725257801242
+      FlyingFishDive_5: 495746647289982638
+      FlyingFishDive_6: 1685369305383750519
+      FlyingFishDive_7: -4218308093736137
+      FlyingFishDive_8: 9102662626730558725
+      FlyingFishDive_9: 5102197524630421601
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -7,6 +7,7 @@ namespace SB.Scripts.Bounty
     {
         [Header("Scene references")]
         [SerializeField] private BountyPursuitController pursuit;
+        [SerializeField] private SeaCreatureSurvivalDirector voyage;
         [SerializeField, Tooltip("보스 입장의 아군 질주에서도 같은 바람을 사용합니다. 명시적으로 연결합니다.")]
         private SB.Scripts.Visual.BossBattlePresentation bossPresentation;
         [SerializeField] private Camera gameplayCamera;
@@ -24,6 +25,8 @@ namespace SB.Scripts.Bounty
         private float closeRangeStrength = .12f;
         [SerializeField, Min(.01f)] private float fadeInSeconds = .6f;
         [SerializeField, Min(.01f)] private float fadeOutSeconds = .35f;
+        [SerializeField, Range(0f, 1f), Tooltip("Wind strength at normal voyage cruise speed.")]
+        private float voyageWindStrength = .5f;
 
         [Header("Wind appearance")]
         [SerializeField, Tooltip("게임 카메라 기준 0~1 좌표입니다. 전투 영역 안에서만 바람을 표시합니다.")]
@@ -60,7 +63,7 @@ namespace SB.Scripts.Bounty
 
         private void Awake()
         {
-            if ((pursuit == null && bossPresentation == null) || gameplayCamera == null || windMeshFilter == null ||
+            if ((pursuit == null && bossPresentation == null && voyage == null) || gameplayCamera == null || windMeshFilter == null ||
                 windRenderer == null || windRenderer.sharedMaterial == null)
             {
                 Debug.LogError("추적 질주 바람의 컨트롤러·카메라·메시·재질 참조를 연결하세요.", this);
@@ -105,7 +108,10 @@ namespace SB.Scripts.Bounty
         {
             if (windMesh == null) return;
             bool bossRush = bossPresentation != null && bossPresentation.IsIntroductionPlaying;
-            if (!bossRush && (pursuit == null || pursuit.State == PursuitState.Inactive || pursuit.State == PursuitState.Entering))
+            bool pursuitRunning = pursuit != null && pursuit.State != PursuitState.Inactive &&
+                pursuit.State != PursuitState.Entering;
+            bool voyageRunning = voyage != null && voyage.IsRunning;
+            if (!bossRush && !pursuitRunning && !voyageRunning)
             {
                 ClearWind();
                 return;
@@ -116,7 +122,8 @@ namespace SB.Scripts.Bounty
             BountyPursuitMotor motor = pursuit != null ? pursuit.Motor : null;
             BountyPursuitDefinition definition = pursuit != null ? pursuit.Definition : null;
             float target = 0f;
-            float speedRatio = definition != null && motor != null ? motor.PlayerSpeed / definition.CruiseSpeed : 1f;
+            float speedRatio = pursuitRunning && definition != null && motor != null
+                ? motor.PlayerSpeed / definition.CruiseSpeed : 1f;
             if (bossRush)
             {
                 target = bossPresentation.IntroWindStrength;
@@ -130,6 +137,13 @@ namespace SB.Scripts.Bounty
                 float distance = Mathf.InverseLerp(motor.FollowDistance,
                     motor.FollowDistance + additionalGapForFullWind, motor.Gap);
                 target = speed * Mathf.Lerp(closeRangeStrength, 1f, Mathf.SmoothStep(0f, 1f, distance));
+            }
+            else if (!pursuitRunning && voyageRunning)
+            {
+                float speedProgress = Mathf.Clamp01(voyage.SailingSpeed / voyage.CruiseSpeed);
+                speedRatio = Mathf.Lerp(.65f, 1.15f, speedProgress);
+                if (voyage.IsSailing)
+                    target = voyageWindStrength * Mathf.SmoothStep(0f, 1f, speedProgress);
             }
             strength = Mathf.MoveTowards(strength, target,
                 deltaTime / Mathf.Max(.01f, target > strength ? fadeInSeconds : fadeOutSeconds));

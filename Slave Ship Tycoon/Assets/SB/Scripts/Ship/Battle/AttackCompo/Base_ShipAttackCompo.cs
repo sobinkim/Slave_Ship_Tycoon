@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SB.Core;
+using SB.Scripts.Commander;
 using SB.Core.EventBus;
 using UnityEngine;
 
@@ -47,7 +48,8 @@ namespace SB.Scripts.AttackCompo
         public Ship CurrentTarget { get; private set; }
         public event System.Action<Ship> TargetChanged;
         protected float FinalAttackDamage => combatStatCompo != null ? combatStatCompo.FinalAttackDamage : 0f;
-        protected float FinalAttackSpeed => combatStatCompo != null ? combatStatCompo.FinalAttackSpeed : 1f;
+        protected internal float FinalAttackSpeed => combatStatCompo != null
+            ? combatStatCompo.FinalAttackSpeed : ownerShip?.FrostAttackSpeedMultiplier ?? 1f;
         protected virtual float FinalAttackCooldown => attackCooldown / FinalAttackSpeed;
         public virtual bool TicksCooldownWithoutTarget => false;
         public virtual bool FinishesAnimationWithoutTarget => false;
@@ -55,7 +57,7 @@ namespace SB.Scripts.AttackCompo
                                       CurrentTarget.IsDead == false &&
                                       (targetSelector == null || targetSelector.IsValidTarget(CurrentTarget)) &&
                                       CurrentTarget.SpawnGeneration == _currentTargetSpawnGeneration;
-        public bool CanAttack => _isBattleRunning && currentCooldown <= 0f && !IsFireLaneBlocked;
+        public virtual bool CanAttack => _isBattleRunning && currentCooldown <= 0f && !IsFireLaneBlocked;
         public bool IsFireLaneBlocked => TryGetBlockingShip(CurrentTarget, out _);
         public Ship CurrentBlockingShip => TryGetBlockingShip(CurrentTarget, out Ship blocker) ? blocker : null;
         public bool BlocksFireThroughAlliedShips => blocksFireThroughAlliedShips;
@@ -67,7 +69,7 @@ namespace SB.Scripts.AttackCompo
             Bus<StageBattleEndedEvent>.OnEvent += HandleBattleEnded;
         }
 
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
             Bus<BattleStartEvent>.OnEvent -= RequestTarget;
             Bus<StageBattleEndedEvent>.OnEvent -= HandleBattleEnded;
@@ -139,6 +141,7 @@ namespace SB.Scripts.AttackCompo
             alliedMainShip = evt.BattleSpawnData.MainShip;
             ResetAttackState();
             _isBattleRunning = true;
+            OnBattleStarted(evt.BattleSpawnData);
             TryAcquireTarget();
             ownerShip?.ChangeState(ShipStateType.Idle);
         }
@@ -146,9 +149,12 @@ namespace SB.Scripts.AttackCompo
         private void HandleBattleEnded(StageBattleEndedEvent evt)
         {
             _isBattleRunning = false;
+            if (evt.IsClear) FinishPendingAttackOnVictory();
             ResetAttackState();
             ClearFireLaneRoster();
         }
+
+        internal virtual void FinishPendingAttackOnVictory() { }
 
         public virtual bool TryAcquireTarget()
         {
@@ -157,13 +163,17 @@ namespace SB.Scripts.AttackCompo
                 !ownerShip.IsDead && targetSelector != null)
             {
                 bool needsClearLane = blocksFireThroughAlliedShips && targetSelector.Team == TargetTeam.Opponent;
-                selectedTarget = targetSelector.GetTarget(needsClearLane ? clearFireLaneFilter : null);
+                Ship retainedTarget = HasAliveTarget ? CurrentTarget : null;
+                selectedTarget = SelectAttackTarget(needsClearLane ? clearFireLaneFilter : null, retainedTarget);
                 // Keep the blocked target visible for feedback when every valid lane is closed.
-                if (selectedTarget == null && needsClearLane) selectedTarget = targetSelector.GetTarget();
+                if (selectedTarget == null && needsClearLane) selectedTarget = targetSelector.GetTarget(null, retainedTarget);
             }
             SetTarget(selectedTarget);
             return HasAliveTarget && HasClearFireLane();
         }
+
+        protected virtual Ship SelectAttackTarget(Predicate<Ship> candidateFilter, Ship retainedTarget) =>
+            targetSelector.GetTarget(candidateFilter, retainedTarget);
 
         private bool HasClearFireLaneTo(Ship target) => !TryGetBlockingShip(target, out _);
 
@@ -223,7 +233,6 @@ namespace SB.Scripts.AttackCompo
             attackBlockedByAlly = false;
             if (EnsureTarget() == false)
                 return false;
-
             ApplyAttackAnimationSpeed();
             OnAttackEnter();
             return true;
@@ -231,7 +240,13 @@ namespace SB.Scripts.AttackCompo
 
         private void HandleAttackStartTrigger()
         {
+            if (ownerShip != null && ownerShip.CombatMotionSpeed <= 0f)
+                return;
             if (EnsureTarget() == false)
+                return;
+
+            if (ShouldRefreshTargetAtFire && targetSelector != null &&
+                targetSelector.ShouldRefreshTargetAtFire(CurrentTarget) && !TryAcquireTarget())
                 return;
 
             Fire();
@@ -246,20 +261,27 @@ namespace SB.Scripts.AttackCompo
             OnAttackExit();
         }
 
+        protected virtual void OnBattleStarted(BattleSpawnData battle) { }
+
         protected virtual void OnAttackEnter()
         {
         }
 
+        protected virtual bool ShouldRefreshTargetAtFire => true;
         protected abstract void Fire();
 
-        protected SB.Scripts.Projectiles.ShipMuzzleEffect PlayMuzzleEffect(Transform firePoint, Vector3 direction)
+        protected void NotifyShotFired() =>
+            CommanderSkillManager.PassiveManager?.OnPassiveShotFired(OwnerShip, CombatStatCompo);
+
+        protected SB.Scripts.Projectiles.ShipMuzzleEffect PlayMuzzleEffect(Transform firePoint, Vector3 direction,
+            float scale = 1f)
         {
             if (muzzleEffectPrefab == null || firePoint == null || PoolingManager.Instance == null)
                 return null;
 
             var effect = PoolingManager.Instance.Get(muzzleEffectPrefab, firePoint.position, Quaternion.identity);
             if (effect != null)
-                effect.Play(firePoint, direction, muzzleEffectScale);
+                effect.Play(firePoint, direction, muzzleEffectScale * scale);
             return effect;
         }
 
@@ -333,7 +355,7 @@ namespace SB.Scripts.AttackCompo
             alliedMainShip = null;
         }
 
-        public void ApplyAttackAnimationSpeed()
+        public virtual void ApplyAttackAnimationSpeed()
         {
             SetAttackAnimationSpeed(FinalAttackSpeed);
         }
@@ -343,9 +365,9 @@ namespace SB.Scripts.AttackCompo
             SetAttackAnimationSpeed(1f);
         }
 
-        private void SetAttackAnimationSpeed(float speed)
+        protected void SetAttackAnimationSpeed(float speed)
         {
-            animator?.SetParam(AttackSpeedMultiplierHash, speed);
+            animator?.SetParam(AttackSpeedMultiplierHash, ownerShip?.IsFrostFrozen == true ? 0f : speed);
         }
     }
 }

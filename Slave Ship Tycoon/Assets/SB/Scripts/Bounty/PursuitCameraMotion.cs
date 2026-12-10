@@ -8,6 +8,7 @@ namespace SB.Scripts.Bounty
     {
         [Header("Scene references")]
         [SerializeField] private BountyPursuitController pursuit;
+        [SerializeField] private SeaCreatureSurvivalDirector voyage;
         [SerializeField] private CameraImpactShake cameraEffects;
 
         [Header("Acceleration lag")]
@@ -23,6 +24,10 @@ namespace SB.Scripts.Bounty
         private float additionalGapForFullLag = 1.5f;
         [SerializeField, Min(.01f)] private float lagResponseSeconds = .08f;
         [SerializeField, Min(.01f)] private float returnSeconds = .55f;
+        [SerializeField, Range(0f, 1f), Tooltip("Camera lag and pulse strength during normal voyages.")]
+        private float voyageMotionScale = .55f;
+        [SerializeField, Min(.01f), Tooltip("Camera return response while a normal voyage slows down and ends.")]
+        private float voyageReturnSeconds = .18f;
         [SerializeField, Min(.01f), Tooltip("추가 지연과 짧은 흔들림의 크기를 정하는 가속도 기준입니다.")]
         private float accelerationForFullEffect = 3.5f;
 
@@ -40,14 +45,14 @@ namespace SB.Scripts.Bounty
         private float pulseElapsed;
         private float pulseAmplitude;
         private float nextPulseTime;
-        private bool wasChasing;
+        private bool wasMoving;
         private bool wasAccelerating;
 
         public Vector2 Offset { get; private set; }
 
         private void Awake()
         {
-            if (pursuit != null && cameraEffects != null) return;
+            if ((pursuit != null || voyage != null) && cameraEffects != null) return;
             Debug.LogError("추적 카메라의 컨트롤러와 기존 카메라 효과를 연결하세요.", this);
             enabled = false;
         }
@@ -59,49 +64,57 @@ namespace SB.Scripts.Bounty
 
         private void Update()
         {
-            if (pursuit == null || cameraEffects == null) return;
-            if (!pursuit.isActiveAndEnabled || pursuit.State == PursuitState.Inactive ||
-                pursuit.State == PursuitState.Entering)
+            if (cameraEffects == null) return;
+            bool pursuitRunning = pursuit != null && pursuit.isActiveAndEnabled &&
+                pursuit.State != PursuitState.Inactive && pursuit.State != PursuitState.Entering;
+            bool voyageRunning = voyage != null && voyage.IsRunning;
+            if (!pursuitRunning && !voyageRunning)
             {
                 ResetMotion();
                 return;
             }
             float deltaTime = Time.deltaTime;
             if (deltaTime <= 0f) return;
-            var motor = pursuit.Motor;
-            var definition = pursuit.Definition;
-            bool chasing = pursuit.State == PursuitState.Chasing && motor.IsRunning && definition != null;
+            var motor = pursuitRunning ? pursuit.Motor : null;
+            var definition = pursuitRunning ? pursuit.Definition : null;
+            bool chasing = pursuitRunning && pursuit.State == PursuitState.Chasing && motor != null &&
+                motor.IsRunning && definition != null;
+            bool sailing = !pursuitRunning && voyageRunning && voyage.IsSailing;
+            bool moving = chasing || sailing;
             float targetLag = 0f;
-            if (chasing)
+            if (moving)
             {
-                float speed = motor.PlayerSpeed;
-                float acceleration = wasChasing ? Mathf.Max(0f, (speed - previousSpeed) / deltaTime) : 0f;
+                float speed = chasing ? motor.PlayerSpeed : voyage.SailingSpeed;
+                float acceleration = wasMoving ? Mathf.Max(0f, (speed - previousSpeed) / deltaTime) : 0f;
                 previousSpeed = speed;
                 float accelerationStrength = Mathf.Clamp01(acceleration / accelerationForFullEffect);
-                float fullSpeed = Mathf.Lerp(definition.CruiseSpeed, definition.BurstSpeed, fullSpeedProgress);
-                float speedStrength = Mathf.SmoothStep(0f, 1f,
-                    Mathf.InverseLerp(definition.CruiseSpeed, fullSpeed, speed));
-                float distanceStrength = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(motor.FollowDistance,
-                    motor.FollowDistance + additionalGapForFullLag, motor.Gap));
-                targetLag = Mathf.Min(maximumLagDistance, speedStrength *
+                float speedProgress = sailing ? Mathf.Clamp01(speed / voyage.CruiseSpeed) :
+                    Mathf.InverseLerp(definition.CruiseSpeed,
+                        Mathf.Lerp(definition.CruiseSpeed, definition.BurstSpeed, fullSpeedProgress), speed);
+                float speedStrength = Mathf.SmoothStep(0f, 1f, speedProgress);
+                float distanceStrength = sailing ? 1f : Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(motor.FollowDistance, motor.FollowDistance + additionalGapForFullLag, motor.Gap));
+                float motionScale = sailing ? voyageMotionScale : 1f;
+                targetLag = motionScale * Mathf.Min(maximumLagDistance, speedStrength *
                     (highSpeedLagDistance * distanceStrength + accelerationLagDistance * accelerationStrength));
                 bool accelerating = acceleration >= minimumPulseAcceleration;
                 if (accelerating && !wasAccelerating && Time.time >= nextPulseTime)
                 {
                     pulseElapsed = 0f;
-                    pulseAmplitude = pulseDistance * accelerationStrength;
+                    pulseAmplitude = motionScale * pulseDistance * accelerationStrength;
                     nextPulseTime = Time.time + pulseCooldownSeconds;
                 }
                 wasAccelerating = accelerating;
             }
             else
             {
-                if (wasChasing) horizontalVelocity = 0f;
+                if (wasMoving) horizontalVelocity = 0f;
                 wasAccelerating = false;
                 pulseAmplitude = 0f;
             }
-            wasChasing = chasing;
-            float response = targetLag > -horizontalOffset ? lagResponseSeconds : returnSeconds;
+            wasMoving = moving;
+            float settleSeconds = pursuitRunning ? returnSeconds : voyageReturnSeconds;
+            float response = targetLag > -horizontalOffset ? lagResponseSeconds : settleSeconds;
             horizontalOffset = Mathf.SmoothDamp(horizontalOffset, -targetLag,
                 ref horizontalVelocity, Mathf.Max(.01f, response), Mathf.Infinity, deltaTime);
             if (Mathf.Abs(horizontalOffset) < .00001f && targetLag == 0f)
@@ -122,7 +135,7 @@ namespace SB.Scripts.Bounty
         {
             horizontalOffset = horizontalVelocity = previousSpeed = 0f;
             pulseElapsed = pulseAmplitude = nextPulseTime = 0f;
-            wasChasing = wasAccelerating = false;
+            wasMoving = wasAccelerating = false;
             Offset = Vector2.zero;
             if (cameraEffects != null) cameraEffects.SetPursuitOffset(Vector2.zero);
         }

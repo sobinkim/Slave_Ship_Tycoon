@@ -75,6 +75,23 @@ namespace SB.Editor.Tests
         }
 
         [Test]
+        public void UndertowTargetIsSkippedUntilItResurfaces()
+        {
+            PropertyInfo protection = typeof(Enemy).GetProperty("IsProtectedByUndertow",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(_selector.GetTarget(), Is.SameAs(_first));
+
+            protection.SetValue(_first, true);
+            Assert.That(_attack.HasAliveTarget, Is.False);
+            Assert.That(_selector.GetTarget(), Is.SameAs(_second));
+            TriggerShot();
+            Assert.That(_attack.FiredTarget, Is.SameAs(_second));
+
+            protection.SetValue(_first, false);
+            Assert.That(_selector.GetTarget(), Is.SameAs(_first));
+        }
+
+        [Test]
         public void NoShotWhenNoLivingTargetRemains()
         {
             _first.IsDead = true;
@@ -118,6 +135,7 @@ namespace SB.Editor.Tests
         [TestCase("inactive")]
         [TestCase("disabled")]
         [TestCase("reused")]
+        [TestCase("undertow")]
         public void InFlightProjectileDoesNotHitUnavailableOriginalTarget(string state)
         {
             NormalProjectile projectile = CreateObject("Projectile").AddComponent<NormalProjectile>();
@@ -125,10 +143,13 @@ namespace SB.Editor.Tests
                 Vector3.down, ProjectileFlightData.Default, 10f));
             if (state == "reused")
                 _first.OnSpawnedFromPool();
+            else if (state == "undertow")
+                typeof(Enemy).GetProperty("IsProtectedByUndertow", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(_first, true);
             else
                 MakeUnavailable(_first, state);
             bool alive = (bool)typeof(BaseProjectile)
-                .GetMethod("IsOriginalTargetAlive", BindingFlags.Instance | BindingFlags.NonPublic)
+                .GetMethod("IsOriginalTargetValid", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(projectile, null);
             Assert.That(alive, Is.False);
         }

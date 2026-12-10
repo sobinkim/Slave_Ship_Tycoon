@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LanternDefender
+  m_Controller: {fileID: 9100000, guid: ef48e5a308f1c3f4a911cb0c7df884b0, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 346b6d5640dabb047883fe111815b8d2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b1f63a7eb5b5b2644a5186dcf1dfc815, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 4c834197972049f44ad4faee96a1f33d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8729b16180705e041993029143b8c1a3, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 4299f66940914174a9bbb3b4ae228436, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e250bb46bb45f1a4da2ba0e905ff0f40, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a155fb4ef7a05f342ae7a3ec9c124382, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8eb325ac2d1171c4e8447a39393a939a, type: 2}

@@ -1,0 +1,1834 @@
+fileFormatVersion: 2
+guid: 686f3fdfe1c87d24e96d7853f65472c0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -894746125564441209
+    second: KrakenInkAttackIdle_0
+  - first:
+      213: 5722187278293569659
+    second: KrakenInkAttackIdle_1
+  - first:
+      213: -7451290275246277647
+    second: KrakenInkAttackIdle_2
+  - first:
+      213: 4558619062349320889
+    second: KrakenInkAttackIdle_3
+  - first:
+      213: -2027285069214840849
+    second: KrakenInkAttackIdle_4
+  - first:
+      213: -8478055411674924349
+    second: KrakenInkAttackIdle_5
+  - first:
+      213: 581509094025283626
+    second: KrakenInkAttackIdle_6
+  - first:
+      213: 6739193938267920630
+    second: KrakenInkAttackIdle_7
+  - first:
+      213: -4691785991639935908
+    second: KrakenInkAttackIdle_8
+  - first:
+      213: -7366430539531150244
+    second: KrakenInkAttackIdle_9
+  - first:
+      213: 8888531495031061340
+    second: KrakenInkAttackIdle_10
+  - first:
+      213: -3661648993983404996
+    second: KrakenInkAttackIdle_11
+  - first:
+      213: 8666010710530701853
+    second: KrakenInkAttackIdle_12
+  - first:
+      213: 8907951574853332598
+    second: KrakenInkAttackIdle_13
+  - first:
+      213: -1906543940845397316
+    second: KrakenInkAttackIdle_14
+  - first:
+      213: -6456703182452177861
+    second: KrakenInkAttackIdle_15
+  - first:
+      213: 657267987139102097
+    second: KrakenInkAttackIdle_16
+  - first:
+      213: -4253874038755203857
+    second: KrakenInkAttackIdle_17
+  - first:
+      213: 2727361690631777240
+    second: KrakenInkAttackIdle_18
+  - first:
+      213: 2191819656074997387
+    second: KrakenInkAttackIdle_19
+  - first:
+      213: 1491128000253512674
+    second: KrakenInkAttackIdle_20
+  - first:
+      213: -3356323562854893652
+    second: KrakenInkAttackIdle_21
+  - first:
+      213: 2413227119291349580
+    second: KrakenInkAttackIdle_22
+  - first:
+      213: -1531787365004057057
+    second: KrakenInkAttackIdle_23
+  - first:
+      213: 8680532338525698319
+    second: KrakenInkAttackIdle_24
+  - first:
+      213: -4072243561809764469
+    second: KrakenInkAttackIdle_25
+  - first:
+      213: 1641740359894218472
+    second: KrakenInkAttackIdle_26
+  - first:
+      213: -8441986771733511189
+    second: KrakenInkAttackIdle_27
+  - first:
+      213: -3736754541874097193
+    second: KrakenInkAttackIdle_28
+  - first:
+      213: 376948626766427241
+    second: KrakenInkAttackIdle_29
+  - first:
+      213: 2617583711652293005
+    second: KrakenInkAttackIdle_30
+  - first:
+      213: -2973665213250037137
+    second: KrakenInkAttackIdle_31
+  - first:
+      213: 7243521250714211731
+    second: KrakenInkAttackIdle_32
+  - first:
+      213: -5555754149476881477
+    second: KrakenInkAttackIdle_33
+  - first:
+      213: -4027231097056197622
+    second: KrakenInkAttackIdle_34
+  - first:
+      213: -8219938124190788830
+    second: KrakenInkAttackIdle_35
+  - first:
+      213: 7627234375767566522
+    second: KrakenInkAttackIdle_36
+  - first:
+      213: 52946486496639718
+    second: KrakenInkAttackIdle_37
+  - first:
+      213: 2986083157746940734
+    second: KrakenInkAttackIdle_38
+  - first:
+      213: 7629567322845266733
+    second: KrakenInkAttackIdle_39
+  - first:
+      213: 8685075791620129169
+    second: KrakenInkAttackIdle_40
+  - first:
+      213: 4406065781121302733
+    second: KrakenInkAttackIdle_41
+  - first:
+      213: -3300917133884137192
+    second: KrakenInkAttackIdle_42
+  - first:
+      213: -1946314916270992742
+    second: KrakenInkAttackIdle_43
+  - first:
+      213: -2085616585984314595
+    second: KrakenInkAttackIdle_44
+  - first:
+      213: -5766745576694924427
+    second: KrakenInkAttackIdle_45
+  - first:
+      213: 6941367493187554979
+    second: KrakenInkAttackIdle_46
+  - first:
+      213: -7487483482426427861
+    second: KrakenInkAttackIdle_47
+  - first:
+      213: -149905316337932830
+    second: KrakenInkAttackIdle_48
+  - first:
+      213: 8450454696147359293
+    second: KrakenInkAttackIdle_49
+  - first:
+      213: 2239741013039323977
+    second: KrakenInkAttackIdle_50
+  - first:
+      213: -4574398161751480400
+    second: KrakenInkAttackIdle_51
+  - first:
+      213: 485942797527051552
+    second: KrakenInkAttackIdle_52
+  - first:
+      213: 995270704897449127
+    second: KrakenInkAttackIdle_53
+  - first:
+      213: 363215412876194622
+    second: KrakenInkAttackIdle_54
+  - first:
+      213: 2356602698911790186
+    second: KrakenInkAttackIdle_55
+  - first:
+      213: -4167344608538433540
+    second: KrakenInkAttackIdle_56
+  - first:
+      213: 6273522590216796936
+    second: KrakenInkAttackIdle_57
+  - first:
+      213: -5159821402707893888
+    second: KrakenInkAttackIdle_58
+  - first:
+      213: 5261649562266922628
+    second: KrakenInkAttackIdle_59
+  - first:
+      213: -2562896378873567451
+    second: KrakenInkAttackIdle_60
+  - first:
+      213: 3034633151934142538
+    second: KrakenInkAttackIdle_61
+  - first:
+      213: 7784924083939647812
+    second: KrakenInkAttackIdle_62
+  - first:
+      213: 2853017555838494554
+    second: KrakenInkAttackIdle_63
+  - first:
+      213: 6188503342557807905
+    second: KrakenInkAttackIdle_00
+  - first:
+      213: 7295245433506855241
+    second: KrakenInkAttackIdle_01
+  - first:
+      213: -1466022518751829109
+    second: KrakenInkAttackIdle_02
+  - first:
+      213: -8974172983627483444
+    second: KrakenInkAttackIdle_03
+  - first:
+      213: 4486022250601926551
+    second: KrakenInkAttackIdle_04
+  - first:
+      213: 2738801835165324352
+    second: KrakenInkAttackIdle_05
+  - first:
+      213: -6685818763537740258
+    second: KrakenInkAttackIdle_06
+  - first:
+      213: 5494340154451627540
+    second: KrakenInkAttackIdle_07
+  - first:
+      213: -6171608472563776484
+    second: KrakenInkAttackIdle_08
+  - first:
+      213: -6709998589877518663
+    second: KrakenInkAttackIdle_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 147.05708
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125c970800bf1e550800000000000000
+      internalID: 6188503342557807905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_01
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9497775e11bed3560800000000000000
+      internalID: 7295245433506855241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_02
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83e2195944a7abe0800000000000000
+      internalID: -1466022518751829109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_03
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6f9f5f735557380800000000000000
+      internalID: -8974172983627483444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_04
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f40ad087d814e30800000000000000
+      internalID: 4486022250601926551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_05
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 044973f12cd220620800000000000000
+      internalID: 2738801835165324352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_06
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e01bee1433733a0800000000000000
+      internalID: -6685818763537740258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_07
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e014d9241df3c40800000000000000
+      internalID: 5494340154451627540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c148b04faca0a5aa0800000000000000
+      internalID: -6171608472563776484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_09
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be7af665db41e2a0800000000000000
+      internalID: -6709998589877518663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bb2302d486a5b70800000000000000
+      internalID: 8888531495031061340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34e375e3a53f2dc0800000000000000
+      internalID: -3661648993983404996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ab9e4a3dad34870800000000000000
+      internalID: 8666010710530701853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_13
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ea38fc2c66f9b70800000000000000
+      internalID: 8907951574853332598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_14
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba9c3913689a85e0800000000000000
+      internalID: -1906543940845397316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_15
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34cdc52aae2566a0800000000000000
+      internalID: -6456703182452177861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19589af70c51f1900800000000000000
+      internalID: 657267987139102097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe46db8891437f4c0800000000000000
+      internalID: -4253874038755203857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbad18e10989d520800000000000000
+      internalID: 2727361690631777240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_19
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ea11c4d58ea6e10800000000000000
+      internalID: 2191819656074997387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_20
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ebcfb1140d81b410800000000000000
+      internalID: 1491128000253512674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_21
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7b2cc8081fb61d0800000000000000
+      internalID: -3356323562854893652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_22
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a33b777418d7120800000000000000
+      internalID: 2413227119291349580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_23
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 960
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f16608dd18ffdbae0800000000000000
+      internalID: -1531787365004057057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f097d13ab22777870800000000000000
+      internalID: 8680532338525698319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_25
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f15736e0c7c77c0800000000000000
+      internalID: -4072243561809764469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6bae4b822a8c610800000000000000
+      internalID: 1641740359894218472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_27
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3074832c908da80800000000000000
+      internalID: -8441986771733511189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_28
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d354c6da81642cc0800000000000000
+      internalID: -3736754541874097193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_29
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964fbf467c03b3500800000000000000
+      internalID: 376948626766427241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_30
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8922e66486835420800000000000000
+      internalID: 2617583711652293005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_31
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 768
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a9b436e3b6bb6d0800000000000000
+      internalID: -2973665213250037137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39550df1338268460800000000000000
+      internalID: 7243521250714211731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_33
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb2705690ff5e2b0800000000000000
+      internalID: -5555754149476881477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_34
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a040f8787a66c18c0800000000000000
+      internalID: -4027231097056197622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_35
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223daefb3d9eced80800000000000000
+      internalID: -8219938124190788830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_36
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab82642014169d960800000000000000
+      internalID: 7627234375767566522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_37
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eabcb78c8a1cb000800000000000000
+      internalID: 52946486496639718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_38
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b784f9fc2b07920800000000000000
+      internalID: 2986083157746940734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_39
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 576
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23ce149e0ba1e960800000000000000
+      internalID: 7629567322845266733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191ccdeba66978870800000000000000
+      internalID: 8685075791620129169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_41
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc04dbccb7d752d30800000000000000
+      internalID: 4406065781121302733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811e5d11b59c032d0800000000000000
+      internalID: -3300917133884137192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_43
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a929f9a45ec4df4e0800000000000000
+      internalID: -1946314916270992742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_44
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13fdbed3c66e03e0800000000000000
+      internalID: -2085616585984314595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_45
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b3b07937768ffa0800000000000000
+      internalID: -5766745576694924427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_46
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ae43e645f0b45060800000000000000
+      internalID: 6941367493187554979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_47
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 384
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b263e50717d171890800000000000000
+      internalID: -7487483482426427861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e52cb5b8ed6bedf0800000000000000
+      internalID: -149905316337932830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_49
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36156216cb064570800000000000000
+      internalID: 8450454696147359293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_50
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b151fa598251f10800000000000000
+      internalID: 2239741013039323977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_51
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b76a9bab197480c0800000000000000
+      internalID: -4574398161751480400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_52
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d62c3566a6eb600800000000000000
+      internalID: 485942797527051552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_53
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acd3c4de69efcd00800000000000000
+      internalID: 995270704897449127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_54
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33be6d5e766a0500800000000000000
+      internalID: 363215412876194622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_55
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 192
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a643d593ba554b020800000000000000
+      internalID: 2356602698911790186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf76d67782e9a26c0800000000000000
+      internalID: -4167344608538433540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_57
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80bb248ae87001750800000000000000
+      internalID: 6273522590216796936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_58
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081632ba5c1a468b0800000000000000
+      internalID: -5159821402707893888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_59
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e62834662250940800000000000000
+      internalID: 5261649562266922628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_60
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5272b1d7253ce6cd0800000000000000
+      internalID: -2562896378873567451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_61
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4898a406ce2d1a20800000000000000
+      internalID: 3034633151934142538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_62
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4412b92453b990c60800000000000000
+      internalID: 7784924083939647812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenInkAttackIdle_63
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64992565, y: 0.16087796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57e4b1e954f79720800000000000000
+      internalID: 2853017555838494554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenInkAttackIdle_0: -894746125564441209
+      KrakenInkAttackIdle_00: 6188503342557807905
+      KrakenInkAttackIdle_01: 7295245433506855241
+      KrakenInkAttackIdle_02: -1466022518751829109
+      KrakenInkAttackIdle_03: -8974172983627483444
+      KrakenInkAttackIdle_04: 4486022250601926551
+      KrakenInkAttackIdle_05: 2738801835165324352
+      KrakenInkAttackIdle_06: -6685818763537740258
+      KrakenInkAttackIdle_07: 5494340154451627540
+      KrakenInkAttackIdle_08: -6171608472563776484
+      KrakenInkAttackIdle_09: -6709998589877518663
+      KrakenInkAttackIdle_1: 5722187278293569659
+      KrakenInkAttackIdle_10: 8888531495031061340
+      KrakenInkAttackIdle_11: -3661648993983404996
+      KrakenInkAttackIdle_12: 8666010710530701853
+      KrakenInkAttackIdle_13: 8907951574853332598
+      KrakenInkAttackIdle_14: -1906543940845397316
+      KrakenInkAttackIdle_15: -6456703182452177861
+      KrakenInkAttackIdle_16: 657267987139102097
+      KrakenInkAttackIdle_17: -4253874038755203857
+      KrakenInkAttackIdle_18: 2727361690631777240
+      KrakenInkAttackIdle_19: 2191819656074997387
+      KrakenInkAttackIdle_2: -7451290275246277647
+      KrakenInkAttackIdle_20: 1491128000253512674
+      KrakenInkAttackIdle_21: -3356323562854893652
+      KrakenInkAttackIdle_22: 2413227119291349580
+      KrakenInkAttackIdle_23: -1531787365004057057
+      KrakenInkAttackIdle_24: 8680532338525698319
+      KrakenInkAttackIdle_25: -4072243561809764469
+      KrakenInkAttackIdle_26: 1641740359894218472
+      KrakenInkAttackIdle_27: -8441986771733511189
+      KrakenInkAttackIdle_28: -3736754541874097193
+      KrakenInkAttackIdle_29: 376948626766427241
+      KrakenInkAttackIdle_3: 4558619062349320889
+      KrakenInkAttackIdle_30: 2617583711652293005
+      KrakenInkAttackIdle_31: -2973665213250037137
+      KrakenInkAttackIdle_32: 7243521250714211731
+      KrakenInkAttackIdle_33: -5555754149476881477
+      KrakenInkAttackIdle_34: -4027231097056197622
+      KrakenInkAttackIdle_35: -8219938124190788830
+      KrakenInkAttackIdle_36: 7627234375767566522
+      KrakenInkAttackIdle_37: 52946486496639718
+      KrakenInkAttackIdle_38: 2986083157746940734
+      KrakenInkAttackIdle_39: 7629567322845266733
+      KrakenInkAttackIdle_4: -2027285069214840849
+      KrakenInkAttackIdle_40: 8685075791620129169
+      KrakenInkAttackIdle_41: 4406065781121302733
+      KrakenInkAttackIdle_42: -3300917133884137192
+      KrakenInkAttackIdle_43: -1946314916270992742
+      KrakenInkAttackIdle_44: -2085616585984314595
+      KrakenInkAttackIdle_45: -5766745576694924427
+      KrakenInkAttackIdle_46: 6941367493187554979
+      KrakenInkAttackIdle_47: -7487483482426427861
+      KrakenInkAttackIdle_48: -149905316337932830
+      KrakenInkAttackIdle_49: 8450454696147359293
+      KrakenInkAttackIdle_5: -8478055411674924349
+      KrakenInkAttackIdle_50: 2239741013039323977
+      KrakenInkAttackIdle_51: -4574398161751480400
+      KrakenInkAttackIdle_52: 485942797527051552
+      KrakenInkAttackIdle_53: 995270704897449127
+      KrakenInkAttackIdle_54: 363215412876194622
+      KrakenInkAttackIdle_55: 2356602698911790186
+      KrakenInkAttackIdle_56: -4167344608538433540
+      KrakenInkAttackIdle_57: 6273522590216796936
+      KrakenInkAttackIdle_58: -5159821402707893888
+      KrakenInkAttackIdle_59: 5261649562266922628
+      KrakenInkAttackIdle_6: 581509094025283626
+      KrakenInkAttackIdle_60: -2562896378873567451
+      KrakenInkAttackIdle_61: 3034633151934142538
+      KrakenInkAttackIdle_62: 7784924083939647812
+      KrakenInkAttackIdle_63: 2853017555838494554
+      KrakenInkAttackIdle_7: 6739193938267920630
+      KrakenInkAttackIdle_8: -4691785991639935908
+      KrakenInkAttackIdle_9: -7366430539531150244
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

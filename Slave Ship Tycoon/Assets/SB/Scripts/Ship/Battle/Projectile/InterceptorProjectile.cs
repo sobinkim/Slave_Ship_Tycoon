@@ -1,4 +1,5 @@
 using SB.Core.EventBus;
+using SB.Scripts.Fleet;
 using SB.Scripts.Visual;
 using UnityEngine;
 
@@ -18,15 +19,19 @@ namespace SB.Scripts.Projectiles
         [SerializeField, Min(0f), Tooltip("요격 성공 시 화면 흔들림 시간")]
         private float successShakeDurationSeconds = .14f;
 
-        private BaseProjectile target;
+        private IInterceptableFlight target;
         private int targetGeneration;
+        private Ship sourceShip;
+        private int sourceGeneration;
         private Vector3 origin;
         private Vector3 velocity;
         private Vector3 previousTargetPosition;
         private float startTime;
         private float lifeSeconds;
+        internal float Damage { get; private set; }
         private bool isFlying;
         private int lastSweepFrame = -1;
+        private Renderer[] focusRenderers;
 
         public bool IsFlying => isFlying;
 
@@ -38,6 +43,7 @@ namespace SB.Scripts.Projectiles
 
         private void OnDisable()
         {
+            PlayerProjectileVisuals.Unregister(focusRenderers);
             Bus<StageBattleEndedEvent>.OnEvent -= HandleBattleEnded;
             Bus<MainShipFinalSalvoStartedEvent>.OnEvent -= HandleFinalSalvo;
             DetachTarget();
@@ -45,13 +51,25 @@ namespace SB.Scripts.Projectiles
         }
 
         public bool Launch(BaseProjectile incoming, Vector3 start, Vector3 meetingPoint, float speed, float flightSeconds)
+            => Launch(incoming != null ? (IInterceptableFlight)incoming : null, start, meetingPoint, speed, flightSeconds);
+
+        internal bool Launch(IInterceptableFlight incoming, Vector3 start, Vector3 meetingPoint, float speed,
+            float flightSeconds, Ship source = null, float damage = 0f)
         {
             DetachTarget();
-            if (incoming == null || !incoming.TryReserveInterception(this)) return false;
+            if (incoming == null || !incoming.TryReserveInterception(this))
+            {
+                PlayerProjectileVisuals.Unregister(focusRenderers);
+                return false;
+            }
+            PlayerProjectileVisuals.SetSource(this, source, ref focusRenderers);
+            sourceShip = source;
+            sourceGeneration = source != null ? source.SpawnGeneration : 0;
             target = incoming;
+            Damage = damage;
             targetGeneration = incoming.FlightGeneration;
-            target.Resolved += HandleTargetResolved;
-            previousTargetPosition = target.transform.position;
+            target.FlightEnded += HandleTargetResolved;
+            previousTargetPosition = target.FlightPosition;
             origin = start;
             velocity = (meetingPoint - start).normalized * speed;
             transform.SetPositionAndRotation(start,
@@ -84,6 +102,7 @@ namespace SB.Scripts.Projectiles
             if (lower > upper) return false;
             int steps = Mathf.Clamp(Mathf.CeilToInt(Time.deltaTime / .01f), 1, 64);
             Vector3 contact = default;
+            Vector3 targetContact = default;
             bool hit = false;
             for (int i = 0; i < steps; i++)
             {
@@ -94,16 +113,20 @@ namespace SB.Scripts.Projectiles
                 Vector3 enemyStart = sampleCommittedCurve ? target.EvaluateLastStepPosition(a) : Vector3.Lerp(targetStart, targetEnd, a);
                 Vector3 enemyEnd = sampleCommittedCurve ? target.EvaluateLastStepPosition(b) : Vector3.Lerp(targetStart, targetEnd, b);
                 if (!InterceptionPrediction.SweptHit(start, end, enemyStart, enemyEnd, hitRadius, out float fraction)) continue;
-                contact = (Vector3.Lerp(start, end, fraction) +
-                           Vector3.Lerp(enemyStart, enemyEnd, fraction)) * .5f;
+                targetContact = Vector3.Lerp(enemyStart, enemyEnd, fraction);
+                contact = (Vector3.Lerp(start, end, fraction) + targetContact) * .5f;
                 hit = true;
                 break;
             }
             if (!hit) return false;
-            BaseProjectile intercepted = target;
-            intercepted.Resolved -= HandleTargetResolved;
-            bool succeeded = intercepted.TryIntercept(this, targetGeneration);
+            var intercepted = target;
+            Ship interceptorShip = sourceShip;
+            int interceptorGeneration = sourceGeneration;
+            intercepted.FlightEnded -= HandleTargetResolved;
+            bool succeeded = intercepted.TryIntercept(this, targetGeneration, targetContact);
             if (succeeded)
+                ConstellationBattle.Current?.RecordInterception(interceptorShip, interceptorGeneration);
+            if (succeeded && intercepted is not CormorantAirTarget)
             {
                 ShipMissFeedback missFeedback = intercepted.IntendedTarget != null
                     ? intercepted.IntendedTarget.GetComponent<ShipMissFeedback>()
@@ -131,12 +154,12 @@ namespace SB.Scripts.Projectiles
                 return;
             }
             if (lastSweepFrame != Time.frameCount &&
-                TryInterceptStep(previousTargetPosition, target.transform.position)) return;
+                TryInterceptStep(previousTargetPosition, target.FlightPosition)) return;
             transform.position = PositionAt(Time.time);
             if (Time.time - startTime >= lifeSeconds) Release();
         }
 
-        private void HandleTargetResolved(BaseProjectile projectile, ProjectileResolution resolution) => Release();
+        private void HandleTargetResolved(IInterceptableFlight flight) => Release();
         private void HandleBattleEnded(StageBattleEndedEvent evt) => Release();
         private void HandleFinalSalvo(MainShipFinalSalvoStartedEvent evt) => Release();
 
@@ -144,10 +167,11 @@ namespace SB.Scripts.Projectiles
         {
             if (target != null)
             {
-                target.Resolved -= HandleTargetResolved;
+                target.FlightEnded -= HandleTargetResolved;
                 target.ReleaseInterceptionReservation(this);
             }
             target = null;
+            sourceShip = null;
         }
 
         private void Release()
@@ -168,6 +192,7 @@ namespace SB.Scripts.Projectiles
 
         public void OnDespawnedToPool()
         {
+            PlayerProjectileVisuals.Unregister(focusRenderers);
             DetachTarget();
             isFlying = false;
             trail?.Clear();

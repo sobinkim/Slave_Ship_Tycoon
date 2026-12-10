@@ -36,6 +36,8 @@ namespace SB.Scripts
         private static readonly int SurfaceParamsId = Shader.PropertyToID("_SurfaceParams");
         private static readonly int SurfaceTintId = Shader.PropertyToID("_SurfaceTint");
 
+        internal float SurfaceWorldY => owner.transform.TransformPoint(new Vector3(0f, surfaceLocalY, 0f)).y;
+
         private void Awake()
         {
             if (owner == null || contactRenderer == null)
@@ -79,7 +81,7 @@ namespace SB.Scripts
 
             // A horizontal sea surface stays level while the illustrated hull rolls and heaves.
             Transform hull = hullRenderer.transform;
-            float height = owner.transform.TransformPoint(new Vector3(0f, surfaceLocalY, 0f)).y;
+            float height = SurfaceWorldY;
             var plane = new Vector4(hull.TransformVector(Vector3.right).y,
                 hull.TransformVector(Vector3.up).y, hull.position.y - height, 0f);
             hullRenderer.GetPropertyBlock(hullProperties);

@@ -23,21 +23,31 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _EnableExternalAlpha: 0
     - _HazeHeight: 1.2
     - _HazeStrength: 0.35
     - _HorizonY: 3.16
     - _LightLuma: 0.91
     - _ShadowLuma: 0.65
+    - _Starlight: 1
+    - _StarlightDistantFade: 0
+    - _StarlightViewportOffsetX: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _HazeColor: {r: 0.83, g: 0.91, b: 0.89, a: 1}
     - _LightColor: {r: 0.96, g: 0.96, b: 0.91, a: 1}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _ShadowColor: {r: 0.49, g: 0.7, b: 0.79, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

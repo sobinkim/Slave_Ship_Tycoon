@@ -8,6 +8,8 @@
     --fleet-muted: #A6A591;
     --fleet-gold: #C5AB79;
     --fleet-support: #9CBDA6;
+    --fleet-range-attack: rgba(244, 219, 161, 0.78);
+    --fleet-range-protection: rgba(202, 250, 231, 0.94);
     --fleet-line: #505044;
     --fleet-info-surface: #292D29;
     --fleet-info-text: #A4B8B9;
@@ -38,9 +40,9 @@
 .formation-comparison { flex-direction: row; flex-shrink: 0; margin-bottom: 16px; }
 .formation-side { flex-grow: 1; flex-basis: 0; min-width: 0; }
 .enemy-side-title { flex-grow: 1; font-size: var(--ui-font-body); color: var(--fleet-info-text); }
-.formation-columns { flex-direction: row; flex-grow: 1; min-height: 0; }
+.formation-columns { --formation-column-title-height: 40px; flex-direction: row; flex-grow: 1; min-height: 0; }
 .formation-column { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 2px; margin-right: 2px; }
-.column-title { height: 40px; flex-shrink: 0; font-size: 24px; color: #D4D4CA; margin: 0; padding: 0; -unity-text-align: middle-center; }
+.column-title { height: var(--formation-column-title-height); flex-shrink: 0; font-size: 24px; color: #D4D4CA; margin: 0; padding: 0; -unity-text-align: middle-center; }
 .formation-cells { flex-grow: 1; min-height: 0; }
 .formation-slot {
     flex-grow: 0; flex-shrink: 0; min-height: 0; margin: 2px 0; padding: 16px;
@@ -50,19 +52,71 @@
     -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px;
 }
 .formation-slot:hover { background-color: rgba(197,171,121,0.08); }
+.placement-flash {
+    position: absolute;
+    left: 7px; right: 7px; top: 7px; bottom: 7px;
+    border-width: 2px;
+    border-color: rgba(245, 203, 126, 0.85);
+    background-color: rgba(245, 203, 126, 0.09);
+}
 .formation-slot .ship-icon { flex-grow: 1; min-height: 0; }
 .formation-slot .ship-name { font-size: 18px; color: var(--fleet-muted); -unity-text-align: middle-center; }
 .formation-slot .ship-name.hidden { display: none; }
 .formation-slot .ship-count { position: absolute; left: 18px; bottom: 14px; font-size: 16px; margin: 0; padding: 0; color: var(--fleet-gold); }
-.formation-slot.is-affected { background-image: url("Art/Fleet-Frame-protected.png"); }
 .formation-slot.is-selected { border-width: 0; background-color: rgba(0,0,0,0); background-image: url("Art/Fleet-Frame-selected.png"); }
-.affected-badge { display: none; position: absolute; right: 18px; bottom: 14px; font-size: 16px; margin: 0; padding: 0; color: var(--fleet-support); }
-.formation-slot.is-affected > .affected-badge { display: flex; }
+.formation-slot.shows-support-range {
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.35);
+}
+.formation-slot.shows-support-range.is-selected {
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.72);
+}
+.formation-slot-pressed-background {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    display: none;
+    background-color: rgba(8, 12, 11, 0.48);
+}
+.formation-slot.is-move-target > .formation-slot-pressed-background { display: flex; }
+.formation-slot.is-placement-hover > .formation-slot-pressed-background { display: flex; }
 .comparison-arrow { width: 36px; flex-shrink: 0; margin: 0; padding: 0; -unity-text-align: middle-center; font-size: 38px; color: #799694; }
-.enemy-column { padding: 2px 0; }
+.attack-range-band {
+    position: absolute; left: 2px; top: var(--formation-column-title-height); bottom: 2px;
+    width: 0%; margin-top: 2px; margin-right: 2px; opacity: 0;
+    background-image: url("Art/Fleet-Frame-selected.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 1.35px;
+    -unity-background-image-tint-color: var(--fleet-range-attack);
+    transition-property: width, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+}
+.support-range-overlay {
+    position: absolute; left: 2px; right: 2px; top: var(--formation-column-title-height); bottom: 2px;
+    margin-top: 2px;
+}
+.support-range-band {
+    bottom: auto; margin-top: 0; margin-right: 0;
+    background-image: url("Art/Fleet-Frame-protected.png");
+    -unity-background-image-tint-color: var(--fleet-range-protection);
+    transition-property: left, top, width, height, opacity;
+}
+.attack-range-band.is-visible { opacity: 1; }
+.enemy-column {
+    margin: 2px 6px;
+    background-image: url("Art/Enemy-Chart-Corners.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 1.5px;
+}
 .enemy-marker-cell { flex-grow: 1; flex-basis: 0; min-height: 0; align-items: center; justify-content: center; }
-.enemy-marker { width: 28px; height: 28px; background-image: url("Art/Enemy-Position-Pixel.png"); -unity-background-scale-mode: stretch-to-fill; }
-.enemy-column.is-target > .enemy-marker-cell > .enemy-marker { -unity-background-image-tint-color: #F3D18B; }
+.enemy-marker {
+    width: 28px; height: 28px;
+    background-image: url("Art/Enemy-Position-Pixel.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    transition-property: opacity;
+    transition-duration: 160ms;
+}
+.enemy-column.is-out-of-attack-range > .enemy-marker-cell > .enemy-marker { opacity: 0.26; }
+.enemy-column.is-target > .enemy-marker-cell > .enemy-marker { -unity-background-image-tint-color: var(--fleet-range-attack); }
 .attack-details { flex-direction: row; align-items: center; min-height: 128px; flex-shrink: 0; margin-bottom: 24px; padding: 16px 20px; background-color: var(--fleet-info-surface); background-image: url("../InGame/Icons/Pixel/Upgrade-Chart-Backdrop.png"); background-repeat: no-repeat; background-size: 1080px 640px; background-position: center top; border-top-width: 1px; border-bottom-width: 1px; border-top-color: var(--fleet-line); border-bottom-color: var(--fleet-line); }
 .selected-ship-frame { width: 88px; height: 88px; flex-shrink: 0; margin-right: 16px; padding: 12px; background-image: url("Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; }
 .selected-ship-icon { flex-grow: 1; -unity-background-scale-mode: scale-to-fit; }
@@ -82,18 +136,58 @@
 .fleet-inventory-card .ship-count { position: absolute; right: 14px; bottom: 14px; font-size: var(--ui-font-caption); margin: 0; padding: 0 4px; color: var(--fleet-text); background-color: rgba(37,45,39,0.9); }
 .fleet-screen .fleet-inventory-card > .ship-name { height: 44px; flex-shrink: 0; font-size: var(--ui-font-caption); color: var(--fleet-text); margin: 8px 2px 0; white-space: normal; -unity-text-align: upper-center; }
 .fleet-screen .fleet-inventory-card > .ship-grade, .fleet-screen .fleet-inventory-card > .ship-selected-mark { display: none; }
-.fleet-screen .status { min-height: 0; flex-shrink: 0; margin: 8px 0 0; padding: 0; font-size: var(--ui-font-caption); color: var(--fleet-gold); }
+.fleet-detail-status { height: 32px; flex-shrink: 0; margin-top: 8px; }
+.shows-fruit-details .fleet-detail-status { height: auto; min-height: 32px; }
+.shows-fruit-details #captainFruitStatus { white-space: normal; }
+.fleet-screen .status { margin: 0; padding: 0; font-size: var(--ui-font-caption); color: var(--fleet-gold); }
 .fleet-footer { flex-shrink: 0; padding-top: 12px; margin-top: 12px; border-top-width: 1px; border-top-color: var(--fleet-line); }
 .fleet-hint { flex-shrink: 0; margin: 0 0 12px; padding: 0; font-size: var(--ui-font-caption); color: var(--fleet-muted); -unity-text-align: middle-center; }
 .fleet-footer > .action-row { margin-top: 0; }
 .fleet-footer > .action-row > .harbor-button { margin: 0; height: 88px; min-height: 88px; border-width: 0; color: var(--fleet-text); font-size: var(--ui-font-item); background-color: #383C31; background-image: url("Art/Fleet-Frame-idle.png"); -unity-background-scale-mode: stretch-to-fill; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-scale: 2px; }
 .fleet-screen #mergeButton,
-.fleet-screen #recruitButton {
+.fleet-screen #recruitButton,
+.fleet-screen #removeFruitButton,
+.fleet-screen #assignFruitButton {
     border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px;
     border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent;
 }
 .fleet-footer > .action-row > .fleet-merge-button { margin-right: 16px; }
 .fleet-footer > .action-row > .fleet-recruit-button { background-color: #6D5A3B; background-image: url("Art/Fleet-Frame-selected.png"); }
+
+.fleet-tabs {
+    flex-direction: row; flex-shrink: 0; margin-bottom: 12px;
+    border-bottom-width: 1px; border-bottom-color: var(--fleet-line);
+}
+.fleet-tab {
+    height: 66px; margin: 0 30px 0 0; padding: 0 0 8px;
+    border-width: 0; border-bottom-width: 4px; border-bottom-color: transparent;
+    background-color: transparent; color: var(--fleet-muted); font-size: var(--ui-font-item);
+}
+.fleet-tab:hover { background-color: transparent; color: var(--fleet-text); }
+.fleet-tab.is-selected { color: #E5CF9C; border-bottom-color: var(--fleet-gold); }
+.captain-fruit-badge {
+    position: absolute; right: 5%; bottom: 5%; width: 26%; height: 22%;
+}
+.captain-fruit-tab-icon {
+    position: absolute; top: 4px; right: 4px; bottom: 3px; left: 7px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.captain-fruit-backdrop {
+    position: absolute; top: 10%; right: 10%; bottom: 12%; left: 10%;
+    overflow: hidden;
+}
+.fruit-card > .fleet-card-frame { padding: 28px; }
+.fruit-equipped-surface {
+    display: none; position: absolute; top: 14px; right: 14px; bottom: 14px; left: 14px;
+    background-color: rgba(72, 87, 97, 0.78);
+}
+.fruit-card.is-equipped .fruit-equipped-surface { display: flex; }
+.fruit-card.is-equipped .fruit-card-owner { color: var(--fleet-info-text); }
+.fruit-card-icon { flex-grow: 1; min-height: 0; -unity-background-scale-mode: scale-to-fit; }
+.fruit-card-title, .fruit-card-owner { margin: 2px 0 0; padding: 0; -unity-text-align: middle-center; }
+.fruit-card-title { margin-top: 8px; color: var(--fleet-text); font-size: var(--ui-font-caption); }
+.fruit-card-owner { color: var(--fleet-muted); font-size: 21px; }
+.fleet-footer > .action-row > .harbor-button:disabled { opacity: 0.46; }
 
 
 

@@ -174,10 +174,10 @@ namespace SB.Editor
                 { status = "빈 편성 항목을 수정하세요."; return; }
             if (testEnvironment != null && (environment == null || !environment.isActiveAndEnabled))
             { status = "Test Background를 적용할 활성 Background Controller를 연결하세요."; return; }
-            if (testFleet != null && testFleet.MainShipPrefab == null)
-            { status = "Test Fleet에 본함 프리팹을 연결하세요."; return; }
+            if (testFleet != null && !testFleet.HasEscorts)
+            { status = "Test Fleet에 아군 함선을 한 척 이상 편성하세요."; return; }
             if (!gameFlow.TryBeginContentTest())
-            { status = "일반 획득 해역에서 시작하세요. 보스·운송·현상금·정산 중에는 시작할 수 없습니다."; return; }
+            { status = "일반 획득 해역에서 시작하세요. 보스·현상금 전투 중에는 시작할 수 없습니다."; return; }
             queue = (StageEnemyLayout[])testLayouts.Clone();
             savedRandom = UnityEngine.Random.state;
             savedEnvironment = environment != null ? environment.CurrentProfile : null;

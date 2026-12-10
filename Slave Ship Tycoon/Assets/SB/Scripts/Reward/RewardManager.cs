@@ -2,7 +2,6 @@ using System;
 using SB.Core.EventBus;
 using SB.Scripts.Currency;
 using SB.Scripts.Progression;
-using SB.Scripts.Visual;
 using UnityEngine;
 
 namespace SB.Scripts.Reward
@@ -72,20 +71,10 @@ namespace SB.Scripts.Reward
                 int amount = rewards[i].Roll();
                 if (amount > 0)
                 {
-                    currencyManager.AddCurrency(rewards[i].currencyType, amount);
-                    RaiseFloatingText(rewards[i].currencyType, amount, evt.DropPosition);
+                    currencyManager.AddEnemyReward(rewards[i].currencyType, amount,
+                        new EnemyCurrencyDropVisual(evt.DropPosition, evt.SurfaceY));
                 }
             }
-        }
-
-        private void RaiseFloatingText(CurrencyType currencyType, int amount, Vector3 dropPosition)
-        {
-            if (currencyType != CurrencyType.Gold)
-                return;
-
-            Bus<FloatingTextRequestedEvent>.Raise(
-                new FloatingTextRequestedEvent(FloatingTextType.Gold, amount, dropPosition)
-            );
         }
 
         private bool TryGetRewardTable(int chapter, ChapterRouteType routeType, out ChapterRewardTable rewardTable)

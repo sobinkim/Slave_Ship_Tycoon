@@ -294,13 +294,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4000
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 0.025, g: 0.05, b: 0.055, a: 0.85}
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 042e539e5ee77b644bee8c69f3183e8d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 1.04, y: 0.08}
+  m_Size: {x: 1.04, y: 0.068}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -667,14 +667,15 @@ MonoBehaviour:
   hull: {fileID: 7150567405639829908}
   healthFill: {fileID: 8764894195369848324}
   healthBar: {fileID: 5043572517109406883}
+  healthBarSorting: {fileID: 3551207454750596205}
   hitColor: {r: 1, g: 0.91, b: 0.68, a: 1}
   healthyColor: {r: 0.22, g: 0.78, b: 0.62, a: 1}
   dangerColor: {r: 0.91, g: 0.39, b: 0.21, a: 1}
   dangerThreshold: 0.3
   hitSeconds: 0.16
   healthDrainSeconds: 0.12
-  barWidth: 1
-  barHeight: 0.045
+  barWidth: 1.00875
+  barHeight: 0.036750004
   alwaysShowHealth: 1
   showHealthBar: 0
 --- !u!114 &1379467987962613852
@@ -1069,12 +1070,6 @@ MonoBehaviour:
     - stat: {fileID: 11400000, guid: 4d5524dab23e43c3b636f724c96322e0, type: 2}
       useOverride: 0
       overrideBaseValue: 0
-    - stat: {fileID: 11400000, guid: 8c11e61fe12d46f29a9cdf9fd089da5f, type: 2}
-      useOverride: 0
-      overrideBaseValue: 0
-    - stat: {fileID: 11400000, guid: 6b8ae89fef8c4d5e8e8faf05e57c58b6, type: 2}
-      useOverride: 0
-      overrideBaseValue: 0
     - stat: {fileID: 11400000, guid: 1cc2eb38aa4947d4981265fb799e4a39, type: 2}
       useOverride: 0
       overrideBaseValue: 0
@@ -1089,8 +1084,6 @@ MonoBehaviour:
   _playerFleet_AttackSpeedPercent_Stat: {fileID: 11400000, guid: 6599574ae37549b6a4ed656027bf6c6d, type: 2}
   _mainShip_CargoCapacity_Stat: {fileID: 11400000, guid: 4d5524dab23e43c3b636f724c96322e0, type: 2}
   _mainShip_Luck_Stat: {fileID: 11400000, guid: 1cc2eb38aa4947d4981265fb799e4a39, type: 2}
-  _commander_MaxGauge_Stat: {fileID: 11400000, guid: 8c11e61fe12d46f29a9cdf9fd089da5f, type: 2}
-  _commander_GaugeRecoveryPerSecond_Stat: {fileID: 11400000, guid: 6b8ae89fef8c4d5e8e8faf05e57c58b6, type: 2}
 --- !u!1 &3798651128220094845
 GameObject:
   m_ObjectHideFlags: 0
@@ -1373,13 +1366,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 628891709
   m_SortingLayer: 2
-  m_SortingOrder: 4001
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 0ad1fb9fd9c81064c870a8f6769ddb07, type: 3}
   m_Color: {r: 0.22, g: 0.78, b: 0.62, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 1, y: 0.045}
+  m_Size: {x: 1.00875, y: 0.036750004}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1619,6 +1612,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3152178753701971298}
+  - component: {fileID: 3551207454750596205}
   m_Layer: 0
   m_Name: HullCondition
   m_TagString: Untagged
@@ -1635,7 +1629,7 @@ Transform:
   m_GameObject: {fileID: 5043572517109406883}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.07, y: -0.831, z: 0}
+  m_LocalPosition: {x: 0, y: -0.97, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1643,6 +1637,18 @@ Transform:
   - {fileID: 3727914216689284100}
   m_Father: {fileID: 8661913468681897579}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &3551207454750596205
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5043572517109406883}
+  m_Enabled: 1
+  m_SortingLayerID: 628891709
+  m_SortingLayer: 2
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &5285481704712590054
 GameObject:
   m_ObjectHideFlags: 0

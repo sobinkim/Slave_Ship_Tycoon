@@ -93,8 +93,14 @@ namespace SB.Scripts
             // Creatures keep attacking the main ship directly after the escorts fall.
             // Their encounter does not use the enemy fleet's cannon defeat sequence.
             foreach (Enemy enemy in battle.EnemySpawnData.Enemies)
-                if (enemy is SeaCreatureEnemy)
+            {
+                if (enemy is SB.Scripts.Boss.Kraken.KrakenPartEnemy)
+                {
+                    battle.MainShip.Destruction.SetCombatDamageEnabled(true);
                     return;
+                }
+                if (enemy is SeaCreatureEnemy) return;
+            }
 
             Phase = MainShipDefeatPhase.Combat;
         }
@@ -217,6 +223,7 @@ namespace SB.Scripts
 
         private void ResetSequence()
         {
+            battle.MainShip?.Destruction?.SetCombatDamageEnabled(false);
             Phase = MainShipDefeatPhase.WaitingForBattle;
             if (sequence != null)
                 StopCoroutine(sequence);

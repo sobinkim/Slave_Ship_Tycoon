@@ -41,10 +41,9 @@ namespace SB.Scripts.Fleet
         {
             isBattleActive = false;
             IsRecovering = false;
-            ships.Clear();
-            if (!evt.IsClear) return;
             stageSpawnManager.CollectPlayerShips(ships);
-            foreach (Ship ship in ships) ship.PrepareForRecovery();
+            foreach (Ship ship in ships) ship.PrepareForRecovery(evt.IsClear);
+            stageSpawnManager.RestoreFleetAfterWave(evt.IsClear && evt.IsBossBattle);
             IsRecovering = ships.Count > 0;
         }
 

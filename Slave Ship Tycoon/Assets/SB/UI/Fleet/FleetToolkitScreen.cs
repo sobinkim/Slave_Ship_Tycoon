@@ -4,6 +4,7 @@ using System.Text;
 using SB.Core.EventBus;
 using SB.Scripts;
 using SB.Scripts.AttackCompo;
+using SB.Scripts.Commander;
 using SB.Scripts.Fleet;
 using SB.Scripts.Fleet.Effects;
 using SB.Scripts.Visual;
@@ -14,7 +15,7 @@ using UnityEngine.UIElements;
 namespace SB.UI.Fleet
 {
     [DisallowMultipleComponent, RequireComponent(typeof(UIDocument))]
-    public sealed class FleetToolkitScreen : MonoBehaviour
+    public sealed partial class FleetToolkitScreen : MonoBehaviour
     {
         private static readonly string[] GradeClasses =
         {
@@ -28,32 +29,44 @@ namespace SB.UI.Fleet
         [SerializeField] private RecruitmentToolkitScreen recruitmentScreen;
         [SerializeField] private FleetMergeToolkitScreen mergeScreen;
         [SerializeField] private VisualTreeAsset cardTemplate;
-        [SerializeField] private Sprite mainShipIcon;
         [Header("Enemy attack preview")]
         [SerializeField, Min(1), Tooltip("공격 대상 미리보기의 열당 표시 수. 실제 적 배치 규칙은 변경하지 않습니다.")]
         private int enemyPreviewRows = 4;
         [Header("Opening presentation")]
         [SerializeField, Min(0f), Tooltip("하단 메뉴 위로 올라오는 시간. 전투 일시정지 중에도 재생합니다.")]
-        private float entranceDurationSeconds = 0.28f;
+        private float entranceDurationSeconds = DefaultEntranceDuration;
+        internal const float DefaultEntranceDuration = 0.28f;
+        internal float EntranceDurationSeconds => entranceDurationSeconds;
         [SerializeField, Min(0f), Tooltip("닫기를 누른 뒤 패널이 아래로 내려가는 시간. 전투 일시정지 중에도 재생합니다.")]
-        private float exitDurationSeconds = 0.32f;
+        private float exitDurationSeconds = DefaultExitDuration;
+        internal const float DefaultExitDuration = 0.32f;
+        internal float ExitDurationSeconds => exitDurationSeconds;
 
         private readonly List<Button> slots = new List<Button>();
         private readonly List<VisualElement> enemyColumns = new List<VisualElement>();
         private readonly Dictionary<EscortShipData, Button> inventoryCards = new Dictionary<EscortShipData, Button>();
         private VisualElement screen;
         private VisualElement fleetPanel;
+        private VisualElement attackRangeBand;
+        private VisualElement supportRangeBand;
         private Coroutine entranceRoutine;
         private Coroutine exitRoutine;
         private float panelOffsetPercent;
         private bool isClosing;
         private VisualElement inventoryGrid;
         private Label statusLabel;
-        private Button mainSlot;
         private EscortShipData selectedEscort;
         private int selectedSlotIndex = -1;
-        private float previousTimeScale;
-        private bool hasPaused;
+        private const float ShipDragThreshold = 16f;
+        private int dragPointerId = -1;
+        private int dragSourceSlot = -1;
+        private int dragTargetSlot = -1;
+        private int hoveredPlacementSlot = -1;
+        private int removableClickSlot = -1;
+        private Vector2 dragStartPosition;
+        private bool isDraggingShip;
+        private bool suppressFormationClick;
+        private int lastPlacedPreviewSlot = -1;
 
         private void OnEnable()
         {
@@ -75,10 +88,16 @@ namespace SB.UI.Fleet
             statusLabel = screen.Q<Label>("statusLabel");
             inventoryCards.Clear();
             slots.Clear();
-            mainSlot = null;
             enemyColumns.Clear();
             BuildFormation();
+            BindCaptainFruitPanel();
             isClosing = false;
+            fleetPanel.RegisterCallback<ClickEvent>(OnFleetBackgroundClick);
+            fleetPanel.RegisterCallback<PointerDownEvent>(OnShipPointerDown, TrickleDown.TrickleDown);
+            fleetPanel.RegisterCallback<PointerMoveEvent>(OnShipPointerMove, TrickleDown.TrickleDown);
+            fleetPanel.RegisterCallback<PointerUpEvent>(OnShipPointerUp, TrickleDown.TrickleDown);
+            fleetPanel.RegisterCallback<PointerCancelEvent>(OnShipPointerCancel, TrickleDown.TrickleDown);
+            fleetPanel.RegisterCallback<PointerCaptureOutEvent>(OnShipPointerCaptureOut);
             screen.Q<Button>("closeButton").SetEnabled(true);
             screen.Q<Button>("closeButton").clicked += CloseToUpgrade;
             screen.Q<Button>("removeAllButton").clicked += RemoveAllEscorts;
@@ -88,19 +107,18 @@ namespace SB.UI.Fleet
             Bus<PlayerFleetFormationChangedEvent>.OnEvent += OnFormationChanged;
             selectedEscort = null;
             selectedSlotIndex = -1;
+            removableClickSlot = -1;
+            suppressFormationClick = false;
+            lastPlacedPreviewSlot = -1;
             statusLabel.text = string.Empty;
-            if (Application.isPlaying)
-            {
-                previousTimeScale = Time.timeScale;
-                hasPaused = true;
-                Time.timeScale = 0f;
-            }
+            BattleTimePause.Pause(this);
             Refresh();
             BeginEntrance();
         }
 
         private void OnDisable()
         {
+            UnbindCaptainFruitPanel();
             if (entranceRoutine != null) StopCoroutine(entranceRoutine);
             entranceRoutine = null;
             if (exitRoutine != null) StopCoroutine(exitRoutine);
@@ -108,7 +126,17 @@ namespace SB.UI.Fleet
             if (isClosing && panelManager != null) panelManager.SetFleetClosingToUpgrade(false);
             isClosing = false;
             panelOffsetPercent = 0f;
-            if (fleetPanel != null) fleetPanel.style.translate = StyleKeyword.Null;
+            if (fleetPanel != null)
+            {
+                fleetPanel.UnregisterCallback<ClickEvent>(OnFleetBackgroundClick);
+                fleetPanel.UnregisterCallback<PointerDownEvent>(OnShipPointerDown, TrickleDown.TrickleDown);
+                fleetPanel.UnregisterCallback<PointerMoveEvent>(OnShipPointerMove, TrickleDown.TrickleDown);
+                fleetPanel.UnregisterCallback<PointerUpEvent>(OnShipPointerUp, TrickleDown.TrickleDown);
+                fleetPanel.UnregisterCallback<PointerCancelEvent>(OnShipPointerCancel, TrickleDown.TrickleDown);
+                fleetPanel.UnregisterCallback<PointerCaptureOutEvent>(OnShipPointerCaptureOut);
+                ClearShipDrag();
+                fleetPanel.style.translate = StyleKeyword.Null;
+            }
             Bus<EscortOwnershipChangedEvent>.OnEvent -= OnOwnershipChanged;
             Bus<PlayerFleetFormationChangedEvent>.OnEvent -= OnFormationChanged;
             mergeScreen?.Close();
@@ -119,11 +147,7 @@ namespace SB.UI.Fleet
                 if (screen.Q<Button>("mergeButton") is Button mergeButtonBinding) mergeButtonBinding.clicked -= OpenMerge;
                 if (screen.Q<Button>("recruitButton") is Button recruitButtonBinding) recruitButtonBinding.clicked -= OpenRecruitment;
             }
-            if (hasPaused)
-            {
-                Time.timeScale = previousTimeScale;
-                hasPaused = false;
-            }
+            BattleTimePause.Resume(this);
         }
 
         private void BeginEntrance()
@@ -141,36 +165,51 @@ namespace SB.UI.Fleet
 
         private IEnumerator AnimateEntrance()
         {
-            yield return null;
-            float elapsed = 0f;
-            while (elapsed < entranceDurationSeconds)
+            yield return SlidePanelUp(entranceDurationSeconds, offset =>
             {
-                elapsed += Time.unscaledDeltaTime;
-                float progress = Mathf.Clamp01(elapsed / entranceDurationSeconds);
-                panelOffsetPercent = Mathf.Pow(1f - progress, 3f) * 100f;
-                fleetPanel.style.translate = new Translate(0, Length.Percent(panelOffsetPercent), 0);
-                yield return null;
-            }
+                panelOffsetPercent = offset;
+                fleetPanel.style.translate = new Translate(0, Length.Percent(offset), 0);
+            });
             fleetPanel.style.translate = StyleKeyword.Null;
             panelOffsetPercent = 0f;
             entranceRoutine = null;
             panelManager.CompleteFleetEntrance();
         }
 
-        private IEnumerator AnimateExitToUpgrade()
+        internal static IEnumerator SlidePanelUp(float duration, System.Action<float> setOffset)
         {
-            float startOffset = panelOffsetPercent;
+            yield return null;
             float elapsed = 0f;
-            while (elapsed < exitDurationSeconds)
+            while (elapsed < duration)
             {
                 elapsed += Time.unscaledDeltaTime;
-                float progress = Mathf.Clamp01(elapsed / exitDurationSeconds);
-                panelOffsetPercent = Mathf.Lerp(startOffset, 100f, Mathf.SmoothStep(0f, 1f, progress));
-                fleetPanel.style.translate = new Translate(0, Length.Percent(panelOffsetPercent), 0);
+                float progress = Mathf.Clamp01(elapsed / duration);
+                setOffset(Mathf.Pow(1f - progress, 3f) * 100f);
                 yield return null;
             }
+        }
+
+        private IEnumerator AnimateExitToUpgrade()
+        {
+            yield return SlidePanelDown(exitDurationSeconds, panelOffsetPercent, offset =>
+            {
+                panelOffsetPercent = offset;
+                fleetPanel.style.translate = new Translate(0, Length.Percent(offset), 0);
+            });
             exitRoutine = null;
             panelManager.ClickPanelButton(PanelType.Upgrade);
+        }
+
+        internal static IEnumerator SlidePanelDown(float duration, float startOffset, System.Action<float> setOffset)
+        {
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float progress = Mathf.Clamp01(elapsed / duration);
+                setOffset(Mathf.SmoothStep(startOffset, 100f, progress));
+                yield return null;
+            }
         }
 
         private void BuildFormation()
@@ -179,6 +218,12 @@ namespace SB.UI.Fleet
             VisualElement enemyRoot = screen.Q("enemyColumns");
             playerRoot.Clear();
             enemyRoot.Clear();
+            supportRangeBand = new VisualElement { name = "supportRangeBand", pickingMode = PickingMode.Ignore };
+            supportRangeBand.AddToClassList("attack-range-band");
+            supportRangeBand.AddToClassList("support-range-band");
+            attackRangeBand = new VisualElement { name = "attackRangeBand", pickingMode = PickingMode.Ignore };
+            attackRangeBand.AddToClassList("attack-range-band");
+            enemyRoot.Add(attackRangeBand);
             for (int i = 0; i < fleetManager.FormationSlotCount; i++) slots.Add(null);
 
             for (int columnIndex = 0; columnIndex < PlayerFleetLoadout.ColumnCount; columnIndex++)
@@ -197,6 +242,8 @@ namespace SB.UI.Fleet
                     int slotIndex = PlayerFleetLoadout.GetEscortSlotIndex(columnIndex, rowIndex);
                     var slot = new Button();
                     slot.AddToClassList("formation-slot");
+                    var pressedBackground = new VisualElement { pickingMode = PickingMode.Ignore };
+                    pressedBackground.AddToClassList("formation-slot-pressed-background");
                     slot.RegisterCallback<GeometryChangedEvent>(SetSquareHeight);
                     var icon = new VisualElement { name = "shipIcon", pickingMode = PickingMode.Ignore };
                     icon.AddToClassList("ship-icon");
@@ -207,31 +254,24 @@ namespace SB.UI.Fleet
                     var numberLabel = new Label { name = "shipCount", pickingMode = PickingMode.Ignore };
                     numberLabel.AddToClassList("ship-count");
                     slot.Add(numberLabel);
-                    var affectedBadge = new Label { name = "affectedBadge", pickingMode = PickingMode.Ignore };
-                    affectedBadge.AddToClassList("affected-badge");
-                    slot.Add(affectedBadge);
+                    AddCaptainFruitBadge(slot);
+                    slot.Add(pressedBackground);
                     cells.Add(slot);
-                    if (slotIndex < 0)
+                    slots[slotIndex] = slot;
+                    slot.RegisterCallback<PointerEnterEvent>(evt =>
                     {
-                        slot.AddToClassList("main-ship-slot");
-                        mainSlot = slot;
-                        ShipCardPresentation.SetIcon(icon, mainShipIcon);
-                        nameLabel.AddToClassList("hidden");
-                        numberLabel.text = "본선 고정";
-                        slot.focusable = false;
-                        slot.pickingMode = PickingMode.Ignore;
-                    }
-                    else
+                        if (evt.pointerType != UnityEngine.UIElements.PointerType.mouse) return;
+                        hoveredPlacementSlot = slotIndex;
+                        RefreshPlacementHover();
+                    });
+                    slot.RegisterCallback<PointerLeaveEvent>(evt =>
                     {
-                        slots[slotIndex] = slot;
-                        int capturedIndex = slotIndex;
-                        slot.clicked += () => SelectSlot(capturedIndex);
-                        slot.RegisterCallback<ClickEvent>(evt =>
-                        {
-                            if (evt.button == 0 && evt.clickCount == 2)
-                                RemoveEscort(capturedIndex);
-                        });
-                    }
+                        if (evt.pointerType != UnityEngine.UIElements.PointerType.mouse || hoveredPlacementSlot != slotIndex) return;
+                        hoveredPlacementSlot = -1;
+                        RefreshPlacementHover();
+                    });
+                    slot.RegisterCallback<ClickEvent>(evt => OnFormationSlotClick(evt, slotIndex));
+                    slot.RegisterCallback<NavigationSubmitEvent>(_ => SelectSlot(slotIndex), TrickleDown.TrickleDown);
                 }
 
                 var enemy = new VisualElement();
@@ -255,6 +295,12 @@ namespace SB.UI.Fleet
                 enemyRoot.Add(enemy);
                 enemyColumns.Add(enemyCells);
             }
+
+            // Keep the range behind the slot artwork and its contents.
+            var supportOverlay = new VisualElement { pickingMode = PickingMode.Ignore };
+            supportOverlay.AddToClassList("support-range-overlay");
+            supportOverlay.Add(supportRangeBand);
+            playerRoot.Insert(0, supportOverlay);
         }
 
         private static void SetSquareHeight(GeometryChangedEvent evt)
@@ -265,10 +311,51 @@ namespace SB.UI.Fleet
         }
 
         private void OnOwnershipChanged(EscortOwnershipChangedEvent evt) => Refresh();
-        private void OnFormationChanged(PlayerFleetFormationChangedEvent evt) => Refresh();
+        private void RefreshPlacementHover()
+        {
+            for (int i = 0; i < slots.Count; i++)
+                slots[i].EnableInClassList("is-placement-hover",
+                    !showCaptainFruits && selectedEscort != null && i == hoveredPlacementSlot);
+        }
+        private void OnFormationChanged(PlayerFleetFormationChangedEvent evt)
+        {
+            if (evt.CurrentEscort == null)
+            {
+                if (dragSourceSlot == evt.SlotIndex) ClearShipDrag();
+                if (removableClickSlot == evt.SlotIndex) removableClickSlot = -1;
+                if (selectedCaptainIndex == evt.SlotIndex) selectedCaptainIndex = -1;
+                if (lastPlacedPreviewSlot == evt.SlotIndex) lastPlacedPreviewSlot = -1;
+                if (selectedSlotIndex == evt.SlotIndex)
+                {
+                    selectedSlotIndex = -1;
+                    statusLabel.text = string.Empty;
+                }
+            }
+            Refresh();
+        }
+
+        private void OnFleetBackgroundClick(ClickEvent evt)
+        {
+            if (evt.button != 0 || showCaptainFruits || isClosing || suppressFormationClick) return;
+            if (selectedEscort == null && selectedSlotIndex < 0 && lastPlacedPreviewSlot < 0) return;
+
+            for (var element = evt.target as VisualElement; element != null && element != fleetPanel; element = element.parent)
+            {
+                if (element is Button || element is Scroller) return;
+            }
+
+            selectedEscort = null;
+            selectedSlotIndex = -1;
+            removableClickSlot = -1;
+            lastPlacedPreviewSlot = -1;
+            statusLabel.text = string.Empty;
+            Refresh();
+        }
 
         private void SelectEscort(EscortShipData ship)
         {
+            removableClickSlot = -1;
+            lastPlacedPreviewSlot = -1;
             selectedEscort = selectedEscort == ship ? null : ship;
             if (selectedEscort != null && selectedSlotIndex >= 0)
             {
@@ -279,17 +366,126 @@ namespace SB.UI.Fleet
             Refresh();
         }
 
+        private void OnFormationSlotClick(ClickEvent evt, int slotIndex)
+        {
+            if (evt.button != 0 || suppressFormationClick || isClosing) return;
+            if (evt.clickCount == 2 && removableClickSlot == slotIndex && !showCaptainFruits)
+            {
+                removableClickSlot = -1;
+                RemoveEscort(slotIndex);
+                return;
+            }
+            if (evt.clickCount != 1) return;
+
+            removableClickSlot = !showCaptainFruits && selectedEscort == null &&
+                fleetManager.GetFormationAt(slotIndex) != null ? slotIndex : -1;
+            SelectSlot(slotIndex);
+        }
+
+        private int FindSlotAt(Vector2 position)
+        {
+            for (int i = 0; i < slots.Count; i++)
+                if (slots[i].worldBound.Contains(position)) return i;
+            return -1;
+        }
+
+        private void OnShipPointerDown(PointerDownEvent evt)
+        {
+            if (evt.button != 0 || !evt.isPrimary || dragPointerId >= 0) return;
+            suppressFormationClick = false;
+            if (showCaptainFruits || selectedEscort != null || isClosing) return;
+
+            int slot = FindSlotAt(evt.position);
+            if (slot < 0 || fleetManager.GetFormationAt(slot) == null) return;
+
+            dragPointerId = evt.pointerId;
+            dragSourceSlot = slot;
+            dragStartPosition = evt.position;
+        }
+
+        private void OnShipPointerMove(PointerMoveEvent evt)
+        {
+            if (evt.pointerId != dragPointerId) return;
+            if (!isDraggingShip)
+            {
+                if (((Vector2)evt.position - dragStartPosition).sqrMagnitude < ShipDragThreshold * ShipDragThreshold)
+                    return;
+
+                isDraggingShip = true;
+                suppressFormationClick = true;
+                removableClickSlot = -1;
+                fleetPanel.CapturePointer(evt.pointerId);
+            }
+
+            SetShipDropTarget(FindSlotAt(evt.position));
+        }
+
+        private void OnShipPointerUp(PointerUpEvent evt)
+        {
+            if (evt.pointerId != dragPointerId || evt.button != 0) return;
+            int source = dragSourceSlot;
+            int destination = isDraggingShip ? FindSlotAt(evt.position) : -1;
+            ClearShipDrag();
+            if (destination < 0 || destination == source || isClosing ||
+                !fleetManager.TrySwapEscorts(source, destination)) return;
+
+            selectedSlotIndex = destination;
+            lastPlacedPreviewSlot = -1;
+            statusLabel.text = "함선 위치를 변경했습니다. 다음 전투부터 적용됩니다.";
+            Refresh();
+        }
+
+        private void OnShipPointerCancel(PointerCancelEvent evt)
+        {
+            if (evt.pointerId == dragPointerId) ClearShipDrag();
+        }
+
+        private void OnShipPointerCaptureOut(PointerCaptureOutEvent evt)
+        {
+            if (evt.target == fleetPanel && evt.pointerId == dragPointerId) ClearShipDrag();
+        }
+
+        private void SetShipDropTarget(int slot)
+        {
+            if (slot == dragSourceSlot) slot = -1;
+            if (slot == dragTargetSlot) return;
+            if (dragTargetSlot >= 0) slots[dragTargetSlot].RemoveFromClassList("is-move-target");
+            dragTargetSlot = slot;
+            if (dragTargetSlot >= 0) slots[dragTargetSlot].AddToClassList("is-move-target");
+        }
+
+        private void ClearShipDrag()
+        {
+            int pointerId = dragPointerId;
+            SetShipDropTarget(-1);
+            dragPointerId = -1;
+            dragSourceSlot = -1;
+            isDraggingShip = false;
+            if (pointerId >= 0 && fleetPanel.HasPointerCapture(pointerId))
+                fleetPanel.ReleasePointer(pointerId);
+        }
+
         private void SelectSlot(int slotIndex)
         {
+            if (isClosing) return;
+            if (showCaptainFruits)
+            {
+                SelectCaptain(slotIndex);
+                return;
+            }
             if (selectedEscort != null) { PlaceSelected(slotIndex); return; }
+
+            lastPlacedPreviewSlot = -1;
             selectedSlotIndex = selectedSlotIndex == slotIndex ? -1 : slotIndex;
-            statusLabel.text = selectedSlotIndex >= 0 ? "함선을 선택하면 이 칸에 배치됩니다." : string.Empty;
+            statusLabel.text = selectedSlotIndex >= 0 && fleetManager.GetFormationAt(selectedSlotIndex) == null
+                ? "함선을 선택하면 이 칸에 배치됩니다." : string.Empty;
             Refresh();
         }
 
         private void PlaceSelected(int slotIndex)
         {
             EscortShipData ship = selectedEscort;
+            EscortShipData previousShip = fleetManager.GetFormationAt(slotIndex);
             if (!fleetManager.TryPlaceEscort(slotIndex, ship, out EscortFormationFailureReason failure))
             {
                 statusLabel.text = failure == EscortFormationFailureReason.NotEnoughCopies
@@ -297,10 +493,47 @@ namespace SB.UI.Fleet
                 Refresh();
                 return;
             }
-            selectedEscort = null;
+            selectedEscort = fleetManager.GetUnequippedCount(ship) > 0 ? ship : null;
             selectedSlotIndex = -1;
+            lastPlacedPreviewSlot = slotIndex;
             statusLabel.text = $"{ship.DisplayName} 배치 · 다음 전투부터 적용됩니다.";
             Refresh();
+            if (previousShip != ship)
+                PlayPlacementFeedback(slotIndex, ship);
+        }
+
+        private void PlayPlacementFeedback(int slotIndex, EscortShipData ship)
+        {
+            const float duration = .23f;
+            const float riseTime = .055f;
+            Button slot = slots[slotIndex];
+            VisualElement icon = slot.Q("shipIcon");
+            slot.Q("placementFlash")?.RemoveFromHierarchy();
+            var flash = new VisualElement { name = "placementFlash", pickingMode = PickingMode.Ignore };
+            flash.AddToClassList("placement-flash");
+            flash.style.opacity = 0f;
+            slot.Add(flash);
+            float startedAt = Time.unscaledTime;
+            IVisualElementScheduledItem animation = null;
+            animation = flash.schedule.Execute(() =>
+            {
+                float elapsed = Time.unscaledTime - startedAt;
+                if (elapsed >= duration || showCaptainFruits || fleetManager.GetFormationAt(slotIndex) != ship)
+                {
+                    animation.Pause();
+                    icon.style.scale = StyleKeyword.Null;
+                    flash.RemoveFromHierarchy();
+                    return;
+                }
+
+                float progress = elapsed < riseTime
+                    ? elapsed / riseTime
+                    : 1f - (elapsed - riseTime) / (duration - riseTime);
+                float amount = Mathf.SmoothStep(0f, 1f, progress);
+                float scale = 1f + amount * .07f;
+                icon.style.scale = new Scale(new Vector3(scale, scale, 1f));
+                flash.style.opacity = amount;
+            }).Every(16);
         }
 
         private void RemoveEscort(int slotIndex)
@@ -327,6 +560,9 @@ namespace SB.UI.Fleet
         {
             if (screen == null || fleetManager == null) return;
             if (selectedEscort != null && fleetManager.GetUnequippedCount(selectedEscort) <= 0) selectedEscort = null;
+            screen.Q<Button>("closeButton").SetEnabled(!isClosing && CanClose);
+            int highlightedSlot = showCaptainFruits ? selectedCaptainIndex :
+                selectedSlotIndex >= 0 ? selectedSlotIndex : lastPlacedPreviewSlot;
             for (int i = 0; i < slots.Count; i++)
             {
                 EscortShipData ship = fleetManager.GetFormationAt(i);
@@ -336,8 +572,9 @@ namespace SB.UI.Fleet
                 slots[i].Q<Label>("shipCount").text = string.Empty;
                 for (int gradeIndex = 0; gradeIndex < GradeClasses.Length; gradeIndex++)
                     slots[i].EnableInClassList(GradeClasses[gradeIndex], ship != null && (int)ship.Grade == gradeIndex);
-                slots[i].EnableInClassList("is-selected", selectedSlotIndex == i);
+                slots[i].EnableInClassList("is-selected", highlightedSlot == i);
             }
+            RefreshPlacementHover();
             var snapshots = fleetManager.GetOwnershipSnapshot();
             foreach (var card in inventoryCards.Values) card.AddToClassList("hidden");
             foreach (var snapshot in snapshots)
@@ -363,16 +600,24 @@ namespace SB.UI.Fleet
             int equippedEscorts = 0;
             for (int i = 0; i < fleetManager.FormationSlotCount; i++)
                 if (fleetManager.GetFormationAt(i) != null) equippedEscorts++;
-            screen.Q<Button>("removeAllButton").SetEnabled(equippedEscorts > 0);
-            statusLabel.style.display = string.IsNullOrEmpty(statusLabel.text) ? DisplayStyle.None : DisplayStyle.Flex;
-            RefreshAttackPreview(selectedSlotIndex >= 0 ? fleetManager.GetFormationAt(selectedSlotIndex) : selectedEscort);
+            screen.Q<Button>("removeAllButton").SetEnabled(!showCaptainFruits && equippedEscorts > 0);
+            int previewSlotIndex = showCaptainFruits ? selectedCaptainIndex :
+                selectedSlotIndex >= 0 ? selectedSlotIndex : lastPlacedPreviewSlot;
+            RefreshAttackPreview(previewSlotIndex >= 0 ? fleetManager.GetFormationAt(previewSlotIndex) : selectedEscort,
+                previewSlotIndex);
+            RefreshCaptainFruits();
         }
 
-        private void RefreshAttackPreview(EscortShipData ship)
+        private void RefreshAttackPreview(EscortShipData ship, int previewSlotIndex)
         {
-            foreach (VisualElement column in enemyColumns) column.RemoveFromClassList("is-target");
-            foreach (Button slot in slots) SetAffected(slot, false, string.Empty);
-            SetAffected(mainSlot, false, string.Empty);
+            attackRangeBand.RemoveFromClassList("is-visible");
+            supportRangeBand.RemoveFromClassList("is-visible");
+            foreach (Button slot in slots) slot.RemoveFromClassList("shows-support-range");
+            foreach (VisualElement column in enemyColumns)
+            {
+                column.RemoveFromClassList("is-target");
+                column.RemoveFromClassList("is-out-of-attack-range");
+            }
             Label nameLabel = screen.Q<Label>("attackName");
             Label descriptionLabel = screen.Q<Label>("attackDescription");
             Label roleLabel = screen.Q<Label>("attackRole");
@@ -382,19 +627,21 @@ namespace SB.UI.Fleet
             summaryLabel.text = string.Empty;
             summaryLabel.style.display = DisplayStyle.None;
             screen.Q("selectedShipFrame").EnableInClassList("hidden", ship == null);
-            ShipCardPresentation.SetIcon(screen.Q("selectedShipIcon"), ship != null ? ship.Icon : null);
+            ShipCardPresentation.SetIcon(screen.Q("selectedShipIcon"), ship?.Icon);
             if (ship == null || ship.ShipPrefab == null)
             {
-                nameLabel.text = selectedSlotIndex >= 0 ? "빈 슬롯" : "함선을 선택하세요";
-                descriptionLabel.text = selectedSlotIndex >= 0
+                nameLabel.text = previewSlotIndex >= 0 ? "빈 슬롯" : "함선을 선택하세요";
+                descriptionLabel.text = previewSlotIndex >= 0
                     ? "아래 미편성 함선을 선택하면 이 칸에 배치됩니다."
-                    : "함선을 누르면 공격 우선순위와 아군 지원 범위를 확인합니다.";
+                    : "함선을 누르면 공격 사거리와 아군 지원 범위를 확인합니다.";
                 return;
             }
             nameLabel.text = ship.DisplayName;
-            Vector2Int sourceSlot = selectedSlotIndex >= 0
-                ? PlayerFleetLoadout.GetEscortSlotCoordinates(selectedSlotIndex) : new Vector2Int(-1, -1);
+            Vector2Int sourceSlot = previewSlotIndex >= 0
+                ? PlayerFleetLoadout.GetEscortSlotCoordinates(previewSlotIndex) : new Vector2Int(-1, -1);
+            var selector = ship.ShipPrefab.GetComponentInChildren<TargetSelector>(true);
             var provider = ship.ShipPrefab.GetComponentInChildren<FleetEffectProvider>(true);
+            string rangeDescription = ShowFormationAttackRange(selector, sourceSlot, roleLabel);
             if (provider != null && provider.TargetingMode == FleetEffectTargetingMode.Formation &&
                 provider.Effects != null && provider.Effects.Count > 0)
             {
@@ -409,71 +656,107 @@ namespace SB.UI.Fleet
                         description.Append(effect.FormationDescription);
                     }
                 }
-                if (selectedSlotIndex >= 0)
+                if (previewSlotIndex >= 0)
                 {
                     for (int i = 0; i < slots.Count; i++)
                     {
-                        if (i == selectedSlotIndex || fleetManager.GetFormationAt(i) == null) continue;
-                        if (!IsAffectedByProvider(provider, sourceSlot, PlayerFleetLoadout.GetEscortSlotCoordinates(i))) continue;
-                        SetAffected(slots[i], true, "보호");
-                        affected++;
-                    }
-                    if (IsAffectedByProvider(provider, sourceSlot, PlayerFleetLoadout.MainShipSlot))
-                    {
-                        SetAffected(mainSlot, true, "보호");
-                        affected++;
+                        Vector2Int targetSlot = PlayerFleetLoadout.GetEscortSlotCoordinates(i);
+                        if (i == previewSlotIndex || !IsAffectedByProvider(provider, sourceSlot, targetSlot)) continue;
+
+                        ShowSupportRange(targetSlot.x, 1, row: targetSlot.y);
+                        if (fleetManager.GetFormationAt(i) != null) affected++;
                     }
                 }
+                if (rangeDescription != null)
+                {
+                    if (description.Length > 0) description.Append('\n');
+                    description.Append(rangeDescription);
+                }
                 descriptionLabel.text = description.Length > 0 ? description.ToString() : "선택한 함선의 능력 범위를 표시합니다.";
-                SetSupportSummary("보호", affected, selectedSlotIndex >= 0);
+                SetSupportSummary("보호", affected, previewSlotIndex >= 0);
                 return;
             }
             var interceptor = ship.ShipPrefab.GetComponentInChildren<InterceptorAttackCompo>(true);
             if (interceptor != null)
             {
+                if (interceptor.ProtectsMainShip)
+                    ShowSupportRange(0, PlayerFleetLoadout.ColumnCount);
+
                 int affected = 0;
                 for (int i = 0; i < slots.Count; i++)
                 {
-                    if (fleetManager.GetFormationAt(i) == null ||
-                        !interceptor.CoversFormationSlot(sourceSlot, PlayerFleetLoadout.GetEscortSlotCoordinates(i), false)) continue;
-                    SetAffected(slots[i], true, "요격");
-                    affected++;
+                    if (fleetManager.GetFormationAt(i) != null) affected++;
                 }
-                if (interceptor.CoversFormationSlot(sourceSlot, PlayerFleetLoadout.MainShipSlot, true))
-                {
-                    SetAffected(mainSlot, true, "요격");
-                    affected++;
-                }
-                descriptionLabel.text = "같은 가로 라인의 아군과 본선 보호 · 먼저 도착할 적 포탄 우선\n빠른 직선탄으로 한 발씩 요격 · 연막탄·회복탄 제외";
-                SetSupportSummary("요격", affected, selectedSlotIndex >= 0);
+                descriptionLabel.text = "배치 위치와 관계없이 사거리 내 위협 요격\n날치류 우선 · 적 투사체 후순위 · 표적당 요격탄 한 발";
+                SetSupportSummary("요격", affected, true);
                 return;
             }
             var healing = ship.ShipPrefab.GetComponentInChildren<HealingProjectileAttackCompo>(true);
-            if (healing != null)
+            var violin = ship.ShipPrefab.GetComponentInChildren<ViolinShipAttackCompo>(true);
+            if (violin != null)
             {
-                var supportSelector = ship.ShipPrefab.GetComponentInChildren<TargetSelector>(true);
+                int targetColumn = selector != null ? selector.GetForwardAllySupportColumn(sourceSlot.x) : -1;
                 int affected = 0;
-                if (supportSelector != null)
+                if (targetColumn >= 0)
                 {
+                    ShowSupportRange(targetColumn, 1);
                     for (int i = 0; i < slots.Count; i++)
                     {
-                        EscortShipData candidate = fleetManager.GetFormationAt(i);
-                        if (i == selectedSlotIndex || candidate == null ||
-                            !supportSelector.CanSupportFormationSlot(candidate.ShipPrefab, PlayerFleetLoadout.GetEscortSlotCoordinates(i))) continue;
-                        SetAffected(slots[i], true, "회복");
-                        affected++;
-                    }
-                    if (supportSelector.CanSupportFormationSlot(null, PlayerFleetLoadout.MainShipSlot, true))
-                    {
-                        SetAffected(mainSlot, true, "회복");
-                        affected++;
+                        var candidate = fleetManager.GetFormationAt(i);
+                        if (candidate != null && selector.CanSupportFormationSlot(candidate.ShipPrefab, sourceSlot,
+                            PlayerFleetLoadout.GetEscortSlotCoordinates(i)))
+                            affected++;
                     }
                 }
-                descriptionLabel.text = $"아군 전열 → 중열 → 후열 · 손상된 아군 무작위 회복 (회복선 제외)\nHP {healing.HealAmount:0.#} 회복 · 기본 발사 간격의 {healing.AttackIntervalMultiplier:0.#}배";
-                SetSupportSummary("회복", affected, true);
+                string coverage = previewSlotIndex >= 0 && targetColumn < 0
+                    ? "이 위치에는 지원할 앞 열이 없습니다."
+                    : "바로 앞 열의 모든 아군에게 음표를 보냅니다.";
+                descriptionLabel.text = $"{coverage}\n음표 도착 시 {violin.BuffDuration:0.#}초간 공격 속도 +{(violin.AttackSpeedMultiplier - 1f) * 100f:0.#}%";
+                SetSupportSummary("공격 속도", affected, previewSlotIndex >= 0);
                 return;
             }
-            var selector = ship.ShipPrefab.GetComponentInChildren<TargetSelector>(true);
+            if (healing != null)
+            {
+                int targetColumn = selector != null ? selector.GetForwardAllySupportColumn(sourceSlot.x) : -1;
+                int affected = 0;
+                if (targetColumn >= 0)
+                {
+                    ShowSupportRange(targetColumn, 1, isHealing: true);
+                    for (int i = 0; i < slots.Count; i++)
+                    {
+                        Vector2Int slot = PlayerFleetLoadout.GetEscortSlotCoordinates(i);
+                        if (slot.x != targetColumn) continue;
+
+                        EscortShipData candidate = fleetManager.GetFormationAt(i);
+                        if (candidate != null && selector.CanSupportFormationSlot(candidate.ShipPrefab, sourceSlot, slot))
+                            affected++;
+                    }
+                }
+
+                string coverage = previewSlotIndex < 0 ? "배치하면 바로 앞 아군 열을 회복합니다." :
+                    targetColumn < 0 ? "전열에 배치하면 앞에 회복할 아군 열이 없습니다." :
+                    $"아군 {PlayerFleetLoadout.GetColumnLabel(targetColumn)}의 피해 입은 함선 하나를 회복합니다. (회복선 제외)";
+                string healDescription = healing.HealByMaxHealth
+                    ? $"최대 체력의 {healing.MaxHealthHealRatio * 100f:0.#}%"
+                    : $"HP {healing.HealAmount:0.#}";
+                descriptionLabel.text = $"{coverage}\n{healDescription} 회복 · 기본 발사 간격의 {healing.AttackIntervalMultiplier:0.#}배";
+                SetSupportSummary("회복", affected, previewSlotIndex >= 0);
+                return;
+            }
+            if (ship.ShipPrefab.GetComponentInChildren<SmokeProjectileAttackCompo>(true) != null)
+            {
+                attackRangeBand.style.width = Length.Percent(100f / enemyColumns.Count);
+                attackRangeBand.AddToClassList("is-visible");
+                roleLabel.text = "연막";
+                roleLabel.style.display = DisplayStyle.Flex;
+                descriptionLabel.text = "배치 열과 관계없이 살아 있는 적의 가장 앞 열에 연막을 쏩니다.";
+                return;
+            }
+            if (rangeDescription != null)
+            {
+                descriptionLabel.text = rangeDescription;
+                return;
+            }
             var rules = selector != null ? selector.TargetRules : null;
             TargetLine primary = rules != null && rules.Count > 0 ? rules[0].Line : TargetLine.Any;
             for (int i = 0; i < enemyColumns.Count; i++)
@@ -496,18 +779,67 @@ namespace SB.UI.Fleet
             descriptionLabel.text = text.ToString();
         }
 
+        private string ShowFormationAttackRange(TargetSelector selector, Vector2Int sourceSlot, Label roleLabel)
+        {
+            if (selector == null || selector.FormationAttackRange <= 0) return null;
+
+            ShipRole preferred = selector.PreferredFormationTargetRole;
+            bool hasPriority = preferred != ShipRole.None;
+            string preferredLabel = preferred == ShipRole.Support ? "지원함" : RoleName(preferred);
+            if (hasPriority)
+            {
+                roleLabel.text = $"{preferredLabel} 우선";
+                roleLabel.style.display = DisplayStyle.Flex;
+            }
+
+            string rule = hasPriority ? $"{preferredLabel} 우선 · 없으면 가까운 열부터 공격" : "가까운 열부터 공격";
+            if (sourceSlot.x < 0)
+                return $"사거리 {selector.FormationAttackRange}칸 · {rule}\n배치 위치를 선택하면 공격 가능한 적 열이 표시됩니다.";
+
+            int lastReachable = -1;
+            for (int i = 0; i < enemyColumns.Count; i++)
+            {
+                bool reachable = selector.IsEnemyColumnInRange(sourceSlot.x, i);
+                enemyColumns[i].EnableInClassList("is-out-of-attack-range", !reachable);
+                if (reachable) lastReachable = i;
+            }
+
+            if (lastReachable >= 0)
+            {
+                attackRangeBand.style.width = Length.Percent(100f * (lastReachable + 1) / enemyColumns.Count);
+                attackRangeBand.AddToClassList("is-visible");
+            }
+
+            string reach = lastReachable < 0 ? "공격 가능한 적 열 없음" :
+                $"적 {LineName((TargetLine)lastReachable)}까지";
+            return $"사거리 {selector.FormationAttackRange}칸 · {reach}\n{rule}";
+        }
+
+        private void ShowSupportRange(int firstColumn, int columns, bool isHealing = false, int row = -1)
+        {
+            float columnWidth = 100f / PlayerFleetLoadout.ColumnCount;
+            float rowHeight = 100f / PlayerFleetLoadout.RowCount;
+            supportRangeBand.style.left = Length.Percent(firstColumn * columnWidth);
+            supportRangeBand.style.width = Length.Percent(columns * columnWidth);
+            supportRangeBand.style.top = Length.Percent(row < 0 ? 0f : row * rowHeight);
+            supportRangeBand.style.height = Length.Percent(row < 0 ? 100f : rowHeight);
+            supportRangeBand.EnableInClassList("range-healing", isHealing);
+            for (int i = 0; i < slots.Count; i++)
+            {
+                Vector2Int position = PlayerFleetLoadout.GetEscortSlotCoordinates(i);
+                slots[i].EnableInClassList("shows-support-range", InRange(position));
+            }
+            supportRangeBand.AddToClassList("is-visible");
+
+            bool InRange(Vector2Int position) => position.x >= firstColumn &&
+                position.x < firstColumn + columns && (row < 0 || row == position.y);
+        }
+
         private static bool IsAffectedByProvider(FleetEffectProvider provider, Vector2Int sourceSlot, Vector2Int targetSlot)
         {
             foreach (FleetEffectDefinition effect in provider.Effects)
                 if (effect != null && effect.AffectsFormationSlot(sourceSlot, targetSlot, false)) return true;
             return false;
-        }
-
-        private static void SetAffected(Button slot, bool affected, string label)
-        {
-            if (slot == null) return;
-            slot.EnableInClassList("is-affected", affected);
-            slot.Q<Label>("affectedBadge").text = affected ? label : string.Empty;
         }
 
         private void SetSupportSummary(string role, int affected, bool hasPosition)
@@ -528,10 +860,21 @@ namespace SB.UI.Fleet
             .Replace("Tanker", "방어형").Replace("Dealer", "공격형").Replace("Support", "지원형")
             .Replace("Speedster", "속공형").Replace("AoE", "범위형").Replace("Piercer", "관통형");
 
+        internal bool CanClose
+        {
+            get
+            {
+                if (fleetManager == null) return true;
+                for (int i = 0; i < fleetManager.FormationSlotCount; i++)
+                    if (fleetManager.GetFormationAt(i) != null) return true;
+                return false;
+            }
+        }
+
         public void Close() => panelManager.CloseFleet();
         private void CloseToUpgrade()
         {
-            if (isClosing) return;
+            if (isClosing || !CanClose) return;
             if (!Application.isPlaying || exitDurationSeconds <= 0f)
             {
                 panelManager.ClickPanelButton(PanelType.Upgrade);

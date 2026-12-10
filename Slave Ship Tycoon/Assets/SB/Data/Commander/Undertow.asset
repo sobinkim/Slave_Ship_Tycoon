@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db9b794738957124a86fd032e3285e5d, type: 3}
+  m_Name: Undertow
+  m_EditorClassIdentifier: 
+  _skillId: undertow
+  _displayName: "\uB9DD\uC790\uC758 \uC190\uC544\uADC0"
+  _description: 
+  _icon: {fileID: 21300000, guid: 4b5f38d979e20d7479a18263f33bc119, type: 3}
+  _fruitIcon: {fileID: 21300000, guid: 13d22b63a123e0a41909a83579cc8e75, type: 3}
+  offerFruitArt: {fileID: 0}
+  offerCardBackdrop: {fileID: 0}
+  offerCardEffect: {fileID: 0}
+  _ownedAtStart: 1
+  _cooldown: 1
+  _duration: 4
+  _useBlackout: 1
+  visibleEnvironment: 0
+  targetFraction: 0.7
+  tugInterval: 0.58
+  weakTugDistance: 0.23
+  strongTugDistance: 0.62
+  targetStagger: 0.075
+  warningSeconds: 0.22
+  reachSeconds: 0.3
+  gestureSeconds: 0.44
+  grabReachSeconds: 0.14
+  extraReachHeight: 0.32
+  gripSeconds: 0.16
+  gripShakeDistance: 0.22
+  gripShakeSeconds: 0.14
+  pullSeconds: 0.78
+  submergedSeconds: 0.16
+  riseSeconds: 0.78
+  releaseSeconds: 0.35
+  handScale: 1.32
+  marlinEffectScale: 0.7
+  marlinEffectWidthToHeight: 1.9
+  portalMistHeight: 1.2
+  portalMistRiseSeconds: 0.3
+  resurfaceMistRiseSeconds: 0.65
+  spiritFormSeconds: 0.38
+  spiritOpacity: 0.58
+  spiritSize: 1.28
+  resurfacePlumeSeconds: 0.78
+  resurfaceMistFadeSeconds: 0.66
+  resurfaceEffectSeconds: 0.2
+  resurfaceEffectFade: 0.12
+  reachingHand: {fileID: 21300000, guid: 07ae62191698d434387a1565afb82ee9, type: 3}
+  grabbingHand: {fileID: 21300000, guid: 2665fa142bd7ecf48806750e46e067f5, type: 3}
+  graspingFingertips: {fileID: 21300000, guid: 02fe3191ee3493a4c824cd28b2ac5d38, type: 3}
+  ripple: {fileID: 21300000, guid: 244f9d62527d40c4fb553beaf104a318, type: 3}
+  spirit: {fileID: 21300000, guid: dd114ce5ac2c36d438033f2965ab7e64, type: 3}
+  portalCanvas: {fileID: 21300000, guid: 77ff2dd76df14664996da2f7ed99da37, type: 3}
+  surfaceSpriteMaterial: {fileID: 2100000, guid: 8f24f6e55491973479e15f4a0b1512ac, type: 2}

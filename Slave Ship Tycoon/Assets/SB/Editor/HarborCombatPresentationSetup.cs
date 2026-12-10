@@ -5,6 +5,7 @@ using SB.Core;
 using SB.Scripts;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace SB.Editor
 {
@@ -43,7 +44,10 @@ namespace SB.Editor
         public static string Apply()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play Mode first");
-            var sprite=AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+            var frameSprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/SB/Art/Sprites/UI/CombatHealthFrame.png");
+            var fillSprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/SB/Art/Sprites/UI/CombatHealthFill.png");
+            if(frameSprite==null || fillSprite==null)
+                throw new InvalidOperationException("Combat health sprites are missing");
             foreach(string path in ShipPaths)
             {
                 Backup(path);
@@ -57,16 +61,36 @@ namespace SB.Editor
                     if(enemy) hull.color=new Color(1f,.64f,.47f,1f);
                     var feedback=root.GetComponent<ShipHullFeedback>();
                     if(feedback==null)feedback=root.AddComponent<ShipHullFeedback>();
-                    var barRoot=root.transform.Find("HullCondition");
-                    if(barRoot==null){var go=new GameObject("HullCondition");go.transform.SetParent(root.transform,false);barRoot=go.transform;}
-                    barRoot.localPosition=new Vector3(0f,main?.78f:.52f,0f);
-                    float width=main?1f:.68f;
-                    Bar(barRoot,"Track",sprite,new Color(.025f,.05f,.055f,.85f),4000,width+.04f,.08f);
-                    var fill=Bar(barRoot,"Fill",sprite,new Color(.22f,.78f,.62f),4001,width,.045f);
-                    foreach(var renderer in barRoot.GetComponentsInChildren<SpriteRenderer>(true))renderer.sortingLayerID=hull.sortingLayerID;
                     var so=new SerializedObject(feedback);
+                    var existingBar=so.FindProperty("healthBar").objectReferenceValue as GameObject;
+                    var barRoot=existingBar!=null?existingBar.transform:root.transform.Find("HullCondition");
+                    if(barRoot==null)
+                    {
+                        var go=new GameObject("HullCondition");
+                        barRoot=go.transform;
+                        barRoot.SetParent(root.transform,false);
+                        Bounds bounds=hull.bounds;
+                        barRoot.position=new Vector3(bounds.center.x,bounds.min.y-.06f,barRoot.position.z);
+                    }
+                    Vector3 parentScale=barRoot.parent.lossyScale;
+                    barRoot.localScale=new Vector3(1f/Mathf.Abs(parentScale.x),1f/Mathf.Abs(parentScale.y),barRoot.localScale.z);
+                    var existingTrack=barRoot.Find("Track")?.GetComponent<SpriteRenderer>();
+                    Vector2 frameSize=existingTrack!=null?existingTrack.size:new Vector2(.76f,.068f);
+                    Vector4 border=frameSprite.border/frameSprite.pixelsPerUnit;
+                    Vector2 fillSize=frameSize-new Vector2(border.x+border.z,border.y+border.w);
+                    Bar(barRoot,"Track",frameSprite,Color.white,0,frameSize.x,frameSize.y);
+                    var fill=Bar(barRoot,"Fill",fillSprite,new Color(.22f,.78f,.62f),1,fillSize.x,fillSize.y);
+                    var barSorting=barRoot.GetComponent<SortingGroup>();
+                    if(barSorting==null)barSorting=barRoot.gameObject.AddComponent<SortingGroup>();
+                    var hullSorting=hull.GetComponentInParent<SortingGroup>(true);
+                    bool useHullGroup=hullSorting!=null && !barRoot.IsChildOf(hullSorting.transform);
+                    barSorting.sortingLayerID=useHullGroup?hullSorting.sortingLayerID:hull.sortingLayerID;
+                    barSorting.sortingOrder=useHullGroup?hullSorting.sortingOrder:hull.sortingOrder;
+                    foreach(var renderer in barRoot.GetComponentsInChildren<SpriteRenderer>(true))renderer.sortingLayerID=hull.sortingLayerID;
                     Ref(so,"health",health);Ref(so,"hull",hull);Ref(so,"healthFill",fill);Ref(so,"healthBar",barRoot.gameObject);
-                    so.FindProperty("barWidth").floatValue=width;
+                    Ref(so,"healthBarSorting",barSorting);
+                    so.FindProperty("barWidth").floatValue=fillSize.x;
+                    so.FindProperty("barHeight").floatValue=fillSize.y;
                     so.FindProperty("alwaysShowHealth").boolValue=main;
                     so.ApplyModifiedProperties();
                     PrefabUtility.SaveAsPrefabAsset(root,path);

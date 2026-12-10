@@ -36,9 +36,11 @@ namespace SB.Scripts
             enabled = false;
         }
 
-        // The transport ship is defeated by the final-salvo sequence, not by HP.
-        // Retain EntityHealth for the existing fleet/commander component contract.
-        public float ModifyIncomingDamage(float incomingDamage) => 0f;
+        private bool combatDamageEnabled;
+        public void SetCombatDamageEnabled(bool enabled) => combatDamageEnabled = enabled;
+
+        // Ship battles use the final salvo; creature bosses can explicitly use HP damage.
+        public float ModifyIncomingDamage(float incomingDamage) => combatDamageEnabled ? incomingDamage : 0f;
 
         public void PlayImpact(Vector3 worldImpactPosition)
         {
@@ -73,11 +75,13 @@ namespace SB.Scripts
 
         public void OnSpawnedFromPool()
         {
+            combatDamageEnabled = false;
             SetPresentationVisible(true);
         }
 
         public void OnDespawnedToPool()
         {
+            combatDamageEnabled = false;
         }
 
         private void SetPresentationVisible(bool isVisible)

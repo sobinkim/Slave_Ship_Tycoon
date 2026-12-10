@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 namespace SB.UI.InGame
 {
     [DisallowMultipleComponent, RequireComponent(typeof(UIDocument))]
-    public sealed class InGameFeedbackToolkit : MonoBehaviour
+    public sealed partial class InGameFeedbackToolkit : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] private UIDocument document;
@@ -91,7 +91,6 @@ namespace SB.UI.InGame
             }
             Bus<SaleSettlementCompletedEvent>.OnEvent += OnSettlement;
             Bus<StageFailedEvent>.OnEvent += OnStageFail;
-            Bus<AffterStageClearEvent>.OnEvent += OnChapterEnter;
             Bus<PlayStageClearEffectEvent>.OnEvent += OnStageTransition;
             Bus<StageStartedEvent>.OnEvent += OnStageStarted;
             Bus<SellChapterStartedEvent>.OnEvent += OnTransportStarted;
@@ -100,7 +99,6 @@ namespace SB.UI.InGame
         {
             Bus<SaleSettlementCompletedEvent>.OnEvent -= OnSettlement;
             Bus<StageFailedEvent>.OnEvent -= OnStageFail;
-            Bus<AffterStageClearEvent>.OnEvent -= OnChapterEnter;
             Bus<PlayStageClearEffectEvent>.OnEvent -= OnStageTransition;
             Bus<StageStartedEvent>.OnEvent -= OnStageStarted;
             Bus<SellChapterStartedEvent>.OnEvent -= OnTransportStarted;
@@ -318,14 +316,14 @@ namespace SB.UI.InGame
                 root.Q("stagePopup").AddToClassList("hidden");
             }
         }
-        private void OnStageFail(StageFailedEvent evt) => ShowPopup(evt.Chapter, evt.Stage, currentRouteType == ChapterRouteType.Sell
-            ? "운송 저지 · 같은 구간 재도전\n기본가치 유지 · 보너스 차감은 구간당 1회"
-            : "스테이지 실패");
-        private void OnChapterEnter(AffterStageClearEvent evt)
+        private void OnStageFail(StageFailedEvent evt)
         {
-            if (entryTransition != null && entryTransition.isActiveAndEnabled)
-                return;
-            ShowPopup(evt.Chapter + 1, 1, evt.ClearChapterType == ChapterRouteType.Obtain ? "운송 항로 진입" : "해적 해역 진입");
+            ShowPopup(evt.Chapter, evt.Stage, evt.BossTimeExpired
+                ? "제한 시간 초과 · 보스 토벌 실패"
+                : currentRouteType == ChapterRouteType.Sell
+                ? "운송 저지 · 같은 구간 재도전\n기본가치 유지 · 보너스 차감은 구간당 1회"
+                : "스테이지 실패");
+            if (evt.IsBossBattle) root.Q<Label>("stageNumber").text = "보스 토벌";
         }
         private void ShowPopup(int chapter, int stage, string message)
         {

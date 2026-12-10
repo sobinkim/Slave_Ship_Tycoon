@@ -208,7 +208,7 @@ namespace SB.Scripts.Fleet
             }
 
             _formation[slotIndex] = shipData;
-            SyncFormationSlot(slotIndex);
+            SyncFormationSlot(slotIndex, newlyPlaced: true);
 
             Bus<PlayerFleetFormationChangedEvent>.Raise(
                 new PlayerFleetFormationChangedEvent(slotIndex, previousEscort, shipData));
@@ -238,6 +238,20 @@ namespace SB.Scripts.Fleet
             Bus<PlayerFleetFormationChangedEvent>.Raise(
                 new PlayerFleetFormationChangedEvent(slotIndex, previousEscort, null));
             RaiseOwnershipChanged(previousEscort);
+            return true;
+        }
+
+        public bool TrySwapEscorts(int sourceSlot, int destinationSlot)
+        {
+            InitializeRuntimeData();
+            if (!_isConfigurationValid || !IsValidSlot(sourceSlot) || !IsValidSlot(destinationSlot) ||
+                sourceSlot == destinationSlot || _formation[sourceSlot] == null)
+                return false;
+
+            (_formation[sourceSlot], _formation[destinationSlot]) =
+                (_formation[destinationSlot], _formation[sourceSlot]);
+            _runtimePlayerFleetLoadout?.SwapEscorts(sourceSlot, destinationSlot);
+            Bus<PlayerFleetFormationSwappedEvent>.Raise(new PlayerFleetFormationSwappedEvent(sourceSlot, destinationSlot));
             return true;
         }
 
@@ -554,7 +568,7 @@ namespace SB.Scripts.Fleet
                 SyncFormationSlot(i);
         }
 
-        private void SyncFormationSlot(int slotIndex)
+        private void SyncFormationSlot(int slotIndex, bool newlyPlaced = false)
         {
             if (_runtimePlayerFleetLoadout == null)
                 return;
@@ -562,7 +576,8 @@ namespace SB.Scripts.Fleet
             EscortShipData shipData = _formation[slotIndex];
             _runtimePlayerFleetLoadout.SetEscortAt(
                 slotIndex,
-                shipData != null ? shipData.ShipPrefab : null);
+                shipData != null ? shipData.ShipPrefab : null,
+                newlyPlaced);
         }
 
         private void SetOwnedCount(EscortShipData shipData, int amount)

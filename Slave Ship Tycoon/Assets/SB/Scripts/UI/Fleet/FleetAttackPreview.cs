@@ -36,12 +36,22 @@ namespace SB.Scripts.UI.Fleet
             if (healingAttack != null)
             {
                 targetSummaryText.text = "아군 전열 → 중열 → 후열";
-                attackInfoText.text = $"회복 캡슐 · 적중 시 HP {healingAttack.HealAmount:0.#} 회복\n" +
-                                      "손상된 아군 중 무작위 선택 · 회복선 제외\n" +
+                string healDescription = healingAttack.HealByMaxHealth
+                    ? $"최대 체력의 {healingAttack.MaxHealthHealRatio * 100f:0.#}%"
+                    : $"HP {healingAttack.HealAmount:0.#}";
+                attackInfoText.text = $"회복 캡슐 · 적중 시 {healDescription} 회복\n" +
+                                      "피해 입은 아군 회복 · 회복선 제외\n" +
                                       $"기본 함선 대비 발사 간격 {healingAttack.AttackIntervalMultiplier:0.#}배";
                 return;
             }
             var selector = shipData.ShipPrefab.GetComponentInChildren<TargetSelector>(true);
+            var violin = shipData.ShipPrefab.GetComponentInChildren<ViolinShipAttackCompo>(true);
+            if (violin != null)
+            {
+                targetSummaryText.text = "바로 앞 열 아군 전체";
+                attackInfoText.text = $"음표 도착 시 {violin.BuffDuration:0.#}초간 공격 속도 +{(violin.AttackSpeedMultiplier - 1f) * 100f:0.#}%";
+                return;
+            }
             var rules = selector != null ? selector.TargetRules : null;
             TargetLine primary = rules != null && rules.Count > 0 ? rules[0].Line : TargetLine.Any;
             for (int i = 0; i < enemyColumns.Length; i++)

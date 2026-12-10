@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a16a4795a17b8ba499c9be963a24f3ce, type: 3}
+  m_Name: Chapter01_KrakenBoss
+  m_EditorClassIdentifier: 
+  chapter: 1
+  stage: 1
+  encounterFocusSlot: 5
+  enemySlots:
+  - {fileID: 1380935154394639510, guid: 7d73828928693954987370f87e1ee057, type: 3}
+  - {fileID: 0}
+  - {fileID: 5126226271824393430, guid: 18d7cd42c63387c418ca0e0cd92d882d, type: 3}
+  - {fileID: 1380935154394639510, guid: 7d73828928693954987370f87e1ee057, type: 3}
+  - {fileID: 0}
+  - {fileID: 1042782119476446996, guid: 0f9dacc4d04555e4582ffafbe393ab45, type: 3}
+  - {fileID: 1380935154394639510, guid: 7d73828928693954987370f87e1ee057, type: 3}
+  - {fileID: 0}
+  - {fileID: 6558959705461606266, guid: d8cf138ab70538148b263d3f783a9215, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

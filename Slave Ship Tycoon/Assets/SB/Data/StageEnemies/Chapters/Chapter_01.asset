@@ -16,7 +16,7 @@ MonoBehaviour:
   routeType: 0
   enemyFaction: 0
   environmentProfile: {fileID: 11400000, guid: 1451307caeeb5b4fabefe074f9fb403b, type: 2}
-  bossLayout: {fileID: 11400000, guid: 56daa7dc8b67b834dab2183541673e46, type: 2}
+  bossLayout: {fileID: 11400000, guid: c830c3010ed95c04aa639a57c41f10b6, type: 2}
   stages:
   - {fileID: 11400000, guid: a90be271adeb1cf4c8eb0cc4f4dc4698, type: 2}
   - {fileID: 11400000, guid: 974a99dcf23db1346b1d66a085e5c152, type: 2}

@@ -25,6 +25,15 @@ namespace SB.Scripts.Projectiles
             Clear();
         }
 
+        internal static void ApplyTo(Ship recipient, SmokeCloudEffect prefab, Vector3 position)
+        {
+            if (recipient == null || recipient.IsDead || prefab == null || PoolingManager.Instance == null) return;
+            // Refresh the existing cloud instead of stacking an accuracy penalty.
+            var cloud = recipient.SmokeCloud;
+            if (cloud == null) cloud = PoolingManager.Instance.Get(prefab, position, Quaternion.identity);
+            cloud?.Play(recipient);
+        }
+
         public void Play(Ship recipient)
         {
             Clear();

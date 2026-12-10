@@ -1,0 +1,450 @@
+fileFormatVersion: 2
+guid: d23a18cf4258322418c25b1534f42a7e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3225642631897566620
+    second: CommanderFleetQuickfire_0
+  - first:
+      213: 3603018165138308155
+    second: CommanderFleetQuickfire_1
+  - first:
+      213: -4549933869979802679
+    second: CommanderFleetQuickfire_2
+  - first:
+      213: -8225425258032684486
+    second: CommanderFleetQuickfire_3
+  - first:
+      213: 8832948771208952871
+    second: CommanderFleetQuickfire_4
+  - first:
+      213: 1746060915047235093
+    second: CommanderFleetQuickfire_5
+  - first:
+      213: -1910668571856752195
+    second: CommanderFleetQuickfire_6
+  - first:
+      213: -4629623295442589703
+    second: CommanderFleetQuickfire_7
+  - first:
+      213: -5346944420750884426
+    second: CommanderFleetQuickfire_8
+  - first:
+      213: 1985118691642445827
+    second: CommanderFleetQuickfire_9
+  - first:
+      213: -6254815553361995898
+    second: CommanderFleetQuickfire_10
+  - first:
+      213: 3080190005940732681
+    second: CommanderFleetQuickfire_11
+  - first:
+      213: -8341221793132867963
+    second: CommanderFleetQuickfire_12
+  - first:
+      213: -8340641220193099558
+    second: CommanderFleetQuickfire_13
+  - first:
+      213: -7833221090821599678
+    second: CommanderFleetQuickfire_14
+  - first:
+      213: -2173920818607553502
+    second: CommanderFleetQuickfire_15
+  - first:
+      213: 7448478707105114837
+    second: CommanderFleetQuickfire_16
+  - first:
+      213: -5798194554924502634
+    second: CommanderFleetQuickfire_17
+  - first:
+      213: -2151557002531268983
+    second: CommanderFleetQuickfire_18
+  - first:
+      213: 5645438564660391017
+    second: CommanderFleetQuickfire_19
+  - first:
+      213: -7641006949346547825
+    second: CommanderFleetQuickfire_20
+  - first:
+      213: -7819363869474274604
+    second: CommanderFleetQuickfire_21
+  - first:
+      213: 1964035899681891800
+    second: CommanderFleetQuickfire_22
+  - first:
+      213: 7029921189981819629
+    second: CommanderFleetQuickfire_23
+  - first:
+      213: 4459131488435579702
+    second: CommanderFleetQuickfire_24
+  - first:
+      213: -7223337162715524422
+    second: CommanderFleetQuickfire_25
+  - first:
+      213: 7427027408523205436
+    second: CommanderFleetQuickfire_26
+  - first:
+      213: -545633190562540134
+    second: CommanderFleetQuickfire_27
+  - first:
+      213: 4545018638504596768
+    second: CommanderFleetQuickfire_28
+  - first:
+      213: 783038238289911121
+    second: CommanderFleetQuickfire_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edb502a58a37fdd4690ac9ca37c1db04
+      internalID: 1446878195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b62afa424019bb24baf107e041f718b8
+      internalID: -877430816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_02
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab6d48a73ce79c489c74175faa59d75
+      internalID: -1872413093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c9e7c08f7c238041b4ea321445a6292
+      internalID: 89436504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_04
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46ce268f18ba66e47abac925d74e8857
+      internalID: -2000390589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_05
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bc9f576399a54442af0db9e4535d258
+      internalID: -2053137040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97826a606027df546b23766e5d81a3e9
+      internalID: 1709565672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6e8e020372f248439eb3e3b423bd37f
+      internalID: 1820432466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5f83e4e72a11cf4dba2edcfdb9acd66
+      internalID: -653510206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CommanderFleetQuickfire_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8c67f877b30aaa48b2869b2e6d25e2c
+      internalID: -551025266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e89a344ed054d9c49b2069ae46f77066
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CommanderFleetQuickfire_00: 1446878195
+      CommanderFleetQuickfire_01: -877430816
+      CommanderFleetQuickfire_02: -1872413093
+      CommanderFleetQuickfire_03: 89436504
+      CommanderFleetQuickfire_04: -2000390589
+      CommanderFleetQuickfire_05: -2053137040
+      CommanderFleetQuickfire_06: 1709565672
+      CommanderFleetQuickfire_07: 1820432466
+      CommanderFleetQuickfire_08: -653510206
+      CommanderFleetQuickfire_09: -551025266
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

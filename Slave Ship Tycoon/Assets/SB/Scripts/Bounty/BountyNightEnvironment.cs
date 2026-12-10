@@ -50,6 +50,8 @@ namespace SB.Scripts.Bounty
         private bool farmingWasActive;
         private float sailingMotionTime;
         public bool IsActive { get; private set; }
+        internal GameObject PursuitBackground => pursuitBackground;
+        internal SpriteRenderer[] SeaRenderers => seaRenderers;
 
         private struct SailingShip
         {

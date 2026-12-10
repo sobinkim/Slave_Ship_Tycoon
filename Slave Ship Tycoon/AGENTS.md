@@ -38,3 +38,12 @@
 ## 완료 보고
 
 변경 파일, 핵심 Inspector 조절 항목, 수행한 검증, Editor에서 남은 연결·확인 사항을 간결하게 보고합니다. 기존 오류와 새 변경으로 발생한 오류를 구분합니다.
+
+## Commander skill production
+
+- Before creating or changing a captain fruit skill, its equipped aura, cast presentation, or formation-card skill visuals, read [Commander_Skill_Creation](Docs/AI/Commander_Skill_Creation.md).
+- Apply its shared cast, fruit UI, aura, lifecycle, and verification requirements without requiring the user to repeat them. Explicit new user instructions take precedence. Verify current source and scene values before reusing historical tuning.
+
+## Kraken boss production
+
+- For kraken boss parts, animations, assembly, protection and encounter lifecycle, read [Kraken_Boss_Creation](Docs/AI/Kraken_Boss_Creation.md) before implementation. This is a design specification; distinguish confirmed requirements from proposals.

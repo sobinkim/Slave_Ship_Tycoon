@@ -98,7 +98,7 @@ namespace SB.Editor
             var currencyLayout=frame.Find("currencyBar").GetComponent<HorizontalLayoutGroup>();
             if(currencyLayout!=null)currencyLayout.enabled=false;
             string[] currencies={"GoldCurrencyElement","DiamondCurrencyElement","EmeraldCurrencyElement"};
-            string[] names={"골드 · 함대 강화","다이아 · 호위선 모집","에메랄드 · 지휘 강화"};
+            string[] names={"골드 · 함대 강화","다이아 · 호위선 모집","에메랄드"};
             for(int i=0;i<currencies.Length;i++)
             {
                 var root=frame.Find("currencyBar/"+currencies[i]);Place(root,i*344,0,334,70);
@@ -123,13 +123,23 @@ namespace SB.Editor
             var grid=upgrade.Find("MainShipUpgradeButtons");Place(grid,24,58,1032,490);
             var layout=grid.GetComponent<GridLayoutGroup>();layout.cellSize=new Vector2(508,112);layout.spacing=new Vector2(16,10);
             var manager=Object.FindFirstObjectByType<ShipUpgradeManager>(FindObjectsInactive.Include);
-            string[] titles={"본선 체력","함대 공격력","함대 사격 속도","최대 적재량","운 · 시세 호황","지휘력 최대치","지휘력 회복"};
             foreach(var slot in grid.GetComponentsInChildren<MainShipUpgradeSlotView>(true))
             {
-                var so=new SerializedObject(slot);int type=so.FindProperty("_upgradeType").enumValueIndex;
+                var so=new SerializedObject(slot);
+                var type=(MainShipUpgradeType)so.FindProperty("_upgradeType").intValue;
+                string title=type switch
+                {
+                    MainShipUpgradeType.Health => "본선 체력",
+                    MainShipUpgradeType.AttackPowerPercent => "함대 공격력",
+                    MainShipUpgradeType.AttackSpeedPercent => "함대 사격 속도",
+                    MainShipUpgradeType.CargoCapacity => "최대 적재량",
+                    MainShipUpgradeType.Luck => "운 · 시세 호황",
+                    MainShipUpgradeType.HealthRecoveryPerSecond => "체력 회복 속도",
+                    _ => type.ToString()
+                };
                 Ref(slot,"upgradeManager",manager);Ref(slot,"feedbackSurface",slot.GetComponent<Image>());
                 slot.GetComponent<Image>().color=Card;
-                Text(slot.transform,"Name",titles[type],16,6,470,29,24);
+                Text(slot.transform,"Name",title,16,6,470,29,24);
                 Ref(slot,"effectText",Text(slot.transform,"EffectPreview","강화 수치 확인",16,37,470,30,21,new Color(.53f,.82f,.76f)));
                 Place(Read<TMP_Text>(slot,"_level").transform,16,78,110,27);Read<TMP_Text>(slot,"_level").fontSize=19;
                 Place(Read<TMP_Text>(slot,"_cost").transform,132,78,356,27);Read<TMP_Text>(slot,"_cost").fontSize=21;

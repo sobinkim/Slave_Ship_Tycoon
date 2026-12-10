@@ -119,7 +119,7 @@ namespace SB.UI.Bounty
                 bool won = pursuit.Result == PursuitResult.Success;
                 hint.text = won ? $"추적 성공 · 다이아 {pursuit.Definition.DiamondReward:N0} 획득"
                     : pursuit.Result == PursuitResult.Escaped ? "추적 실패 · 해적선 도주"
-                    : "추적 실패 · 본함 침몰";
+                    : "추적 실패 · 아군 함대 전멸";
                 hint.tooltip = string.Empty;
                 hud.tooltip = "원래 해역으로 복귀합니다";
                 return;

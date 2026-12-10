@@ -47,8 +47,6 @@ namespace SB.Scripts
         private readonly List<UnityEngine.UI.Button> emptySlots = new List<UnityEngine.UI.Button>();
         private readonly List<TransportItemSO> selectedItems = new List<TransportItemSO>();
         private readonly List<TransportItemSO> nextSelectedItems = new List<TransportItemSO>();
-        private float previousTimeScale;
-        private bool hasPaused;
 
         public bool IsOpen => panelRoot != null && panelRoot.activeSelf;
 
@@ -76,7 +74,7 @@ namespace SB.Scripts
         private void OnDisable()
         {
             Bus<ChangedCurrentCargoCapacityEvent>.OnEvent -= HandleLoadoutChanged;
-            RestoreBattleTime();
+            BattleTimePause.Resume(this);
             if (panelRoot != null) panelRoot.SetActive(false);
         }
 
@@ -86,9 +84,7 @@ namespace SB.Scripts
                 !gameFlowManager.CanStartBossBattle || IsOpen)
                 return;
 
-            previousTimeScale = Time.timeScale;
-            hasPaused = Application.isPlaying;
-            if (hasPaused) Time.timeScale = 0f;
+            BattleTimePause.Pause(this);
             panelRoot.SetActive(true);
             CloseCargoPicker();
             Refresh();
@@ -101,7 +97,7 @@ namespace SB.Scripts
         {
             CloseCargoPicker();
             if (panelRoot != null) panelRoot.SetActive(false);
-            RestoreBattleTime();
+            BattleTimePause.Resume(this);
         }
 
         public void ConfirmBossChallenge()
@@ -258,11 +254,5 @@ namespace SB.Scripts
             scroll.verticalNormalizedPosition = 1f;
         }
 
-        private void RestoreBattleTime()
-        {
-            if (!hasPaused) return;
-            Time.timeScale = previousTimeScale;
-            hasPaused = false;
-        }
     }
 }

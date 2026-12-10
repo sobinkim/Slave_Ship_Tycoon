@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _itemId: mixed_manifest
   _displayName: 혼합 적하 목록
-  _icon: {fileID: 21300000, guid: 57d4aebd17aa8cc449eec81f9929b884, type: 3}
+  _icon: {fileID: 21300000, guid: 2bc8a843e1b8b0d42ab11a43075eb487, type: 3}
   _grade: 2
   _settlementModifiers:
   - _currencyType: 0

@@ -48,7 +48,6 @@ namespace SB.Scripts
             CommanderSkillData skillData,
             CommanderSkillRuntimeState runtimeState,
             bool canUse,
-            float currentGauge = float.MaxValue,
             bool isBattleRunning = true)
         {
             bool hasSkill = skillData != null && runtimeState != null;
@@ -84,7 +83,7 @@ namespace SB.Scripts
 
             if (_cooldownText != null)
             {
-                string status = runtimeState.IsActive
+                string status = runtimeState.IsCasting ? "시전 중" : runtimeState.IsActive
                     ? $"{runtimeState.RemainingDuration:0.0}"
                     : runtimeState.RemainingCooldown > 0f
                         ? $"{runtimeState.RemainingCooldown:0.0}"
@@ -93,17 +92,15 @@ namespace SB.Scripts
                 _cooldownText.gameObject.SetActive(string.IsNullOrEmpty(status) == false);
             }
 
-            float gaugeProgress = skillData.GaugeCost > 0f ? Mathf.Clamp01(currentGauge / skillData.GaugeCost) : 1f;
             float cooldownProgress = skillData.Cooldown > 0f ? 1f - Mathf.Clamp01(runtimeState.RemainingCooldown / skillData.Cooldown) : 1f;
-            bool isCharged = gaugeProgress >= 1f && cooldownProgress >= 1f;
-            bool showReady = canUse || (!isBattleRunning && isCharged);
+            bool showReady = canUse || (!isBattleRunning && cooldownProgress >= 1f);
             Color stateColor = runtimeState.IsActive ? activeColor : showReady ? readyColor : chargingColor;
             if (chargeFill != null)
             {
                 chargeFill.color = stateColor;
                 chargeFill.fillAmount = runtimeState.IsActive
                     ? Mathf.Clamp01(runtimeState.RemainingDuration / skillData.Duration)
-                    : Mathf.Min(gaugeProgress, cooldownProgress);
+                    : cooldownProgress;
             }
             if (stateBorder != null) stateBorder.color = stateColor;
             if (_skillIcon != null) _skillIcon.color = showReady || runtimeState.IsActive ? Color.white : new Color(.45f,.5f,.55f);

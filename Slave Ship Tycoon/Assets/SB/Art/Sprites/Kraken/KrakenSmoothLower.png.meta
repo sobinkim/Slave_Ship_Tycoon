@@ -1,0 +1,726 @@
+fileFormatVersion: 2
+guid: f3ce233cab2b4e947986402004415bf6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4269969778726351943
+    second: KrakenSmoothLower_0
+  - first:
+      213: 4663574789625335214
+    second: KrakenSmoothLower_1
+  - first:
+      213: 3897472941239637059
+    second: KrakenSmoothLower_2
+  - first:
+      213: -7075277553029193036
+    second: KrakenSmoothLower_3
+  - first:
+      213: 4296588225831112933
+    second: KrakenSmoothLower_4
+  - first:
+      213: 956192815123083380
+    second: KrakenSmoothLower_5
+  - first:
+      213: -8717491381423794735
+    second: KrakenSmoothLower_6
+  - first:
+      213: -5662253922702313963
+    second: KrakenSmoothLower_7
+  - first:
+      213: 795014235297145389
+    second: KrakenSmoothLower_8
+  - first:
+      213: -755682780083592774
+    second: KrakenSmoothLower_9
+  - first:
+      213: 2682511105597070518
+    second: KrakenSmoothLower_10
+  - first:
+      213: -8272501172144390982
+    second: KrakenSmoothLower_11
+  - first:
+      213: 5675486373149132542
+    second: KrakenSmoothLower_12
+  - first:
+      213: -5182996273244934493
+    second: KrakenSmoothLower_13
+  - first:
+      213: 5571919247284726545
+    second: KrakenSmoothLower_14
+  - first:
+      213: -2924520113557275386
+    second: KrakenSmoothLower_15
+  - first:
+      213: 1031951178828451307
+    second: KrakenSmoothLower_16
+  - first:
+      213: -2385384725713222943
+    second: KrakenSmoothLower_17
+  - first:
+      213: 1038603485960011488
+    second: KrakenSmoothLower_18
+  - first:
+      213: 6358938350736800442
+    second: KrakenSmoothLower_19
+  - first:
+      213: -7648028486004776772
+    second: KrakenSmoothLower_20
+  - first:
+      213: 8725623902410552375
+    second: KrakenSmoothLower_21
+  - first:
+      213: -5541112192888487007
+    second: KrakenSmoothLower_22
+  - first:
+      213: -1429542370535169460
+    second: KrakenSmoothLower_23
+  - first:
+      213: 1619209519654782544
+    second: KrakenSmoothLower_24
+  - first:
+      213: -3548807831793111456
+    second: KrakenSmoothLower_25
+  - first:
+      213: -7753414593366458574
+    second: KrakenSmoothLower_26
+  - first:
+      213: -8828253551651726157
+    second: KrakenSmoothLower_27
+  - first:
+      213: -536383042041387833
+    second: KrakenSmoothLower_28
+  - first:
+      213: -2195423952083315741
+    second: KrakenSmoothLower_29
+  - first:
+      213: 8841837381028130039
+    second: KrakenSmoothLower_30
+  - first:
+      213: 562172661378752424
+    second: KrakenSmoothLower_31
+  - first:
+      213: -4541675355763985207
+    second: KrakenSmoothLower_32
+  - first:
+      213: -6029302522167420148
+    second: KrakenSmoothLower_33
+  - first:
+      213: 1416996203717492058
+    second: KrakenSmoothLower_34
+  - first:
+      213: -5280307841729765628
+    second: KrakenSmoothLower_35
+  - first:
+      213: -4094194534696876002
+    second: KrakenSmoothLower_36
+  - first:
+      213: 2211191398655270033
+    second: KrakenSmoothLower_37
+  - first:
+      213: 7677065682385979082
+    second: KrakenSmoothLower_38
+  - first:
+      213: -6437251301152461272
+    second: KrakenSmoothLower_39
+  - first:
+      213: -2723505672076382725
+    second: KrakenSmoothLower_40
+  - first:
+      213: -3362270195452225451
+    second: KrakenSmoothLower_41
+  - first:
+      213: 3527118720688526699
+    second: KrakenSmoothLower_42
+  - first:
+      213: -8211088789023049367
+    second: KrakenSmoothLower_43
+  - first:
+      213: 4351079097497958305
+    second: KrakenSmoothLower_44
+  - first:
+      213: -2918879822824339794
+    second: KrakenSmoothLower_45
+  - first:
+      213: -6746940785224610886
+    second: KrakenSmoothLower_46
+  - first:
+      213: 2093973026729805258
+    second: KrakenSmoothLower_47
+  - first:
+      213: 2625676960375767577
+    second: KrakenSmoothLower_48
+  - first:
+      213: -7063865440710176744
+    second: KrakenSmoothLower_49
+  - first:
+      213: 814755574461689880
+    second: KrakenSmoothLower_50
+  - first:
+      213: 4212712050020500312
+    second: KrakenSmoothLower_00
+  - first:
+      213: -994493047636357888
+    second: KrakenSmoothLower_01
+  - first:
+      213: -6501747181665532346
+    second: KrakenSmoothLower_02
+  - first:
+      213: 7217966898712901064
+    second: KrakenSmoothLower_03
+  - first:
+      213: 6792797953477444183
+    second: KrakenSmoothLower_04
+  - first:
+      213: -5649993963218952034
+    second: KrakenSmoothLower_05
+  - first:
+      213: -2061862152011938796
+    second: KrakenSmoothLower_06
+  - first:
+      213: 5472853009179532368
+    second: KrakenSmoothLower_07
+  - first:
+      213: -9083334472226798703
+    second: KrakenSmoothLower_08
+  - first:
+      213: -2727026504394338912
+    second: KrakenSmoothLower_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 203.19061
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenSmoothLower_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 939
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6789137, y: 0.1486262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 853ca722a4f867a30800000000000000
+      internalID: 4212712050020500312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_01
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 939
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6773163, y: 0.1486262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d0a0c97d9d232f0800000000000000
+      internalID: -994493047636357888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_02
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 939
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.68210864, y: 0.1486262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646cd61d26725c5a0800000000000000
+      internalID: -6501747181665532346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_03
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 939
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6789137, y: 0.1486262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c57f46e6ae5b2460800000000000000
+      internalID: 7217966898712901064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 626
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6789137, y: 0.1486262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7520608bfbdd44e50800000000000000
+      internalID: 6792797953477444183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_05
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 626
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.66932905, y: 0.14543131}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90ab37ec603791b0800000000000000
+      internalID: -5649993963218952034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_06
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 626
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.68210864, y: 0.1486262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41481850c4bc263e0800000000000000
+      internalID: -2061862152011938796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_07
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 626
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6805112, y: 0.1486262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05cd210c0da73fb40800000000000000
+      internalID: 5472853009179532368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 313
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6805112, y: 0.14543131}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1938cde4c6381f180800000000000000
+      internalID: -9083334472226798703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_09
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 313
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.67571884, y: 0.14543131}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad0088b7d7a72ad0800000000000000
+      internalID: -2727026504394338912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_10
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 313
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6853035, y: 0.14543131}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc572353a13a3520800000000000000
+      internalID: 2682511105597070518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_11
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 313
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.68210864, y: 0.14543131}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abcb456730c223d80800000000000000
+      internalID: -8272501172144390982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6805112, y: 0.14223643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6cf1f49c063ce40800000000000000
+      internalID: 5675486373149132542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_13
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 0
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6805112, y: 0.14223643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aeef05a95c4218b0800000000000000
+      internalID: -5182996273244934493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_14
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 0
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.68370605, y: 0.14223643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b619bb80f635d40800000000000000
+      internalID: 5571919247284726545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenSmoothLower_15
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 0
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.6773163, y: 0.14223643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60dfee493740a67d0800000000000000
+      internalID: -2924520113557275386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenSmoothLower_0: -4269969778726351943
+      KrakenSmoothLower_00: 4212712050020500312
+      KrakenSmoothLower_01: -994493047636357888
+      KrakenSmoothLower_02: -6501747181665532346
+      KrakenSmoothLower_03: 7217966898712901064
+      KrakenSmoothLower_04: 6792797953477444183
+      KrakenSmoothLower_05: -5649993963218952034
+      KrakenSmoothLower_06: -2061862152011938796
+      KrakenSmoothLower_07: 5472853009179532368
+      KrakenSmoothLower_08: -9083334472226798703
+      KrakenSmoothLower_09: -2727026504394338912
+      KrakenSmoothLower_1: 4663574789625335214
+      KrakenSmoothLower_10: 2682511105597070518
+      KrakenSmoothLower_11: -8272501172144390982
+      KrakenSmoothLower_12: 5675486373149132542
+      KrakenSmoothLower_13: -5182996273244934493
+      KrakenSmoothLower_14: 5571919247284726545
+      KrakenSmoothLower_15: -2924520113557275386
+      KrakenSmoothLower_16: 1031951178828451307
+      KrakenSmoothLower_17: -2385384725713222943
+      KrakenSmoothLower_18: 1038603485960011488
+      KrakenSmoothLower_19: 6358938350736800442
+      KrakenSmoothLower_2: 3897472941239637059
+      KrakenSmoothLower_20: -7648028486004776772
+      KrakenSmoothLower_21: 8725623902410552375
+      KrakenSmoothLower_22: -5541112192888487007
+      KrakenSmoothLower_23: -1429542370535169460
+      KrakenSmoothLower_24: 1619209519654782544
+      KrakenSmoothLower_25: -3548807831793111456
+      KrakenSmoothLower_26: -7753414593366458574
+      KrakenSmoothLower_27: -8828253551651726157
+      KrakenSmoothLower_28: -536383042041387833
+      KrakenSmoothLower_29: -2195423952083315741
+      KrakenSmoothLower_3: -7075277553029193036
+      KrakenSmoothLower_30: 8841837381028130039
+      KrakenSmoothLower_31: 562172661378752424
+      KrakenSmoothLower_32: -4541675355763985207
+      KrakenSmoothLower_33: -6029302522167420148
+      KrakenSmoothLower_34: 1416996203717492058
+      KrakenSmoothLower_35: -5280307841729765628
+      KrakenSmoothLower_36: -4094194534696876002
+      KrakenSmoothLower_37: 2211191398655270033
+      KrakenSmoothLower_38: 7677065682385979082
+      KrakenSmoothLower_39: -6437251301152461272
+      KrakenSmoothLower_4: 4296588225831112933
+      KrakenSmoothLower_40: -2723505672076382725
+      KrakenSmoothLower_41: -3362270195452225451
+      KrakenSmoothLower_42: 3527118720688526699
+      KrakenSmoothLower_43: -8211088789023049367
+      KrakenSmoothLower_44: 4351079097497958305
+      KrakenSmoothLower_45: -2918879822824339794
+      KrakenSmoothLower_46: -6746940785224610886
+      KrakenSmoothLower_47: 2093973026729805258
+      KrakenSmoothLower_48: 2625676960375767577
+      KrakenSmoothLower_49: -7063865440710176744
+      KrakenSmoothLower_5: 956192815123083380
+      KrakenSmoothLower_50: 814755574461689880
+      KrakenSmoothLower_6: -8717491381423794735
+      KrakenSmoothLower_7: -5662253922702313963
+      KrakenSmoothLower_8: 795014235297145389
+      KrakenSmoothLower_9: -755682780083592774
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

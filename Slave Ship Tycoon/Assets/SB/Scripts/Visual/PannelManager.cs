@@ -30,6 +30,13 @@ namespace SB.Scripts.Visual
         public bool IsFleetClosingToUpgrade { get; private set; }
         public bool IsFleetOpening { get; private set; }
 
+        public GameObject GetPanelRoot(PanelType type)
+        {
+            foreach (PanelInfo info in _panelInfo)
+                if (info.type == type) return info.panel != null ? info.panel.PanelRoot : null;
+            return null;
+        }
+
         public void SetFleetClosingToUpgrade(bool closing)
         {
             if (IsFleetClosingToUpgrade == closing) return;
@@ -55,7 +62,11 @@ namespace SB.Scripts.Visual
 
         public void ClickPanelButton(PanelType type)
         {
-            if (type == PanelType.Fleet && currentPanel == PanelType.Fleet) return;
+            if (currentPanel == PanelType.Fleet)
+            {
+                if (type == PanelType.Fleet) return;
+                if (GetPanelRoot(PanelType.Fleet)?.GetComponent<SB.UI.Fleet.FleetToolkitScreen>() is { CanClose: false }) return;
+            }
             IsFleetOpening = type == PanelType.Fleet;
             if (type == PanelType.Fleet && currentPanel != PanelType.Fleet)
                 panelBeforeFleet = currentPanel;

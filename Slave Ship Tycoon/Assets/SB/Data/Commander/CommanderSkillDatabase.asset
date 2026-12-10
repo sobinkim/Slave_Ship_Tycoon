@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: CommanderSkillDatabase
   m_EditorClassIdentifier: 
   _skills:
-  - {fileID: 11400000, guid: a3ee701b20359c44b977ceafc76a2438, type: 2}
-  - {fileID: 11400000, guid: 7781e32d27ee1b348981401d85708abc, type: 2}
+  - {fileID: 11400000, guid: 47bd474c855270244ba0f4d8a04bc7e8, type: 2}
+  - {fileID: 11400000, guid: 218ad5b2ef07b774a97580522a5d3172, type: 2}
+  - {fileID: 11400000, guid: 832b97440c9b856428025c18d9de7ef4, type: 2}
+  - {fileID: 11400000, guid: 0dee7167de1d4e908acb27ab3c3d5abe, type: 2}
+  - {fileID: 11400000, guid: 215b10740af103e47ac3115e5500b360, type: 2}
+  - {fileID: 11400000, guid: 66c2f2276ea8433eba6311a92787b7bd, type: 2}
+  - {fileID: 11400000, guid: 195e887656e69444681dc0f533772d23, type: 2}

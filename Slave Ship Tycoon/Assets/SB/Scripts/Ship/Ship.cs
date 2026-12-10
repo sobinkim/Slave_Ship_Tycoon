@@ -21,6 +21,14 @@ namespace SB.Scripts
         Dead
     }
 
+    public enum EscortFormationType
+    {
+        Normal,
+        Defense,
+        Raid,
+        Support
+    }
+
     [System.Flags]
     public enum ShipRole
     {
@@ -46,6 +54,8 @@ namespace SB.Scripts
         private ShipType _myShipType;
 
         [SerializeField] private ShipRole _shipRole;
+        [SerializeField, Tooltip("함대 타입 시너지에 사용하는 호위함 분류입니다.")]
+        private EscortFormationType escortFormationType;
         [Header("Targeting")]
         [SerializeField, Tooltip("습격함·연막함처럼 보호 중인 함선도 직접 겨냥할 수 있는 함선에 사용합니다.")]
         private bool canTargetProtectedShips;
@@ -60,6 +70,8 @@ namespace SB.Scripts
         private Fleet.Effects.FleetEffectReceiver effectReceiver;
         public bool IsDirectTargetProtected => effectReceiver != null && effectReceiver.BlocksDirectTargeting;
 
+        public ShipRole Role => _shipRole;
+        public EscortFormationType FormationType => escortFormationType;
         public MyShipData myShipData;
         public bool HasSailingPresentationOverride { get; private set; }
         public float SailingPresentationStrength { get; private set; }
@@ -110,12 +122,32 @@ namespace SB.Scripts
             ? SmokeCloud.HitChanceMultiplier : 1f;
         public bool FinishesAttackAnimationWithoutTarget => _attackCompo != null && _attackCompo.FinishesAnimationWithoutTarget;
         public bool TicksAttackCooldownWithoutTarget => _attackCompo != null && _attackCompo.TicksCooldownWithoutTarget;
-        public bool CanAttack => _attackCompo != null && _attackCompo.CanAttack;
+        public bool CanAttack => CombatMotionSpeed > 0f && _attackCompo != null && _attackCompo.CanAttack;
+        private float combatMotionSpeed = 1f;
+        internal float PassiveFreezeUntil { get; set; }
+        internal bool IsFrostFrozen { get; private set; }
+        internal float FrostMovementMultiplier { get; private set; } = 1f;
+        internal float FrostAttackSpeedMultiplier { get; private set; } = 1f;
+        private float netSnareUntil;
+
+        internal void ApplyNetSnare(float seconds) =>
+            netSnareUntil = Mathf.Max(netSnareUntil, Time.time + seconds);
+        protected float CombatPresentationSpeed =>
+            IsFrostFrozen || Time.time < Mathf.Max(PassiveFreezeUntil, netSnareUntil) ? 0f : combatMotionSpeed;
+
+        internal float CombatMotionSpeed
+        {
+            get => this is Enemy { IsPulledUnderwater: true } ? 0f : CombatPresentationSpeed;
+            set => combatMotionSpeed = value;
+        }
         public bool CanTargetProtectedShips => canTargetProtectedShips;
         
         
         protected virtual void OnEnable()
         {
+            PassiveFreezeUntil = 0f;
+            ClearFrost();
+            netSnareUntil = 0f;
             ClearSailingPresentation();
             CanEngageOpponents = true;
             myShipData = new MyShipData();
@@ -149,7 +181,8 @@ namespace SB.Scripts
 
         protected void UpdateShipState()
         {
-            _stateMachine?.Update();
+            if (CombatMotionSpeed > 0f || IsDead)
+                _stateMachine?.Update();
         }
 
         public void ChangeState(ShipStateType state)
@@ -175,7 +208,7 @@ namespace SB.Scripts
 
         public void TickAttackCooldown(float deltaTime)
         {
-            _attackCompo?.TickCooldown(deltaTime);
+            _attackCompo?.TickCooldown(deltaTime * CombatMotionSpeed);
         }
 
         public void ApplyAttackAnimationSpeed()
@@ -193,22 +226,9 @@ namespace SB.Scripts
             _attackCompo?.ResetAttackAnimationSpeed();
         }
 
-        public void SetCommanderTargetColumn(int targetColumn)
-        {
-            TargetSelector targetSelector = GetCompo<TargetSelector>();
-            targetSelector?.SetCommanderTargetColumn(targetColumn);
-            _attackCompo?.ForceRetarget();
-        }
-
-        public void ClearCommanderTargetCommand()
-        {
-            TargetSelector targetSelector = GetCompo<TargetSelector>();
-            targetSelector?.ClearCommanderTargetCommand();
-            _attackCompo?.ForceRetarget();
-        }
-
         public virtual void OnSpawnedFromPool()
         {
+            ClearFrost();
             CanEngageOpponents = true;
             ClearSailingPresentation();
             SmokeCloud?.Release();
@@ -222,8 +242,9 @@ namespace SB.Scripts
             PrepareEncounterState();
         }
 
-        public void PrepareForRecovery()
+        public void PrepareForRecovery(bool wonBattle = true)
         {
+            if (wonBattle) _attackCompo?.FinishPendingAttackOnVictory();
             _attackCompo?.ResetAttackState();
 
             if (IsDead)
@@ -232,31 +253,47 @@ namespace SB.Scripts
             ChangeState(ShipStateType.Idle);
         }
 
-        public void PrepareForNextBattle()
+        internal void ReviveForFormation(float healthRatio)
         {
-            if (IsDead)
-            {
-                _healthCompo.ResetHealth();
-                var animator = _animator.RuntimeAnimator;
-                if (animator != null)
-                {
-                    animator.Rebind();
-                    animator.Update(0f);
-                }
-            }
+            if (!IsDead) return;
 
-            PrepareEncounterState();
+            _healthCompo.ResetHealth(healthRatio);
+            var animator = _animator?.RuntimeAnimator;
+            if (animator != null)
+            {
+                animator.Rebind();
+                animator.Update(0f);
+            }
+            ChangeState(ShipStateType.Idle);
         }
 
         public virtual void OnDespawnedToPool()
         {
+            ClearFrost();
             CanEngageOpponents = true;
             ClearSailingPresentation();
             SmokeCloud?.Release();
-            ClearCommanderTargetCommand();
-            GetCompo<ShipCombatStatCompo>()?.ClearCommanderModifiers();
+            var combatStats = GetCompo<ShipCombatStatCompo>();
+            combatStats?.SetCommanderAttackSpeedMultiplier(1f);
+            combatStats?.SetPassiveAttackSpeedMultiplier(1f);
+            combatStats?.SetOrchestraAttackSpeedMultiplier(1f);
+            combatStats?.SetCommanderProjectileSpeedMultiplier(1f);
             _attackCompo?.ResetAttackState();
         }
+
+        internal void SetFrostState(bool frozen, float movementMultiplier, float attackSpeedMultiplier)
+        {
+            FrostMovementMultiplier = movementMultiplier;
+            if (IsFrostFrozen == frozen && FrostAttackSpeedMultiplier == attackSpeedMultiplier)
+                return;
+
+            float previousAttackSpeed = _attackCompo?.FinalAttackSpeed ?? 1f;
+            IsFrostFrozen = frozen;
+            FrostAttackSpeedMultiplier = attackSpeedMultiplier;
+            _attackCompo?.RefreshAttackSpeed(previousAttackSpeed);
+        }
+
+        internal virtual void ClearFrost() => SetFrostState(false, 1f, 1f);
         
         
     }

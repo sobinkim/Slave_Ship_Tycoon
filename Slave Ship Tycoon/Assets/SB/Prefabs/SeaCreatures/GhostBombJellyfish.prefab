@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7220766559601943723
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242391643787353248, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7493460982442824982, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7493460982442824982, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.255
+      objectReference: {fileID: 0}
+    - target: {fileID: 8278931380935692934, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: waterlineLocalY
+      value: -0.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8278931380935692934, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: pufferFoldedSprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8278931380935692934, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: blinkFrames.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: kind
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: maxHealth
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: strikeSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ac18c2ad3be5f5d4bbacebc14acb7fa5, type: 3}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: pufferBlastDamage
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: anticipationSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 6e1c8b084aaaabf4e82a252bbc5f3b5e, type: 3}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: lanternEyeAnchor.x
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: lanternEyeAnchor.y
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630207918489776119, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: pufferWarningSeconds
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8848866303605860861, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: acd26fef3f5854149bb7e68319b22c6f, type: 3}
+    - target: {fileID: 8932575538996093287, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}
+      propertyPath: m_Name
+      value: GhostBombJellyfish
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 11333e8a58db44438f3d7d529d79c2c5, type: 3}

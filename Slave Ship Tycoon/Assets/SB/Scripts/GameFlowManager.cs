@@ -14,12 +14,7 @@ namespace SB.Scripts
     {
         [Header("References")]
         [SerializeField] private ChapterDatabase chapterDatabase;
-        [SerializeField, Tooltip("보스 처치 후 운송 해역으로 진입할 때 저장된 적재 설정을 실제 운송 화물로 복사합니다.")]
-        private CargoManager cargoManager;
-        [SerializeField, Tooltip("운송 화물의 시세 연출을 마친 뒤 다음 전투를 시작합니다.")]
-        private SB.UI.InGame.InGameToolkitScreen transportPresentation;
-        [SerializeField, Tooltip("시세 연출 중 다음 항로의 출항 연출을 진행할 함대 스포너입니다.")]
-        private StageSpawnManager stageSpawner;
+        [SerializeField] private StageSpawnManager stageSpawner;
         [SerializeField] private SB.Scripts.Visual.BossBattlePresentation bossPresentation;
         private Coroutine bossVictoryRoutine;
         private int currentChapter = 1;
@@ -28,14 +23,11 @@ namespace SB.Scripts
         private ChapterRouteType currentRouteType;
         private bool currentBattleIsBoss;
         private Coroutine _stageRestartRoutine;
-        private bool hasSuspendedTransport;
-        private int suspendedTransportChapter;
-        private int suspendedTransportStage;
         private bool isChapterTransitionPending;
         public bool IsPursuitActive { get; private set; }
         public bool IsContentTestActive { get; private set; }
         public bool CanStartPursuit => !IsPursuitActive && !IsContentTestActive && !currentBattleIsBoss &&
-            !isChapterTransitionPending && currentRouteType == ChapterRouteType.Obtain;
+            !isChapterTransitionPending && currentRouteType == ChapterRouteType.Obtain && HasCombatFleet;
 
         public bool TryEnterPursuit()
         {
@@ -54,7 +46,7 @@ namespace SB.Scripts
 #if UNITY_EDITOR
         public bool TryBeginContentTest()
         {
-            if (!CanStartPursuit || (transportPresentation != null && transportPresentation.IsTransportBonusPlaying))
+            if (!CanStartPursuit)
                 return false;
             CancelQueuedStageRestart();
             IsContentTestActive = true;
@@ -69,23 +61,9 @@ namespace SB.Scripts
         }
 #endif
 
-        public bool HasSuspendedTransport => hasSuspendedTransport;
-        public int SuspendedTransportChapter => suspendedTransportChapter;
-        public int SuspendedTransportStage => suspendedTransportStage;
+        public bool HasCombatFleet => stageSpawner == null || stageSpawner.HasConfiguredEscorts;
 
-        public bool CanReturnToFarming => !IsContentTestActive && currentRouteType == ChapterRouteType.Sell &&
-            !hasSuspendedTransport && !isChapterTransitionPending &&
-            (transportPresentation == null || !transportPresentation.IsTransportBonusPlaying) &&
-            HasFarmingChapter(currentChapter - 1);
-
-        public bool CanResumeTransport => !IsContentTestActive && hasSuspendedTransport && !isChapterTransitionPending &&
-            currentRouteType == ChapterRouteType.Obtain && currentChapter == suspendedTransportChapter - 1 &&
-            chapterDatabase != null &&
-            chapterDatabase.TryGetChapter(suspendedTransportChapter, out ChapterContainer chapter) &&
-            chapter.RouteType == ChapterRouteType.Sell &&
-            chapterDatabase.TryGetStage(suspendedTransportChapter, suspendedTransportStage, out StageEnemyLayout _);
-
-        public bool CanStartBossBattle => !IsPursuitActive && !IsContentTestActive && !hasSuspendedTransport && !isChapterTransitionPending &&
+        public bool CanStartBossBattle => HasCombatFleet && !IsPursuitActive && !IsContentTestActive && !isChapterTransitionPending &&
             !currentBattleIsBoss && chapterDatabase != null &&
             chapterDatabase.TryGetChapter(currentChapter, out ChapterContainer chapter) &&
             chapter.RouteType == ChapterRouteType.Obtain &&
@@ -93,18 +71,20 @@ namespace SB.Scripts
 
         private void Awake()
         {
-            if (chapterDatabase == null || cargoManager == null)
-                Debug.LogError("GameFlowManager requires a chapter database and cargo manager.", this);
+            if (chapterDatabase == null)
+                Debug.LogError("GameFlowManager requires a chapter database.", this);
         }
 
         private void OnEnable()
         {
+            Bus<PlayerFleetFormationChangedEvent>.OnEvent += OnFleetFormationChanged;
             Bus<StageBattleEndedEvent>.OnEvent += UpdateCurrentChapterData;
             Bus<AffterStageClearEvent>.OnEvent += HandleAfterStageClear;
         }
 
         private void OnDisable()
         {
+            Bus<PlayerFleetFormationChangedEvent>.OnEvent -= OnFleetFormationChanged;
             Bus<StageBattleEndedEvent>.OnEvent -= UpdateCurrentChapterData;
             Bus<AffterStageClearEvent>.OnEvent -= HandleAfterStageClear;
 
@@ -113,8 +93,7 @@ namespace SB.Scripts
         }
         private void Update()
         {
-            if (!isChapterTransitionPending && _stageRestartRoutine == null && Time.timeScale > 0f && Input.GetKeyDown(KeyCode.Space) &&
-                (transportPresentation == null || !transportPresentation.IsTransportBonusPlaying))
+            if (!isChapterTransitionPending && _stageRestartRoutine == null && Time.timeScale > 0f && Input.GetKeyDown(KeyCode.Space))
                 StartStage();
         }
 
@@ -160,10 +139,18 @@ namespace SB.Scripts
             RaiseStageStartedEvent();
         }
 
+        private void OnFleetFormationChanged(PlayerFleetFormationChangedEvent evt)
+        {
+            if (evt.CurrentEscort == null || !CanStartPursuit || stageSpawner == null || stageSpawner.HasSpawnedEscorts)
+                return;
+
+            QueueStartStage();
+        }
+
         public void StartBossBattle()
         {
-            if (IsPursuitActive || IsContentTestActive) return;
-            if (currentBattleIsBoss || hasSuspendedTransport || isChapterTransitionPending)
+            if (!HasCombatFleet || IsPursuitActive || IsContentTestActive) return;
+            if (currentBattleIsBoss || isChapterTransitionPending)
                 return;
 
             if (chapterDatabase == null ||
@@ -185,12 +172,6 @@ namespace SB.Scripts
                 return;
             }
 
-            if (cargoManager == null || !cargoManager.HasValidLoadout)
-            {
-                Debug.LogWarning("Choose a valid cargo loadout within capacity before challenging the boss.", this);
-                return;
-            }
-
             CancelQueuedStageRestart();
 
             currentRouteType = chapter.RouteType;
@@ -200,39 +181,6 @@ namespace SB.Scripts
 
             Debug.Log($"Chapter {currentChapter} boss battle started.", this);
             RaiseStageStartedEvent();
-        }
-
-        public bool ReturnToFarming()
-        {
-            if (!CanReturnToFarming)
-                return false;
-
-            CancelQueuedStageRestart();
-            suspendedTransportChapter = currentChapter;
-            suspendedTransportStage = currentStage;
-            hasSuspendedTransport = true;
-            currentChapter = suspendedTransportChapter - 1;
-            currentStage = 1;
-
-            // Keep the manifest, market prices and departure equipment snapshot for resuming.
-            StartStage();
-            return true;
-        }
-
-        public bool ResumeTransport()
-        {
-            if (!CanResumeTransport)
-                return false;
-
-            CancelQueuedStageRestart();
-            currentChapter = suspendedTransportChapter;
-            currentStage = suspendedTransportStage;
-            hasSuspendedTransport = false;
-            suspendedTransportChapter = suspendedTransportStage = 0;
-
-            // This resumes the existing departure; SellChapterStartedEvent would reset its value.
-            StartStage();
-            return true;
         }
 
         private bool HasFarmingChapter(int chapterNumber)
@@ -278,9 +226,9 @@ namespace SB.Scripts
             }
         }
 
-        private void StageFail()
+        private void StageFail(bool bossTimeExpired)
         {
-            Bus<StageFailedEvent>.Raise(new StageFailedEvent(currentChapter, currentStage,currentBattleIsBoss));
+            Bus<StageFailedEvent>.Raise(new StageFailedEvent(currentChapter, currentStage, currentBattleIsBoss, bossTimeExpired));
 
             if (currentRouteType == ChapterRouteType.Obtain)
             {
@@ -338,7 +286,7 @@ namespace SB.Scripts
             }
             else
             {
-                StageFail();
+                StageFail(evt.BossTimeExpired);
             }
 
             QueueStartStage();
@@ -370,49 +318,33 @@ namespace SB.Scripts
         {
             if (IsPursuitActive || IsContentTestActive) return;
             isChapterTransitionPending = false;
-            if (evt.ClearChapterType == ChapterRouteType.Sell)
+            int nextChapter = int.MaxValue;
+            if (chapterDatabase != null)
+                foreach (ChapterContainer chapter in chapterDatabase.Chapters)
+                    if (chapter != null && chapter.RouteType == ChapterRouteType.Obtain &&
+                        chapter.Chapter > currentChapter && chapter.Chapter < nextChapter &&
+                        HasFarmingChapter(chapter.Chapter))
+                        nextChapter = chapter.Chapter;
+
+            if (nextChapter != int.MaxValue)
             {
-                Bus<SellChapterCompletedEvent>.Raise(
-                    new SellChapterCompletedEvent(evt.Chapter));
+                currentChapter = nextChapter;
+                Bus<ObtainChapterStartedEvent>.Raise(new ObtainChapterStartedEvent(currentChapter));
             }
 
-            currentChapter++;
             currentStage = 1;
-
-            if (chapterDatabase == null)
-                return;
-
-            if (chapterDatabase.TryGetChapter(currentChapter, out ChapterContainer chapter) &&
-                chapter.RouteType == ChapterRouteType.Obtain)
-            {
-                Bus<ObtainChapterStartedEvent>.Raise(
-                    new ObtainChapterStartedEvent(currentChapter));
-            }
-            else if (chapter != null && chapter.RouteType == ChapterRouteType.Sell)
-            {
-                // The manifest must exist before market prices and settlement snapshot subscribers run.
-                if (cargoManager == null || !cargoManager.PrepareTransportCargo())
-                {
-                    Debug.LogError("Transport chapter could not prepare its cargo manifest.", this);
-                    return;
-                }
-
-                Bus<SellChapterStartedEvent>.Raise(
-                    new SellChapterStartedEvent(currentChapter));
-            }
-
             QueueStartStage();
         }
 
         private void QueueStartStage()
         {
+            if (!isActiveAndEnabled) return;
             CancelQueuedStageRestart();
             _stageRestartRoutine = StartCoroutine(StartStageNextFrame());
         }
 
         private void CancelQueuedStageRestart()
         {
-            stageSpawner?.CancelTransportDeparture();
             if (_stageRestartRoutine == null)
                 return;
 
@@ -423,12 +355,8 @@ namespace SB.Scripts
         private IEnumerator StartStageNextFrame()
         {
             yield return null;
-            if (currentRouteType == ChapterRouteType.Sell && transportPresentation != null &&
-                transportPresentation.isActiveAndEnabled && transportPresentation.IsTransportBonusPlaying)
-                stageSpawner?.PlayTransportDeparture();
             while (Time.timeScale == 0f ||
-                (currentRouteType == ChapterRouteType.Sell && transportPresentation != null &&
-                transportPresentation.isActiveAndEnabled && transportPresentation.IsTransportBonusPlaying))
+                (stageSpawner != null && stageSpawner.HasSinkingFlyingFish))
                 yield return null;
             _stageRestartRoutine = null;
             StartStage();

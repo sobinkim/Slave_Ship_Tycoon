@@ -99,6 +99,8 @@ namespace SB.Scripts.Visual
         [SerializeField, Min(.1f)] private float wreckSinkSeconds = 1.4f;
 
         private enum Presentation { None, Introduction, Victory }
+        private bool krakenIntroduction;
+        private float krakenIntroductionAge;
         private sealed class LootCrate
         {
             public SpriteRenderer Renderer, Contact;
@@ -140,7 +142,8 @@ namespace SB.Scripts.Visual
         public event System.Action<Enemy> BossChanged;
         public Enemy CurrentBoss => boss != null && boss.SpawnGeneration == bossGeneration && !boss.IsDead ? boss : null;
         public bool IsIntroductionPlaying => mode == Presentation.Introduction;
-        public float IntroBossFocusWeight => IsIntroductionPlaying && director != null
+        public float IntroBossFocusWeight => IsIntroductionPlaying && krakenIntroduction
+            ? Mathf.Clamp01(krakenIntroductionAge / .3f) : IsIntroductionPlaying && director != null
             ? Mathf.Clamp01(bossFocusWeight.Evaluate((float)director.time)) : 0f;
         public float IntroWindStrength => IsIntroductionPlaying && director != null
             ? Mathf.Clamp01(introWindStrength.Evaluate((float)director.time)) : 0f;
@@ -179,6 +182,15 @@ namespace SB.Scripts.Visual
             foreach (Ship ship in battle.EscortShips) SetMoving(ship, true);
             foreach (Enemy enemy in battle.EnemySpawnData.Enemies) SetMoving(enemy, true);
             Bus<StartEncounterSequence>.Raise(new StartEncounterSequence());
+            if (focus is SB.Scripts.Boss.Kraken.KrakenPartEnemy)
+            {
+                // Submerged parts emerge in place instead of sailing in like a ship fleet.
+                krakenIntroduction = true;
+                krakenIntroductionAge = 0f;
+                enemyFleetRoot.position = enemyCombatOrigin;
+                parallaxLayers?.SetTravelStrength(0f);
+                return true;
+            }
             Play(introduction);
             ApplyFleet();
             return true;
@@ -217,6 +229,12 @@ namespace SB.Scripts.Visual
                 UpdateLoot();
             }
             if (!IsPlaying) return;
+            if (krakenIntroduction && mode == Presentation.Introduction)
+            {
+                krakenIntroductionAge += Time.deltaTime;
+                if (krakenIntroductionAge >= 2.3f) CompletePresentation();
+                return;
+            }
             if (mode == Presentation.Victory)
             {
                 victoryRemainingSeconds -= Time.deltaTime;
@@ -291,6 +309,7 @@ namespace SB.Scripts.Visual
         private void CompletePresentation()
         {
             bool wasIntroduction = mode == Presentation.Introduction;
+            krakenIntroduction = false;
             VictoryCompleted = mode == Presentation.Victory;
             mode = Presentation.None;
             ClearBossThreat();
@@ -330,6 +349,8 @@ namespace SB.Scripts.Visual
             var sourceAnimator = defeated.GetCompo<EntityAnimator>()?.RuntimeAnimator;
             SpriteRenderer[] renderers = sourceAnimator != null
                 ? sourceAnimator.GetComponentsInChildren<SpriteRenderer>() : defeated.GetComponentsInChildren<SpriteRenderer>();
+            if (defeated is SB.Scripts.Boss.Kraken.KrakenPartEnemy)
+                renderers = System.Array.Empty<SpriteRenderer>(); // The boss already played its own sinking motion.
             Bounds bounds = new Bounds(wreckOrigin, Vector3.zero);
             bool hasBounds = false;
             foreach (SpriteRenderer source in renderers)
@@ -566,6 +587,7 @@ namespace SB.Scripts.Visual
 
         public void Cancel()
         {
+            krakenIntroduction = false;
             BossChanged?.Invoke(null);
             ClearBossThreat();
             bool wasIntroduction = mode == Presentation.Introduction;

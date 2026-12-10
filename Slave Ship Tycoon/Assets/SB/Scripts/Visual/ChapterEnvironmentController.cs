@@ -7,7 +7,10 @@ namespace SB.Scripts.Visual
     [DisallowMultipleComponent, DefaultExecutionOrder(-70)]
     public sealed class ChapterEnvironmentController : MonoBehaviour
     {
+        private static readonly int StarlightViewportOffsetXId = Shader.PropertyToID("_StarlightViewportOffsetX");
         [SerializeField] private ChapterDatabase chapterDatabase;
+        [SerializeField, Tooltip("별이 깔린 하늘에 충격 흔들림을 전달하는 카메라입니다.")]
+        private CameraImpactShake cameraImpactShake;
         [SerializeField] private SpriteRenderer[] skyRenderers = Array.Empty<SpriteRenderer>();
         [SerializeField] private SpriteRenderer[] distantRenderers = Array.Empty<SpriteRenderer>();
         [SerializeField, Tooltip("주간 바다만 연결합니다. 현상금 추적의 밤 배경은 별도 제어를 유지합니다.")]
@@ -16,7 +19,11 @@ namespace SB.Scripts.Visual
         private RendererState[] skyDefaults;
         private RendererState[] distantDefaults;
         private RendererState[] seaDefaults;
+        private MaterialPropertyBlock skyProperties;
         public ChapterEnvironmentProfile CurrentProfile { get; private set; }
+        internal SpriteRenderer[] SkyRenderers => skyRenderers;
+        internal SpriteRenderer[] DistantRenderers => distantRenderers;
+        internal SpriteRenderer[] SeaRenderers => seaRenderers;
 
         private struct RendererState
         {
@@ -33,12 +40,32 @@ namespace SB.Scripts.Visual
             seaDefaults = Capture(seaRenderers);
         }
 
-        private void OnEnable() => Bus<StageStartedEvent>.OnEvent += HandleStageStarted;
+        private void OnEnable()
+        {
+            Bus<StageStartedEvent>.OnEvent += HandleStageStarted;
+            if (cameraImpactShake == null) return;
+            cameraImpactShake.ImpactViewportOffsetChanged += ApplySkyShake;
+            ApplySkyShake(cameraImpactShake.ImpactViewportOffset);
+        }
 
         private void OnDisable()
         {
             Bus<StageStartedEvent>.OnEvent -= HandleStageStarted;
+            if (cameraImpactShake != null) cameraImpactShake.ImpactViewportOffsetChanged -= ApplySkyShake;
+            ApplySkyShake(Vector2.zero);
             Apply(null);
+        }
+
+        private void ApplySkyShake(Vector2 viewportOffset)
+        {
+            skyProperties ??= new MaterialPropertyBlock();
+            foreach (SpriteRenderer renderer in skyRenderers)
+            {
+                if (renderer == null) continue;
+                renderer.GetPropertyBlock(skyProperties);
+                skyProperties.SetFloat(StarlightViewportOffsetXId, viewportOffset.x);
+                renderer.SetPropertyBlock(skyProperties);
+            }
         }
 
         private void HandleStageStarted(StageStartedEvent evt)

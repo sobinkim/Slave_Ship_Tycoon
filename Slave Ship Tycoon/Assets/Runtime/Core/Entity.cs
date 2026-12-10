@@ -22,7 +22,8 @@ namespace SB.Core
         }
 
         public bool IsDead { get; set; }
-        public bool IsInvincible { get; private set; }
+        private bool isInvincible;
+        public virtual bool IsInvincible => isInvincible;
 
         protected virtual void Awake()
         {
@@ -127,7 +128,7 @@ namespace SB.Core
 
         public void SetInvincible(bool isInvincible)
         {
-            IsInvincible = isInvincible;
+            this.isInvincible = isInvincible;
         }
     }
 }

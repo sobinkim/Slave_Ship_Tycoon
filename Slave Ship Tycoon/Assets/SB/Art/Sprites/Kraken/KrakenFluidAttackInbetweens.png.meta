@@ -1,0 +1,1090 @@
+fileFormatVersion: 2
+guid: d3fa062a80851b34b94a98240db1266d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1469112603122687204
+    second: KrakenFluidAttackInbetweens_0
+  - first:
+      213: -8227297835148944537
+    second: KrakenFluidAttackInbetweens_1
+  - first:
+      213: 8188935560807944000
+    second: KrakenFluidAttackInbetweens_2
+  - first:
+      213: -8202849225930404873
+    second: KrakenFluidAttackInbetweens_3
+  - first:
+      213: 4653485033381480849
+    second: KrakenFluidAttackInbetweens_4
+  - first:
+      213: -2185918460243465327
+    second: KrakenFluidAttackInbetweens_5
+  - first:
+      213: -5300917136554766721
+    second: KrakenFluidAttackInbetweens_6
+  - first:
+      213: 4168547486962064752
+    second: KrakenFluidAttackInbetweens_7
+  - first:
+      213: -74643140302013589
+    second: KrakenFluidAttackInbetweens_8
+  - first:
+      213: 2482682224922115543
+    second: KrakenFluidAttackInbetweens_9
+  - first:
+      213: -6675287604291641822
+    second: KrakenFluidAttackInbetweens_10
+  - first:
+      213: -1718093125384939420
+    second: KrakenFluidAttackInbetweens_11
+  - first:
+      213: 810231060766120459
+    second: KrakenFluidAttackInbetweens_12
+  - first:
+      213: -5095163496341262135
+    second: KrakenFluidAttackInbetweens_13
+  - first:
+      213: 3634821623962447385
+    second: KrakenFluidAttackInbetweens_14
+  - first:
+      213: 5320440998600631214
+    second: KrakenFluidAttackInbetweens_15
+  - first:
+      213: -8636541835515580867
+    second: KrakenFluidAttackInbetweens_16
+  - first:
+      213: 7277938749871018348
+    second: KrakenFluidAttackInbetweens_17
+  - first:
+      213: 7671621452658139902
+    second: KrakenFluidAttackInbetweens_18
+  - first:
+      213: -3720323419362000905
+    second: KrakenFluidAttackInbetweens_19
+  - first:
+      213: -2073697572443092979
+    second: KrakenFluidAttackInbetweens_20
+  - first:
+      213: -3772353500322860783
+    second: KrakenFluidAttackInbetweens_21
+  - first:
+      213: 2824784400244528231
+    second: KrakenFluidAttackInbetweens_22
+  - first:
+      213: -1347680771728095098
+    second: KrakenFluidAttackInbetweens_23
+  - first:
+      213: -2626606810669456978
+    second: KrakenFluidAttackInbetweens_24
+  - first:
+      213: -5004147939620195489
+    second: KrakenFluidAttackInbetweens_25
+  - first:
+      213: -6593194863527041189
+    second: KrakenFluidAttackInbetweens_26
+  - first:
+      213: -6003441278883697874
+    second: KrakenFluidAttackInbetweens_27
+  - first:
+      213: 5756556566551435974
+    second: KrakenFluidAttackInbetweens_28
+  - first:
+      213: 1222024901907958623
+    second: KrakenFluidAttackInbetweens_29
+  - first:
+      213: 7505798174241476831
+    second: KrakenFluidAttackInbetweens_30
+  - first:
+      213: -4525810227669289524
+    second: KrakenFluidAttackInbetweens_31
+  - first:
+      213: 5398425647882568753
+    second: KrakenFluidAttack_Between_00
+  - first:
+      213: 6029730755145675736
+    second: KrakenFluidAttack_Between_01
+  - first:
+      213: -6897108553134651311
+    second: KrakenFluidAttack_Between_02
+  - first:
+      213: 2604160905208801731
+    second: KrakenFluidAttack_Between_03
+  - first:
+      213: -4234280734311054457
+    second: KrakenFluidAttack_Between_04
+  - first:
+      213: -134297681482392376
+    second: KrakenFluidAttack_Between_05
+  - first:
+      213: -4201146524383093401
+    second: KrakenFluidAttack_Between_06
+  - first:
+      213: 2910905020104767103
+    second: KrakenFluidAttack_Between_07
+  - first:
+      213: 1394019942334444104
+    second: KrakenFluidAttack_Between_08
+  - first:
+      213: -1264971867118282317
+    second: KrakenFluidAttack_Between_09
+  - first:
+      213: 6146583049025459855
+    second: KrakenFluidAttack_Between_10
+  - first:
+      213: 2321822541357934301
+    second: KrakenFluidAttack_Between_11
+  - first:
+      213: 5985638768381868720
+    second: KrakenFluidAttack_Between_12
+  - first:
+      213: 9093128467471628030
+    second: KrakenFluidAttack_Between_13
+  - first:
+      213: -9121716491767098052
+    second: KrakenFluidAttack_Between_14
+  - first:
+      213: -743122838175850659
+    second: KrakenFluidAttack_Between_15
+  - first:
+      213: -1112780704945863711
+    second: KrakenFluidAttack_Between_16
+  - first:
+      213: 4361625745719749549
+    second: KrakenFluidAttack_Between_17
+  - first:
+      213: -900039814120509104
+    second: KrakenFluidAttack_Between_18
+  - first:
+      213: -7837474965061028925
+    second: KrakenFluidAttack_Between_19
+  - first:
+      213: -3354545980189740612
+    second: KrakenFluidAttack_Between_20
+  - first:
+      213: 4304561713109838362
+    second: KrakenFluidAttack_Between_21
+  - first:
+      213: -5856659534288257694
+    second: KrakenFluidAttack_Between_22
+  - first:
+      213: 2768945218249604241
+    second: KrakenFluidAttack_Between_23
+  - first:
+      213: -8809837556036648309
+    second: KrakenFluidAttack_Between_24
+  - first:
+      213: 6693438798286296197
+    second: KrakenFluidAttack_Between_25
+  - first:
+      213: -7854046932131673954
+    second: KrakenFluidAttack_Between_26
+  - first:
+      213: 5425480398835724705
+    second: KrakenFluidAttack_Between_27
+  - first:
+      213: -5357865234158264640
+    second: KrakenFluidAttack_Between_28
+  - first:
+      213: 6574383462972885017
+    second: KrakenFluidAttack_Between_29
+  - first:
+      213: 2540466820850315295
+    second: KrakenFluidAttack_Between_30
+  - first:
+      213: 9144025460689047022
+    second: KrakenFluidAttack_Between_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 158.36916
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1340660568f0bea40800000000000000
+      internalID: 5398425647882568753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_01
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3b4b7cc28eda350800000000000000
+      internalID: 6029730755145675736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_02
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158c919305c8840a0800000000000000
+      internalID: -6897108553134651311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_03
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c92eecbb86d32420800000000000000
+      internalID: 2604160905208801731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_04
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7830c183b10dc35c0800000000000000
+      internalID: -4234280734311054457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_05
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc551168f0e22ef0800000000000000
+      internalID: -134297681482392376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_06
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d57c4ae7782b5c0800000000000000
+      internalID: -4201146524383093401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_07
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 696
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f76fe3271bc956820800000000000000
+      internalID: 2910905020104767103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842b7a070cd885310800000000000000
+      internalID: 1394019942334444104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_09
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b95d89f9cae17ee0800000000000000
+      internalID: -1264971867118282317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_10
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86999397bc0d4550800000000000000
+      internalID: 6146583049025459855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_11
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd66221cc45c83020800000000000000
+      internalID: 2321822541357934301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_12
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba353f1fb2411350800000000000000
+      internalID: 5985638768381868720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_13
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef673a8e928413e70800000000000000
+      internalID: 9093128467471628030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_14
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35566efd27296180800000000000000
+      internalID: -9121716491767098052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_15
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 464
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f5c0647b5efa5f0800000000000000
+      internalID: -743122838175850659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e30bc838db9e80f0800000000000000
+      internalID: -1112780704945863711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_17
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dabe2d0c18b978c30800000000000000
+      internalID: 4361625745719749549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_18
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05173a3ce8a6283f0800000000000000
+      internalID: -900039814120509104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_19
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c335834b02bb3390800000000000000
+      internalID: -7837474965061028925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_20
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1731444324271d0800000000000000
+      internalID: -3354545980189740612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_21
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1aa8af4210ecbb30800000000000000
+      internalID: 4304561713109838362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_22
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26df758fe27f8bea0800000000000000
+      internalID: -5856659534288257694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_23
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 232
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19cb84861054d6620800000000000000
+      internalID: 2768945218249604241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b824a875b6b2db580800000000000000
+      internalID: -8809837556036648309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_25
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5841ca9af1fd3ec50800000000000000
+      internalID: 6693438798286296197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_26
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e988b018de1d00390800000000000000
+      internalID: -7854046932131673954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_27
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1b2746dad2b4b40800000000000000
+      internalID: 5425480398835724705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_28
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ced49be4f905a5b0800000000000000
+      internalID: -5357865234158264640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_29
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91883bf4de6ec3b50800000000000000
+      internalID: 6574383462972885017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_30
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10f2741d1d814320800000000000000
+      internalID: 2540466820850315295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenFluidAttack_Between_31
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 0
+        width: 237
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6455696, y: 0.15948276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed8f7995ba16ee70800000000000000
+      internalID: 9144025460689047022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenFluidAttackInbetweens_0: -1469112603122687204
+      KrakenFluidAttackInbetweens_1: -8227297835148944537
+      KrakenFluidAttackInbetweens_10: -6675287604291641822
+      KrakenFluidAttackInbetweens_11: -1718093125384939420
+      KrakenFluidAttackInbetweens_12: 810231060766120459
+      KrakenFluidAttackInbetweens_13: -5095163496341262135
+      KrakenFluidAttackInbetweens_14: 3634821623962447385
+      KrakenFluidAttackInbetweens_15: 5320440998600631214
+      KrakenFluidAttackInbetweens_16: -8636541835515580867
+      KrakenFluidAttackInbetweens_17: 7277938749871018348
+      KrakenFluidAttackInbetweens_18: 7671621452658139902
+      KrakenFluidAttackInbetweens_19: -3720323419362000905
+      KrakenFluidAttackInbetweens_2: 8188935560807944000
+      KrakenFluidAttackInbetweens_20: -2073697572443092979
+      KrakenFluidAttackInbetweens_21: -3772353500322860783
+      KrakenFluidAttackInbetweens_22: 2824784400244528231
+      KrakenFluidAttackInbetweens_23: -1347680771728095098
+      KrakenFluidAttackInbetweens_24: -2626606810669456978
+      KrakenFluidAttackInbetweens_25: -5004147939620195489
+      KrakenFluidAttackInbetweens_26: -6593194863527041189
+      KrakenFluidAttackInbetweens_27: -6003441278883697874
+      KrakenFluidAttackInbetweens_28: 5756556566551435974
+      KrakenFluidAttackInbetweens_29: 1222024901907958623
+      KrakenFluidAttackInbetweens_3: -8202849225930404873
+      KrakenFluidAttackInbetweens_30: 7505798174241476831
+      KrakenFluidAttackInbetweens_31: -4525810227669289524
+      KrakenFluidAttackInbetweens_4: 4653485033381480849
+      KrakenFluidAttackInbetweens_5: -2185918460243465327
+      KrakenFluidAttackInbetweens_6: -5300917136554766721
+      KrakenFluidAttackInbetweens_7: 4168547486962064752
+      KrakenFluidAttackInbetweens_8: -74643140302013589
+      KrakenFluidAttackInbetweens_9: 2482682224922115543
+      KrakenFluidAttack_Between_00: 5398425647882568753
+      KrakenFluidAttack_Between_01: 6029730755145675736
+      KrakenFluidAttack_Between_02: -6897108553134651311
+      KrakenFluidAttack_Between_03: 2604160905208801731
+      KrakenFluidAttack_Between_04: -4234280734311054457
+      KrakenFluidAttack_Between_05: -134297681482392376
+      KrakenFluidAttack_Between_06: -4201146524383093401
+      KrakenFluidAttack_Between_07: 2910905020104767103
+      KrakenFluidAttack_Between_08: 1394019942334444104
+      KrakenFluidAttack_Between_09: -1264971867118282317
+      KrakenFluidAttack_Between_10: 6146583049025459855
+      KrakenFluidAttack_Between_11: 2321822541357934301
+      KrakenFluidAttack_Between_12: 5985638768381868720
+      KrakenFluidAttack_Between_13: 9093128467471628030
+      KrakenFluidAttack_Between_14: -9121716491767098052
+      KrakenFluidAttack_Between_15: -743122838175850659
+      KrakenFluidAttack_Between_16: -1112780704945863711
+      KrakenFluidAttack_Between_17: 4361625745719749549
+      KrakenFluidAttack_Between_18: -900039814120509104
+      KrakenFluidAttack_Between_19: -7837474965061028925
+      KrakenFluidAttack_Between_20: -3354545980189740612
+      KrakenFluidAttack_Between_21: 4304561713109838362
+      KrakenFluidAttack_Between_22: -5856659534288257694
+      KrakenFluidAttack_Between_23: 2768945218249604241
+      KrakenFluidAttack_Between_24: -8809837556036648309
+      KrakenFluidAttack_Between_25: 6693438798286296197
+      KrakenFluidAttack_Between_26: -7854046932131673954
+      KrakenFluidAttack_Between_27: 5425480398835724705
+      KrakenFluidAttack_Between_28: -5357865234158264640
+      KrakenFluidAttack_Between_29: 6574383462972885017
+      KrakenFluidAttack_Between_30: 2540466820850315295
+      KrakenFluidAttack_Between_31: 9144025460689047022
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

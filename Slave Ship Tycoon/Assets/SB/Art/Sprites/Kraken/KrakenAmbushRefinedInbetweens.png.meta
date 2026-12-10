@@ -1,0 +1,1624 @@
+fileFormatVersion: 2
+guid: 81ea48b3692ef6e4ba58a8c0f69e4f14
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7285149610192915159
+    second: KrakenAmbushRefinedInbetweens_0
+  - first:
+      213: 9038385870947099255
+    second: KrakenAmbushRefinedInbetweens_1
+  - first:
+      213: -2212614632559155166
+    second: KrakenAmbushRefinedInbetweens_2
+  - first:
+      213: 2431819406101689112
+    second: KrakenAmbushRefinedInbetweens_3
+  - first:
+      213: -2630350695294091680
+    second: KrakenAmbushRefinedInbetweens_4
+  - first:
+      213: -9018013031821288465
+    second: KrakenAmbushRefinedInbetweens_5
+  - first:
+      213: -1611190799650275518
+    second: KrakenAmbushRefinedInbetweens_6
+  - first:
+      213: -6965133734962487575
+    second: KrakenAmbushRefinedInbetweens_7
+  - first:
+      213: -7007227286873569631
+    second: KrakenAmbushRefinedInbetweens_8
+  - first:
+      213: 1354604777502356449
+    second: KrakenAmbushRefinedInbetweens_9
+  - first:
+      213: -4384267639555093577
+    second: KrakenAmbushRefinedInbetweens_10
+  - first:
+      213: 1916162830275075435
+    second: KrakenAmbushRefinedInbetweens_11
+  - first:
+      213: 1353908195424017091
+    second: KrakenAmbushRefinedInbetweens_12
+  - first:
+      213: 9034272402395131367
+    second: KrakenAmbushRefinedInbetweens_13
+  - first:
+      213: -8021881198752906168
+    second: KrakenAmbushRefinedInbetweens_14
+  - first:
+      213: 2679292902592431153
+    second: KrakenAmbushRefinedInbetweens_15
+  - first:
+      213: -9023919212007966520
+    second: KrakenAmbushRefinedInbetweens_16
+  - first:
+      213: 1285522010778265793
+    second: KrakenAmbushRefinedInbetweens_17
+  - first:
+      213: 3592690271092486752
+    second: KrakenAmbushRefinedInbetweens_18
+  - first:
+      213: -414836260578978083
+    second: KrakenAmbushRefinedInbetweens_19
+  - first:
+      213: 1701880287186140000
+    second: KrakenAmbushRefinedInbetweens_20
+  - first:
+      213: 3754456878062782057
+    second: KrakenAmbushRefinedInbetweens_21
+  - first:
+      213: 8394009640627203009
+    second: KrakenAmbushRefinedInbetweens_22
+  - first:
+      213: 1068787239531303834
+    second: KrakenAmbushRefinedInbetweens_23
+  - first:
+      213: 932286464782877624
+    second: KrakenAmbushRefinedInbetweens_24
+  - first:
+      213: 6532792002995782545
+    second: KrakenAmbushRefinedInbetweens_25
+  - first:
+      213: 8023099597185931329
+    second: KrakenAmbushRefinedInbetweens_26
+  - first:
+      213: 5553363727984648159
+    second: KrakenAmbushRefinedInbetweens_27
+  - first:
+      213: 3135263331271782212
+    second: KrakenAmbushRefinedInbetweens_28
+  - first:
+      213: -492012716138629643
+    second: KrakenAmbushRefinedInbetweens_29
+  - first:
+      213: -5952543209096222168
+    second: KrakenAmbushRefinedInbetweens_30
+  - first:
+      213: 8598990220148079979
+    second: KrakenAmbushRefinedInbetweens_31
+  - first:
+      213: -8011372343662572508
+    second: KrakenAmbushRefinedInbetweens_32
+  - first:
+      213: 3017628280057294632
+    second: KrakenAmbushRefinedInbetweens_33
+  - first:
+      213: 6764753444617935350
+    second: KrakenAmbushRefinedInbetweens_34
+  - first:
+      213: -6437695029667873711
+    second: KrakenAmbushRefinedInbetweens_35
+  - first:
+      213: 6816343991898133529
+    second: KrakenAmbushRefinedInbetweens_36
+  - first:
+      213: 7869862474868849094
+    second: KrakenAmbushRefinedInbetweens_37
+  - first:
+      213: 3886615329014493322
+    second: KrakenAmbushRefinedInbetweens_38
+  - first:
+      213: 6448076029874365673
+    second: KrakenAmbushRefinedInbetweens_39
+  - first:
+      213: -431848195506601655
+    second: KrakenAmbushRefinedInbetweens_40
+  - first:
+      213: -577555530628734648
+    second: KrakenAmbushRefinedInbetweens_41
+  - first:
+      213: -8581358860105455951
+    second: KrakenAmbushRefinedInbetweens_42
+  - first:
+      213: 6664775603305860977
+    second: KrakenAmbushRefinedInbetweens_43
+  - first:
+      213: 1585723085007264021
+    second: KrakenAmbushRefinedInbetweens_44
+  - first:
+      213: -8407476165351853189
+    second: KrakenAmbushRefinedInbetweens_45
+  - first:
+      213: -4110267228279535506
+    second: KrakenAmbushRefinedInbetweens_46
+  - first:
+      213: 8218146222851026597
+    second: KrakenAmbushRefinedInbetweens_47
+  - first:
+      213: -126097284018342829
+    second: KrakenAmbushRefinedInbetweens_48
+  - first:
+      213: -4814148083452448903
+    second: KrakenAmbushRefinedInbetweens_49
+  - first:
+      213: -2485150456852448797
+    second: KrakenAmbushRefinedInbetweens_50
+  - first:
+      213: -8549200498123295918
+    second: KrakenAmbushRefinedInbetweens_51
+  - first:
+      213: -415852052602034061
+    second: KrakenAmbushRefinedInbetweens_52
+  - first:
+      213: -4615753592940798493
+    second: KrakenAmbushRefinedInbetweens_53
+  - first:
+      213: 5310884723478404295
+    second: KrakenAmbushRefinedInbetweens_54
+  - first:
+      213: -605668750554789019
+    second: KrakenAmbushRefinedInbetweens_55
+  - first:
+      213: 6034466994273409381
+    second: KrakenAmbushRefinedInbetweens_56
+  - first:
+      213: 207415845131295582
+    second: KrakenAmbushRefinedInbetweens_57
+  - first:
+      213: -9188065081617220069
+    second: KrakenAmbushRefinedInbetweens_58
+  - first:
+      213: 1130572678562883221
+    second: KrakenAmbushRefinedInbetweens_59
+  - first:
+      213: 1745054046951511178
+    second: KrakenAmbushRefinedInbetweens_60
+  - first:
+      213: 6995636346241386211
+    second: KrakenAmbushRefinedInbetweens_61
+  - first:
+      213: 7137592573784961365
+    second: KrakenAmbushRefinedInbetweens_62
+  - first:
+      213: 2940107854270295089
+    second: KrakenAmbushRefinedInbetweens_63
+  - first:
+      213: 4905105955936456498
+    second: KrakenAmbushRefinedInbetweens_64
+  - first:
+      213: -3488494499305716545
+    second: KrakenAmbushRefinedInbetweens_65
+  - first:
+      213: -6670024141259883694
+    second: KrakenAmbushRefinedInbetweens_66
+  - first:
+      213: -9197161970951023246
+    second: KrakenAmbushRefinedInbetweens_67
+  - first:
+      213: -380734778424773076
+    second: KrakenAmbushRefinedInbetweens_68
+  - first:
+      213: 7744401325860935020
+    second: KrakenAmbushRefinedInbetweens_69
+  - first:
+      213: 3824115546635967047
+    second: KrakenAmbushRefinedInbetweens_70
+  - first:
+      213: 5334300306234855016
+    second: KrakenAmbushRefinedInbetweens_71
+  - first:
+      213: -8032167774794519390
+    second: KrakenAmbushRefinedInbetweens_72
+  - first:
+      213: 7369321316436881578
+    second: KrakenAmbushRefinedInbetweens_73
+  - first:
+      213: -2104940032670563418
+    second: KrakenAmbushRefinedInbetweens_74
+  - first:
+      213: 7564812951559713104
+    second: KrakenAmbushRefinedInbetweens_75
+  - first:
+      213: -1202474580971740997
+    second: KrakenAmbushRefinedInbetweens_76
+  - first:
+      213: 7933211818991280397
+    second: KrakenAmbushRefinedInbetweens_77
+  - first:
+      213: 3224835902234793512
+    second: KrakenAmbushRefinedInbetweens_78
+  - first:
+      213: 42897234965945975
+    second: KrakenAmbushRefinedInbetweens_79
+  - first:
+      213: 4817385756756035315
+    second: KrakenAmbushRefinedInbetweens_80
+  - first:
+      213: -8665979096136790362
+    second: KrakenAmbushRefinedInbetweens_81
+  - first:
+      213: -6872598149043934661
+    second: KrakenAmbushRefinedInbetweens_82
+  - first:
+      213: 2805753313137191635
+    second: KrakenAmbushRefinedInbetweens_83
+  - first:
+      213: -7745585841953230865
+    second: KrakenAmbushRefinedInbetweens_84
+  - first:
+      213: -3156279510038701352
+    second: KrakenAmbushRefinedInbetweens_85
+  - first:
+      213: 6081285496700810508
+    second: KrakenAmbushRefinedInbetweens_86
+  - first:
+      213: -4257901951146128174
+    second: KrakenAmbushRefinedInbetweens_87
+  - first:
+      213: 1981187663606335306
+    second: KrakenAmbushRefinedInbetweens_88
+  - first:
+      213: -2025265897253283938
+    second: KrakenAmbushRefinedInbetweens_89
+  - first:
+      213: 8086867166762981126
+    second: KrakenAmbushRefinedInbetweens_90
+  - first:
+      213: -4096862423944113811
+    second: KrakenAmbushRefinedInbetweens_91
+  - first:
+      213: 7508611956181420197
+    second: KrakenAmbushRefinedInbetweens_92
+  - first:
+      213: -407015430456998134
+    second: KrakenAmbushRefinedInbetweens_93
+  - first:
+      213: -212907664802166950
+    second: KrakenAmbushRefinedInbetweens_94
+  - first:
+      213: 5122215709344639549
+    second: KrakenAmbushRefinedInbetweens_95
+  - first:
+      213: -3767871399225340705
+    second: KrakenAmbushRefinedInbetweens_96
+  - first:
+      213: -7806151217990696875
+    second: KrakenAmbushRefinedInbetweens_97
+  - first:
+      213: 8082036635768508014
+    second: KrakenAmbushRefinedInbetweens_98
+  - first:
+      213: -220174331197173469
+    second: KrakenAmbushRefinedInbetweens_99
+  - first:
+      213: -3660187260001487645
+    second: KrakenAmbushRefinedInbetweens_100
+  - first:
+      213: -3547385851561512271
+    second: KrakenAmbushRefinedInbetweens_101
+  - first:
+      213: -7518473072991123957
+    second: KrakenAmbushRefinedInbetweens_102
+  - first:
+      213: 3362181650636737466
+    second: KrakenAmbushRefinedInbetweens_103
+  - first:
+      213: -7396903977508608833
+    second: KrakenAmbushRefinedInbetweens_104
+  - first:
+      213: -8454385792237578374
+    second: KrakenAmbushRefinedInbetweens_105
+  - first:
+      213: 3828944787984268798
+    second: KrakenAmbushRefinedInbetweens_106
+  - first:
+      213: 867400420515026286
+    second: KrakenAmbushRefinedInbetweens_107
+  - first:
+      213: 7708939046661513854
+    second: KrakenAmbushRefinedInbetweens_108
+  - first:
+      213: -7018770071149188859
+    second: KrakenAmbushRefinedInbetweens_109
+  - first:
+      213: -1254623909659585172
+    second: KrakenAmbushRefinedInbetweens_110
+  - first:
+      213: -3344256472227085149
+    second: KrakenAmbushRefinedInbetweens_111
+  - first:
+      213: -7364336492865820659
+    second: KrakenAmbushRefinedInbetweens_112
+  - first:
+      213: 6351004977491451061
+    second: KrakenAmbushRefinedInbetweens_113
+  - first:
+      213: 7032886072893595300
+    second: KrakenAmbushRefinedInbetweens_114
+  - first:
+      213: -5097252398246779089
+    second: KrakenAmbushRefinedInbetweens_115
+  - first:
+      213: -3625111039901790345
+    second: KrakenAmbushRefinedInbetweens_116
+  - first:
+      213: -7415424097166905731
+    second: KrakenAmbushRefinedInbetweens_117
+  - first:
+      213: 3801240517330098376
+    second: KrakenAmbushRefinedInbetweens_118
+  - first:
+      213: 1794864765694367417
+    second: KrakenAmbushRefinedInbetweens_119
+  - first:
+      213: -7253967830725443696
+    second: KrakenAmbushRefinedInbetweens_120
+  - first:
+      213: 7725049849941983554
+    second: KrakenAmbushRefinedInbetweens_121
+  - first:
+      213: -4366539679883455367
+    second: KrakenAmbushRefinedInbetweens_122
+  - first:
+      213: 3755521114639230464
+    second: KrakenAmbushRefinedInbetweens_123
+  - first:
+      213: -1005563792680539056
+    second: KrakenAmbushRefinedInbetweens_124
+  - first:
+      213: 6079765835381213617
+    second: KrakenAmbushRefinedInbetweens_125
+  - first:
+      213: 4444791290469439107
+    second: KrakenAmbushRefinedInbetweens_126
+  - first:
+      213: -1620089240394440618
+    second: KrakenAmbushRefinedInbetweens_127
+  - first:
+      213: -8511221763294122196
+    second: KrakenAmbushRefinedInbetweens_128
+  - first:
+      213: -5652730737876177540
+    second: KrakenAmbushRefinedInbetweens_129
+  - first:
+      213: 4771330655252626408
+    second: KrakenAmbushRefinedInbetweens_130
+  - first:
+      213: 522152914904785293
+    second: KrakenAmbushRefinedInbetweens_131
+  - first:
+      213: -8196628024059399827
+    second: KrakenAmbushRefinedInbetweens_132
+  - first:
+      213: 1090295009797942675
+    second: KrakenAmbushRefinedInbetweens_133
+  - first:
+      213: -6035519610872068190
+    second: KrakenAmbushRefinedInbetweens_134
+  - first:
+      213: -264000760606039449
+    second: KrakenAmbushRefinedInbetweens_135
+  - first:
+      213: -5371272504022888970
+    second: KrakenAmbushRefinedInbetweens_136
+  - first:
+      213: -8295737578539437052
+    second: KrakenAmbushRefinedInbetweens_137
+  - first:
+      213: 8256539891540994660
+    second: KrakenAmbushRefinedInbetweens_138
+  - first:
+      213: 869130289220692914
+    second: KrakenAmbushRefinedInbetweens_139
+  - first:
+      213: -7945276084917836408
+    second: KrakenAmbushRefinedInbetweens_140
+  - first:
+      213: -2349511153097633884
+    second: KrakenAmbushRefinedInbetweens_141
+  - first:
+      213: -2944806434369898411
+    second: KrakenAmbushRefinedInbetweens_142
+  - first:
+      213: 7542570475218107168
+    second: KrakenAmbushRefinedInbetweens_143
+  - first:
+      213: 8863441829948709092
+    second: KrakenAmbushRefinedInbetweens_144
+  - first:
+      213: 2665076106121594493
+    second: KrakenAmbushRefinedInbetweens_145
+  - first:
+      213: -8268521530540046770
+    second: KrakenAmbushRefinedInbetweens_146
+  - first:
+      213: -3702662092303702271
+    second: KrakenAmbushRefinedInbetweens_147
+  - first:
+      213: 2335500214338990413
+    second: KrakenAmbushRefinedInbetweens_148
+  - first:
+      213: 5622198620389531769
+    second: KrakenAmbushRefinedInbetweens_149
+  - first:
+      213: -5518191327004433049
+    second: KrakenAmbushRefinedInbetweens_150
+  - first:
+      213: -1655835018984807722
+    second: KrakenAmbushRefinedInbetweens_151
+  - first:
+      213: -8322162363639252565
+    second: KrakenAmbushRefinedInbetweens_152
+  - first:
+      213: -8881010977838378479
+    second: KrakenAmbushRefinedInbetweens_153
+  - first:
+      213: 6662351468604508116
+    second: KrakenAmbushRefinedInbetweens_154
+  - first:
+      213: 8284827491110583850
+    second: KrakenAmbushRefinedInbetweens_155
+  - first:
+      213: 5361998622820196136
+    second: KrakenAmbushRefinedInbetweens_156
+  - first:
+      213: -7419818871378149528
+    second: KrakenAmbushRefinedInbetweens_157
+  - first:
+      213: 7373535894270000765
+    second: KrakenAmbushRefinedInbetweens_158
+  - first:
+      213: 6654702934885069258
+    second: KrakenAmbushRefinedInbetweens_159
+  - first:
+      213: 8025716760355647828
+    second: KrakenAmbushRefinedInbetweens_160
+  - first:
+      213: -1334008708245201324
+    second: KrakenAmbushRefinedInbetweens_161
+  - first:
+      213: -8039795132927091115
+    second: KrakenAmbushRefinedInbetweens_162
+  - first:
+      213: -3318736163438418620
+    second: KrakenAmbushRefinedInbetweens_163
+  - first:
+      213: 4510694407859377921
+    second: KrakenAmbushRefinedInbetweens_164
+  - first:
+      213: -8260987749113815047
+    second: KrakenAmbushRefinedInbetweens_165
+  - first:
+      213: -8808193668383654315
+    second: KrakenAmbushRefinedInbetweens_166
+  - first:
+      213: 7866974143963586406
+    second: KrakenAmbushRefinedInbetweens_167
+  - first:
+      213: -8293087866601252739
+    second: KrakenAmbushRefinedInbetweens_168
+  - first:
+      213: -1001004771768082299
+    second: KrakenAmbushRefinedInbetweens_169
+  - first:
+      213: -1178706282391514074
+    second: KrakenAmbushRefinedInbetweens_170
+  - first:
+      213: 3729002965003103891
+    second: KrakenAmbushRefinedInbetweens_171
+  - first:
+      213: -6399091760462347509
+    second: KrakenAmbushRefined_Between_00
+  - first:
+      213: -1009186466301268140
+    second: KrakenAmbushRefined_Between_01
+  - first:
+      213: -723619437865095708
+    second: KrakenAmbushRefined_Between_02
+  - first:
+      213: -6519407011535785206
+    second: KrakenAmbushRefined_Between_03
+  - first:
+      213: -1432939861319038054
+    second: KrakenAmbushRefined_Between_04
+  - first:
+      213: -8184683034953553844
+    second: KrakenAmbushRefined_Between_05
+  - first:
+      213: 9185863541663232102
+    second: KrakenAmbushRefined_Between_06
+  - first:
+      213: -437517031167244321
+    second: KrakenAmbushRefined_Between_07
+  - first:
+      213: 7818906237730384140
+    second: KrakenAmbushRefined_Between_08
+  - first:
+      213: 988310308352205011
+    second: KrakenAmbushRefined_Between_09
+  - first:
+      213: -1513082420602314783
+    second: KrakenAmbushRefined_Between_10
+  - first:
+      213: 1223205521182094760
+    second: KrakenAmbushRefined_Between_11
+  - first:
+      213: -5981917973144778413
+    second: KrakenAmbushRefined_Between_12
+  - first:
+      213: 769710750573213949
+    second: KrakenAmbushRefined_Between_13
+  - first:
+      213: -2206728578597343337
+    second: KrakenAmbushRefined_Between_14
+  - first:
+      213: -7393575305112331918
+    second: KrakenAmbushRefined_Between_15
+  - first:
+      213: -1661339293958271747
+    second: KrakenAmbushRefined_Between_16
+  - first:
+      213: -5270381303067208883
+    second: KrakenAmbushRefined_Between_17
+  - first:
+      213: -6432632129377555369
+    second: KrakenAmbushRefined_Between_18
+  - first:
+      213: -1850520468809457612
+    second: KrakenAmbushRefined_Between_19
+  - first:
+      213: -1596202755306672237
+    second: KrakenAmbushRefined_Between_20
+  - first:
+      213: 7069912090574780646
+    second: KrakenAmbushRefined_Between_21
+  - first:
+      213: 7125215999017431363
+    second: KrakenAmbushRefined_Between_22
+  - first:
+      213: 3429586768905408765
+    second: KrakenAmbushRefined_Between_23
+  - first:
+      213: 3146114892646438144
+    second: KrakenAmbushRefined_Between_24
+  - first:
+      213: 6216968172498087965
+    second: KrakenAmbushRefined_Between_25
+  - first:
+      213: 5462866743000417300
+    second: KrakenAmbushRefined_Between_26
+  - first:
+      213: -5914083893205239502
+    second: KrakenAmbushRefined_Between_27
+  - first:
+      213: 4572924352266159380
+    second: KrakenAmbushRefined_Between_28
+  - first:
+      213: -8501128278399030189
+    second: KrakenAmbushRefined_Between_29
+  - first:
+      213: -1184178923724639220
+    second: KrakenAmbushRefined_Between_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 110.875
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03438c92fbd137a0800000000000000
+      internalID: -6399091760462347509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_01
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f2bfb7146aef1f0800000000000000
+      internalID: -1009186466301268140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_02
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edab7584ff25f5f0800000000000000
+      internalID: -723619437865095708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_03
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a03f7334dd96685a0800000000000000
+      internalID: -6519407011535785206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_04
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9bc495c9cc2d1ce0800000000000000
+      internalID: -1432939861319038054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_05
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c486d6ed42a2a6e80800000000000000
+      internalID: -8184683034953553844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_06
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6607c0ce83eba7f70800000000000000
+      internalID: 9185863541663232102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_07
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 696
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7c7160490ade9f0800000000000000
+      internalID: -437517031167244321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0961000cc5528c60800000000000000
+      internalID: 7818906237730384140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_09
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0a0393dfe27bd00800000000000000
+      internalID: 988310308352205011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_10
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef5c1c1e83700be0800000000000000
+      internalID: -1513082420602314783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_11
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a5fa51d0f2b9f010800000000000000
+      internalID: 1223205521182094760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_12
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3594e270c45fbfca0800000000000000
+      internalID: -5981917973144778413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_13
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df837bb79df8eaa00800000000000000
+      internalID: 769710750573213949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_14
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fa00dac002061e0800000000000000
+      internalID: -2206728578597343337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_15
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 464
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279ddaece6eb46990800000000000000
+      internalID: -7393575305112331918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc083cd6bcb1f8e0800000000000000
+      internalID: -1661339293958271747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_17
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4391d7e028dbd6b0800000000000000
+      internalID: -5270381303067208883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_18
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75cafade823bab6a0800000000000000
+      internalID: -6432632129377555369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_19
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430e5072071a156e0800000000000000
+      internalID: -1850520468809457612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_20
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f22741d0629d9e0800000000000000
+      internalID: -1596202755306672237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_21
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8f2ff969f5d1260800000000000000
+      internalID: 7069912090574780646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_22
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3413d59333ad1e260800000000000000
+      internalID: 7125215999017431363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_23
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 232
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df09cfedef6589f20800000000000000
+      internalID: 3429586768905408765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005d1c673de39ab20800000000000000
+      internalID: 3146114892646438144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_25
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 0
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1078ad2d9b174650800000000000000
+      internalID: 6216968172498087965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_26
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 0
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 414c5d7fb5000db40800000000000000
+      internalID: 5462866743000417300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_27
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 0
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23974a58804fceda0800000000000000
+      internalID: -5914083893205239502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_28
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415ce81587a467f30800000000000000
+      internalID: 4572924352266159380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_29
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 0
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c6ff72fdce50a80800000000000000
+      internalID: -8501128278399030189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenAmbushRefined_Between_30
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 0
+        width: 238
+        height: 232
+      alignment: 9
+      pivot: {x: 0.7941176, y: 0.0862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0473ecfa83f09fe0800000000000000
+      internalID: -1184178923724639220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenAmbushRefinedInbetweens_0: -7285149610192915159
+      KrakenAmbushRefinedInbetweens_1: 9038385870947099255
+      KrakenAmbushRefinedInbetweens_10: -4384267639555093577
+      KrakenAmbushRefinedInbetweens_100: -3660187260001487645
+      KrakenAmbushRefinedInbetweens_101: -3547385851561512271
+      KrakenAmbushRefinedInbetweens_102: -7518473072991123957
+      KrakenAmbushRefinedInbetweens_103: 3362181650636737466
+      KrakenAmbushRefinedInbetweens_104: -7396903977508608833
+      KrakenAmbushRefinedInbetweens_105: -8454385792237578374
+      KrakenAmbushRefinedInbetweens_106: 3828944787984268798
+      KrakenAmbushRefinedInbetweens_107: 867400420515026286
+      KrakenAmbushRefinedInbetweens_108: 7708939046661513854
+      KrakenAmbushRefinedInbetweens_109: -7018770071149188859
+      KrakenAmbushRefinedInbetweens_11: 1916162830275075435
+      KrakenAmbushRefinedInbetweens_110: -1254623909659585172
+      KrakenAmbushRefinedInbetweens_111: -3344256472227085149
+      KrakenAmbushRefinedInbetweens_112: -7364336492865820659
+      KrakenAmbushRefinedInbetweens_113: 6351004977491451061
+      KrakenAmbushRefinedInbetweens_114: 7032886072893595300
+      KrakenAmbushRefinedInbetweens_115: -5097252398246779089
+      KrakenAmbushRefinedInbetweens_116: -3625111039901790345
+      KrakenAmbushRefinedInbetweens_117: -7415424097166905731
+      KrakenAmbushRefinedInbetweens_118: 3801240517330098376
+      KrakenAmbushRefinedInbetweens_119: 1794864765694367417
+      KrakenAmbushRefinedInbetweens_12: 1353908195424017091
+      KrakenAmbushRefinedInbetweens_120: -7253967830725443696
+      KrakenAmbushRefinedInbetweens_121: 7725049849941983554
+      KrakenAmbushRefinedInbetweens_122: -4366539679883455367
+      KrakenAmbushRefinedInbetweens_123: 3755521114639230464
+      KrakenAmbushRefinedInbetweens_124: -1005563792680539056
+      KrakenAmbushRefinedInbetweens_125: 6079765835381213617
+      KrakenAmbushRefinedInbetweens_126: 4444791290469439107
+      KrakenAmbushRefinedInbetweens_127: -1620089240394440618
+      KrakenAmbushRefinedInbetweens_128: -8511221763294122196
+      KrakenAmbushRefinedInbetweens_129: -5652730737876177540
+      KrakenAmbushRefinedInbetweens_13: 9034272402395131367
+      KrakenAmbushRefinedInbetweens_130: 4771330655252626408
+      KrakenAmbushRefinedInbetweens_131: 522152914904785293
+      KrakenAmbushRefinedInbetweens_132: -8196628024059399827
+      KrakenAmbushRefinedInbetweens_133: 1090295009797942675
+      KrakenAmbushRefinedInbetweens_134: -6035519610872068190
+      KrakenAmbushRefinedInbetweens_135: -264000760606039449
+      KrakenAmbushRefinedInbetweens_136: -5371272504022888970
+      KrakenAmbushRefinedInbetweens_137: -8295737578539437052
+      KrakenAmbushRefinedInbetweens_138: 8256539891540994660
+      KrakenAmbushRefinedInbetweens_139: 869130289220692914
+      KrakenAmbushRefinedInbetweens_14: -8021881198752906168
+      KrakenAmbushRefinedInbetweens_140: -7945276084917836408
+      KrakenAmbushRefinedInbetweens_141: -2349511153097633884
+      KrakenAmbushRefinedInbetweens_142: -2944806434369898411
+      KrakenAmbushRefinedInbetweens_143: 7542570475218107168
+      KrakenAmbushRefinedInbetweens_144: 8863441829948709092
+      KrakenAmbushRefinedInbetweens_145: 2665076106121594493
+      KrakenAmbushRefinedInbetweens_146: -8268521530540046770
+      KrakenAmbushRefinedInbetweens_147: -3702662092303702271
+      KrakenAmbushRefinedInbetweens_148: 2335500214338990413
+      KrakenAmbushRefinedInbetweens_149: 5622198620389531769
+      KrakenAmbushRefinedInbetweens_15: 2679292902592431153
+      KrakenAmbushRefinedInbetweens_150: -5518191327004433049
+      KrakenAmbushRefinedInbetweens_151: -1655835018984807722
+      KrakenAmbushRefinedInbetweens_152: -8322162363639252565
+      KrakenAmbushRefinedInbetweens_153: -8881010977838378479
+      KrakenAmbushRefinedInbetweens_154: 6662351468604508116
+      KrakenAmbushRefinedInbetweens_155: 8284827491110583850
+      KrakenAmbushRefinedInbetweens_156: 5361998622820196136
+      KrakenAmbushRefinedInbetweens_157: -7419818871378149528
+      KrakenAmbushRefinedInbetweens_158: 7373535894270000765
+      KrakenAmbushRefinedInbetweens_159: 6654702934885069258
+      KrakenAmbushRefinedInbetweens_16: -9023919212007966520
+      KrakenAmbushRefinedInbetweens_160: 8025716760355647828
+      KrakenAmbushRefinedInbetweens_161: -1334008708245201324
+      KrakenAmbushRefinedInbetweens_162: -8039795132927091115
+      KrakenAmbushRefinedInbetweens_163: -3318736163438418620
+      KrakenAmbushRefinedInbetweens_164: 4510694407859377921
+      KrakenAmbushRefinedInbetweens_165: -8260987749113815047
+      KrakenAmbushRefinedInbetweens_166: -8808193668383654315
+      KrakenAmbushRefinedInbetweens_167: 7866974143963586406
+      KrakenAmbushRefinedInbetweens_168: -8293087866601252739
+      KrakenAmbushRefinedInbetweens_169: -1001004771768082299
+      KrakenAmbushRefinedInbetweens_17: 1285522010778265793
+      KrakenAmbushRefinedInbetweens_170: -1178706282391514074
+      KrakenAmbushRefinedInbetweens_171: 3729002965003103891
+      KrakenAmbushRefinedInbetweens_18: 3592690271092486752
+      KrakenAmbushRefinedInbetweens_19: -414836260578978083
+      KrakenAmbushRefinedInbetweens_2: -2212614632559155166
+      KrakenAmbushRefinedInbetweens_20: 1701880287186140000
+      KrakenAmbushRefinedInbetweens_21: 3754456878062782057
+      KrakenAmbushRefinedInbetweens_22: 8394009640627203009
+      KrakenAmbushRefinedInbetweens_23: 1068787239531303834
+      KrakenAmbushRefinedInbetweens_24: 932286464782877624
+      KrakenAmbushRefinedInbetweens_25: 6532792002995782545
+      KrakenAmbushRefinedInbetweens_26: 8023099597185931329
+      KrakenAmbushRefinedInbetweens_27: 5553363727984648159
+      KrakenAmbushRefinedInbetweens_28: 3135263331271782212
+      KrakenAmbushRefinedInbetweens_29: -492012716138629643
+      KrakenAmbushRefinedInbetweens_3: 2431819406101689112
+      KrakenAmbushRefinedInbetweens_30: -5952543209096222168
+      KrakenAmbushRefinedInbetweens_31: 8598990220148079979
+      KrakenAmbushRefinedInbetweens_32: -8011372343662572508
+      KrakenAmbushRefinedInbetweens_33: 3017628280057294632
+      KrakenAmbushRefinedInbetweens_34: 6764753444617935350
+      KrakenAmbushRefinedInbetweens_35: -6437695029667873711
+      KrakenAmbushRefinedInbetweens_36: 6816343991898133529
+      KrakenAmbushRefinedInbetweens_37: 7869862474868849094
+      KrakenAmbushRefinedInbetweens_38: 3886615329014493322
+      KrakenAmbushRefinedInbetweens_39: 6448076029874365673
+      KrakenAmbushRefinedInbetweens_4: -2630350695294091680
+      KrakenAmbushRefinedInbetweens_40: -431848195506601655
+      KrakenAmbushRefinedInbetweens_41: -577555530628734648
+      KrakenAmbushRefinedInbetweens_42: -8581358860105455951
+      KrakenAmbushRefinedInbetweens_43: 6664775603305860977
+      KrakenAmbushRefinedInbetweens_44: 1585723085007264021
+      KrakenAmbushRefinedInbetweens_45: -8407476165351853189
+      KrakenAmbushRefinedInbetweens_46: -4110267228279535506
+      KrakenAmbushRefinedInbetweens_47: 8218146222851026597
+      KrakenAmbushRefinedInbetweens_48: -126097284018342829
+      KrakenAmbushRefinedInbetweens_49: -4814148083452448903
+      KrakenAmbushRefinedInbetweens_5: -9018013031821288465
+      KrakenAmbushRefinedInbetweens_50: -2485150456852448797
+      KrakenAmbushRefinedInbetweens_51: -8549200498123295918
+      KrakenAmbushRefinedInbetweens_52: -415852052602034061
+      KrakenAmbushRefinedInbetweens_53: -4615753592940798493
+      KrakenAmbushRefinedInbetweens_54: 5310884723478404295
+      KrakenAmbushRefinedInbetweens_55: -605668750554789019
+      KrakenAmbushRefinedInbetweens_56: 6034466994273409381
+      KrakenAmbushRefinedInbetweens_57: 207415845131295582
+      KrakenAmbushRefinedInbetweens_58: -9188065081617220069
+      KrakenAmbushRefinedInbetweens_59: 1130572678562883221
+      KrakenAmbushRefinedInbetweens_6: -1611190799650275518
+      KrakenAmbushRefinedInbetweens_60: 1745054046951511178
+      KrakenAmbushRefinedInbetweens_61: 6995636346241386211
+      KrakenAmbushRefinedInbetweens_62: 7137592573784961365
+      KrakenAmbushRefinedInbetweens_63: 2940107854270295089
+      KrakenAmbushRefinedInbetweens_64: 4905105955936456498
+      KrakenAmbushRefinedInbetweens_65: -3488494499305716545
+      KrakenAmbushRefinedInbetweens_66: -6670024141259883694
+      KrakenAmbushRefinedInbetweens_67: -9197161970951023246
+      KrakenAmbushRefinedInbetweens_68: -380734778424773076
+      KrakenAmbushRefinedInbetweens_69: 7744401325860935020
+      KrakenAmbushRefinedInbetweens_7: -6965133734962487575
+      KrakenAmbushRefinedInbetweens_70: 3824115546635967047
+      KrakenAmbushRefinedInbetweens_71: 5334300306234855016
+      KrakenAmbushRefinedInbetweens_72: -8032167774794519390
+      KrakenAmbushRefinedInbetweens_73: 7369321316436881578
+      KrakenAmbushRefinedInbetweens_74: -2104940032670563418
+      KrakenAmbushRefinedInbetweens_75: 7564812951559713104
+      KrakenAmbushRefinedInbetweens_76: -1202474580971740997
+      KrakenAmbushRefinedInbetweens_77: 7933211818991280397
+      KrakenAmbushRefinedInbetweens_78: 3224835902234793512
+      KrakenAmbushRefinedInbetweens_79: 42897234965945975
+      KrakenAmbushRefinedInbetweens_8: -7007227286873569631
+      KrakenAmbushRefinedInbetweens_80: 4817385756756035315
+      KrakenAmbushRefinedInbetweens_81: -8665979096136790362
+      KrakenAmbushRefinedInbetweens_82: -6872598149043934661
+      KrakenAmbushRefinedInbetweens_83: 2805753313137191635
+      KrakenAmbushRefinedInbetweens_84: -7745585841953230865
+      KrakenAmbushRefinedInbetweens_85: -3156279510038701352
+      KrakenAmbushRefinedInbetweens_86: 6081285496700810508
+      KrakenAmbushRefinedInbetweens_87: -4257901951146128174
+      KrakenAmbushRefinedInbetweens_88: 1981187663606335306
+      KrakenAmbushRefinedInbetweens_89: -2025265897253283938
+      KrakenAmbushRefinedInbetweens_9: 1354604777502356449
+      KrakenAmbushRefinedInbetweens_90: 8086867166762981126
+      KrakenAmbushRefinedInbetweens_91: -4096862423944113811
+      KrakenAmbushRefinedInbetweens_92: 7508611956181420197
+      KrakenAmbushRefinedInbetweens_93: -407015430456998134
+      KrakenAmbushRefinedInbetweens_94: -212907664802166950
+      KrakenAmbushRefinedInbetweens_95: 5122215709344639549
+      KrakenAmbushRefinedInbetweens_96: -3767871399225340705
+      KrakenAmbushRefinedInbetweens_97: -7806151217990696875
+      KrakenAmbushRefinedInbetweens_98: 8082036635768508014
+      KrakenAmbushRefinedInbetweens_99: -220174331197173469
+      KrakenAmbushRefined_Between_00: -6399091760462347509
+      KrakenAmbushRefined_Between_01: -1009186466301268140
+      KrakenAmbushRefined_Between_02: -723619437865095708
+      KrakenAmbushRefined_Between_03: -6519407011535785206
+      KrakenAmbushRefined_Between_04: -1432939861319038054
+      KrakenAmbushRefined_Between_05: -8184683034953553844
+      KrakenAmbushRefined_Between_06: 9185863541663232102
+      KrakenAmbushRefined_Between_07: -437517031167244321
+      KrakenAmbushRefined_Between_08: 7818906237730384140
+      KrakenAmbushRefined_Between_09: 988310308352205011
+      KrakenAmbushRefined_Between_10: -1513082420602314783
+      KrakenAmbushRefined_Between_11: 1223205521182094760
+      KrakenAmbushRefined_Between_12: -5981917973144778413
+      KrakenAmbushRefined_Between_13: 769710750573213949
+      KrakenAmbushRefined_Between_14: -2206728578597343337
+      KrakenAmbushRefined_Between_15: -7393575305112331918
+      KrakenAmbushRefined_Between_16: -1661339293958271747
+      KrakenAmbushRefined_Between_17: -5270381303067208883
+      KrakenAmbushRefined_Between_18: -6432632129377555369
+      KrakenAmbushRefined_Between_19: -1850520468809457612
+      KrakenAmbushRefined_Between_20: -1596202755306672237
+      KrakenAmbushRefined_Between_21: 7069912090574780646
+      KrakenAmbushRefined_Between_22: 7125215999017431363
+      KrakenAmbushRefined_Between_23: 3429586768905408765
+      KrakenAmbushRefined_Between_24: 3146114892646438144
+      KrakenAmbushRefined_Between_25: 6216968172498087965
+      KrakenAmbushRefined_Between_26: 5462866743000417300
+      KrakenAmbushRefined_Between_27: -5914083893205239502
+      KrakenAmbushRefined_Between_28: 4572924352266159380
+      KrakenAmbushRefined_Between_29: -8501128278399030189
+      KrakenAmbushRefined_Between_30: -1184178923724639220
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

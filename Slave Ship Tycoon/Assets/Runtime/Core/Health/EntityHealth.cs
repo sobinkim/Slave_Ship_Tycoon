@@ -10,6 +10,7 @@ namespace SB.Core
         public delegate void HealthChangedHandler(float currentHealth, float maxHealth);
 
         public event HealthChangedHandler OnHealthChanged;
+        public event Action BarrierAbsorbed;
 
         [SerializeField] private StatSO maxHealthStat;
         [SerializeField, Min(1f)] private float fallbackMaxHealth = 100f;
@@ -20,10 +21,19 @@ namespace SB.Core
         private StatSO runtimeMaxHealthStat;
         private float maxHealth;
         private float currentHealth;
+        private float barrier;
+        private float barrierExpiresAt;
         private IIncomingDamageModifier[] incomingDamageModifiers = Array.Empty<IIncomingDamageModifier>();
 
         public float MaxHealth => maxHealth;
         public float CurrentHealth => currentHealth;
+        public float Barrier => Time.time < barrierExpiresAt ? barrier : 0f;
+
+        public void SetBarrier(float amount, float duration)
+        {
+            barrier = Mathf.Max(0f, amount);
+            barrierExpiresAt = Time.time + duration;
+        }
         public float NormalizedHealth => maxHealth <= 0f ? 0f : currentHealth / maxHealth;
         public bool IsAlive => Owner != null && !Owner.IsDead;
         public double LastDamageTimeSeconds { get; private set; } = double.NegativeInfinity;
@@ -61,6 +71,7 @@ namespace SB.Core
 
             maxHealth = ResolveMaxHealth();
             currentHealth = maxHealth * Mathf.Clamp01(initialHealthRatio);
+            SetBarrier(0f, 0f);
             LastDamageTimeSeconds = double.NegativeInfinity;
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
         }
@@ -79,6 +90,13 @@ namespace SB.Core
                 return;
 
             damage = ApplyIncomingDamageModifiers(damage);
+            float absorbed = Mathf.Min(damage, Barrier);
+            if (absorbed > 0f)
+            {
+                barrier -= absorbed;
+                damage -= absorbed;
+                BarrierAbsorbed?.Invoke();
+            }
             if (damage <= 0f)
                 return;
 
@@ -87,7 +105,7 @@ namespace SB.Core
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
             Owner.OnHitEvent.Invoke();
             Bus<DamageAppliedEvent>.Raise(
-                new DamageAppliedEvent(Mathf.CeilToInt(damage), hitPosition, isCritical)
+                new DamageAppliedEvent(Mathf.CeilToInt(damage), hitPosition, isCritical, Owner, currentHealth <= 0f)
             );
 
             if (currentHealth <= 0f)
@@ -108,7 +126,18 @@ namespace SB.Core
 
         public void Kill()
         {
+            SetBarrier(0f, 0f);
             ApplyDamage(maxHealth);
+        }
+
+        public void KillWithoutDamage()
+        {
+            if (Owner == null || Owner.IsDead)
+                return;
+
+            currentHealth = 0f;
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
+            Die();
         }
 
         protected virtual void Die()

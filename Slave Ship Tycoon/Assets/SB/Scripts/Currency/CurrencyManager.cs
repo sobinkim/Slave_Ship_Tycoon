@@ -58,7 +58,12 @@ namespace SB.Scripts.Currency
             AddCurrency(evt.CurrencyType, evt.AddedAmount);
         }
 
-        public void AddCurrency(CurrencyType currencyType, long amount)
+        public void AddCurrency(CurrencyType currencyType, long amount) => AddCurrency(currencyType, amount, null);
+
+        internal void AddEnemyReward(CurrencyType currencyType, long amount, EnemyCurrencyDropVisual visual) =>
+            AddCurrency(currencyType, amount, visual);
+
+        private void AddCurrency(CurrencyType currencyType, long amount, EnemyCurrencyDropVisual? enemyDrop)
         {
             if (amount <= 0)
                 return;
@@ -75,7 +80,7 @@ namespace SB.Scripts.Currency
             currencyAmounts[(int)currencyType] = currentAmount;
 
             Bus<CurrencyAddedEvent>.Raise(new CurrencyAddedEvent(currencyType, addedAmount,
-                currentAmount));
+                currentAmount, enemyDrop));
             Bus<CurrencyChangedEvent>.Raise(new CurrencyChangedEvent(currencyType, currencyAmounts[(int)currencyType],
                 previousAmount));
         }

@@ -4,7 +4,7 @@ namespace SB.Scripts.Projectiles
 {
     public sealed class SmokeBombSmokeTrail : MonoBehaviour
     {
-        [SerializeField] private SmokeBombProjectile projectile;
+        [SerializeField] private BaseProjectile projectile;
         [SerializeField] private SpriteRenderer projectileRenderer;
         [SerializeField] private ParticleSystem smokeParticles;
         [SerializeField] private ParticleSystemRenderer smokeRenderer;

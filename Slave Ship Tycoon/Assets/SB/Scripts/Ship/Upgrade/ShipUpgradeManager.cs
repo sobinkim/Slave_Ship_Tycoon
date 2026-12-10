@@ -14,9 +14,7 @@ namespace SB.Scripts.Upgrade
         AttackSpeedPercent,
         CargoCapacity,
         Luck,
-        CommanderGaugeMax,
-        CommanderGaugeRecoveryPerSecond,
-        HealthRecoveryPerSecond,
+        HealthRecoveryPerSecond = 7,
         PursuitMaxSpeed,
         PursuitAcceleration
     }
@@ -29,8 +27,6 @@ namespace SB.Scripts.Upgrade
         public float attackSpeedPercent;
         public float cargoCapacity;
         public float luck;
-        public float commanderGaugeMax;
-        public float commanderGaugeRecoveryPerSecond;
         public float healthRecoveryPerSecond;
         [Min(0f), Tooltip("현상금 추적 중 본선의 최고 이동 속도(월드 단위/초)")]
         public float pursuitMaxSpeed = 4.8f;
@@ -222,14 +218,6 @@ namespace SB.Scripts.Upgrade
 
                 case MainShipUpgradeType.Luck:
                     _mainShipUpgradeData.luck += value;
-                    break;
-
-                case MainShipUpgradeType.CommanderGaugeMax:
-                    _mainShipUpgradeData.commanderGaugeMax += value;
-                    break;
-
-                case MainShipUpgradeType.CommanderGaugeRecoveryPerSecond:
-                    _mainShipUpgradeData.commanderGaugeRecoveryPerSecond += value;
                     break;
 
                 case MainShipUpgradeType.HealthRecoveryPerSecond:

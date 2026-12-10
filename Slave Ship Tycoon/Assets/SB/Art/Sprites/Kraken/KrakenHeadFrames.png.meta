@@ -1,0 +1,432 @@
+fileFormatVersion: 2
+guid: d9aadbc5e15ff9b438d28b430cd13020
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6157854786999677564
+    second: KrakenHeadFrames_0
+  - first:
+      213: -4814678978710860343
+    second: KrakenHeadFrames_1
+  - first:
+      213: 2190403990018078292
+    second: KrakenHeadFrames_2
+  - first:
+      213: 8193767684098273634
+    second: KrakenHeadFrames_3
+  - first:
+      213: 4916240390179063863
+    second: KrakenHeadFrames_4
+  - first:
+      213: -9013845128157820236
+    second: KrakenHeadFrames_5
+  - first:
+      213: 1114530680759186436
+    second: KrakenHeadFrames_6
+  - first:
+      213: -8536819574581326051
+    second: KrakenHeadFrames_7
+  - first:
+      213: -3216084643522598613
+    second: KrakenHeadFrames_8
+  - first:
+      213: 38104236900174886
+    second: KrakenHeadFrames_9
+  - first:
+      213: 808742110583188736
+    second: KrakenHeadFrames_10
+  - first:
+      213: 5714080150908245061
+    second: KrakenHeadFrames_11
+  - first:
+      213: -8239168591423436900
+    second: KrakenHeadFrames_12
+  - first:
+      213: 6716073943662974469
+    second: KrakenHeadFrames_13
+  - first:
+      213: -4039547295255486344
+    second: KrakenHeadFrames_14
+  - first:
+      213: -9152053202888023448
+    second: KrakenHeadFrames_15
+  - first:
+      213: 3043215620223860803
+    second: KrakenHeadFrames_16
+  - first:
+      213: 1734076196919662225
+    second: KrakenHeadFrames_17
+  - first:
+      213: 4483928024093514635
+    second: KrakenHeadFrames_18
+  - first:
+      213: -5779721371244934639
+    second: KrakenHeadFrames_19
+  - first:
+      213: 4008886364868025018
+    second: KrakenHeadFrames_20
+  - first:
+      213: -6010931169824790960
+    second: KrakenHeadFrames_21
+  - first:
+      213: 6250681756037993224
+    second: KrakenHeadFrames_22
+  - first:
+      213: 1181819518864532253
+    second: KrakenHeadFrames_23
+  - first:
+      213: -5283400432324539906
+    second: KrakenHeadFrames_24
+  - first:
+      213: 8976690860805281393
+    second: KrakenHeadFrames_25
+  - first:
+      213: 2445296913245771500
+    second: KrakenHeadFrames_26
+  - first:
+      213: -3410716211833573599
+    second: KrakenHeadFrames_27
+  - first:
+      213: 2412685346245571555
+    second: KrakenHeadFrames_28
+  - first:
+      213: 2967585396405528671
+    second: KrakenHeadFrames_29
+  - first:
+      213: 2307769758519210069
+    second: KrakenHeadFrames_30
+  - first:
+      213: -3301685865126036386
+    second: KrakenHeadFrames_31
+  - first:
+      213: 2239187955072013903
+    second: KrakenHeadFrames_32
+  - first:
+      213: -7232446017767742223
+    second: KrakenHeadFrames_33
+  - first:
+      213: 7425925338395746943
+    second: KrakenHeadFrames_34
+  - first:
+      213: 3345784418282453550
+    second: KrakenHeadFrames_35
+  - first:
+      213: 9172888494048848267
+    second: KrakenHeadFrames_36
+  - first:
+      213: -4459209705971786505
+    second: KrakenHeadFrames_37
+  - first:
+      213: -9057127126345649087
+    second: KrakenHeadFrames_38
+  - first:
+      213: 771466163205439236
+    second: KrakenHeadFrames_39
+  - first:
+      213: -1149290990383203903
+    second: KrakenHeadFrames_40
+  - first:
+      213: -7895443185383676227
+    second: KrakenHeadFrames_41
+  - first:
+      213: 553568739202124434
+    second: KrakenHeadFrames_42
+  - first:
+      213: -6624192601007606310
+    second: KrakenHeadFrames_43
+  - first:
+      213: -6759960421215900996
+    second: KrakenHeadFrames_44
+  - first:
+      213: 8101606550045927175
+    second: KrakenHeadFrames_45
+  - first:
+      213: 6296265947880159662
+    second: KrakenHeadFrames_46
+  - first:
+      213: -6254612913770191699
+    second: KrakenHeadFrames_47
+  - first:
+      213: 6989939942580048102
+    second: KrakenHeadFrames_48
+  - first:
+      213: 1433816456137151640
+    second: KrakenHeadFrames_49
+  - first:
+      213: 2359912103557937978
+    second: KrakenHeadFrames_50
+  - first:
+      213: -3612916391406771607
+    second: KrakenHeadFrames_51
+  - first:
+      213: -4694707720799678186
+    second: KrakenHeadFrames_52
+  - first:
+      213: -8188884425336639381
+    second: KrakenHeadFrames_53
+  - first:
+      213: 6581346478574917387
+    second: KrakenHeadFrames_54
+  - first:
+      213: 8587044812219872040
+    second: KrakenHeadFrames_55
+  - first:
+      213: 3600618591608741464
+    second: KrakenHeadOpen
+  - first:
+      213: -3098523261269655587
+    second: KrakenHeadHalfClosed
+  - first:
+      213: 6430453350279587889
+    second: KrakenHeadClosed
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 440
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KrakenHeadOpen
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 9
+      pivot: {x: 0.48, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e918c3887f7f130800000000000000
+      internalID: 3600618591608741464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenHeadHalfClosed
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 724
+        height: 724
+      alignment: 9
+      pivot: {x: 0.48, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfbcb3b285dff4d0800000000000000
+      internalID: -3098523261269655587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KrakenHeadClosed
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 9
+      pivot: {x: 0.48, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138a228804f8d3950800000000000000
+      internalID: 6430453350279587889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KrakenHeadClosed: 6430453350279587889
+      KrakenHeadFrames_0: 6157854786999677564
+      KrakenHeadFrames_1: -4814678978710860343
+      KrakenHeadFrames_10: 808742110583188736
+      KrakenHeadFrames_11: 5714080150908245061
+      KrakenHeadFrames_12: -8239168591423436900
+      KrakenHeadFrames_13: 6716073943662974469
+      KrakenHeadFrames_14: -4039547295255486344
+      KrakenHeadFrames_15: -9152053202888023448
+      KrakenHeadFrames_16: 3043215620223860803
+      KrakenHeadFrames_17: 1734076196919662225
+      KrakenHeadFrames_18: 4483928024093514635
+      KrakenHeadFrames_19: -5779721371244934639
+      KrakenHeadFrames_2: 2190403990018078292
+      KrakenHeadFrames_20: 4008886364868025018
+      KrakenHeadFrames_21: -6010931169824790960
+      KrakenHeadFrames_22: 6250681756037993224
+      KrakenHeadFrames_23: 1181819518864532253
+      KrakenHeadFrames_24: -5283400432324539906
+      KrakenHeadFrames_25: 8976690860805281393
+      KrakenHeadFrames_26: 2445296913245771500
+      KrakenHeadFrames_27: -3410716211833573599
+      KrakenHeadFrames_28: 2412685346245571555
+      KrakenHeadFrames_29: 2967585396405528671
+      KrakenHeadFrames_3: 8193767684098273634
+      KrakenHeadFrames_30: 2307769758519210069
+      KrakenHeadFrames_31: -3301685865126036386
+      KrakenHeadFrames_32: 2239187955072013903
+      KrakenHeadFrames_33: -7232446017767742223
+      KrakenHeadFrames_34: 7425925338395746943
+      KrakenHeadFrames_35: 3345784418282453550
+      KrakenHeadFrames_36: 9172888494048848267
+      KrakenHeadFrames_37: -4459209705971786505
+      KrakenHeadFrames_38: -9057127126345649087
+      KrakenHeadFrames_39: 771466163205439236
+      KrakenHeadFrames_4: 4916240390179063863
+      KrakenHeadFrames_40: -1149290990383203903
+      KrakenHeadFrames_41: -7895443185383676227
+      KrakenHeadFrames_42: 553568739202124434
+      KrakenHeadFrames_43: -6624192601007606310
+      KrakenHeadFrames_44: -6759960421215900996
+      KrakenHeadFrames_45: 8101606550045927175
+      KrakenHeadFrames_46: 6296265947880159662
+      KrakenHeadFrames_47: -6254612913770191699
+      KrakenHeadFrames_48: 6989939942580048102
+      KrakenHeadFrames_49: 1433816456137151640
+      KrakenHeadFrames_5: -9013845128157820236
+      KrakenHeadFrames_50: 2359912103557937978
+      KrakenHeadFrames_51: -3612916391406771607
+      KrakenHeadFrames_52: -4694707720799678186
+      KrakenHeadFrames_53: -8188884425336639381
+      KrakenHeadFrames_54: 6581346478574917387
+      KrakenHeadFrames_55: 8587044812219872040
+      KrakenHeadFrames_6: 1114530680759186436
+      KrakenHeadFrames_7: -8536819574581326051
+      KrakenHeadFrames_8: -3216084643522598613
+      KrakenHeadFrames_9: 38104236900174886
+      KrakenHeadHalfClosed: -3098523261269655587
+      KrakenHeadOpen: 3600618591608741464
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
